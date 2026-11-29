@@ -117,3 +117,16 @@
 - FancyMenu: Beim Neuvergeben von IDs muss dieselbe UUID immer dieselbe neue ID bekommen, sonst verlieren Knöpfe ihre
   Aktion; der Vanilla-Ladebalken ignoriert Farben.
 - CurseForge ersetzt Leerzeichen in Dateinamen durch Bindestriche; der Anzeigename behält sie.
+- **End-Chunks luden nicht mehr (29.11.2026, V1.6.5):** Smooth Chunk Save speichert mit `disableProtoSave` (Standard
+  `true`) halb fertige Chunks nicht. Solche Chunks werden später neben fertigen Chunks noch einmal erzeugt. Minecraft
+  26.3 verwirft dabei jeden Schreibzugriff in den fertigen Nachbarn ohne Meldung (`ImposterProtoChunk` mit
+  `allowWrites = false`, auch für Chunks, die von der Platte geladen wurden). Vanilla-Features werden dann nur am
+  Chunk-Rand abgeschnitten. BetterEnds `EndTreeHelper.pruneUnsupportedFur` wiederholt seinen Durchlauf aber, bis nichts
+  mehr entfernt wird, und hält jeden Versuch für erfolgreich: Endlosschleife im Worldgen-Thread, die Chunks drumherum
+  laden nie, der Server lässt sich nicht stoppen. Gefunden per `jstack` beim Stillstand (Worker-Main mit stetig
+  steigender CPU in `LucerniaFeature.place`).
+  - **Fix:** `config/smoothchunk.json` mit `disableProtoSave` = false, dazu ein Compat-Mixin in Beach Craft 3.4.7.
+    Das Mixin wirkt nur, wenn BetterEnd installiert ist, und zählt eine Entfernung nur, wenn der Block wirklich weg
+    ist.
+  - **Lehre:** Bei „Chunks laden nicht“ zuerst Thread-Dumps ziehen, nicht die Fehlermeldungen im Log jagen. Die
+    „unsafe terrain read“-Meldungen von `betterend:surface_vent` waren ein harmloser zweiter Fehler.

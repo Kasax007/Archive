@@ -1341,3 +1341,26 @@ Client 9609213, Server-Pack 9609216 (hochgeladen 12:01 UTC, Client freigegeben 1
   Server-Pack mit `start.sh` (364 Mods, bereit nach 27 s, `list`, sauberes Stoppen).
 - **Nicht dabei:** Modrinth (die .mrpack-Fassung steht weiter auf V1.6) und keine Updates fremder Mods.
 - Modpack-Repo: `26.3` = `03e25f3`, Changelog `docs/curseforge/changelog-26.3-V1.6.1.md`.
+
+
+## V1.6.5 (29.11.2026): Das End lädt wieder
+
+Anlass: Meldung im Discord. Im End luden irgendwann keine Chunks mehr, das Log war voller „Detected unsafe terrain read
+during worldgen … betterend:surface_vent“, Waystone-Teleports ins End hingen, im Einzelspieler gab es Abstürze.
+
+- **Ursache der hängenden Chunks:** Smooth Chunk Save speicherte halb fertige Chunks nicht (`disableProtoSave`). Sie
+  wurden neben fertigen Chunks noch einmal erzeugt, Minecraft 26.3 verwirft dabei Schreibzugriffe in fertige Chunks,
+  und BetterEnds Fell-Bereinigung der Lucernia-/Tenanea-Bäume lief deshalb endlos. Einzelheiten unter
+  „Mods im Pack“ in `07_entscheidungen_und_lehren.md`.
+- **Fix im Pack:** `config/smoothchunk.json` (`disableProtoSave` false) und Beach Craft 3.4.7 (Compat-Mixin auf
+  `EndTreeHelper.dropIfUnsupported`, nur mit BetterEnd aktiv).
+- **surface_vent:** Das Placed Feature hatte `minecraft:in_square`, obwohl das Feature selbst schon 0–15 Blöcke
+  versetzt. Die Schlote reichten so bis zu zwei Chunks weit. Ein Datenpaket in `wover-packs/dreamcraft-fixes`
+  ersetzt das Placed Feature ohne `in_square`. WorldWeaver lädt Ordner aus `<Spielordner>/wover-packs` als Datenpaket
+  für jede Welt, auch auf dem Server (`/datapack list` zeigt `wover/dreamcraft-fixes (WorldWeaver)`). `mkpack.py`
+  kopiert den Ordner jetzt auch ins Server-Pack.
+- **Test:** End-Vorgenerierung mit Chunky (Radius 3200 um 0,0, Seed „endtest“) auf der Testwelt.
+  - Mit V1.6.4 blieb die Generierung zweimal bei rund 25 300 Chunks stehen, an der Grenze des schon erzeugten
+    Gebiets.
+  - Mit Beach Craft 3.4.7 griff das Mixin genau dort: „a tree could not remove a loose fur block at 1311 51 1023
+    (chunk 81 63 …)“. Danach lief die Generierung weiter.

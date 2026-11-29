@@ -523,8 +523,8 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   `hasServerPack` false → Nutzer markiert) (der Server-Upload direkt nach dem Client scheiterte einmal mit
   „Invalid parentFileID“; eine Minute später ging es).
 - **Lehre:** Vor jedem Pack-Upload alle Manifest-Dateien prüfen (Download-Adresse, 307 = gültig); fremde Mods können
-  jederzeit von CurseForge verschwinden. Eine Ablehnung sieht nur der Nutzer im Dashboard, es kommt keine Mail. und stand in keiner Liste; keine Mail von CurseForge. Bei der
-  nächsten Sitzung zuerst prüfen (Dateiliste); falls abgelehnt, steht der Grund im Autoren-Dashboard des Nutzers.
+  jederzeit von CurseForge verschwinden. Eine Ablehnung sieht nur der Nutzer im Autoren-Dashboard (mit Grund), es kommt
+  keine Mail und sie steht in keiner Liste. Deshalb in der nächsten Sitzung zuerst die Dateiliste prüfen.
 - **Testen:** In einer neuen 26.3-Welt fragt Minecraft per „Friends List“-Dialog nach; der blockiert Eingaben, bis
   „Turn OFF“ geklickt ist (bei 1920×1080 etwa (1113,624)). Werkbank-Raster bei GUI-Skala 2: erstes Feld (860,422),
   36 px Abstand, Ergebnis (1046,458), Hotbar-Feld 0 (816,672); Polymorph-Knopf über dem Ergebnis (1047,415).

@@ -834,3 +834,9 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   BROADCAST2. B behält UI2A und die Builds, A die Räume (ORIGIN1, ROOMS1B, 2A, 2B, WORKSHOP). `common.txt`: fünf
   Ingenieure auf vier Kernen, volle Testsätze nur einmal am Ende, kein `git stash`. Plan `e7af760`. Stimmen-Supervisor
   neu gestartet (19 Zeilen Stufe 1 offen). Check-in-Trigger wieder an (23:05 UTC).
+- **29.11. 23:05 UTC (Check-in):** Alle fünf Spuren arbeiten (A ROOMS1-FIX, B CREATURES1B-FIX mit Golden-Läufen,
+  C Toy-Chest-Endkontrolle mit `prod.sh`, D Bau CREATURES1C, E Bau CANTEEN); der Build-Lock hat eine Warteschlange von
+  vier bis fünf Läufen. Stimmen: die 31 übrigen Retakes sind aufgenommen und veröffentlicht (`ea5ce90`), keine Zeile
+  mehr markiert, 1046 von 1046 Zeilen fertig, keine Zeile fiel durch. Platte: alte Bildsätze in `/home/user/shots`
+  (BUILDS1, CREATURES1A, GOLDENPATH, LEADCOUCH, W2, lead-jar7/8/9, leadcap-fix2 …) gelöscht → 7,8 GB frei. Die
+  Sprach-Umgebungen `voice/q312` und `voice/c311` sowie `voice/hf` braucht `synth.py`: nie löschen.

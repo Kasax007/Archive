@@ -840,3 +840,13 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   mehr markiert, 1046 von 1046 Zeilen fertig, keine Zeile fiel durch. Platte: alte Bildsätze in `/home/user/shots`
   (BUILDS1, CREATURES1A, GOLDENPATH, LEADCOUCH, W2, lead-jar7/8/9, leadcap-fix2 …) gelöscht → 7,8 GB frei. Die
   Sprach-Umgebungen `voice/q312` und `voice/c311` sowie `voice/hf` braucht `synth.py`: nie löschen.
+- **29.11. 23:30 UTC:** Folgeskripte für alle fünf Spuren erzeugt, alle mit dem neuen `common.txt` (ORIGIN1 und UI2A
+  waren noch mit dem alten für drei Spuren erzeugt): A `crawl-origin1-a11.js`, B `crawl-ui2a-b13.js`, C
+  `crawl-farlantern-c4.js` (W5, `W5.txt` = `PLACE.txt` mit den zwei Vorab-Schritten aus Arcade Zero), D
+  `crawl-creatures1d-d2.js`, E `crawl-broadcast1-e2.js`. Kopien in `crawl-of-fame/briefs/` (`f58f544`).
+- **Fehler und Lehre (29.11.):** Beim Aufräumen Bildsätze gelöscht, die spätere Aufträge als Vorbild nennen
+  (CREATURES1A, BUILDS1, GOLDENPATH, LEADCOUCH); ältere wie F4/F6/F7/F8/F10-floor, W1-manor, MODELS, UI1 fehlten schon
+  länger. Abhilfe: neue Zeile in `common.txt`: fehlt ein genannter Bildordner, erzeugt der Agent die Bilder mit dem
+  Crawltest-Skript seines Berichts neu. **Vor dem Löschen eines Bildsatzes in `/home/user/shots`:**
+  `grep -l <Ordner> $SP/wf/*.txt` und behalten, was ein offener Auftrag nennt. `PLACE.txt` vergleicht jetzt mit W3
+  und W4 (beide behalten).

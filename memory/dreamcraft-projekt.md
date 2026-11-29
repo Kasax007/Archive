@@ -528,3 +528,35 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Testen:** In einer neuen 26.3-Welt fragt Minecraft per „Friends List“-Dialog nach; der blockiert Eingaben, bis
   „Turn OFF“ geklickt ist (bei 1920×1080 etwa (1113,624)). Werkbank-Raster bei GUI-Skala 2: erstes Feld (860,422),
   36 px Abstand, Ergebnis (1046,458), Hotbar-Feld 0 (816,672); Polymorph-Knopf über dem Ergebnis (1047,415).
+
+## Stand 29.11.2026 – Wochen-Update 3 und End-Fehler (Discord-Meldung)
+
+- **Meldung (Discord, Mariλan):** Im End laden irgendwann keine Chunks mehr; Log voller „Detected unsafe terrain read
+  during worldgen … betterend:surface_vent“; Waystone-Teleports ins End hängen; im Einzelspieler Abstürze.
+- **Ursache (per `jstack` beim Stillstand gefunden):** Smooth Chunk Save (`disableProtoSave`, Standard true) speichert
+  halb fertige Chunks nicht → sie werden neben fertigen Chunks noch einmal erzeugt → Minecraft 26.3 verwirft
+  Worldgen-Schreibzugriffe in fertige Chunks ohne Meldung (`ImposterProtoChunk`, `allowWrites` false, auch nach dem
+  Laden von der Platte) → BetterEnds `EndTreeHelper.pruneUnsupportedFur` (Lucernia, Tenanea, Büsche) hält jede
+  Entfernung für erfolgreich und läuft endlos. BCLib und BetterEnd ersetzen `WorldGenRegion.ensureCanWrite` per
+  Mixin (Radius 1, ohne „far chunk“-Meldung). surface_vent ist ein zweiter, harmloser Fehler (doppelter Versatz).
+- **Fix:** Beach Craft **3.4.7** = 9921346 (Compat-Mixin `compat/betterend`, nur mit BetterEnd aktiv, Plugin
+  `BetterEndCompatPlugin`, MixinExtras `@Local`), Dreamcraft-Pack: `config/smoothchunk.json` (`disableProtoSave`
+  false) und Datenpaket `wover-packs/dreamcraft-fixes` (surface_vent ohne `in_square`; WorldWeaver lädt
+  `<Spielordner>/wover-packs/*` für jede Welt; `mkpack.py` kopiert `wover-packs` ins Server-Pack).
+- **Test:** `$SP/endfix/endtest.py` (Server aus Ordner starten, optional `locate biome`, Chunky im End, alle 30 s
+  Fortschritt, bei Stillstand zwei `jstack`-Dumps). V1.6.4-Testwelt hing zweimal bei rund 25 300 Chunks; mit 3.4.7
+  meldete das Mixin dort „a tree could not remove a loose fur block at 1311 51 1023 (chunk 81 63 …)“, danach lief sie weiter
+  bis 98 651 Chunks (am Ende Speicher voll: 6-GB-Heap, OutOfMemory beim Stoppen, kein Hänger). Frisches
+  V1.6.5-Server-Pack: End mit Radius 1600 (40 401 Chunks) in 4:04 min, 0 Fehler, 0 „unsafe reads“, das Mixin
+  musste nie eingreifen (mit `disableProtoSave` false gibt es keine zweite Erzeugung mehr). Ohne BetterEnd
+  startet Beach Craft 3.4.7 ohne Warnung (Server nur mit Fabric API und Beach Craft).
+- **Uploads (alle CurseForge):** Quest Icons 1.3.4 = 9920629, Beach Craft 3.4.6 = 9920632, Tamacraft 1.3.4 = 9920633,
+  Challenge Craft 1.1.7 = 9920667 (aus `release/1.1.7`, ohne Bob; Branch `26.3` nicht angefasst), alle vier um
+  22:32 UTC hochgeladen und vor 23:08 freigegeben. Challenge-Craft-Modpack v4.5 = 9921087, Server-Pack 9921090.
+  Beach Craft 3.4.7 = 9921346 (hochgeladen 23:31 UTC, freigegeben 23:40 UTC). Dreamcraft V1.6.5 = 9921501, Server-Pack 9921507 (hochgeladen 23:41 UTC).
+- **Server-Packs markieren:** Recherche (Agent) ergab keinen API-Weg. Die Upload-API kennt kein Server-Pack-Feld,
+  alle bekannten Tools senden nur `parentFileID`, und Monifactory und Nomi-CEu setzen das Häkchen von Hand.
+  CurseForge-Idee CF-I-5068 steht seit 2023 auf „Future consideration“. Die interne Console-API bräuchte die
+  Browser-Cookies des Nutzers und wird nicht genutzt. Der Nutzer markiert die Server-Packs weiter selbst.
+- **Entwürfe für Fehlerberichte** an BetterEnd und Smooth Chunk Save: `research/end-bug-upstream-2026-11.md` (nicht
+  abgeschickt).

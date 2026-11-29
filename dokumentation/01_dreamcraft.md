@@ -1363,4 +1363,10 @@ during worldgen … betterend:surface_vent“, Waystone-Teleports ins End hingen
   - Mit V1.6.4 blieb die Generierung zweimal bei rund 25 300 Chunks stehen, an der Grenze des schon erzeugten
     Gebiets.
   - Mit Beach Craft 3.4.7 griff das Mixin genau dort: „a tree could not remove a loose fur block at 1311 51 1023
-    (chunk 81 63 …)“. Danach lief die Generierung weiter.
+    (chunk 81 63 …)“. Danach lief die Generierung weiter bis 98 651 Chunks. Am Ende war der 6-GB-Heap voll (viele
+    volle GCs, OutOfMemory beim Stoppen); kein Thread hing.
+  - Frisches V1.6.5-Server-Pack: End mit Radius 1600 (40 401 Chunks) in 4:04 min, 0 Fehler, 0 „unsafe terrain
+    read“. Das Mixin musste nie eingreifen.
+  - Beach Craft 3.4.7 ohne BetterEnd (Server nur mit Fabric API): startet ohne Warnung.
+- **Dateien:** Beach Craft 3.4.7 = 9921346 (freigegeben 23:40 UTC), Client 9921501, Server-Pack 9921507 (hochgeladen
+  23:41 UTC). Modpack-Repo `26.3` = `965991a`, Changelog `docs/curseforge/changelog-26.3-V1.6.5.md`.

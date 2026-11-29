@@ -825,3 +825,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - Lehre: Ein Agent im Abschluss eines Schritts kann noch Stunden brauchen (Golden-Läufe und volle Spieltests teilen
   sich den Build-Lock). Für eine Pause „beim nächsten guten Moment“ lieber nach ~30 min hart stoppen und sichern.
   Spur B nutzte `git stash` (gemeinsamer Stash aller Worktrees): in künftigen Aufträgen verbieten.
+- **29.11. 21:50 UTC: Go vom Nutzer, fünf Subagenten** („use 5 subagents. We have a lot of usage available until
+  tomorrow 2pm“ → bis etwa 30.11. 13:00 UTC). Container war neu gestartet (Dateien, Worktrees, Scratchpad und Journale
+  blieben, Prozesse nicht). A/B/C mit Hinweis auf den gestoppten Schritt fortgesetzt (Skripte gepatcht, Sicherung
+  `*.before-pause-resume.js` in `$SP/wf`): A `wt1tablk3`, B `wqke03m90`, C `wjko88a4z`. Neu: Worktrees `/home/user/wt/d`
+  (`lane-d`) und `/home/user/wt/e` (`lane-e`); D CREATURES1C (`wsy51vwfa`, `wf_53721c31-6a9`, `crawl-creatures1c-d1.js`)
+  → 1D → 1E → CREATURES2/3 je Ort; E CANTEEN (`wb953g6w8`, `wf_a2abb715-5a6`, `crawl-canteen-e1.js`) → BROADCAST1 →
+  BROADCAST2. B behält UI2A und die Builds, A die Räume (ORIGIN1, ROOMS1B, 2A, 2B, WORKSHOP). `common.txt`: fünf
+  Ingenieure auf vier Kernen, volle Testsätze nur einmal am Ende, kein `git stash`. Plan `e7af760`. Stimmen-Supervisor
+  neu gestartet (19 Zeilen Stufe 1 offen). Check-in-Trigger wieder an (23:05 UTC).

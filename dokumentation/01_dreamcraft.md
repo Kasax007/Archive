@@ -1368,5 +1368,5 @@ during worldgen … betterend:surface_vent“, Waystone-Teleports ins End hingen
   - Frisches V1.6.5-Server-Pack: End mit Radius 1600 (40 401 Chunks) in 4:04 min, 0 Fehler, 0 „unsafe terrain
     read“. Das Mixin musste nie eingreifen.
   - Beach Craft 3.4.7 ohne BetterEnd (Server nur mit Fabric API): startet ohne Warnung.
-- **Dateien:** Beach Craft 3.4.7 = 9921346 (freigegeben 23:40 UTC), Client 9921501, Server-Pack 9921507 (hochgeladen
+- **Dateien:** Beach Craft 3.4.7 = 9921346 (freigegeben 23:40 UTC), Client 9921501, Server-Pack 9921507 (freigegeben 23:53 UTC; hochgeladen
   23:41 UTC). Modpack-Repo `26.3` = `965991a`, Changelog `docs/curseforge/changelog-26.3-V1.6.5.md`.

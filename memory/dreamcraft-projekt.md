@@ -553,7 +553,7 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Uploads (alle CurseForge):** Quest Icons 1.3.4 = 9920629, Beach Craft 3.4.6 = 9920632, Tamacraft 1.3.4 = 9920633,
   Challenge Craft 1.1.7 = 9920667 (aus `release/1.1.7`, ohne Bob; Branch `26.3` nicht angefasst), alle vier um
   22:32 UTC hochgeladen und vor 23:08 freigegeben. Challenge-Craft-Modpack v4.5 = 9921087, Server-Pack 9921090.
-  Beach Craft 3.4.7 = 9921346 (hochgeladen 23:31 UTC, freigegeben 23:40 UTC). Dreamcraft V1.6.5 = 9921501, Server-Pack 9921507 (hochgeladen 23:41 UTC).
+  Beach Craft 3.4.7 = 9921346 (hochgeladen 23:31 UTC, freigegeben 23:40 UTC). Dreamcraft V1.6.5 = 9921501, Server-Pack 9921507 (hochgeladen 23:41 UTC, beide freigegeben 23:53 UTC; `hasServerPack` false → Nutzer markiert, ebenso Challenge Craft v4.5).
 - **Server-Packs markieren:** Recherche (Agent) ergab keinen API-Weg. Die Upload-API kennt kein Server-Pack-Feld,
   alle bekannten Tools senden nur `parentFileID`, und Monifactory und Nomi-CEu setzen das Häkchen von Hand.
   CurseForge-Idee CF-I-5068 steht seit 2023 auf „Future consideration“. Die interne Console-API bräuchte die

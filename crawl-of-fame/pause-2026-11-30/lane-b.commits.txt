@@ -1,0 +1,22 @@
+a81178c UI2A wip: the death card test calls the run's death directly
+2c6a923 UI2A wip: a boss card not drawn yet covers the toasts; the death screen is a screen, not a HUD layer
+78b922d UI2A wip: tour at seven sizes generated, the pack in light
+cc3223e UI2A wip: the death screen of a run replaces the game's on the next tick (no mixin on setScreen); the chat steps aside for banner, show card and caption
+0225eba UI2A wip: sheets of the tour
+6a67494 UI2A wip: two-client couch scripts
+f000d68 UI2A wip: hud_layers cases H (status line, chat, banner, toasts), I (pack of ten), J (death screen)
+cbf9825 UI2A wip: docs (UI.md rules, CONFIG.md client options)
+f393e63 UI2A wip: game tests for the death card, the merged unlocks and the room's hint in the banner
+a4f11c6 UI2A wip: +m:ss couch beside the floor clock when it jumps; three seconds between two hints of the earpiece
+9a9e3b1 UI2A wip: the unlocks of one hold in one line; a burst comes into the chat's overlay one line a second
+24d8bdc UI2A wip: the season recap on the kit
+8a68404 UI2A wip: the death screen of a run on the kit (DeathPayload), the chat in a run keeps to the left two fifths, few rows, below the show's panels; lang keys
+12fd9ff UI2A wip: compact line-up card on small GUIs
+c359508 UI2A wip: compact column below 300 rows (tighter block, Hype and sidekick on one row each, sidekick on the kit), HUD size covers the minimap, opaque plate under the name
+4133aed UI2A wip: a room's hint stands in the Emcee's banner with its voice, a hint on arrival in the history only
+f887061 UI2A wip: the action bar as a status line of the kit in a run; the chat's rows start above it and step aside for the Gaffer
+f57b3d6 UI2A wip: the show's own card (ShowCardPayload) for the wheel, the clips and the rerun; no title display of the game
+6271182 UI2A wip: name plates of a pack only for what matters; crawltest checks plates and chat rows
+f02b951 UI2A wip: the Power row says par and turns red only when under-geared; the Gaffer explains it after the weapon beat
+014cc23 UI2A wip: toasts wait under screens, newest and important first, old news dropped; the game's toasts in a run
+62e24ce UI2A wip: banner lines go to the chat's history, overlay without gaps, HUD size option Auto

@@ -1,0 +1,9 @@
+5c29524 WIP ORIGIN1: tape tests on a cleared patch, desk test waits for the room's chunks
+b2311f3 WIP ORIGIN1: picture script, report draft
+68e109c WIP ORIGIN1: docs follow the new rules
+1bd53b5 WIP ORIGIN1: game tests (office, tape, topiary), golden path signs at depth 2 after its first boss
+ea998ec WIP ORIGIN1: the Topiary Beast regrows under lit grow lights and wilts in the dark
+4ddd09a WIP ORIGIN1: boss ranks Guest Star, Special Guest, Headliner; terms of TEXTS 29 and 30; changed recordings removed
+3aebc4d WIP ORIGIN1: prize crates open anywhere out of a fight after ten seconds of tape
+ce24aad WIP ORIGIN1: the Casting Office opens after the cast's first district boss
+cdae077 Ghost test waits for the light engine instead of a fixed number of ticks

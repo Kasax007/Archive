@@ -767,3 +767,163 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   Freigabe nach der Couch getaktet (ca. 1 Zeile/s, Freischaltungen zusammengefasst, Chat weicht der Etagenkarte) →
   Punkt 7 im UI2A-Auftrag; Spiegel-Test → Bahn C vor The Toy Chest (Skript ergänzt). Bahn B baut CREATURES1B, Bahn A
   ROOMS1 (Golden-Lauf läuft), Bahn C Arcade-Zero-Korrekturen. Platte: alte Bilder (12.–14.11.) gelöscht, 8,8 GB frei.
+- **23.11. 16:33 UTC: Push-Fehler im Archiv.** Ein `git rebase origin/main && git push origin HEAD:main` hat die
+  133 Archiv-Commits dieser Sitzung (seit 12.11. nur auf `claude/determined-edison-xwiksi`) auf `main` gebracht.
+  Inhalt nur additiv: `crawl-of-fame/`, `memory/crawl-of-fame-projekt.md`, zwei Zeilen in `CLAUDE.md`; in der
+  Historie von main liegen damit auch die Jars 6–10 (je ~62 MB). Nutzer informiert und gefragt (behalten oder Revert).
+  **Regel ab jetzt:** Archiv nur auf den Sitzungs-Branch pushen: `git fetch origin claude/determined-edison-xwiksi`,
+  dann `git push origin claude/determined-edison-xwiksi`; nie `rebase origin/main`, nie `HEAD:main`.
+- **23.11. 18:25 UTC: ROOMS1 gebaut, Prüfungen laufen.** Bahn A lieferte ROOMS1 (`cec20d7`: Requisiten zum
+  Durchsuchen in jedem Raum, Tresore mit Schlüssel, Fallen aus der Kulisse, Set-Kills, Fertigkeit Stagecraft), meldete
+  aber `done: false` (volle Tests nicht neu, golden.sh nur Teil „path“ mit 5 Fehlern bei Treppenvorhängen/Hall of
+  Fame). Der Workflow brach deshalb vor den Prüfungen ab. Lösung: im Skript `if (!built) return` statt
+  `!built.done`, die offenen Prüfungen als Punkte (a)–(e) und zwei eigene Funde der Leitung (L1: auf den
+  „searched“-Bildern ist keine Requisite zu sehen, L2: Ölfleck nicht erkennbar) in den FIX-Auftrag, dann
+  `resumeFromRunId` (Ergebnisse von TEXTS und Bau aus dem Cache). Läuft als `w6adnzaqh`. Danach ORIGIN1.
+  Lehre: Wer einen laufenden Workflow ergänzen will, stoppt ihn sofort nach Beginn einer Prüfung (kaum Verlust)
+  und setzt ihn fort; Eingriffe von außen erreichen Workflow-Agenten nicht.
+- Stimmen 18:30: Haupt-Checkout war 53 Commits hinter origin (der Aufseher las alte Zeilen). `git pull --ff-only`,
+  `publish.sh` (55 neu/geändert, 6 entfernt), eine Sprechanweisung zitierte noch „choose wisely“ (build.py-Fehler,
+  dadurch Index veraltet, 23 Fehler im Audio-Check) → korrigiert, `f76abdb`. Regel: vor `publish.sh` den
+  Haupt-Checkout vorspulen; danach `build.py` und `check.py` lesen, nicht nur die letzte Zeile.
+- **23.11. 18:30 UTC: CREATURES1B nur zum Teil.** Bahn B schaffte in einem Bau die sechs restlichen Understage-Arten
+  (`348449a`; Understage jetzt komplett mit 13 Arten; Absturz in `Abilities.dash` gefunden und behoben), nicht Prop
+  Storage, Backlot, Personen, Helfer. Gleiches Vorgehen wie ROOMS1: Prüfungen für den gelieferten Teil fortgesetzt
+  (`wdzjm5a81`), FIX mit Testpflicht für den Dash-Absturz, Rat King in die Boss-Spanne (Entscheidung der Leitung),
+  Strips der Understudy ohne Hinsehen. Rest aufgeteilt: CREATURES1C (Prop Storage), 1D (Backlot), 1E (Personen und
+  Helfer); CREATURES2/3 später je ein Ort pro Aufgabe (ein Bau schafft etwa sechs Arten mit Beweisen).
+  BROADCAST1/2 zu Bahn A nach WORKSHOP. Eigener Fund: Rudel zeigt zehn gestapelte Namensschilder → Punkt 8 in UI2A.
+- `gen2.py`/`fix2.txt` geändert (23.11. 18:35): ein nicht fertig gemeldeter Bau wird trotzdem geprüft
+  (`if (!built) return`), und die offenen Punkte des Baus gehen als `__OPEN__` in den FIX-Auftrag; ohne Funde läuft
+  FIX trotzdem, wenn der Bau nicht fertig war. Bereits erzeugte Skripte (ORIGIN1, Toy Chest) gleich gepatcht, UI2A neu
+  erzeugt (`crawl-ui2a-b13.js`).
+- **23.11. 19:00 UTC: Arcade Zero (W3) fertig.** 14 Funde behoben (u. a. Kill Screen über seiner Hitbox, Attract Mode
+  wie ein bekanntes Jump'n'Run-Level → eigene Abendlandschaft, Bonusrunden-Farm, Motherboard-Kondensatoren als
+  Beschwörungen), 8 neue Tests, 590 Spieltests. Entscheidungen der Leitung im Bericht W3.md (`4399095`): beschworene
+  Monster zählen für keine Tötungsquest (Toy-Chest-Auftrag, eigener Commit), Balance-Streuung erst im Balance-Durchgang,
+  Kill-Screen-Pfeil von allen Seiten lesbar und Bild von Player One → erster Schritt von Far Lantern, Rezept-Toasts des
+  Spiels im Lauf weg → UI2A Punkt 9 (Skript neu erzeugt). Bahn C baut seit 19:05 The Toy Chest (`wgnuqatxg`,
+  `wf_c303beb1-2a0`). Jar 11 kommt, sobald ROOMS1 geprüft ist.
+- **23.11. 20:35–21:00 (Check-in): Stimmen.** 49 Aufnahmen veröffentlicht (`133bcad`), alle 1046 Zeilen haben Ton.
+  Eigener Fund: die Sprachsynthese verschluckt manchmal den Anfang eines Ausrufs („Prop Storage“ → „Crop Storage“,
+  „Patch note“ → „Hatch note“ in 10 Zeilen, „Lights, camera“ → „It's camera“). Der Schnitt ist es nicht (30 ms Vorlauf,
+  2 ms Einblendung). Neu (`6497e51`): `synth.opening_ok` prüft die ersten Wörter einzeln (Laute davor, „The/A/Our“
+  und ein stummes h zählen nicht), der Erkenner hört 0,4 s Stille vor jedem Clip, `synth.py --openings` listet
+  Treffer, `synth.py --retake <keys>` markiert fertige Zeilen für neue Takes: der alte Take bleibt (auch
+  veröffentlicht, `publish.sh` behält ihn) bis ein neuer alle Prüfungen besteht, sonst kommt er zurück. Markieren nur
+  mit `PAUSE` im work-Ordner. 47 Zeilen markiert (ohne die Markennamen Brrrisk/Smoulderby); der Supervisor nimmt sie
+  auf, bei den Check-ins veröffentlichen. Platte: `/tmp/rvplace` und Roh-Takes gelöscht → 8,8 GB frei.
+- **23.11. 23:15 UTC: PAUSE auf Wunsch des Nutzers** („bei der nächsten Möglichkeit pausieren, bis ich wieder das Go
+  gebe“). Erst auf das Ende der laufenden Schritte gewartet (bis 23:14 hingen alle drei in langen Prüfläufen), dann
+  alle drei Workflows gestoppt: A ROOMS1-FIX (8 Commits nur auf `lane-a`), B CREATURES1B-FIX (Fixes bis `db9f518`
+  gepusht, `f780ddd` + Bericht nur lokal), C Toy-Chest-BUILD (13 Commits nur auf `lane-c`, Endkontrolle offen).
+  Alles nur Lokale als Git-Bundles und Diffs in `crawl-of-fame/pause-2026-11-23/` (README dort: wie man fortsetzt,
+  auch nach Container-Reset), Workflow-Journale dabei. Stimmen: 16 Retakes veröffentlicht (`3f8a90f`), 31 noch
+  markiert, Supervisor mit `PAUSE` angehalten; Sprecher-Referenzen und `state.json` gesichert in
+  `crawl-of-fame/voice-pipeline/work-backup-2026-11-23/` (lagen bisher nur im Scratchpad!). Check-in-Trigger aus.
+  Plan-Notiz `9db1409`. **Beim Go:** README im Pause-Ordner befolgen, `PAUSE` löschen, Trigger wieder an.
+- Lehre: Ein Agent im Abschluss eines Schritts kann noch Stunden brauchen (Golden-Läufe und volle Spieltests teilen
+  sich den Build-Lock). Für eine Pause „beim nächsten guten Moment“ lieber nach ~30 min hart stoppen und sichern.
+  Spur B nutzte `git stash` (gemeinsamer Stash aller Worktrees): in künftigen Aufträgen verbieten.
+- **29.11. 21:50 UTC: Go vom Nutzer, fünf Subagenten** („use 5 subagents. We have a lot of usage available until
+  tomorrow 2pm“ → bis etwa 30.11. 13:00 UTC). Container war neu gestartet (Dateien, Worktrees, Scratchpad und Journale
+  blieben, Prozesse nicht). A/B/C mit Hinweis auf den gestoppten Schritt fortgesetzt (Skripte gepatcht, Sicherung
+  `*.before-pause-resume.js` in `$SP/wf`): A `wt1tablk3`, B `wqke03m90`, C `wjko88a4z`. Neu: Worktrees `/home/user/wt/d`
+  (`lane-d`) und `/home/user/wt/e` (`lane-e`); D CREATURES1C (`wsy51vwfa`, `wf_53721c31-6a9`, `crawl-creatures1c-d1.js`)
+  → 1D → 1E → CREATURES2/3 je Ort; E CANTEEN (`wb953g6w8`, `wf_a2abb715-5a6`, `crawl-canteen-e1.js`) → BROADCAST1 →
+  BROADCAST2. B behält UI2A und die Builds, A die Räume (ORIGIN1, ROOMS1B, 2A, 2B, WORKSHOP). `common.txt`: fünf
+  Ingenieure auf vier Kernen, volle Testsätze nur einmal am Ende, kein `git stash`. Plan `e7af760`. Stimmen-Supervisor
+  neu gestartet (19 Zeilen Stufe 1 offen). Check-in-Trigger wieder an (23:05 UTC).
+- **29.11. 23:05 UTC (Check-in):** Alle fünf Spuren arbeiten (A ROOMS1-FIX, B CREATURES1B-FIX mit Golden-Läufen,
+  C Toy-Chest-Endkontrolle mit `prod.sh`, D Bau CREATURES1C, E Bau CANTEEN); der Build-Lock hat eine Warteschlange von
+  vier bis fünf Läufen. Stimmen: die 31 übrigen Retakes sind aufgenommen und veröffentlicht (`ea5ce90`), keine Zeile
+  mehr markiert, 1046 von 1046 Zeilen fertig, keine Zeile fiel durch. Platte: alte Bildsätze in `/home/user/shots`
+  (BUILDS1, CREATURES1A, GOLDENPATH, LEADCOUCH, W2, lead-jar7/8/9, leadcap-fix2 …) gelöscht → 7,8 GB frei. Die
+  Sprach-Umgebungen `voice/q312` und `voice/c311` sowie `voice/hf` braucht `synth.py`: nie löschen.
+- **29.11. 23:30 UTC:** Folgeskripte für alle fünf Spuren erzeugt, alle mit dem neuen `common.txt` (ORIGIN1 und UI2A
+  waren noch mit dem alten für drei Spuren erzeugt): A `crawl-origin1-a11.js`, B `crawl-ui2a-b13.js`, C
+  `crawl-farlantern-c4.js` (W5, `W5.txt` = `PLACE.txt` mit den zwei Vorab-Schritten aus Arcade Zero), D
+  `crawl-creatures1d-d2.js`, E `crawl-broadcast1-e2.js`. Kopien in `crawl-of-fame/briefs/` (`f58f544`).
+- **Fehler und Lehre (29.11.):** Beim Aufräumen Bildsätze gelöscht, die spätere Aufträge als Vorbild nennen
+  (CREATURES1A, BUILDS1, GOLDENPATH, LEADCOUCH); ältere wie F4/F6/F7/F8/F10-floor, W1-manor, MODELS, UI1 fehlten schon
+  länger. Abhilfe: neue Zeile in `common.txt`: fehlt ein genannter Bildordner, erzeugt der Agent die Bilder mit dem
+  Crawltest-Skript seines Berichts neu. **Vor dem Löschen eines Bildsatzes in `/home/user/shots`:**
+  `grep -l <Ordner> $SP/wf/*.txt` und behalten, was ein offener Auftrag nennt. `PLACE.txt` vergleicht jetzt mit W3
+  und W4 (beide behalten).
+- **30.11. 00:15 UTC (Check-in):** Kein Neustart. C: The Toy Chest gebaut und gepusht (`071ac97`, 15 Commits:
+  Regel Bedtime, eigene Besetzung, Wendell und Posy), Prüfungen laufen (Linse „elsewhere“ fertig, acht Funde: Darkness
+  macht die Keeper-Arena schwarz, Spiel- und Bettzeit sehen gleich aus, Studio-Klebeband und Kronleuchter in jedem
+  Raum, eine Lampe in Rastern überall, leere Boss-Bühnen, Story echot einen berühmten Film, Zonenboss nicht „so groß
+  wie der Raum“, Tour-Kamera in der Decke). Diese Lehren stehen jetzt in `PLACE.txt` (Abschnitt „LESSONS OF THE TOY
+  CHEST“, gilt für alle späteren Orte) und `W5.txt`; die Linse „elsewhere“ prüft jetzt jede Lehre des Auftrags;
+  `crawl-farlantern-c4.js` neu erzeugt (Sicherungen `*.before-w4lessons.*` in `$SP/wf`). A, B im FIX, D und E im Bau.
+  Stimmen: zwei neue Netzwerk-Zeilen hatten 29 und 30 Wörter (Grenze 28), dadurch brach `build.py --missing` ab;
+  gekürzt in Lang und Sprechtext (`d1f91d5`), Haupt-Checkout nachgezogen; der Supervisor nimmt jetzt die 38 neuen
+  Zeilen auf (neue Sprecher Wendell, Posy). Plan `b70a0e1`. Platte 5,8 → 6,1 GB (eigene alte Ordner gelöscht); die
+  Testwelt von Spur D in `wt/d/build/run/gameTest/world` (2 GB) belegt den Rest, solange ihr Testlauf läuft.
+- **Lehre (30.11.):** Ein Push mit einer Fußzeile, die einen Modellnamen trägt, wurde vom Auto-Modus abgelehnt.
+  Fußzeile immer ohne Modellnamen (`Co-Authored-By: Claude <noreply@anthropic.com>`), wie die Regel oben sagt.
+- **30.11. 01:30 UTC (Check-in):** Kein Neustart, alle fünf Spuren arbeiten (A, B im FIX mit Testläufen, C Linse
+  „breaks“ mit Balance-Läufen, D Bau CREATURES1C mit Balance vorher/nachher, E Bau CANTEEN mit Hörlauf). Stimmen: die
+  Netzwerk- und Posy-Zeilen des Toy Chest sind in der Staging-Ablage; für Wendell entstand in fünf Versuchen keine
+  Referenzstimme (15 Entwürfe mit 246–349 Hz, erlaubt 90–215 Hz für einen Tenor: „small and fussy“ mit „reedy“ klang
+  nach Kind). Beschreibung in `tools/content/voice/cast.json` nennt jetzt „an old man … grandfather … male tenor“
+  (`f754e5a`). **Lehre:** Eine Sprecherbeschreibung nennt Geschlecht und Alter ausdrücklich („an old man“, „a woman
+  in her thirties“), wie die gelungenen Zeilen der Besetzung. Platte 8,4 GB. Nächster Check-in 02:45 UTC.
+- **30.11. 02:10 UTC:** Wendells Referenzstimme entstand mit der neuen Beschreibung (`f754e5a`) im ersten Versuch:
+  drei Entwürfe mit 96, 128 und 101 Hz, alle wortgenau. Automatisch gewählt war `wendell_0` (96 Hz, nur 38 % stimmhaft,
+  viel Atem); der Lead hat `wendell_1` gesetzt (128 Hz, 64 % stimmhaft: der Tenor seiner Beschreibung, deutlicher) und
+  die eine schon aufgenommene Zeile gelöscht, damit sie mit der neuen Stimme neu entsteht. Vorgehen beim Tausch:
+  `PAUSE` in `$SP/voice/work` anlegen, Ende des laufenden Durchgangs abwarten, `refcand/<s>_<n>.wav` nach `ref/<s>.wav`
+  kopieren, die schon aufgenommenen `out_ogg/<s>/*.ogg` löschen (eine fehlende Datei nimmt `synth.py` neu auf), `PAUSE`
+  löschen. Die sechs Spiel-Lehren aus der Prüfung des Toy Chest („breaks“: Arena-Eingang zu Fuß, Zustände über
+  Neuladen, Bewegtes über Entladen, versteckter Boss aus dem Weg, Balance-Bänder, Abschwächung nur der Gefahr) stehen
+  jetzt in `PLACE.txt`/`W5.txt`; die Linse „breaks“ prüft sie; Far Lantern neu erzeugt (Archiv `9651042`). ROOMS1B für
+  alle Orte ergänzt (Arcade Zero bekommt eigene Durchsuch-Objekte; `crawl-rooms1b-a12.js`, Archiv `8dca833`).
+- **Lehre (30.11.):** `pgrep -f <muster>` in einem `sh -c '…'`, dessen Text das Muster selbst enthält, findet die
+  eigene Shell und wartet bis zum Timeout. Muster mit `^` verankern (`pgrep -f "^python3 synth.py"`) oder auf Dateien
+  warten.
+- **30.11. 02:20–02:45 UTC:** Stimmen des Toy Chest veröffentlicht (`b512fe7`: 37 neue Zeilen, 1083 von 1083, keine
+  fehlt, Audio-Check OK). Spur B: CREATURES1B fertig (12 Funde behoben, 634/634 Tests, golden.sh nur `home` rot =
+  ROOMS1s Brett auf trockenem Grund, Spur A `3d10854`); Entscheidungen des Leads im Bericht (`1e922e3`): angenommen,
+  Rat-King-Band bleibt, `home` und der Tiefe-7-Ausreißer werden im Lauf für Jar 11 geprüft. UI2A gestartet
+  (`wy7o97c5h` / `wf_8060713f-4cc`). `$SP/c1b` gelöscht → 9,0 GB frei. Neue Regel in `common.txt`: keine Spur pusht
+  ungepushte Commits einer anderen (Spur B hatte Spur As `1ccf10e` übernommen); alle wartenden Skripte neu erzeugt
+  (nur diese Zeile anders, per Diff geprüft). Far Lantern bekommt als dritten Vorab-Schritt die flachen Schleifen von
+  Arcade Zero und Sun Tomb (CREATURES1B F2).
+- **30.11. 02:45 UTC (Check-in):** Kein Neustart, alle fünf Spuren arbeiten (A ROOMS1-FIX, B UI2A-Bau, C Toy-Chest-FIX
+  mit 14 Funden, D Bau CREATURES1C, E Bau CANTEEN), nichts aufzunehmen, Platte 9,0 GB. BUILDS1B-Skript für Spur B
+  erzeugt (`crawl-builds1b-b14.js`) mit der Lehre aus CREATURES1B F6: jeder Schuss, Wurf und Treffer verlässt die Hand
+  im Moment, den sein Clip zeigt (Test je Bewegung). Nächster Check-in 03:55 UTC.
+- **30.11. 03:55 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben (A ROOMS1-FIX im letzten vollen
+  Testlauf nach dem Rebase, B UI2A-Bau, C Toy-Chest-FIX, D CREATURES1C-Bau, E CANTEEN-Bau). Nichts aufzunehmen,
+  Platte 8,6 GB, Haupt-Checkout auf `1e922e3` nachgezogen. Nächster Check-in 05:05 UTC.
+- **30.11. 05:05 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben; seit `1e922e3` (02:50) kein Push. Der
+  Build-Lock ist der Engpass: Warteschlange mit sieben Läufen (A filtert den Floor-9-Geistertest nach einem roten
+  vollen Lauf, C Balance-Lauf 3000 s, mehrere Crawltest-Clients, ein voller Testlauf, `prodServer`). Regel bleibt:
+  Spiel-Läufe nacheinander. Nichts aufzunehmen, Platte 8,1 GB. Nächster Check-in 06:15 UTC.
+- **30.11. 05:20 UTC:** Spur A: ROOMS1 fertig (13 Funde behoben, 640/641 Tests, der eine rote = Floor-9-Lampenlicht-Test
+  unter Last; golden.sh in allen drei Teilen PASS, Ruhmeshallen-Brett gelöst `0315e1b`). ORIGIN1 gestartet
+  (`w6w4xhjsc` / `wf_6e448585-39d`), zuerst der wackelige Floor-9-Test. Entscheidungen des Leads (`157cb52`): weniger,
+  vollere Funde (höchstens jede dritte Kiste leer, Budget ~⅓ über den Monstern, höchstens 45 %) und Kartenmarken für
+  Spinde und Tresorkisten → ROOMS1B (erster Schritt); zwei wackelige Arcade-Tests und der Sonnenstaub der Sun Tomb →
+  Far Lantern (vierter und fünfter Vorab-Schritt). **Jar 11 wartet auf die Korrekturen des Toy Chest** (große Etagen
+  konnten Arena oder Treppe verlieren). Plan `770a648`. 8 neue Set-Kill-Zeilen (Manor, Tomb) werden aufgenommen.
+- **30.11. 05:45 UTC:** 9 Stimmzeilen veröffentlicht (`e0e1659`: 8 Set-Kill-Zeilen Manor/Tomb, Gaffer-Hinweis neu),
+  1091 von 1091, keine fehlt.
+- **30.11. 06:15 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben (A ORIGIN1-Bau, B UI2A-Bau, C
+  Toy-Chest-FIX, D CREATURES1C-Bau, E CANTEEN-Bau). `/tmp/rv` (W3-Prüfung) und `/tmp/c1b` gelöscht, Platte 7,9 GB;
+  `/tmp/w4rev` und `/tmp/rv4` gehören zur laufenden Toy-Chest-Korrektur. Nächster Check-in 07:25 UTC.
+- **30.11. 07:25 UTC (Check-in):** Kein Neustart. Spur D hat CREATURES1C (Prop Storage, 13 Arten) gebaut und gepusht
+  (bis `a248814`), die Prüfungen laufen (Linse „breaks“). A ORIGIN1-Bau, B UI2A-Bau, C Toy-Chest-FIX, E CANTEEN-Bau.
+  Keine neuen Stimmzeilen, Platte 7,9 GB, Haupt-Checkout auf `a248814`. Nächster Check-in 08:35 UTC.
+- **30.11. ~08:00 UTC: Wochenlimit erreicht**, früher als die genannte Grenze („until tomorrow 2pm“). Alle fünf Spuren
+  brachen mitten im Schritt ab: A ORIGIN1-Bau (9 lokale Commits), B UI2A-Bau (22 lokale Commits, Bericht ungetrackt),
+  C Toy-Chest-FIX (16 lokale Commits), D CREATURES1C (Bau gepusht, Linse „motion“ fertig, „breaks“ und FIX abgebrochen),
+  E CANTEEN (Bau gepusht `d30e608`, 653 Tests, beide Prüfungen abgebrochen). Container um 16:29 UTC neu gestartet,
+  Dateien erhalten. Gesichert in `crawl-of-fame/pause-2026-11-30/` (Bundles, Journale, README mit Fortsetzung).
+  Stimmen-Supervisor neu gestartet (lokal, kein Kontingent); die Köchin Hetty Brann (47 Zeilen) heißt in der
+  Besetzung jetzt ausdrücklich „a woman of about fifty-five“ (`2fa1cbc`). Check-in-Trigger ausgeschaltet.
+  **Nach dem Reset (13:00 UTC) nicht von selbst mit fünf Spuren weiter:** Der Nutzer hatte die fünf Spuren an das
+  Kontingent bis 30.11. 14:00 geknüpft und am 23.11. selbst pausiert. Er wurde gefragt, ob und mit wie vielen Spuren
+  es weitergeht.

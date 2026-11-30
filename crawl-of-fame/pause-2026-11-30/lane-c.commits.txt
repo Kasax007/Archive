@@ -1,0 +1,16 @@
+25be49f Toy Chest review: the four-poster's posts stand well inside the room (by the walls they read as pilasters)
+8c99177 Toy Chest review: Old Buttons' bed is a four-poster: fluted posts at the quilt's corners to the ceiling and the canopy's rail round the room (the bed reads from the doorway)
+d1bca53 Toy Chest review: the Keeper's closet is a mint nursery wardrobe six wide and five high with a lilac crown and white posts (it read as a dark patch on the dark bed frame from the doorway)
+e0da4b1 Toy Chest review: balance from the measured runs: the General 5.5, the Keeper 6.5, Sir Gallopwood 3.2 and his gallop 1.1 times his blow (he dealt 548-693 % at depths 5 and 9)
+5c9b43c Toy Chest review: Old Buttons' headboard fills the back wall's height and the pillows are bigger (readable from the doorway); /crawl toy closet for the Keeper's pictures
+283c65e Voice: the recording of Sir Gallopwood's old intro (it told the old story) is withdrawn until his new line is recorded
+768c8a8 Toy Chest review: glow stars keep the hours too (14 by day, 9 at night): Under the Bed's rooms darken at bed time like the others
+bba1986 Toy Chest review: the closet stands in front of the wall's pilasters (only doorways keep it away); review tests on depth 2 and on slots inside the world
+5b153c6 Toy Chest review: test that Sir Gallopwood towers over the district bosses and fits his arena
+665771c Toy Chest review: a train's new displays are never taken for orphans; the closet's glow stars on its front posts; the gloom test expects no darkness
+b3c1291 Toy Chest review: the Playroom's low lamps are star lanterns on ribbons; review pictures script (eye height, play and bed from one spot, the arenas and their fights, Sir Gallopwood beside Old Buttons) and thirds.py (light of a picture in numbers)
+e941dfa Toy Chest review: balance (bosses made for depth 1, +15 % a depth below it; the Keeper out longer), the sim fights each room at its cast's waking hour and Sir Gallopwood in his arena; tour at eye height
+f64509f Toy Chest review: Old Buttons' arena is a bed (headboard, pillows, turned-down sheet, bedposts); Sir Gallopwood twice a district boss's height with a real lance and a story of his own
+b9b3402 Toy Chest review: every character lit by its own fixtures, bed time dims the room, no vanilla darkness
+bd9a764 Toy Chest review: none of the studio's room pieces in the chest (no taped marks, no chained loads, no cleats)
+43c09f7 Toy Chest review: the Keeper's closet against a free wall (never in a gate), the Keeper inside it, frozen toys over a reload, the ambush as heavy at every depth, a train whose room unloads

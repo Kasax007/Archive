@@ -917,3 +917,13 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - **30.11. 07:25 UTC (Check-in):** Kein Neustart. Spur D hat CREATURES1C (Prop Storage, 13 Arten) gebaut und gepusht
   (bis `a248814`), die Prüfungen laufen (Linse „breaks“). A ORIGIN1-Bau, B UI2A-Bau, C Toy-Chest-FIX, E CANTEEN-Bau.
   Keine neuen Stimmzeilen, Platte 7,9 GB, Haupt-Checkout auf `a248814`. Nächster Check-in 08:35 UTC.
+- **30.11. ~08:00 UTC: Wochenlimit erreicht**, früher als die genannte Grenze („until tomorrow 2pm“). Alle fünf Spuren
+  brachen mitten im Schritt ab: A ORIGIN1-Bau (9 lokale Commits), B UI2A-Bau (22 lokale Commits, Bericht ungetrackt),
+  C Toy-Chest-FIX (16 lokale Commits), D CREATURES1C (Bau gepusht, Linse „motion“ fertig, „breaks“ und FIX abgebrochen),
+  E CANTEEN (Bau gepusht `d30e608`, 653 Tests, beide Prüfungen abgebrochen). Container um 16:29 UTC neu gestartet,
+  Dateien erhalten. Gesichert in `crawl-of-fame/pause-2026-11-30/` (Bundles, Journale, README mit Fortsetzung).
+  Stimmen-Supervisor neu gestartet (lokal, kein Kontingent); die Köchin Hetty Brann (47 Zeilen) heißt in der
+  Besetzung jetzt ausdrücklich „a woman of about fifty-five“ (`2fa1cbc`). Check-in-Trigger ausgeschaltet.
+  **Nach dem Reset (13:00 UTC) nicht von selbst mit fünf Spuren weiter:** Der Nutzer hatte die fünf Spuren an das
+  Kontingent bis 30.11. 14:00 geknüpft und am 23.11. selbst pausiert. Er wurde gefragt, ob und mit wie vielen Spuren
+  es weitergeht.

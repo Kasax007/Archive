@@ -870,3 +870,16 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   nach Kind). Beschreibung in `tools/content/voice/cast.json` nennt jetzt „an old man … grandfather … male tenor“
   (`f754e5a`). **Lehre:** Eine Sprecherbeschreibung nennt Geschlecht und Alter ausdrücklich („an old man“, „a woman
   in her thirties“), wie die gelungenen Zeilen der Besetzung. Platte 8,4 GB. Nächster Check-in 02:45 UTC.
+- **30.11. 02:10 UTC:** Wendells Referenzstimme entstand mit der neuen Beschreibung (`f754e5a`) im ersten Versuch:
+  drei Entwürfe mit 96, 128 und 101 Hz, alle wortgenau. Automatisch gewählt war `wendell_0` (96 Hz, nur 38 % stimmhaft,
+  viel Atem); der Lead hat `wendell_1` gesetzt (128 Hz, 64 % stimmhaft: der Tenor seiner Beschreibung, deutlicher) und
+  die eine schon aufgenommene Zeile gelöscht, damit sie mit der neuen Stimme neu entsteht. Vorgehen beim Tausch:
+  `PAUSE` in `$SP/voice/work` anlegen, Ende des laufenden Durchgangs abwarten, `refcand/<s>_<n>.wav` nach `ref/<s>.wav`
+  kopieren, die schon aufgenommenen `out_ogg/<s>/*.ogg` löschen (eine fehlende Datei nimmt `synth.py` neu auf), `PAUSE`
+  löschen. Die sechs Spiel-Lehren aus der Prüfung des Toy Chest („breaks“: Arena-Eingang zu Fuß, Zustände über
+  Neuladen, Bewegtes über Entladen, versteckter Boss aus dem Weg, Balance-Bänder, Abschwächung nur der Gefahr) stehen
+  jetzt in `PLACE.txt`/`W5.txt`; die Linse „breaks“ prüft sie; Far Lantern neu erzeugt (Archiv `9651042`). ROOMS1B für
+  alle Orte ergänzt (Arcade Zero bekommt eigene Durchsuch-Objekte; `crawl-rooms1b-a12.js`, Archiv `8dca833`).
+- **Lehre (30.11.):** `pgrep -f <muster>` in einem `sh -c '…'`, dessen Text das Muster selbst enthält, findet die
+  eigene Shell und wartet bis zum Timeout. Muster mit `^` verankern (`pgrep -f "^python3 synth.py"`) oder auf Dateien
+  warten.

@@ -898,3 +898,7 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - **30.11. 03:55 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben (A ROOMS1-FIX im letzten vollen
   Testlauf nach dem Rebase, B UI2A-Bau, C Toy-Chest-FIX, D CREATURES1C-Bau, E CANTEEN-Bau). Nichts aufzunehmen,
   Platte 8,6 GB, Haupt-Checkout auf `1e922e3` nachgezogen. Nächster Check-in 05:05 UTC.
+- **30.11. 05:05 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben; seit `1e922e3` (02:50) kein Push. Der
+  Build-Lock ist der Engpass: Warteschlange mit sieben Läufen (A filtert den Floor-9-Geistertest nach einem roten
+  vollen Lauf, C Balance-Lauf 3000 s, mehrere Crawltest-Clients, ein voller Testlauf, `prodServer`). Regel bleibt:
+  Spiel-Läufe nacheinander. Nichts aufzunehmen, Platte 8,1 GB. Nächster Check-in 06:15 UTC.

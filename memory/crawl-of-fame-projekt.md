@@ -891,3 +891,7 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   ungepushte Commits einer anderen (Spur B hatte Spur As `1ccf10e` übernommen); alle wartenden Skripte neu erzeugt
   (nur diese Zeile anders, per Diff geprüft). Far Lantern bekommt als dritten Vorab-Schritt die flachen Schleifen von
   Arcade Zero und Sun Tomb (CREATURES1B F2).
+- **30.11. 02:45 UTC (Check-in):** Kein Neustart, alle fünf Spuren arbeiten (A ROOMS1-FIX, B UI2A-Bau, C Toy-Chest-FIX
+  mit 14 Funden, D Bau CREATURES1C, E Bau CANTEEN), nichts aufzunehmen, Platte 9,0 GB. BUILDS1B-Skript für Spur B
+  erzeugt (`crawl-builds1b-b14.js`) mit der Lehre aus CREATURES1B F6: jeder Schuss, Wurf und Treffer verlässt die Hand
+  im Moment, den sein Clip zeigt (Test je Bewegung). Nächster Check-in 03:55 UTC.

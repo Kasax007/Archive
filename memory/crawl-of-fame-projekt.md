@@ -895,3 +895,6 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   mit 14 Funden, D Bau CREATURES1C, E Bau CANTEEN), nichts aufzunehmen, Platte 9,0 GB. BUILDS1B-Skript für Spur B
   erzeugt (`crawl-builds1b-b14.js`) mit der Lehre aus CREATURES1B F6: jeder Schuss, Wurf und Treffer verlässt die Hand
   im Moment, den sein Clip zeigt (Test je Bewegung). Nächster Check-in 03:55 UTC.
+- **30.11. 03:55 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben (A ROOMS1-FIX im letzten vollen
+  Testlauf nach dem Rebase, B UI2A-Bau, C Toy-Chest-FIX, D CREATURES1C-Bau, E CANTEEN-Bau). Nichts aufzunehmen,
+  Platte 8,6 GB, Haupt-Checkout auf `1e922e3` nachgezogen. Nächster Check-in 05:05 UTC.

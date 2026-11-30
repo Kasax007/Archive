@@ -927,3 +927,14 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   **Nach dem Reset (13:00 UTC) nicht von selbst mit fünf Spuren weiter:** Der Nutzer hatte die fünf Spuren an das
   Kontingent bis 30.11. 14:00 geknüpft und am 23.11. selbst pausiert. Er wurde gefragt, ob und mit wie vielen Spuren
   es weitergeht.
+- **30.11. 16:35 UTC, Antworten des Nutzers:** (1) „Pause bis zu meinem Go“: keine Spur läuft, nur die lokale
+  Stimmenaufnahme; der Check-in-Trigger bleibt aus, bis er Go sagt. (2) Zur Archiv-Frage: „Stelle einfach sicher,
+  dass auf dem GitHub der aktuelle Stand immer verfügbar ist … die Entscheidung überlasse ich dir … so dass wir immer
+  die aktuellsten Dateien offen auf GitHub haben und dort die Hauptversion ablegt.“ Umgesetzt: der Sitzungs-Branch ist
+  per Merge-Commit in `main` eingeflossen (`2d20ea3`, nichts umgeschrieben, die Arbeit der anderen Projekte auf `main`
+  unberührt, Konflikte nur in Crawl-of-Fame-Dateien, jeweils die neuere Fassung des Sitzungs-Branchs). Beide Branches
+  stehen jetzt gleich. **Neue Regel fürs Archiv:** `main` ist die Hauptversion. Vor jedem Archiv-Commit
+  `git fetch origin main && git merge --ff-only origin/main` (sonst `git merge origin/main`), committen, dann auf den
+  Sitzungs-Branch und auf `main` pushen (`git push origin claude/determined-edison-xwiksi` und
+  `git push origin HEAD:main`). Das Mod-Repo hat nur einen Branch, `claude/determined-edison-xwiksi`, und der ist dort
+  der Standard-Branch: Dort liegt der aktuelle Stand ohnehin immer vorn.

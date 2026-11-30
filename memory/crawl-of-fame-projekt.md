@@ -902,3 +902,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   Build-Lock ist der Engpass: Warteschlange mit sieben Läufen (A filtert den Floor-9-Geistertest nach einem roten
   vollen Lauf, C Balance-Lauf 3000 s, mehrere Crawltest-Clients, ein voller Testlauf, `prodServer`). Regel bleibt:
   Spiel-Läufe nacheinander. Nichts aufzunehmen, Platte 8,1 GB. Nächster Check-in 06:15 UTC.
+- **30.11. 05:20 UTC:** Spur A: ROOMS1 fertig (13 Funde behoben, 640/641 Tests, der eine rote = Floor-9-Lampenlicht-Test
+  unter Last; golden.sh in allen drei Teilen PASS, Ruhmeshallen-Brett gelöst `0315e1b`). ORIGIN1 gestartet
+  (`w6w4xhjsc` / `wf_6e448585-39d`), zuerst der wackelige Floor-9-Test. Entscheidungen des Leads (`157cb52`): weniger,
+  vollere Funde (höchstens jede dritte Kiste leer, Budget ~⅓ über den Monstern, höchstens 45 %) und Kartenmarken für
+  Spinde und Tresorkisten → ROOMS1B (erster Schritt); zwei wackelige Arcade-Tests und der Sonnenstaub der Sun Tomb →
+  Far Lantern (vierter und fünfter Vorab-Schritt). **Jar 11 wartet auf die Korrekturen des Toy Chest** (große Etagen
+  konnten Arena oder Treppe verlieren). Plan `770a648`. 8 neue Set-Kill-Zeilen (Manor, Tomb) werden aufgenommen.

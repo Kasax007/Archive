@@ -883,3 +883,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - **Lehre (30.11.):** `pgrep -f <muster>` in einem `sh -c '…'`, dessen Text das Muster selbst enthält, findet die
   eigene Shell und wartet bis zum Timeout. Muster mit `^` verankern (`pgrep -f "^python3 synth.py"`) oder auf Dateien
   warten.
+- **30.11. 02:20–02:45 UTC:** Stimmen des Toy Chest veröffentlicht (`b512fe7`: 37 neue Zeilen, 1083 von 1083, keine
+  fehlt, Audio-Check OK). Spur B: CREATURES1B fertig (12 Funde behoben, 634/634 Tests, golden.sh nur `home` rot =
+  ROOMS1s Brett auf trockenem Grund, Spur A `3d10854`); Entscheidungen des Leads im Bericht (`1e922e3`): angenommen,
+  Rat-King-Band bleibt, `home` und der Tiefe-7-Ausreißer werden im Lauf für Jar 11 geprüft. UI2A gestartet
+  (`wy7o97c5h` / `wf_8060713f-4cc`). `$SP/c1b` gelöscht → 9,0 GB frei. Neue Regel in `common.txt`: keine Spur pusht
+  ungepushte Commits einer anderen (Spur B hatte Spur As `1ccf10e` übernommen); alle wartenden Skripte neu erzeugt
+  (nur diese Zeile anders, per Diff geprüft). Far Lantern bekommt als dritten Vorab-Schritt die flachen Schleifen von
+  Arcade Zero und Sun Tomb (CREATURES1B F2).

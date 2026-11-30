@@ -914,3 +914,6 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - **30.11. 06:15 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben (A ORIGIN1-Bau, B UI2A-Bau, C
   Toy-Chest-FIX, D CREATURES1C-Bau, E CANTEEN-Bau). `/tmp/rv` (W3-Prüfung) und `/tmp/c1b` gelöscht, Platte 7,9 GB;
   `/tmp/w4rev` und `/tmp/rv4` gehören zur laufenden Toy-Chest-Korrektur. Nächster Check-in 07:25 UTC.
+- **30.11. 07:25 UTC (Check-in):** Kein Neustart. Spur D hat CREATURES1C (Prop Storage, 13 Arten) gebaut und gepusht
+  (bis `a248814`), die Prüfungen laufen (Linse „breaks“). A ORIGIN1-Bau, B UI2A-Bau, C Toy-Chest-FIX, E CANTEEN-Bau.
+  Keine neuen Stimmzeilen, Platte 7,9 GB, Haupt-Checkout auf `a248814`. Nächster Check-in 08:35 UTC.

@@ -863,3 +863,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   Testwelt von Spur D in `wt/d/build/run/gameTest/world` (2 GB) belegt den Rest, solange ihr Testlauf läuft.
 - **Lehre (30.11.):** Ein Push mit einer Fußzeile, die einen Modellnamen trägt, wurde vom Auto-Modus abgelehnt.
   Fußzeile immer ohne Modellnamen (`Co-Authored-By: Claude <noreply@anthropic.com>`), wie die Regel oben sagt.
+- **30.11. 01:30 UTC (Check-in):** Kein Neustart, alle fünf Spuren arbeiten (A, B im FIX mit Testläufen, C Linse
+  „breaks“ mit Balance-Läufen, D Bau CREATURES1C mit Balance vorher/nachher, E Bau CANTEEN mit Hörlauf). Stimmen: die
+  Netzwerk- und Posy-Zeilen des Toy Chest sind in der Staging-Ablage; für Wendell entstand in fünf Versuchen keine
+  Referenzstimme (15 Entwürfe mit 246–349 Hz, erlaubt 90–215 Hz für einen Tenor: „small and fussy“ mit „reedy“ klang
+  nach Kind). Beschreibung in `tools/content/voice/cast.json` nennt jetzt „an old man … grandfather … male tenor“
+  (`f754e5a`). **Lehre:** Eine Sprecherbeschreibung nennt Geschlecht und Alter ausdrücklich („an old man“, „a woman
+  in her thirties“), wie die gelungenen Zeilen der Besetzung. Platte 8,4 GB. Nächster Check-in 02:45 UTC.

@@ -850,3 +850,16 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   Crawltest-Skript seines Berichts neu. **Vor dem Löschen eines Bildsatzes in `/home/user/shots`:**
   `grep -l <Ordner> $SP/wf/*.txt` und behalten, was ein offener Auftrag nennt. `PLACE.txt` vergleicht jetzt mit W3
   und W4 (beide behalten).
+- **30.11. 00:15 UTC (Check-in):** Kein Neustart. C: The Toy Chest gebaut und gepusht (`071ac97`, 15 Commits:
+  Regel Bedtime, eigene Besetzung, Wendell und Posy), Prüfungen laufen (Linse „elsewhere“ fertig, acht Funde: Darkness
+  macht die Keeper-Arena schwarz, Spiel- und Bettzeit sehen gleich aus, Studio-Klebeband und Kronleuchter in jedem
+  Raum, eine Lampe in Rastern überall, leere Boss-Bühnen, Story echot einen berühmten Film, Zonenboss nicht „so groß
+  wie der Raum“, Tour-Kamera in der Decke). Diese Lehren stehen jetzt in `PLACE.txt` (Abschnitt „LESSONS OF THE TOY
+  CHEST“, gilt für alle späteren Orte) und `W5.txt`; die Linse „elsewhere“ prüft jetzt jede Lehre des Auftrags;
+  `crawl-farlantern-c4.js` neu erzeugt (Sicherungen `*.before-w4lessons.*` in `$SP/wf`). A, B im FIX, D und E im Bau.
+  Stimmen: zwei neue Netzwerk-Zeilen hatten 29 und 30 Wörter (Grenze 28), dadurch brach `build.py --missing` ab;
+  gekürzt in Lang und Sprechtext (`d1f91d5`), Haupt-Checkout nachgezogen; der Supervisor nimmt jetzt die 38 neuen
+  Zeilen auf (neue Sprecher Wendell, Posy). Plan `b70a0e1`. Platte 5,8 → 6,1 GB (eigene alte Ordner gelöscht); die
+  Testwelt von Spur D in `wt/d/build/run/gameTest/world` (2 GB) belegt den Rest, solange ihr Testlauf läuft.
+- **Lehre (30.11.):** Ein Push mit einer Fußzeile, die einen Modellnamen trägt, wurde vom Auto-Modus abgelehnt.
+  Fußzeile immer ohne Modellnamen (`Co-Authored-By: Claude <noreply@anthropic.com>`), wie die Regel oben sagt.

@@ -11,6 +11,16 @@ LESSONS OF THE FIRST NEW PLACE (Hollowmere Manor: read the section "Review" and 
 - A line of the rule in the HUD looked like a task that was done when it was a warning. A state line says in its colour what it means (rules.Objectives: the tones).
 - Corridors were darker than the rooms and no test looked there. The light test samples corridors too.
 
+LESSONS OF THE TOY CHEST (docs/reports/W4.md, section "Review" and the lead's decisions). Two of the manor's lessons were found again there, so before you deliver, check each lesson in this brief yourself, with a picture or a number, and say in your report how you checked it:
+- The studio's pieces were laid in every room of the place: spike tape around every hanging load and the studio's chained chandelier (the droppers in PiecePlacement). Every shared piece that reaches your rooms is your world's own version or is switched off for your place; look at your rooms for tape, trusses, flats or anything else of the studio.
+- One lamp model hung in grids of 10 to 25 in every room, arena and character. Light each character with fixtures of its own, in the numbers a room of that world would have, and let colour and direction of the light differ between the characters.
+- A state of the rule that should change the room (play time against bed time) changed the room's light by less than one per cent. Every state of your rule must be seen in the room at a glance: measure it (the same frame in each state, the mean light of its thirds, or another number) and put the numbers into your report.
+- An effect of the rule turned the whole arena black at default brightness, and the balance sim won that fight only because it does not need to see. Look at every fight from the crawler's eyes at default options (gamma 0.5) and measure the picture: the crawler always sees the boss, the floor and the pieces it needs.
+- Two boss stages were nearly empty fields: the bed without a bed, the closet with a door one could hardly see. A boss stage shows at eye height what the design names, large enough to read from the entrance.
+- The zone boss was designed as big as the room and came out the size of a district boss, and the report did not say so. A size the design names is measured (fit box, height in blocks next to a district boss) and kept, or the change is stated in the report.
+- A boss's story retold the plot of a famous film. Not only names: check every story, premise and line you write for echoes of existing works (films, games, books, toys, shows) and write the place's own.
+- The tour camera stood inside the ceiling of a low room and showed open sky. Take tour pictures at survival eye height under every ceiling and check each one for what a crawler would see.
+
 YOU WORK ACROSS MODULES for this one place, and the other engineer may build another place in the same modules at the same time. So: everything of your place goes into files of its own (classes and resource files carrying the place's id: a dressing class, a looks class, a kinds class, an abilities class, a rule class, own data files, own texture folders or prefixes, own script files under tools/content/<module>/); shared tables (the list of places, kinds, lang files) get only small additions; rebase often and resolve conflicts by keeping both sides.
 
 DELIVER

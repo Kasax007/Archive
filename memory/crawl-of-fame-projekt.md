@@ -909,3 +909,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   Spinde und Tresorkisten → ROOMS1B (erster Schritt); zwei wackelige Arcade-Tests und der Sonnenstaub der Sun Tomb →
   Far Lantern (vierter und fünfter Vorab-Schritt). **Jar 11 wartet auf die Korrekturen des Toy Chest** (große Etagen
   konnten Arena oder Treppe verlieren). Plan `770a648`. 8 neue Set-Kill-Zeilen (Manor, Tomb) werden aufgenommen.
+- **30.11. 05:45 UTC:** 9 Stimmzeilen veröffentlicht (`e0e1659`: 8 Set-Kill-Zeilen Manor/Tomb, Gaffer-Hinweis neu),
+  1091 von 1091, keine fehlt.
+- **30.11. 06:15 UTC (Check-in):** Kein Neustart, alle fünf Spuren schreiben (A ORIGIN1-Bau, B UI2A-Bau, C
+  Toy-Chest-FIX, D CREATURES1C-Bau, E CANTEEN-Bau). `/tmp/rv` (W3-Prüfung) und `/tmp/c1b` gelöscht, Platte 7,9 GB;
+  `/tmp/w4rev` und `/tmp/rv4` gehören zur laufenden Toy-Chest-Korrektur. Nächster Check-in 07:25 UTC.

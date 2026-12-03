@@ -938,3 +938,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   Sitzungs-Branch und auf `main` pushen (`git push origin claude/determined-edison-xwiksi` und
   `git push origin HEAD:main`). Das Mod-Repo hat nur einen Branch, `claude/determined-edison-xwiksi`, und der ist dort
   der Standard-Branch: Dort liegt der aktuelle Stand ohnehin immer vorn.
+- **3.12. 23:12 UTC, Go des Nutzers:** „Mache weiter, du hast die Aufgabe, innerhalb von circa 10 Stunden alles
+  Nutzungsguthaben, was ich übrig habe, zu verbrauchen. Bis auf die letzten 5%.“ **Verbrauch ablesen:**
+  `mcp__claude-code-remote__list_events` (session `session_01Fk46danY3K4UfAnhvNcHi6`, kinds `["rate_limit_event"]`);
+  das neueste Ereignis trägt `unifiedWindows.seven_day.utilization` (Wochenwert des Kontos), Reset 7.12. 13:00 UTC.
+  Stand 3.12. 23:12 UTC: **0,52**. Ziel 0,95 gegen 4.12. 09:00–09:30 UTC, nie darüber; ab 0,93 alle Spuren anhalten und
+  sichern. Container war wieder neu gestartet (Dateien erhalten); Stimmen-Supervisor neu gestartet; alle fünf Spuren
+  um 23:15 UTC fortgesetzt (A, B, C mit Hinweis im Auftrag auf den Abbruch am Limit). Check-ins alle ~45 min.
+  Verbrauch je Check-in:
+  - 3.12. 23:12 UTC: 0,52

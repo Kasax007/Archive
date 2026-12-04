@@ -957,3 +957,5 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (`crawl-idolsteps-g1.js`, `w72y3pl1b` / `wf_7292d102-5a0`), H (`wt/h`, `lane-h`) ROOMS1B (`crawl-rooms1b-h1.js`, `w5ixc5nc9` /
     `wf_193111cb-1ec`). `common.txt`: „eight engineers“. Damit nimmt Spur A nach ORIGIN1 nicht ROOMS1B, Spur C nach dem Toy
     Chest The Sugar Works, Spur F nach Far Lantern Smugglers' Grotto.
+  - 4.12. 00:57 UTC: 0,58 (≈ 4,7 %/h mit acht Spuren; 0,95 gegen 08:50 UTC). Stimmen der Kantine veröffentlicht
+    (`3dbba99`, 1141 von 1141). Platte 5,4 GB.

@@ -1370,3 +1370,25 @@ during worldgen … betterend:surface_vent“, Waystone-Teleports ins End hingen
   - Beach Craft 3.4.7 ohne BetterEnd (Server nur mit Fabric API): startet ohne Warnung.
 - **Dateien:** Beach Craft 3.4.7 = 9921346 (freigegeben 23:40 UTC), Client 9921501, Server-Pack 9921507 (freigegeben 23:53 UTC; hochgeladen
   23:41 UTC). Modpack-Repo `26.3` = `965991a`, Changelog `docs/curseforge/changelog-26.3-V1.6.5.md`.
+
+
+## V1.6.6 (4.12.2026): Der Market verkauft wieder
+
+Anlass: GitHub-Issue #121 im Modpack-Repo („Farming For Blockheads Market doesn't sell anything“). Der Market zeigte
+keine Angebote, ein Smaragd kaufte nur Nether Agave.
+
+- **Ursache:** Not Enough Recipe Book (NERB, `buttonMode: "TOGGLE"`) lässt beim Laden alle Rezept-Anzeigen weg. Der
+  Market von Farming for Blockheads baut seine Angebotsliste genau aus diesen Anzeigen. Der Server hatte 109
+  Market-Rezepte, aber 0 Anzeigen. Der Client bekam 0 Angebote und 0 Kategorien.
+- **Fix:** Beach Craft 3.4.9 (Mixin `compat/market/MarketDisplaysMixin`, nur mit beiden Mods aktiv) baut die Anzeigen
+  der Market-Rezepte allein, wenn NERB alle weggelassen hat. Das Rezeptbuch bleibt aus.
+- **Test** im echten Pack-Client (`tools/dctest`, `-Pscene=market`):
+  - Vorher: `recipes=0 categories=0`, die Liste war leer wie im Issue.
+  - Nachher: 109 Anzeigen, im Menü 31 Angebote in 3 Kategorien (Samen, Setzlinge, Dünger).
+  - Kauf: Weizensamen für 1 Smaragd, danach 1 Samen und 7 von 8 Smaragden im Inventar.
+  - Server-Pack frisch: 365 Mods, 0 Fehler, der Fix greift auch auf dem dedizierten Server.
+- **Presence Footsteps:** 1.14.0 (Datei 8890634) ist von CurseForge verschwunden. Damit ließ sich V1.6.5 nicht
+  installieren. V1.6.6 hat 1.14.2 (9930083).
+- **Bau:** erstmals mit `tools/repack.py` aus den V1.6.5-Zips. Getauscht: Quest Icons 1.3.5, Beach Craft 3.4.9,
+  Tamacraft 1.3.5, Presence Footsteps 1.14.2.
+- **Dateien:** Client 10031246, Server-Pack 10031248 (hochgeladen 10:10 UTC). Modpack-Repo `26.3` = `d3c3da9`.

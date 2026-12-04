@@ -596,3 +596,4 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Challenge Craft 1.1.8 = 10030795 (GitHub-Release v1.1.8 per `publish.yml`, Jar bytegleich), alle 09:21 UTC
   hochgeladen und vor 09:47 freigegeben. Beach Craft 3.4.9 = 10031172 (10:02, freigegeben 10:04).
   Challenge-Craft-Modpack v4.6 = 10031069, Server-Pack 10031070.
+  Dreamcraft V1.6.6 = 10031246, Server-Pack 10031248 (10:10 UTC; mit `tools/repack.py` aus V1.6.5 gebaut).

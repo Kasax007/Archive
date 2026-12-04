@@ -1,0 +1,4 @@
+{"type":"launched"}
+{"type":"started","key":"v2:4f80cd2ec02c17bf7ebae8db8ea3711b77683aa9f379c76dcac2ab139a916a6a","agentId":"aad7911b5dbee66f1","label":"ORIGIN1 build","phase":"Build"}
+{"type":"started","key":"v2:fd846d0efdce481d9de8c0bfd2e528fc09d837305ff68df9316b12c0baeacddc","agentId":"a7f83ee58ac3c9c50","label":"ORIGIN1 build","phase":"Build"}
+{"type":"started","key":"v2:bb2407071b3ac1957c67bbd853923a01b1f77aa9ba44f326105e8354dc472bfd","agentId":"a0787a99beea5adfc","label":"ORIGIN1 build","phase":"Build"}

@@ -1,0 +1,42 @@
+8b9d476 UI2A: the status line keeps left of a toast stack that reaches into its row; the banner does not go down into the status line's row
+decc3b4 UI2A: the death screen says one stack in the singular
+83697fc UI2A: the show card stands over a floor card's caption where under it it would reach the crosshair; the caption waits
+f06361b UI2A: the toast stack keeps above the status line where it stands in the toasts' column
+f4d5720 UI2A: the status line takes its place beside the Gaffer's line only where no toast reaches down into it
+2772079 UI2A: the still pack of the tour and hud_layers carries its name plates (summoned monsters had none)
+d725f74 UI2A: the open chat in a run keeps below the panels at the top of the view
+3dea9ed UI2A: the floor card's caption starts the frame after the card steps aside (a banner drawn before it in that frame lay under it)
+ea71c9e UI2A docs: wrap
+771bd5c UI2A: the floor card's caption keeps its rows while it is due, also in a frame it waits unseen
+1e5dfb0 UI2A: the plate of the monster under the crosshair shows up to twelve blocks away, not only within reach
+ab9d7d1 UI2A: the Emcee's banner keeps right of the rehearsal dummy's panel (wider than the compact column)
+58f439e UI2A docs: the chat's step-aside for the dummy panel, the status line beside the Gaffer
+ac75051 UI2A: the chat steps aside while the dummy's panel shows (its own state, not the last frame); a toast sliding up waits under a card over the rows it slides through
+31dec13 UI2A: the pack of ten stands on clear floor in front of the crawler (tour, hud_layers)
+64d3235 UI2A: the chat's overlay stays below the search chip and steps aside for the dummy's panel; the status line moves beside or above the Gaffer's line
+dc4128c UI2A: the chat's overlay shows whole messages only; the tour shows the toasts after the fight and starts at 1280x720
+479b75b UI2A: the show card slides within its own place and waits while a caption is not yet measured; a caption covers the banner's place from its first frame; the chat stays below the toast stack out of a run too
+6afca8a UI2A wip: the death card test reads the card while the run stands
+bf533ad UI2A wip: report draft
+a2e626e UI2A wip: the death card test calls the run's death directly
+92f4f20 UI2A wip: a boss card not drawn yet covers the toasts; the death screen is a screen, not a HUD layer
+95af215 UI2A wip: tour at seven sizes generated, the pack in light
+fa3ae17 UI2A wip: the death screen of a run replaces the game's on the next tick (no mixin on setScreen); the chat steps aside for banner, show card and caption
+0deb7d1 UI2A wip: sheets of the tour
+587f2f1 UI2A wip: two-client couch scripts
+39b7398 UI2A wip: hud_layers cases H (status line, chat, banner, toasts), I (pack of ten), J (death screen)
+3c21fe3 UI2A wip: docs (UI.md rules, CONFIG.md client options)
+c06b178 UI2A wip: game tests for the death card, the merged unlocks and the room's hint in the banner
+cac7723 UI2A wip: +m:ss couch beside the floor clock when it jumps; three seconds between two hints of the earpiece
+0e3351a UI2A wip: the unlocks of one hold in one line; a burst comes into the chat's overlay one line a second
+6f89117 UI2A wip: the season recap on the kit
+583ff30 UI2A wip: the death screen of a run on the kit (DeathPayload), the chat in a run keeps to the left two fifths, few rows, below the show's panels; lang keys
+01675db UI2A wip: compact line-up card on small GUIs
+02dac01 UI2A wip: compact column below 300 rows (tighter block, Hype and sidekick on one row each, sidekick on the kit), HUD size covers the minimap, opaque plate under the name
+7b589d0 UI2A wip: a room's hint stands in the Emcee's banner with its voice, a hint on arrival in the history only
+2a5a59d UI2A wip: the action bar as a status line of the kit in a run; the chat's rows start above it and step aside for the Gaffer
+84c4514 UI2A wip: the show's own card (ShowCardPayload) for the wheel, the clips and the rerun; no title display of the game
+830a1b9 UI2A wip: name plates of a pack only for what matters; crawltest checks plates and chat rows
+5acca9d UI2A wip: the Power row says par and turns red only when under-geared; the Gaffer explains it after the weapon beat
+50b93e0 UI2A wip: toasts wait under screens, newest and important first, old news dropped; the game's toasts in a run
+96fbb33 UI2A wip: banner lines go to the chat's history, overlay without gaps, HUD size option Auto

@@ -1,0 +1,26 @@
+59772a0 W6: balance pass: the place's knob (health 1.25, damage 1.5) for its rooms, boss table numbers at the band's lower end, boss damage 0.08 per depth below home
+b2e7427 W6: the balance sim walks under a hanging Constrictor
+5da6263 W6: the Serpent rings at about three blocks a second; the balance sim waits on its ring ahead of it and logs the god's ledge
+daa8ed6 W6: Hesper speaks of a Guest Star (the boss ranks' names)
+4834afc W6: balance sim fights a zone boss asked for by name in its own arena
+4a6587f W6: boss stages that read from the doorway: the god's carved relief wall with two great pillars, a trunk and crown behind every nest
+2cb4062 W6: the god and the Matron at 280 health (the district boss band)
+137c2d3 W6: the frog's and the cat's flight lands (leap ticks while negative), brighter sun shafts, crypt boss lid 6, tests wait for a light blow's contact
+773571d W6: faces and lintels chosen from the plan only (the spot recorder paints one chunk), brighter glowmoss and lower crypt lids, test fixes
+deb8a9e W6: fixes from the first game test run: railing of the shrine a jungle fence, the sunken shrine's pool inside its chunk, test slots inside the world, the bite test at depth 2
+bbd5860 W6: boxes that fit the cast (fit check covers the Idol Steps), the Serpent at zone-boss size (11 blocks long), the constrictor centred on its coils
+1ec76a4 W6: no studio or tomb room pieces in the Idol Steps (its own are the faces, braziers and nests)
+af9b50f W6: balance sim fights the Idol Steps' bosses as a player does (bearers first, the god from a ledge); a tipped brazier takes a tenth of a district boss
+479ed9a W6: crawltest scripts for the cast line-up, tell clips, title cards and the rule in play
+da0809f W6: game tests of the cast, every new ability, the Faces rule, its saved state, the boss fights, the way in and out and the wing
+2d0f3d1 W6: searchable props of the Idol Steps (expedition pack, field kit, votive bowl, reliquary) and its room pieces
+6c2ec91 W6: achievements, canteen dishes and voice script lines of the Idol Steps
+dcab820 W6: three uniques of the Idol Steps and two inhabitants with a quest each
+d106549 W6 wip: Idol Steps world game tests (layouts, pieces, stairwell, characters, generation, reach on foot, light)
+28752bc W6 wip: Idol Steps sounds (rule pieces, tells, voices, ambience, sting)
+f77d0fe W6 wip: own plan name for the Serpent (the old serpent plan restored), ambience, sounds script
+51b77aa W6 wip: Faces rule (turning faces, looks, lintels, water, watchers, braziers, snares), texts, chips
+4d4ce01 W6 wip: Idol Steps clips, blows, roster data
+dd6ba49 W6 wip: Idol Steps cast (plans, paint, kinds, abilities, client)
+d073d33 W6 wip: Idol Steps theme, painters, looks, stages, place, biome
+258f84a W6 wip: Idol Steps kit blocks and art

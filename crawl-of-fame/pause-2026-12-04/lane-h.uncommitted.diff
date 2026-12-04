@@ -1,0 +1,455 @@
+diff --git a/src/gametest/java/net/kasax/crawl/test/SetpieceGadgetGameTests.java b/src/gametest/java/net/kasax/crawl/test/SetpieceGadgetGameTests.java
+index b80cbf1..5d37202 100644
+--- a/src/gametest/java/net/kasax/crawl/test/SetpieceGadgetGameTests.java
++++ b/src/gametest/java/net/kasax/crawl/test/SetpieceGadgetGameTests.java
+@@ -54,10 +54,14 @@ public final class SetpieceGadgetGameTests {
+ 		for (ServerPlayer p : ps) p.level().getServer().getPlayerList().remove(p);
+ 	}
+ 
+-	/** A flat stone floor of 21 x 21 with air above, round the test's origin; returns the middle on the floor. */
+-	private static BlockPos arena(GameTestHelper h) {
++	/**
++	 * A flat stone floor of 21 x 21 with air above, over the test's origin at a height of its own ({@code layer} 1 to 6,
++	 * 24 blocks apart): tests run side by side, and a noise or a flash carries further than the gap between them.
++	 * Returns the middle on the floor.
++	 */
++	private static BlockPos arena(GameTestHelper h, int layer) {
+ 		ServerLevel level = h.getLevel();
+-		BlockPos c = h.absolutePos(new BlockPos(10, 1, 10));
++		BlockPos c = h.absolutePos(new BlockPos(10, 1 + 24 * layer, 10));
+ 		for (BlockPos q : BlockPos.betweenClosed(c.offset(-10, -1, -10), c.offset(10, -1, 10))) level.setBlock(q, Blocks.STONE.defaultBlockState(), 3);
+ 		for (BlockPos q : BlockPos.betweenClosed(c.offset(-10, 0, -10), c.offset(10, 6, 10))) level.setBlock(q, Blocks.AIR.defaultBlockState(), 3);
+ 		return c;
+@@ -89,9 +93,9 @@ public final class SetpieceGadgetGameTests {
+ 	 * The flash pan: plain monsters in sight are dazzled for six seconds, a blind kind not at all, a boss only for a moment;
+ 	 * a crawler looking at it is blinded, the one who fires it is not. It is spent at the contact of its clip, not before.
+ 	 */
+-	@GameTest(maxTicks = 200)
++	@GameTest(maxTicks = 200, setupTicks = 10)
+ 	public void flashPanBlindsTheRoomNotTheBlindOrTheBoss(GameTestHelper h) {
+-		BlockPos c = arena(h);
++		BlockPos c = arena(h, 1);
+ 		ServerPlayer user = mock(h, "gd-flash"), mate = mock(h, "gd-mate");
+ 		place(user, c, 0);
+ 		// the mate stands five blocks south and looks north at the user
+@@ -122,9 +126,9 @@ public final class SetpieceGadgetGameTests {
+ 	 * The clapperboard: every monster that hears it is stunned, a deaf kind is not; a boss reels a moment and not again
+ 	 * within ten seconds; the board breaks (one is spent).
+ 	 */
+-	@GameTest(maxTicks = 200)
++	@GameTest(maxTicks = 200, setupTicks = 10)
+ 	public void clapperStunsWhatHearsItBossOnceInTen(GameTestHelper h) {
+-		BlockPos c = arena(h);
++		BlockPos c = arena(h, 2);
+ 		ServerPlayer user = mock(h, "gd-clap");
+ 		place(user, c, 0);
+ 		CrawlMonster plain = monster(h, "stage_rat", c.north(4), false, false);
+@@ -154,9 +158,9 @@ public final class SetpieceGadgetGameTests {
+ 	 * Marbles: a monster that runs across them slips and lies (it is stunned), a flyer crosses them, a boss only slows;
+ 	 * they roll away after a while.
+ 	 */
+-	@GameTest(maxTicks = 400)
++	@GameTest(maxTicks = 400, setupTicks = 10)
+ 	public void marblesTripRunnersNotFlyersAndOnlySlowABoss(GameTestHelper h) {
+-		BlockPos c = arena(h);
++		BlockPos c = arena(h, 3);
+ 		ServerLevel level = h.getLevel();
+ 		ServerPlayer user = mock(h, "gd-marbles");
+ 		place(user, c.east(8), 90);
+@@ -190,9 +194,9 @@ public final class SetpieceGadgetGameTests {
+ 	 * The noisemaker: monsters near drop their target and walk to it; a deaf kind and a boss do not; it falls apart after
+ 	 * eight seconds.
+ 	 */
+-	@GameTest(maxTicks = 300)
++	@GameTest(maxTicks = 300, setupTicks = 10)
+ 	public void noisemakerDrawsThePackNotTheDeafOrTheBoss(GameTestHelper h) {
+-		BlockPos c = arena(h);
++		BlockPos c = arena(h, 4);
+ 		ServerLevel level = h.getLevel();
+ 		ServerPlayer user = mock(h, "gd-noise");
+ 		place(user, c.east(9), 90);
+@@ -205,7 +209,8 @@ public final class SetpieceGadgetGameTests {
+ 		n.landAt(Vec3.atBottomCenterOf(c));
+ 		level.addFreshEntity(n);
+ 		h.runAfterDelay(80, () -> {
+-			h.assertTrue(rat.distanceToSqr(n) < 3.5 * 3.5, "the rat did not come to the noise: " + Math.sqrt(rat.distanceToSqr(n)));
++			h.assertTrue(rat.distanceToSqr(n) < 3.5 * 3.5, "the rat did not come to the noise: " + Math.sqrt(rat.distanceToSqr(n))
++					+ " target " + rat.getTarget() + " noise alive " + n.isAlive() + " landed " + n.landed() + " hostile " + net.kasax.crawl.magic.Targets.hostile(rat) + " at " + rat.position() + " noise at " + n.position());
+ 			h.assertTrue(boss.getTarget() == user, "the boss was fooled by the noise");
+ 			h.assertTrue(deaf.getTarget() == user, "a deaf kind heard the noise");
+ 			h.runAfterDelay(100, () -> {
+@@ -221,9 +226,9 @@ public final class SetpieceGadgetGameTests {
+ 	 * The stand-in: monsters near go for it, a boss does not; a crawler's blow does not hurt it; it falls apart when its
+ 	 * health is gone.
+ 	 */
+-	@GameTest(maxTicks = 300)
++	@GameTest(maxTicks = 300, setupTicks = 10)
+ 	public void standInDrawsMonstersNotTheBoss(GameTestHelper h) {
+-		BlockPos c = arena(h);
++		BlockPos c = arena(h, 5);
+ 		ServerLevel level = h.getLevel();
+ 		ServerPlayer user = mock(h, "gd-stand");
+ 		place(user, c.east(6), 90);
+@@ -234,7 +239,8 @@ public final class SetpieceGadgetGameTests {
+ 		StandIn s = level.getEntitiesOfClass(StandIn.class, new AABB(c).inflate(2)).stream().findFirst().orElse(null);
+ 		h.assertTrue(s != null, "no stand-in");
+ 		h.runAfterDelay(20, () -> {
+-			h.assertTrue(rat.getTarget() == s, "the rat did not go for the stand-in");
++			h.assertTrue(rat.getTarget() == s, "the rat did not go for the stand-in: target " + rat.getTarget() + " stand-in alive " + s.isAlive()
++					+ " ticks " + s.tickCount + " hostile " + net.kasax.crawl.magic.Targets.hostile(rat) + " boss " + Gadgets.boss(rat) + " at " + rat.position());
+ 			h.assertTrue(boss.getTarget() == user, "the boss was fooled by the stand-in");
+ 			float hp = s.getHealth();
+ 			h.assertFalse(s.hurtServer(level, level.damageSources().playerAttack(user), 5), "a crawler's blow hurt the stand-in");
+@@ -250,9 +256,9 @@ public final class SetpieceGadgetGameTests {
+ 	}
+ 
+ 	/** Spare fuses: a spent fuse box is ready at once and can be pulled; a ready box refuses them and keeps them. */
+-	@GameTest(maxTicks = 200)
++	@GameTest(maxTicks = 200, setupTicks = 10)
+ 	public void spareFusesResetASpentFuseBox(GameTestHelper h) {
+-		BlockPos c = arena(h);
++		BlockPos c = arena(h, 6);
+ 		ServerLevel level = h.getLevel();
+ 		ServerPlayer user = mock(h, "gd-fuses");
+ 		BlockPos box = c.north(2).above();
+diff --git a/src/gametest/java/net/kasax/crawl/test/SetpieceRescueGameTests.java b/src/gametest/java/net/kasax/crawl/test/SetpieceRescueGameTests.java
+index 490dade..96b40e4 100644
+--- a/src/gametest/java/net/kasax/crawl/test/SetpieceRescueGameTests.java
++++ b/src/gametest/java/net/kasax/crawl/test/SetpieceRescueGameTests.java
+@@ -56,7 +56,11 @@ public final class SetpieceRescueGameTests {
+ 
+ 	private static ServerPlayer mock(GameTestHelper h, String name, UUID id) {
+ 		ServerLevel level = h.getLevel();
+-		CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(id, name), false);
++		// a real client's view: the rescue is built once its whole room is loaded (the default mock sees two chunks)
++		var d = net.minecraft.server.level.ClientInformation.createDefault();
++		var info = new net.minecraft.server.level.ClientInformation(d.language(), 10, d.chatVisibility(), d.chatColors(), d.modelCustomisation(),
++				d.mainHand(), d.textFilteringEnabled(), d.allowsListing(), d.particleStatus());
++		CommonListenerCookie cookie = new CommonListenerCookie(new GameProfile(id, name), 0, info, false);
+ 		ServerPlayer p = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
+ 		Connection connection = new Connection(PacketFlow.SERVERBOUND);
+ 		new EmbeddedChannel(connection);
+@@ -77,14 +81,22 @@ public final class SetpieceRescueGameTests {
+ 		}
+ 	}
+ 
+-	/** A crawler of a new run at a depth of a place (a mate joins through the same door). */
+-	private static ServerPlayer crawler(GameTestHelper h, String name, BlockPos door, String place, int depth, boolean first) {
+-		ServerPlayer p = mock(h, name, UUID.randomUUID());
+-		CurtainHook.get().onCurtain(p, door, false);
+-		if (first) command(p, "crawl season set " + depth + " " + place);
+-		command(p, "crawl floor " + depth);
+-		h.assertTrue(Runs.floorOf(p) == depth, "not on depth " + depth + ": " + Runs.floorOf(p));
+-		return p;
++	/** A cast of crawlers in one new run (all through the same door) at a depth of a place. */
++	private static ServerPlayer[] cast(GameTestHelper h, String place, int depth, String... names) {
++		BlockPos door = door();
++		ServerPlayer[] ps = new ServerPlayer[names.length];
++		for (int i = 0; i < names.length; i++) {
++			ps[i] = mock(h, names[i], UUID.randomUUID());
++			CurtainHook.get().onCurtain(ps[i], door.offset(i, 0, i), false);
++		}
++		RunState run = run(ps[0]);
++		for (ServerPlayer p : ps) h.assertTrue(run != null && run(p) == run, "not one cast");
++		command(ps[0], "crawl season set " + depth + " " + place);
++		for (ServerPlayer p : ps) {
++			if (Runs.floorOf(p) != depth) command(p, "crawl floor " + depth);
++			h.assertTrue(Runs.floorOf(p) == depth, "not on depth " + depth + ": " + Runs.floorOf(p));
++		}
++		return ps;
+ 	}
+ 
+ 	private static RunState run(ServerPlayer p) {
+@@ -95,16 +107,29 @@ public final class SetpieceRescueGameTests {
+ 		return run(p).floor(Runs.floorOf(p));
+ 	}
+ 
+-	/** Waits (polling each tick) until the check holds, then runs next; fails with the message after max ticks. */
++	/**
++	 * Waits (polling each tick) until the check holds, then runs next; fails with the message after max ticks. Each poll
++	 * is a new runnable: the helper keys its delayed runnables by the runnable itself.
++	 */
+ 	private static void until(GameTestHelper h, int max, java.util.function.BooleanSupplier check, String message, Runnable next) {
+-		AtomicInteger t = new AtomicInteger();
+-		Runnable[] step = new Runnable[1];
+-		step[0] = () -> {
+-			if (check.getAsBoolean()) next.run();
+-			else if (t.incrementAndGet() > max) h.fail(message);
+-			else h.runAfterDelay(1, step[0]);
+-		};
+-		h.runAfterDelay(1, step[0]);
++		until(h, max, check, () -> message, next);
++	}
++
++	private static void until(GameTestHelper h, int max, java.util.function.BooleanSupplier check, java.util.function.Supplier<String> message, Runnable next) {
++		if (check.getAsBoolean()) {
++			next.run();
++			return;
++		}
++		if (max <= 0) h.fail(message.get());
++		h.runAfterDelay(1, () -> until(h, max - 1, check, message, next));
++	}
++
++	/** What the floor holds when a rescue was not built (the live entry, the room's chunks, where the crawler is). */
++	private static String why(ServerPlayer p, CompoundTag e) {
++		CompoundTag live = Rescues.entry(p, 0);
++		FloorState fs = floor(p);
++		return " | live " + live + " same " + (live == e) + " populated " + fs.populated.contains(e.getIntOr("room", -1)) + " floor " + Runs.floorOf(p)
++				+ " in " + p.level().dimension().identifier() + " at " + p.blockPosition() + " alive " + p.isAlive();
+ 	}
+ 
+ 	/** The n-th rescue of the floor with the fix chosen (before it is built), the cast in its room, every room populated. */
+@@ -122,14 +147,13 @@ public final class SetpieceRescueGameTests {
+ 	 * A rescue freed at its release: the trap opens, every member of the cast counts it once (a second pull pays
+ 	 * nothing), the person walks out and stands in a green room, where the dialogue thanks them.
+ 	 */
+-	@GameTest(maxTicks = 1400)
++	@GameTest(maxTicks = 4000)
+ 	public void freedPaysTheCastOnceAndReachesTheGreenRoom(GameTestHelper h) {
+-		BlockPos door = door();
+-		ServerPlayer a = crawler(h, "rs-a", door, "understage", 3, true);
+-		ServerPlayer b = crawler(h, "rs-b", door, "understage", 3, false);
+-		ServerLevel level = (ServerLevel) a.level();
++		ServerPlayer[] cast = cast(h, "understage", 3, "rs-a", "rs-b");
++		ServerPlayer a = cast[0], b = cast[1];
++		ServerLevel level = h.getLevel().getServer().getLevel(DungeonKeys.DUNGEON);
+ 		CompoundTag e = setUp(a, "prop_cage");
+-		until(h, 200, () -> e.getBooleanOr("built", false) && e.contains("lever"), "the cage was never built: " + e, () -> {
++		until(h, 2000, () -> e.getBooleanOr("built", false) && e.contains("lever"), () -> "the cage was never built: " + e + why(a, e), () -> {
+ 			h.assertTrue(level.getBlockState(BlockPos.of(e.getLongOr("trap", 0))).is(RescueBlocks.TRAP), "no trap block");
+ 			Captive c = Rescues.captive(level, e);
+ 			h.assertTrue(c != null && c.mode() == Captive.TRAPPED, "no captive in the trap");
+@@ -142,7 +166,7 @@ public final class SetpieceRescueGameTests {
+ 			h.assertTrue(Stats.count(ma, "rescue.freed") == 1 && Stats.count(mb, "rescue.freed") == 1, "the cast was not counted once each");
+ 			Rescues.pull(level, a, lever);
+ 			h.assertTrue(Stats.count(ma, "rescue.freed") == 1, "a second pull counted again");
+-			until(h, 1100, () -> e.contains("home"), "the person never reached a green room", () -> {
++			until(h, 1900, () -> e.contains("home"), "the person never reached a green room", () -> {
+ 				Captive t = Rescues.captive(level, e);
+ 				h.assertTrue(t != null && t.mode() == Captive.THANKS, "nobody stands in the green room");
+ 				FloorLayout plan = Plans.plan(run(a).slot, Runs.floorOf(a));
+@@ -161,12 +185,12 @@ public final class SetpieceRescueGameTests {
+ 	}
+ 
+ 	/** A timed fix fails honestly: the person is carried off, nobody is paid, the cast is told. */
+-	@GameTest(maxTicks = 800)
++	@GameTest(maxTicks = 3000)
+ 	public void timedFixFailsHonestly(GameTestHelper h) {
+-		ServerPlayer a = crawler(h, "rs-fail", door(), "understage", 3, true);
+-		ServerLevel level = (ServerLevel) a.level();
++		ServerPlayer a = cast(h, "understage", 3, "rs-fail")[0];
++		ServerLevel level = h.getLevel().getServer().getLevel(DungeonKeys.DUNGEON);
+ 		CompoundTag e = setUp(a, "camera_rig");
+-		until(h, 300, () -> e.getBooleanOr("built", false) && e.getLongOr("deadline", 0) > 0, "the rig never started its clock: " + e, () -> {
++		until(h, 2000, () -> e.getBooleanOr("built", false) && e.getLongOr("deadline", 0) > 0, () -> "the rig never started its clock: " + e + why(a, e), () -> {
+ 			Captive c = Rescues.captive(level, e);
+ 			h.assertTrue(c != null, "nobody on the rig");
+ 			e.putLong("deadline", level.getGameTime() + 10);
+@@ -181,7 +205,7 @@ public final class SetpieceRescueGameTests {
+ 	}
+ 
+ 	/** The rescues and the bounty of a floor are kept over a relog and in the saved data of a restart. */
+-	@GameTest(maxTicks = 600)
++	@GameTest(maxTicks = 2500)
+ 	public void stateSurvivesRelogAndRestart(GameTestHelper h) {
+ 		UUID id = UUID.randomUUID();
+ 		ServerPlayer a = mock(h, "rs-save", id);
+@@ -189,7 +213,7 @@ public final class SetpieceRescueGameTests {
+ 		command(a, "crawl season set 3 understage");
+ 		command(a, "crawl floor 3");
+ 		CompoundTag e = setUp(a, "prop_cage");
+-		until(h, 200, () -> e.getBooleanOr("built", false), "never built", () -> {
++		until(h, 2000, () -> e.getBooleanOr("built", false), () -> "never built: " + e + why(a, e), () -> {
+ 			e.putInt("state", Rescues.FREED);
+ 			CompoundTag b = Bounties.here(a);
+ 			h.assertTrue(b != null, "no bounty at depth 3");
+@@ -213,12 +237,11 @@ public final class SetpieceRescueGameTests {
+ 	}
+ 
+ 	/** The bounty: the poster marks it, its fall pays the whole cast once, the next floor has its own. */
+-	@GameTest(maxTicks = 900)
++	@GameTest(maxTicks = 2500)
+ 	public void bountyMarkedPaidOnceAndPerFloor(GameTestHelper h) {
+-		BlockPos door = door();
+-		ServerPlayer a = crawler(h, "bt-a", door, "understage", 3, true);
+-		ServerPlayer b = crawler(h, "bt-b", door, "understage", 3, false);
+-		ServerLevel level = (ServerLevel) a.level();
++		ServerPlayer[] cast = cast(h, "understage", 3, "bt-a", "bt-b");
++		ServerPlayer a = cast[0], b = cast[1];
++		ServerLevel level = h.getLevel().getServer().getLevel(DungeonKeys.DUNGEON);
+ 		RunState run = run(a);
+ 		FloorState fs = floor(a);
+ 		CompoundTag bounty = Bounties.here(a);
+@@ -228,7 +251,7 @@ public final class SetpieceRescueGameTests {
+ 		h.assertTrue(Bounties.mark(run, fs) != null, "the poster did not mark its room");
+ 		for (Room r : Plans.plan(run.slot, 3).rooms) fs.populated.add(r.id);
+ 		Bounties.go(a);
+-		until(h, 300, () -> Bounties.quarry(level, bounty) != null, "the quarry never appeared: " + bounty, () -> {
++		until(h, 2000, () -> Bounties.quarry(level, bounty) != null, "the quarry never appeared: " + bounty, () -> {
+ 			LivingEntity q = Bounties.quarry(level, bounty);
+ 			h.assertTrue(q.entityTags().contains(Bounties.TAG), "the quarry is not marked");
+ 			h.assertTrue(q.getScale() > 1.2f, "the quarry is not bigger than its kind");
+diff --git a/src/main/java/net/kasax/crawl/setpiece/SetpieceModule.java b/src/main/java/net/kasax/crawl/setpiece/SetpieceModule.java
+index 7f5640a..e87c4ad 100644
+--- a/src/main/java/net/kasax/crawl/setpiece/SetpieceModule.java
++++ b/src/main/java/net/kasax/crawl/setpiece/SetpieceModule.java
+@@ -97,13 +97,14 @@ public final class SetpieceModule implements CrawlModule {
+ 				var m = net.kasax.crawl.run.Runs.member(p);
+ 				if (m != null && m.runId != runId) continue;
+ 				Searches.forget(p.getUUID());
+-				net.kasax.crawl.setpiece.gadget.Gadgets.forget(p.getUUID());
+ 				net.kasax.crawl.setpiece.rescue.Rescues.forget(p.getUUID());
+ 				Props.sync(p);
+ 			}
++			net.kasax.crawl.setpiece.gadget.Gadgets.endRun(runId);
+ 			// whose marbles lie where: only for the credit of a double act, forgotten with any run's end
+ 			net.kasax.crawl.setpiece.gadget.MarblesBlock.clear();
+ 		});
++		ServerLifecycleEvents.SERVER_STARTING.register(server -> net.kasax.crawl.setpiece.gadget.Gadgets.hookTargets());
+ 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+ 			Searches.clear();
+ 			Pieces.clear();
+diff --git a/src/main/java/net/kasax/crawl/setpiece/gadget/Gadgets.java b/src/main/java/net/kasax/crawl/setpiece/gadget/Gadgets.java
+index 3adee32..ff23202 100644
+--- a/src/main/java/net/kasax/crawl/setpiece/gadget/Gadgets.java
++++ b/src/main/java/net/kasax/crawl/setpiece/gadget/Gadgets.java
+@@ -67,12 +67,12 @@ public final class Gadgets {
+ 			COMBO_TICKS = 200;
+ 
+ 	/** A use waiting for its clip's contact. */
+-	private record Pending(UUID player, Gadget gadget, InteractionHand hand, @Nullable BlockPos at, long due) {
++	private record Pending(UUID player, int runId, Gadget gadget, InteractionHand hand, @Nullable BlockPos at, long due) {
+ 	}
+ 
+ 	/** What gadgets did to one monster (game times; 0 = never). */
+ 	static final class Touch {
+-		long dazzledUntil, slipReadyAt, reelReadyAt, touchedAt;
++		long dazzledUntil, slipReadyAt, reelReadyAt, touchedAt, luredUntil;
+ 		@Nullable UUID by;
+ 		@Nullable Gadget gadget;
+ 	}
+@@ -91,7 +91,8 @@ public final class Gadgets {
+ 		for (Pending q : PENDING) if (q.player.equals(p.getUUID())) return;
+ 		ItemStack stack = p.getItemInHand(hand);
+ 		p.getCooldowns().addCooldown(stack, g.contact + 6);
+-		PENDING.add(new Pending(p.getUUID(), g, hand, at, level.getGameTime() + g.contact));
++		var member = Runs.member(p);
++		PENDING.add(new Pending(p.getUUID(), member == null ? 0 : member.runId, g, hand, at, level.getGameTime() + g.contact));
+ 		SetpiecePayloads.Gesture ge = new SetpiecePayloads.Gesture(p.getId(), g.clipId(), clipTicks(g));
+ 		for (ServerPlayer o : level.players()) if (o.distanceToSqr(p) < 48 * 48) Net.send(o, ge);
+ 		Sfx.at(p, "item.gadget_" + g.id + "_start", SoundSource.PLAYERS, 0.7f, 1.0f);
+@@ -136,7 +137,7 @@ public final class Gadgets {
+ 		}
+ 		if (server.getTickCount() % 100 == 0) {
+ 			long now = server.overworld().getGameTime();
+-			TOUCHED.values().removeIf(t -> Math.max(Math.max(t.dazzledUntil, t.slipReadyAt), Math.max(t.reelReadyAt, t.touchedAt + COMBO_TICKS)) < now - 20);
++			TOUCHED.values().removeIf(t -> Math.max(Math.max(t.dazzledUntil, t.slipReadyAt), Math.max(Math.max(t.reelReadyAt, t.luredUntil), t.touchedAt + COMBO_TICKS)) < now - 20);
+ 		}
+ 		ServerLevel dungeon = server.getLevel(net.kasax.crawl.world.DungeonKeys.DUNGEON);
+ 		if (dungeon != null) dazzleTick(dungeon);
+@@ -179,7 +180,34 @@ public final class Gadgets {
+ 		t.touchedAt = e.level().getGameTime();
+ 	}
+ 
+-	static boolean boss(LivingEntity e) {
++	private static boolean hooked;
++
++	/**
++	 * Installs the hold once (on server start, after the floors' rules set their own sight rule): a monster a gadget holds
++	 * (going to a noise, or drawn to a living stand-in) takes no crawler as its new target unless that crawler struck it
++	 * in the last three seconds.
++	 */
++	public static void hookTargets() {
++		if (hooked) return;
++		hooked = true;
++		var before = CrawlMonster.UNSEEN;
++		CrawlMonster.UNSEEN = (m, t) -> before.test(m, t) || held(m, t);
++	}
++
++	static boolean held(CrawlMonster m, LivingEntity t) {
++		if (!(t instanceof net.minecraft.world.entity.player.Player)) return false;
++		if (m.getLastHurtByMob() == t && m.tickCount - m.getLastHurtByMobTimestamp() < 60) return false;
++		if (m.getTarget() instanceof StandIn s && s.isAlive()) return true;
++		Touch tc = TOUCHED.get(m.getId());
++		return tc != null && tc.luredUntil >= m.level().getGameTime();
++	}
++
++	/** Notes that a noise holds a monster for the next second (renewed while it rattles). */
++	static void lured(LivingEntity e) {
++		touch(e).luredUntil = e.level().getGameTime() + 20;
++	}
++
++	public static boolean boss(LivingEntity e) {
+ 		return e instanceof CrawlMonster m && m.rank().isBoss();
+ 	}
+ 
+@@ -334,6 +362,11 @@ public final class Gadgets {
+ 		PENDING.removeIf(q -> q.player.equals(player));
+ 	}
+ 
++	/** A run's end forgets the pending uses of its cast (other runs and the lobby keep theirs). */
++	public static void endRun(int runId) {
++		PENDING.removeIf(q -> q.runId == runId);
++	}
++
+ 	public static void clear() {
+ 		PENDING.clear();
+ 		TOUCHED.clear();
+diff --git a/src/main/java/net/kasax/crawl/setpiece/gadget/ThrownGadget.java b/src/main/java/net/kasax/crawl/setpiece/gadget/ThrownGadget.java
+index b6fb504..e1f0e25 100644
+--- a/src/main/java/net/kasax/crawl/setpiece/gadget/ThrownGadget.java
++++ b/src/main/java/net/kasax/crawl/setpiece/gadget/ThrownGadget.java
+@@ -161,6 +161,7 @@ public class ThrownGadget extends ThrowableItemProjectile {
+ 			LivingEntity t = m.getTarget();
+ 			if (t != null && t.distanceToSqr(m) < 3.5 * 3.5 && m.getLastHurtByMob() == t) continue;
+ 			m.setTarget(null);
++			Gadgets.lured(e);
+ 			if (m.distanceToSqr(this) > 2.2 * 2.2) m.getNavigation().moveTo(getX(), getY(), getZ(), 1.15);
+ 			else {
+ 				m.getNavigation().stop();
+diff --git a/tools/crawltest/gen_rooms1b.py b/tools/crawltest/gen_rooms1b.py
+index 8b61384..abfeb59 100644
+--- a/tools/crawltest/gen_rooms1b.py
++++ b/tools/crawltest/gen_rooms1b.py
+@@ -34,7 +34,7 @@ for w, h, g in ((960, 540, 2), (854, 480, 2), (1440, 810, 3)):
+ add('size 960 540', 'gui 2', 'keyc m', 'wait 30 render', 'shot b_map_marks', 'esc', 'wait 5',
+     'pcmd crawl setpiece bounty go', 'settle 5', 'wait 60 render', 'shot b_quarry')
+ # ---- c: gadgets, each in use (a strip), three stage rats ahead
+-for item, n in (('stand_in', 1), ('bag_of_marbles', 1), ('flash_pan', 1), ('noisemaker', 1), ('clapper', 1), ('smoke_pot', 1)):
++for item, n in (('stand_in', 1), ('bag_of_marbles', 1), ('flash_pan', 1), ('noisemaker', 1), ('clapper', 1), ('smoke_pot', 1), ('spare_fuses', 1)):
+     add(f'# ---- c: {item}', 'pcmd crawl setpiece bounty board', 'settle 2', CLEAR, 'pcmd tp @s ~ ~ ~ ~180 10',
+         'pcmd crawl spawn stage_rat', 'pcmd tp @s ~ ~ ~ ~20 10', 'pcmd crawl spawn stage_rat', 'pcmd tp @s ~ ~ ~ ~-40 10',
+         'pcmd crawl spawn stage_rat', 'pcmd tp @s ~ ~ ~ ~20 10', 'pcmd tp @s ~ ~ ~ ~180 10',
+diff --git a/tools/crawltest/scripts/rooms1b.txt b/tools/crawltest/scripts/rooms1b.txt
+index fd6ac35..f86ad91 100644
+--- a/tools/crawltest/scripts/rooms1b.txt
++++ b/tools/crawltest/scripts/rooms1b.txt
+@@ -261,6 +261,28 @@ sstrip c_smoke_pot_1_use 8 3
+ wait 40 render
+ shot c_smoke_pot_2_after
+ pcmd kill @e[type=!minecraft:player,type=!crawloffame:captive,type=!minecraft:item_display,distance=..40]
++# ---- c: spare_fuses
++pcmd crawl setpiece bounty board
++settle 2
++pcmd kill @e[type=!minecraft:player,type=!crawloffame:captive,type=!minecraft:item_display,distance=..40]
++pcmd tp @s ~ ~ ~ ~180 10
++pcmd crawl spawn stage_rat
++pcmd tp @s ~ ~ ~ ~20 10
++pcmd crawl spawn stage_rat
++pcmd tp @s ~ ~ ~ ~-40 10
++pcmd crawl spawn stage_rat
++pcmd tp @s ~ ~ ~ ~20 10
++pcmd tp @s ~ ~ ~ ~180 10
++cmd clear @p
++cmd give @p crawloffame:spare_fuses 1
++slot 1
++wait 10 render
++shot c_spare_fuses_0_before
++use
++sstrip c_spare_fuses_1_use 8 3
++wait 40 render
++shot c_spare_fuses_2_after
++pcmd kill @e[type=!minecraft:player,type=!crawloffame:captive,type=!minecraft:item_display,distance=..40]
+ # ---- d: understage
+ pcmd crawl setpiece rescue go 0
+ settle 5

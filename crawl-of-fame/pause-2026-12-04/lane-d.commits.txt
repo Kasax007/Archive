@@ -1,0 +1,13 @@
+8b4dc8d Mister Exclusive's camera stays on his chest when he falls
+66b068e CREATURES1D wip: one client script for tour, line-up and fight
+b971827 BacklotCastGameTests: the flash test inside the structure, the director with a target
+d208947 Blows: a measuring switch (CRAWL_BALANCE_NOBLOWS) to weigh wind-ups against the same build
+70c7e2c Shop Steward Grindle's wave: two minions, three of his helpers alive at most (the fight is about him)
+fbd1c6c Grips: 4 % less per depth (the measured rooms at depth 9 sat near the top of their bands, 7 % would push the far rooms under)
+4571a19 Prop Storage's grips deal 7 % less for every depth below their classic floor (their rooms at depths 5 and 9 ran over the bands)
+561c398 CREATURES1D wip: the director's camera on its jib above his head
+33eb28b CREATURES1D wip: tour, line-up and fight scripts for the Backlot
+842bb73 CREATURES1D wip: the Backlot's clips, blows, releases and deaths; the flash at its release; ACTION and CUT clips
+ebd7a39 CREATURES1D wip: the Backlot's thirteen plans and painted textures (backlot.py)
+bb1d1cf BalanceSim: CRAWL_BALANCE_FACTION fights the rooms of one faction's districts
+5fc6135 Foreman of his own: long legs under a chest pushed out, leaning back (0.73 -> 0.62 against the rat wrangler)

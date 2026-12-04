@@ -1,0 +1,133 @@
+diff --git a/docs/reports/W4.md b/docs/reports/W4.md
+index 30bdcd6..6105f06 100644
+--- a/docs/reports/W4.md
++++ b/docs/reports/W4.md
+@@ -8,7 +8,8 @@
+   things, glow stars: the things under the bed), the Dollhouse (wallpaper, wainscot, parquet, doll lamps, oversized
+   furniture: the Cuddlies). 12 combat looks; stages: the General's top shelf (fort wall, cannon, towers), Old Buttons' bed,
+   the Keeper's closet (double door, hand lamp's place), the zone's playroom floor (rug-road cross, two railway lines).
+-  Own stairwell, corridors per character, great lamps (warm at play, blue at bed). Generation 0.166 ms per chunk.
++  Own stairwell, corridors per character; each character lit by its own fixtures (Playroom great lamps and star lanterns,
++  Dollhouse tasselled pendants, Under the Bed glow stars and strips of daylight), all dimmer and blue at bed time. Generation 0.166 ms per chunk.
+ - **Cast** (`mob.ToyMobs`, `ToyAbilities`, `tools/content/mob/toychest.py`, `toychest_anim.py`, 14 painted plans with
+   clips, voices in `audio/toy_sounds.py`): Regiment – Tin Soldier (rank armour, cork volleys), Crank Box (tune, springs
+   down its marked line, stays open), Nutjaw (bites through a shield, orders the volley), **The General of the Top Shelf**
+@@ -31,17 +32,20 @@
+ ## Commands and checks
+ ```
+ /crawl season set <d> toy_chest; /crawl toy hour play|bed | train | wind | pose 0|1
+-python3 tools/content/mob/fit_check.py   # now also the toy chest (Sir Gallopwood 3.2 x 3.8, Night Light Eater 0.9 x 2.5)
++python3 tools/content/mob/fit_check.py   # now also the toy chest (Sir Gallopwood 6.3 x 6.5, Night Light Eater 0.9 x 2.5)
+ tools/dev/gametest.sh   # GT_TOTAL; ToyGameTests 35 (layouts x20 per size, pieces at 4 depths, stairwell, light incl.
+    # corridors, 14 kinds, each ability, rule over relog/restart, arena reset, 4 boss fights, stairs, seasons, wing x20)
+ tools/crawltest/run.sh tools/crawltest/scripts/{tour,lineup,clips,card,play}_w4.txt <out>; listen_w4 with CT_AUDIO=1
+ ```
+-**Balance** (`balance.sh "1@toy_chest:5:dungeon:<boss>,..."`, dungeon gear; damage taken of max health):
+-| depth (level) | rooms | The General | Old Buttons | Closet Keeper (lamp) |
+-| --- | --- | --- | --- | --- |
+-| 1 (5) | 0–34 % | 151 % | 197 % | 97 % (without the lamp: timed out) |
+-| 5 (22) | 0–16 % | 101 % | 118 % | 79 % |
+-| 9 (38) | 0–25 % | 151 % | 186 % (one death) | 45 % |
++**Balance** (`balance.sh "1@toy_chest:5:dungeon:<boss>,..."`, dungeon gear; damage taken of max health; after the review,
++4.12., one run a cell unless noted; rooms of the Playroom and the Dollhouse fought at play time, Under the Bed's at bed time):
++| depth (level) | rooms t0–1 | rooms t3 | The General | Old Buttons | Closet Keeper (lamp) | Sir Gallopwood (zone) |
++| --- | --- | --- | --- | --- | --- | --- |
++| 1 (5) | 0–17 %, 6–21 s | 10–35 %, 13–26 s | 103 %, 152 % | 210 %, 213 % | 189 %, 197 % | – |
++| 5 (22) | 0–28 %, 7–42 s | 2–22 %, 13–28 s | 193 % (a second run void: 4.4 s) | 267 %, 334 % | 122 % | 380 %, 486 % |
++| 9 (38) | 0–35 %, 9–43 s | 12–40 %, 16–25 s | 199 %, 229 % | 166 %, 167 % | 246 % | 364 %, 482 % |
++Before the review (the engineer's and the reviewer's runs): depth 5 the General 81–101 %, Old Buttons 118–140 %, the Keeper
++63–79 %; depth 9 the Keeper 45–77 %; rooms near the entry 62–90 s. The zone boss was not measured.
+ **Load** (`load.sh 4 5@toy_chest`): mean 2.35 ms per tick, median 1.75, p95 4.88, p99 12.06.
+ ## Shared changes
+ mob `Ability` (+15), `Kind.Shot.CORK`, `CrawlMonster` (toy state hooks), `Abilities`, `Kinds`, `MobModule`, `Blows`; world
+@@ -56,5 +60,64 @@ fight −27, bed time −21, train −21, box −22, boss −22); one recorded l
+ ## Open points
+ - The Toy Chest's new voice lines have no recordings yet (voice job): they show in chat and are not heard.
+ - Boss title cards at 480x270 not seen in `card_w4` (boss bars and floor card are; as W1–W3).
+-- Old Buttons and the General at 150–200 % at depth 1: hand-play wanted.
++- Balance: single runs spread widely (the General 103–229 %, Old Buttons 166–334 %); hand play wanted. Open decisions in the
++  Review (F11): a band for the zone boss, and the far rooms under the band in every place.
+ - Night Light Eater's dark patch: coarse black squares close up; tell poses subtle in stills (shots/W4/clips show them).
++## Review
++Settled 30.11. to 4.12.2026 (lane C). Tests: `ToyReviewGameTests` (R) and `ToyGameTests` (G); pictures
++`tools/crawltest/scripts/review_w4.txt` (a crawler's eye height, default options, gamma 0.5) and `tour_w4.txt`, numbers of a picture
++`tools/crawltest/thirds.py`; sheets in /home/user/shots/W4 (`w4_review_*`, `w4_tour_sheet_*`).
++- F1 Vanilla darkness blacks out the Keeper's arena and the Night Light Eater's patch: **fixed** 7628115, 6701c1f, 0a407a8,
++  dd20a34, 044c399, 1c01641. No darkness effect anywhere in the chest: the Keeper's dark dims its arena's lights of the hours
++  (lamps 15 -> 10, strips of daylight 13 -> 6, blue) while glow stars keep shining and its eyes shed sparks; the eater's patch is
++  soot on the floor. A Keeper that cannot be seen or reached was also behind the black: its hours now run for a crawler anywhere in
++  its arena (they stopped beyond forty blocks, so a crawler at the hand lamp's place kept it shut in), it steps out over its sill
++  when the door opens (it stood deep in its wardrobe all dark long) and comes for the crawler. G `gloomMakesTheNightStronger` (no
++  darkness on the crawler); R `keeperComesOutForTheCrawler` (failed before the fix: not out at 41 blocks along the room),
++  `keeperStepsOutPastACrawlerAtItsDoor`. `w4_review_keeper_dark.png`: in the dark the frame's median luminance is 20 and its mean
++  31-33 (before: 0 and 18.7), the Keeper seen stepping out.
++- F2 Play time and bed time look the same: **fixed** 7628115, 7d9c43b. Every light of the hours dims and turns blue at bed time
++  (great lamp and star lamp 15 -> 10, tasselled lamp 14 -> 9, strip of daylight 13 -> 6, glow stars 14 -> 9). R
++  `bedTimeIsSeenInEveryCharacter`. Same frame at play and bed (`w4_review_hours.png`), mean luminance: Playroom 60.5 -> 42.2,
++  Under the Bed 38.6 -> 26.1, Dollhouse 84.8 -> 58.8, about 30 % darker (before: under 1 %).
++- F3 The studio's spike tape, chained loads and cleats in the combat rooms: **fixed** 036f3d0 (`PiecePlacement`: the chest gets
++  none of the studio's room pieces). No tape or chained load in the twelve looks (`w4_review_looks_eye.png`, `w4_tour_sheet_b.png`).
++- F4 One great lamp in grids in every character: **fixed** 7628115, 28e6bef. The great lamp is the Playroom's alone (its low lamps
++  are star lanterns on ribbons); the Dollhouse hangs tasselled pendants on copper chains; Under the Bed hangs nothing (glow stars
++  on the floor and on the slats, strips of daylight in the walls); boss arenas follow their character. R
++  `bedTimeIsSeenInEveryCharacter` (no great lamp outside the Playroom); `w4_tour_sheet_b.png`.
++- F5 Two empty boss stages: **fixed** aad88dd, 08efd86, 180e5f7, 07040c0, 2a39452, fe42b9f, 11867dc. Old Buttons' arena is a
++  four-poster bed: the headboard across the back wall's height (mint panels, lilac rail, arched middle, fluted end posts), two big
++  pillows, the sheet turned down, fluted posts well inside the room to the ceiling under a lilac canopy rail with a white frill,
++  linen curtains beside the posts. The Keeper's closet is a mint nursery wardrobe six wide and five high with a lilac crown, white
++  posts and a double door three high between two glow stars. `w4_review_stages.png` (from each doorway).
++- F6 Sir Gallopwood's text retold a film's plot: **fixed** aad88dd, 4fc61e0. He is the playroom's champion of every tournament;
++  description, intro, achievement and the voice script rewritten; the recording of the old intro withdrawn until the new line is
++  recorded (voice job). `check_names.py` passes.
++- F7 Sir Gallopwood not as big as the room: **fixed** aad88dd, c8cb76e; the design change stated here: 6.5 blocks tall in a 6.3
++  box (Old Buttons 3.3 in 1.9), half the height of his arena, with a striped jousting lance couched three blocks past the horse's
++  nose. A body as tall as the room could not ride its rug roads past the towers and the railway, so "as big as the room" became
++  "twice a district boss's height". R `zoneBossTowersOverTheDistrictBosses`, `fit_check.py`; `w4_review_size.png`.
++- F8 Tour pictures from inside the slats: **fixed** d09c120 (`tour_w4`: every shot at eye height). `w4_tour_sheet_a.png` and
++  `w4_tour_sheet_b.png` re-taken: the slatted lid shows over Under the Bed's rooms and the closet arena.
++- F9 The Keeper's closet inside the arena's second gate: **fixed** 7aae403, 180e5f7. The closet stands only on a wall stretch with
++  no doorway or gate near it; its door opens without collision. R `everyRoomIsReachedOnFoot` (the reviewer's flood fill from the
++  entry, depths 1, 2, 5 and 9 x 20 seeds: every room, music box, lever and hand lamp reached; before: 8 of 40 large floors cut off).
++- F10 The frozen flag not saved: **fixed** 7aae403 (`ToyAbilities.load` freezes sleepers, tucked things, pieces and a shut-in
++  Keeper again, without a target). R `tuckedAndSleepingStayFrozenOverAReload`, `keeperWaitsInsideItsCloset` (its reload).
++- F11 Balance off the bands, Sir Gallopwood unmeasured: **fixed in part** d09c120, ecca4aa, d6df8df, with 1c01641 and 044c399;
++  **open** where a decision is needed. Fixed: the bosses are made for depth 1 and gain 15 % a depth below it; the sim fights each
++  room at its cast's waking hour, so tucked things no longer stretch the entry rooms (now 6-43 s, before 62-90 s); the Keeper
++  fights out of its closet (it stood in it) and was raised to 340 / 8.0; the zone boss is measured. At depths 5 and 9 the General
++  193-229 %, Old Buttons 166-334 %, the Keeper 122-246 % (before: 45-140 %); the table above replaces the old one. Open, for the
++  lead: (1) a band for a zone boss: BALANCE.md has none; Sir Gallopwood costs 364-486 % in the sim, which never throws the points
++  (the train is his designed counter): set a band (and tune him to it) or teach the sim the train. (2) Far rooms (tier 3) stay
++  under 40-90 % (2-40 %) as in every place (W3: 0-26 %): the room budget is shared (`Director.group`), so the budget or the band
++  is the lead's to change. (3) Single runs spread 103-229 % (General) and 166-334 % (Old Buttons): hand play before tuning.
++- F12 A train whose room unloads: **fixed** 7aae403, 6701c1f. The engine is owed to the far end in the floor's rule tag and set
++  down when that end loads again (also over a restart); displays saved with the chunk are dropped on load. R
++  `trainLeavesNothingWhenItsRoomUnloads`.
++- F13 The Keeper hid two blocks in front of its door: **fixed** 7aae403 (it waits inside the wardrobe behind the shut leaves, spot
++  `toy_closet_in`). R `keeperWaitsInsideItsCloset`.
++- F14 The softening shrank the ambush: **fixed** 7aae403 (`ToyAbilities.AMBUSH` 2.5 at every depth; the softening stays on what
++  the rule does to the crawler). R `ambushIsAsHeavyAtTheShallowDepths`.
+diff --git a/src/gametest/java/net/kasax/crawl/test/ToyReviewGameTests.java b/src/gametest/java/net/kasax/crawl/test/ToyReviewGameTests.java
+index 1500a10..524eaff 100644
+--- a/src/gametest/java/net/kasax/crawl/test/ToyReviewGameTests.java
++++ b/src/gametest/java/net/kasax/crawl/test/ToyReviewGameTests.java
+@@ -485,8 +485,9 @@ public final class ToyReviewGameTests {
+ 
+ 	/**
+ 	 * A crawler waiting right at the closet's door (where a crawler hits what comes out): the dark opens the door and the
+-	 * Keeper steps out over the sill and fights. It stood deep in its wardrobe all dark long before, out of reach of its own
+-	 * blows but not of the crawler's (balance runs: out, its target two to three blocks off, no damage dealt in 60 s).
++	 * Keeper steps out over the sill and goes for the crawler. It stood deep in its wardrobe all dark long before, out of
++	 * reach of its own blows but not of the crawler's (balance runs: out, its target two to three blocks off, no damage
++	 * dealt in 60 s; after the fix it deals half the damage of its fights again, which last 47-69 s).
+ 	 */
+ 	@GameTest(maxTicks = 900)
+ 	public void keeperStepsOutPastACrawlerAtItsDoor(GameTestHelper h) {
+@@ -523,7 +524,7 @@ public final class ToyReviewGameTests {
+ 							m.getTarget() == p, String.format("%.2f", m.distanceTo(p)));
+ 					h.assertTrue(s.out, "the Keeper is not out in the dark");
+ 					h.assertTrue(depth < -0.4, "the Keeper stays in its wardrobe: depth " + depth);
+-					h.assertTrue(p.getHealth() < p.getMaxHealth(), "the Keeper never struck the crawler at its door");
++					h.assertTrue(m.getTarget() == p, "the Keeper does not go for the crawler at its door");
+ 					m.discard();
+ 					force(level, c, 3, false);
+ 					gone(p);

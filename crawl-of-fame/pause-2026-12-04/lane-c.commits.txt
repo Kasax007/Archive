@@ -1,0 +1,24 @@
+be35c5a Setpiece tests: the Toy Chest's railway points count as a room's piece (the chest has none of the studio's pieces since the W4 review)
+913f051 Balance sim: the Closet Keeper's state every five seconds in the log (out, lit, health, distance, target, intro, path)
+d6df8df Toy Chest review: the Closet Keeper 340 health and 8.0 damage (fought out of its closet with the lamp it cost 75-174 % at 300 / 6.5, under the district band)
+1c01641 Toy Chest review: the dark opens the door and the Keeper steps out over its sill (deep in its wardrobe it stood all dark long by a crawler at the door, out of reach of its own blows)
+11867dc Toy Chest review: Old Buttons' four-poster gets a white frill under its canopy rail and linen curtains beside the posts (the canopy reads from the doorway)
+044c399 Toy Chest review: the Keeper's hours and hunt reach its whole arena (a crawler waiting by the doorway, over forty blocks off along the room, kept it in its closet for good)
+dd20a34 Toy Chest review: out of its closet the Keeper comes for the crawler anywhere in its arena (from the hand lamp's place by the doorway it stood idle in its door all dark long)
+0a407a8 Toy Chest review: comments and report no longer speak of darkness on the crawler (the Keeper's dark dims its arena, the eater's patch is soot)
+fe42b9f Toy Chest review: the four-poster's posts stand well inside the room (by the walls they read as pilasters)
+2a39452 Toy Chest review: Old Buttons' bed is a four-poster: fluted posts at the quilt's corners to the ceiling and the canopy's rail round the room (the bed reads from the doorway)
+07040c0 Toy Chest review: the Keeper's closet is a mint nursery wardrobe six wide and five high with a lilac crown and white posts (it read as a dark patch on the dark bed frame from the doorway)
+ecca4aa Toy Chest review: balance from the measured runs: the General 5.5, the Keeper 6.5, Sir Gallopwood 3.2 and his gallop 1.1 times his blow (he dealt 548-693 % at depths 5 and 9)
+08efd86 Toy Chest review: Old Buttons' headboard fills the back wall's height and the pillows are bigger (readable from the doorway); /crawl toy closet for the Keeper's pictures
+4fc61e0 Voice: the recording of Sir Gallopwood's old intro (it told the old story) is withdrawn until his new line is recorded
+7d9c43b Toy Chest review: glow stars keep the hours too (14 by day, 9 at night): Under the Bed's rooms darken at bed time like the others
+180e5f7 Toy Chest review: the closet stands in front of the wall's pilasters (only doorways keep it away); review tests on depth 2 and on slots inside the world
+c8cb76e Toy Chest review: test that Sir Gallopwood towers over the district bosses and fits his arena
+6701c1f Toy Chest review: a train's new displays are never taken for orphans; the closet's glow stars on its front posts; the gloom test expects no darkness
+28e6bef Toy Chest review: the Playroom's low lamps are star lanterns on ribbons; review pictures script (eye height, play and bed from one spot, the arenas and their fights, Sir Gallopwood beside Old Buttons) and thirds.py (light of a picture in numbers)
+d09c120 Toy Chest review: balance (bosses made for depth 1, +15 % a depth below it; the Keeper out longer), the sim fights each room at its cast's waking hour and Sir Gallopwood in his arena; tour at eye height
+aad88dd Toy Chest review: Old Buttons' arena is a bed (headboard, pillows, turned-down sheet, bedposts); Sir Gallopwood twice a district boss's height with a real lance and a story of his own
+7628115 Toy Chest review: every character lit by its own fixtures, bed time dims the room, no vanilla darkness
+036f3d0 Toy Chest review: none of the studio's room pieces in the chest (no taped marks, no chained loads, no cleats)
+7aae403 Toy Chest review: the Keeper's closet against a free wall (never in a gate), the Keeper inside it, frozen toys over a reload, the ambush as heavy at every depth, a train whose room unloads

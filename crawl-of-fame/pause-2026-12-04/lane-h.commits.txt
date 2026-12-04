@@ -1,0 +1,15 @@
+4eaac63 ROOMS1B: lighter tests (props and boards from the plan's spots, no world chunks), the Toy Chest's props a little less generous
+f2f17ce ROOMS1B: a run's end forgets pending gadget uses, holds and whose marbles lie where
+6de9bf9 ROOMS1B: golden path stage at depth 2 (a person in trouble freed at the release, a gadget used)
+597cc49 ROOMS1B WIP: docs (DESIGN 6.4, PLACES, DATAPACKS, CONFIG, README), crawltest script generator
+44478e5 ROOMS1B WIP: commands (rescue go/free/fail, bounty go/board/read), rescue and bounty game tests, gadget tests renamed
+59662fb ROOMS1B WIP: rescue texts, Emcee lines, sounds; six achievements (show)
+bf6b1eb ROOMS1B WIP: rescue art (traps and releases in five versions, six people), dialogues, lines and voices script, cast entries
+a163db4 ROOMS1B WIP: people in trouble (fixes per place, traps and releases, captives of module npc, freeing by lever, key and hold, honest failure, rewards for the cast, the walk to the green room); npc hooks People.register, Shops.EXTRA_DISCOUNT
+7ccbd24 ROOMS1B WIP: bounties (a named quarry per floor from depth 2, boards in every green room in five worlds' versions, the wanted poster, the map mark, pay for the cast)
+df7d88c ROOMS1B WIP: gadgets in the loot (same budget), Emcee's double-act lines with directions, gadget game tests
+9cd9f44 ROOMS1B WIP: gadget icons, stand-in board, spilled marbles, names and cards; gadget sounds (gadget_sounds.py)
+f3baed5 ROOMS1B WIP: gadgets (stand-in, marbles, flash pan, noisemaker, clapperboard, spare fuses): items, effects, clips, client renderers; npc Shops hooks for values and stock
+5caa8f1 ROOMS1B: lockers and vault chests a crawler has seen get a map mark of their own until opened, with legend rows
+87adef1 ROOMS1B: the arcade parts rack is parts_drawers (parts_bin is the world's dressing)
+6b2d876 ROOMS1B: fewer, fuller finds (small finds, a safe never empty, fewer props in small rooms); Arcade Zero's own props (coin door, parts bin, ticket tower, control deck) and the arcade skin

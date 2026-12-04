@@ -1,0 +1,29 @@
+8d86590 WIP: the Anchorling lashes the hold round it (tell ring, then a sweep that throws back), Captain's damage at the band's top
+f868bf4 WIP: edge lights along the breach arena's ways in, medic test starts its injection at once, reach diagnostics at the walking level
+06f06f5 WIP: low and off gravity warn in the HUD line (no check mark that reads as done)
+8274076 WIP: the crew's silhouettes apart (Half-Thawed bent under its pod, the Officer's riot shield, the Medic's drip pole, the Empty Suit bulky), boxes fitted to the models
+52d52fd WIP: fourth script picks up the play script's camera
+7b7918a WIP: breach walkways light 9 (the walk over them stays at 8), reach test names the wall between the sides
+07760e7 WIP: the room's gravity at a glance (a cool blue edge when low, deeper with rising motes when off); play script faces the room
+ea4c1fc WIP: engine arenas get glow panels on a grid of five
+44406b0 WIP: console from the plan anywhere near the main door, breach arena inner lamps, reach test steps up and down, mite test with its AI on
+035b0a5 WIP: clips script ends with Player One in the arenas of Arcade Zero
+f547ba0 WIP: breath meter named Breath, rule-in-play script at the console, card and play in one run
+00613ab Arcade Zero: a dark score board shows its dim lamps in the district's colour (no black squares in Player One's title screen)
+82f74ae WIP: lantern spots decided from the plan (vents, console, alcoves, cameras), mite hits on the way down, damage tests after armour, reach diagnostics
+637b4c5 WIP: third script in the world whose arenas hold Player One
+0930340 WIP: third picture script (Player One in arenas 2 and 3, lantern arenas, rule in play)
+cac5bf4 WIP: lantern arenas lit, theme rail is iron bars, test slots inside the world, arrival hint registered
+ce39f56 WIP: crawltest scripts for the Far Lantern (clips, title cards at 480x270, the rule in play)
+a984951 WIP: balance sim can fight a place's zone boss
+0761fd0 WIP: two dishes of the Far Lantern (Airlock Dumplings soften the breath, Zero-G Goulash)
+7452414 WIP: searchable props in the station (works skin)
+5bc1808 WIP: cracked wall in the Far Lantern's hull
+b3eb2e8 WIP: balance sim fights the Far Lantern bosses the way a crawler does
+8384f3c WIP: Far Lantern game tests, place in the drawn seasons
+1dd5916 WIP: lantern uniques, people and quests, achievements, advancement, voice script lines
+63463fd WIP: lantern pose command, line-up and second picture script
+6b8b5a8 WIP: lantern ambience, sound fixes
+f2c1114 WIP: lantern sounds, gametest beam helper, look fixes (grating, engine base, crew windows), bridge and reactor dressing
+4880456 WIP: Far Lantern rule (gravity, generators, air), texts
+cbaeff5 WIP: Far Lantern kit, theme, looks, stages, cast (plans, paint, clips, kinds, abilities)

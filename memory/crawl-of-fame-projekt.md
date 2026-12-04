@@ -984,6 +984,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Spuren laufen bis 0,93. **Lehre:** Agenten dürfen keine Kopien des Arbeitsordners anlegen; das gehört in `common.txt`.
   - 4.12. 06:52 UTC: 0,91 (≈ 1 % je 10 min; 0,93 gegen 07:12 UTC). Platte 5,7 GB.
   - 4.12. 07:12 UTC: 0,92 (mit sechs Spuren ≈ 1 % je 20 min); Halt beim Check-in 07:25 UTC.
+  - 4.12. 07:25 UTC: 0,93. **Halt ausgeführt:** sechs Spuren gestoppt (`TaskStop`), ihre Reste per PID beendet
+    (Stimmen-Supervisor läuft weiter), alles nur Lokale in `crawl-of-fame/pause-2026-12-04/` gesichert (Bundles B, C,
+    D, F, G, H; Diffs C, H; Berichte D, F; Journale; README mit dem Weg zurück), Check-in ausgeschaltet. Auftrag vom
+    3.12. („bis auf die letzten 5 %“) erfüllt. Das Wochenfenster beginnt am 7.12. um 13:00 UTC neu.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

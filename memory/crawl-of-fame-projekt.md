@@ -947,3 +947,6 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   um 23:15 UTC fortgesetzt (A, B, C mit Hinweis im Auftrag auf den Abbruch am Limit). Check-ins alle ~45 min.
   Verbrauch je Check-in:
   - 3.12. 23:12 UTC: 0,52
+  - 3.12. 23:50 UTC: 0,54 (≈ 3,2 %/h mit fünf Spuren; hochgerechnet 0,84 um 09:15) → 4.12. 00:05 UTC sechste Spur F
+    (`/home/user/wt/f`, `lane-f`): Far Lantern (`crawl-farlantern-f1.js`, `wyra8xhjq` / `wf_d813879c-bcd`); Spur C nimmt nach
+    dem Toy Chest The Idol Steps (`crawl-idolsteps-c5.js`, aus `PLACE.txt`). `common.txt` sagt jetzt „six engineers“.

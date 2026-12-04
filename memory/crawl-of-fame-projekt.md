@@ -971,6 +971,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   - 4.12. 05:21 UTC: 0,82 (≈ 5,4 %/h seit 00:19; 0,85 gegen 05:55, 0,93 gegen 07:20 UTC). Sicherungsskript für den Halt:
     `$SP/pause_bundle.sh <Ordner> <Workflow-IDs>` (Bundles, Commit-Listen, ungesicherte Diffs, ungetrackte Dateien,
     Journale; Probelauf 3,2 MB, alle acht Bündel geprüft).
+  - 4.12. 05:51 UTC: 0,85 (≈ 6 %/h zuletzt; 0,93 gegen 07:15 UTC). Ab jetzt keine neuen Aufträge mehr. 32 von ORIGIN1 geänderte
+    Stimmzeilen veröffentlicht (`c4336cd`, 1143 von 1143). Platte 4,0 GB.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -959,3 +959,4 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Chest The Sugar Works, Spur F nach Far Lantern Smugglers' Grotto.
   - 4.12. 00:57 UTC: 0,58 (≈ 4,7 %/h mit acht Spuren; 0,95 gegen 08:50 UTC). Stimmen der Kantine veröffentlicht
     (`3dbba99`, 1141 von 1141). Platte 5,4 GB.
+  - 4.12. 01:41 UTC: 0,62 (≈ 5,1 %/h seit 00:19; 0,93 gegen 07:50 UTC; acht Spuren bleiben, ab ~06:30 alle 15 min prüfen)

@@ -982,6 +982,7 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     in `/tmp/w6snap*` (4,2 GB) mit laufenden Tests angelegt. Spur G angehalten (`TaskStop`), ihre verwaisten Prozesse per PID
     beendet, Momentaufnahmen gelöscht → 5,7 GB. Ihre 26 Commits liegen auf `lane-g` (Sicherung beim Halt). Die übrigen sechs
     Spuren laufen bis 0,93. **Lehre:** Agenten dürfen keine Kopien des Arbeitsordners anlegen; das gehört in `common.txt`.
+  - 4.12. 06:52 UTC: 0,91 (≈ 1 % je 10 min; 0,93 gegen 07:12 UTC). Platte 5,7 GB.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

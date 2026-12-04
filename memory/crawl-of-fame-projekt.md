@@ -963,3 +963,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).
+- **Fehler und Lehre (4.12. 01:52 UTC):** Beim Platzschaffen habe ich `/home/user/dungeon-crawler-steve/.gradle`
+  gelöscht. Darin lag der Loom-Cache, auf den `/home/user/ref/classpaths.txt` zeigt (Klassenpfad von `tools/dev/jc.sh`
+  für **alle** Spuren): `jc.sh` scheiterte bei allen Spuren rund 15 Minuten lang (Meldung eines Agenten von Spur F).
+  Behoben: `minecraftMaven` aus `wt/h/.gradle/loom-cache` per Hardlink (`cp -al`, kostet keinen Platz) an den alten Ort
+  gelegt, `jc.sh` geprüft (main 536, client 214, gametest 62 Dateien). **Nie `.gradle` des Haupt-Checkouts löschen.**

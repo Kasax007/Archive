@@ -966,6 +966,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     der Grips und weniger Helfer für Grindle als erste Schritte von CREATURES1D; Umrisse ≤ 0,65 im Ort, ≤ 0,70 über Orte).
     CREATURES1D gestartet (`wtod2rd7i` / `wf_4bb115c5-64e`). Offener roter Test der Kantine (`kitchenetteInEveryGreenRoom`) bei Spur E.
   - 4.12. 03:57 UTC: 0,74 (≈ 5,2 %/h seit 00:19; 0,85 gegen 06:05, 0,93 gegen 07:35 UTC)
+  - 4.12. 04:38 UTC: 0,78, Status „allowed_warning“ (Schwelle 0,75 überschritten); ≈ 5,3 %/h seit 00:19; 0,85 gegen 05:55,
+    0,93 gegen 07:20 UTC. Spur A hat ORIGIN1-Bau gepusht (bis `2289b06`).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

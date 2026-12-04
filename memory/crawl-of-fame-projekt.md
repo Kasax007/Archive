@@ -977,6 +977,7 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     kein neuer Auftrag (BROADCAST1 als Nächstes). `/tmp/canteen-review` (664 MB) gelöscht.
   - 4.12. 06:10 UTC: 0,87 (≈ 6 %/h; 0,93 gegen 07:10 UTC). Platte 3,7 GB.
   - 4.12. 06:22 UTC: 0,88 (≈ 5,8 %/h; 0,93 gegen 07:15 UTC). Platte 4,6 GB.
+  - 4.12. 06:31 UTC: 0,89 (≈ 6 %/h; 0,93 gegen 07:10 UTC); ab jetzt Check-in alle 10 min.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

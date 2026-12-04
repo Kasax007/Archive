@@ -950,3 +950,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   - 3.12. 23:50 UTC: 0,54 (≈ 3,2 %/h mit fünf Spuren; hochgerechnet 0,84 um 09:15) → 4.12. 00:05 UTC sechste Spur F
     (`/home/user/wt/f`, `lane-f`): Far Lantern (`crawl-farlantern-f1.js`, `wyra8xhjq` / `wf_d813879c-bcd`); Spur C nimmt nach
     dem Toy Chest The Idol Steps (`crawl-idolsteps-c5.js`, aus `PLACE.txt`). `common.txt` sagt jetzt „six engineers“.
+  - 4.12. ~00:15 UTC: Container wieder neu gestartet, alle sechs Spuren gestoppt; um 00:21 mit Hinweis „RESUMED (the lead, 4.12.)“
+    in BUILD/FIX fortgesetzt (ungecommittete Änderungen = eigene unfertige Arbeit). Neue Aufgaben-IDs: A `wat06zgb2`, B `wbfb7396p`,
+    C `wncxy3san`, D `we2qzkody`, E `w1011ko2c`, F `w7xq82ifm`. Stimmen-Supervisor neu gestartet.
+  - 4.12. 00:19 UTC: 0,55 (≈ 2,7 %/h, nötig ≈ 4,5 %/h) → zwei weitere Spuren: G (`wt/g`, `lane-g`) The Idol Steps
+    (`crawl-idolsteps-g1.js`, `w72y3pl1b` / `wf_7292d102-5a0`), H (`wt/h`, `lane-h`) ROOMS1B (`crawl-rooms1b-h1.js`, `w5ixc5nc9` /
+    `wf_193111cb-1ec`). `common.txt`: „eight engineers“. Damit nimmt Spur A nach ORIGIN1 nicht ROOMS1B, Spur C nach dem Toy
+    Chest The Sugar Works, Spur F nach Far Lantern Smugglers' Grotto.

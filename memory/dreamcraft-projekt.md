@@ -278,7 +278,8 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 ## Was der Nutzer will (hier gelernt)
 
 - Ohne Rückfragen durcharbeiten; höchstens ein, wenn nötig zwei Subagenten (Wunsch vom 4.11.2026).
-- Der CurseForge-Token liegt nur in `$SP/.cf_token`. Nie committen und nie ausgeben.
+- Der CurseForge-Token ist seit 4.12.2026 ein Netzwerk-Secret der Default-Umgebung (Proxy setzt `X-Api-Token` für
+  `minecraft.curseforge.com`); vorher lag er in `$SP/.cf_token`. Nie in Dateien, Commits oder Ausgaben.
 - **Outreach-Ton (7.11.):** Nachrichten herzlich, freundlich, motivierend; Freude auf Antwort/Spielen zeigen; immer
   Hilfe anbieten. Nie „No pressure – I won't follow up more than once“, „One message only“, „This is a one-off
   message. Reply stop …“ (klingt nach KI/Mailverteiler). E-Mail-Adressen immer selbst eintragen (öffentliche
@@ -560,3 +561,38 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Browser-Cookies des Nutzers und wird nicht genutzt. Der Nutzer markiert die Server-Packs weiter selbst.
 - **Entwürfe für Fehlerberichte** an BetterEnd und Smooth Chunk Save: `research/end-bug-upstream-2026-11.md` (nicht
   abgeschickt).
+
+## Stand 4.12.2026 – Wochen-Update 4, Market-Fehler (Issue #121), neuer Container
+
+- **Neuer Container (alles aus dem alten Scratchpad war weg):** Java 25 aus der Adoptium-API nach
+  `/opt/jdk25/jdk-25.0.5.1+2`, Gradle-Init-Skript `~/.gradle/init.d/central-mirror.gradle` (Maven Central → Google-
+  Spiegel), Repos sind frische Einzel-Branch-Klone (`git config --add remote.origin.fetch …` und Branch holen).
+  - **CurseForge-Token:** liegt jetzt als Netzwerk-Secret in der Default-Umgebung des Nutzers (über
+    `request_credential`, Host `minecraft.curseforge.com`, Header `X-Api-Token`). Der Proxy setzt es ein; Skripte
+    schicken **keinen** Token-Header. Nie in Dateien schreiben. `$SP/tools/cf_upload.py` (neu geschrieben) lädt so hoch,
+    mit `parentFileID` als 7. Argument für Server-Packs.
+  - **Pack-Bau ohne Cache:** `tools/repack.py` (Modpack-Repo) baut die nächste Version aus Client- und Server-Zip der
+    Vorversion (Manifest-Dateien tauschen, Server-Jars nach Mod-ID tauschen, Overlay für Configs). `mkpack.py` braucht
+    weiter `$SP/packdb.json`, `$SP/jars`, `$SP/ownjars`, `$SP/client_only.json`, `$SP/srv/fabric-server-launch.jar`.
+  - **Test-Client:** `tools/prodtest/cf_install.py <Datei-ID>` installiert das Pack, `tools/dctest/prepare_from_instance.py`
+    füllt den Run-Ordner, `tools/dctest/dcrun.sh NAME -Pscene=…` startet (Xvfb, EGL). **EGL fehlt im frischen
+    Container:** `apt-get install -y libegl1 libegl-mesa0`, sonst „Couldn't find matching GLX visual“ und Hänger.
+  - `pip install python-xlib` (für `tools/prodtest/xin.py`, echte X-Klicks) hat der Auto-Modus abgelehnt. Klicks über
+    die Fabric-Testschnittstelle (dctest) gehen.
+- **Issue #121 „Farming For Blockheads Market doesn't sell anything“ (claudmk, 3.12.):** Market leer, ein Smaragd gab
+  nur Nether Agave. **Ursache:** Not Enough Recipe Book (NERB, `config/nerb-common.json5`, `buttonMode: "TOGGLE"`)
+  ersetzt in `RecipeManager.finalizeRecipeLoading` das Ergebnis von `unpackRecipeInfo` durch eine leere Liste (nur im
+  Modus DISCOVERED nicht). Der Market baut seine Liste aus `listDisplaysForRecipe` → 109 Rezepte, 0 Anzeigen, Client
+  bekommt 0 Angebote und 0 Kategorien. Nether Agave war nur das erste Rezept (`market/betternether/agave`), das der
+  Server für die Zahlung fand. **Fix:** Beach Craft 3.4.9, Mixin `compat/market/MarketDisplaysMixin` (nur mit FfB +
+  NERB): ist die Anzeigeliste leer, baut es die Anzeigen nur der `farmingforblockheads`-Rezepte. Test (`-Pscene=market`):
+  vorher `recipes=0 categories=0`, danach 109 Anzeigen, 31 Angebote in 3 Kategorien.
+- **Presence Footsteps 1.14.0 (Datei 8890634) ist von CurseForge verschwunden** (404, neue 1.14.2 = 9930083 vom
+  30.11.). Damit war V1.6.5 nicht installierbar. V1.6.6 hat 1.14.2.
+- **Applied Energistics 2:** gibt es nicht für Fabric 26.3. Neueste Datei 26.1.14-beta (18.11.) nur NeoForge 26.1.2;
+  Fabric nur bis 1.20.1 (15.4.12). Auch Refined Storage hat Fabric nur für 26.1.2. Im Pack: Tom's Simple Storage (zwei
+  Quests), Storage Drawers, Tech-Reborn-Auto-Crafting-Table, Vanilla-Crafter.
+- **Uploads (CurseForge):** Quest Icons 1.3.5 = 10030792, Beach Craft 3.4.8 = 10030793, Tamacraft 1.3.5 = 10030794,
+  Challenge Craft 1.1.8 = 10030795 (GitHub-Release v1.1.8 per `publish.yml`, Jar bytegleich), alle 09:21 UTC
+  hochgeladen und vor 09:47 freigegeben. Beach Craft 3.4.9 = 10031172 (10:02, freigegeben 10:04).
+  Challenge-Craft-Modpack v4.6 = 10031069, Server-Pack 10031070.

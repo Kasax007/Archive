@@ -43,7 +43,7 @@
 | **Challenge Craft: Fixes nur auf einem Branch, keine Versionsänderung** | Jede Änderung von `mod_version` auf `26.3`/`26.3-lockout-bot` veröffentlicht automatisch – das braucht dein Go. |
 | **Tamagotchi 1.2.0 nicht selbst veröffentlicht** | Release läuft über Tag/Workflow; eine Sitzung darf keine Tags pushen und ein Release ist nach außen sichtbar. |
 | **Beach Craft 3.0.0 nicht hochgeladen** | Das Berechtigungssystem hat den Upload blockiert – du entscheidest. |
-| **Kein CurseForge-Token in Dateien oder Ausgaben** | Er liegt nur in `$SP/.cf_token` außerhalb der Repos. |
+| **Kein CurseForge-Token in Dateien oder Ausgaben** | Seit 4.12.2026 ein Netzwerk-Secret der Umgebung, das der Proxy einsetzt (vorher `$SP/.cf_token` außerhalb der Repos). |
 | **Videos mit echten Spielgeräuschen** (Reviews) und Shadern (TikTok v2) | Reviews sollen zeigen, wie es sich wirklich anhört; der TikTok soll so schön wie möglich aussehen. |
 | **Bob immer als „early stage of development“** | Deine Vorgabe für alles Öffentliche zu Challenge Craft. |
 
@@ -130,3 +130,11 @@
     ist.
   - **Lehre:** Bei „Chunks laden nicht“ zuerst Thread-Dumps ziehen, nicht die Fehlermeldungen im Log jagen. Die
     „unsafe terrain read“-Meldungen von `betterend:surface_vent` waren ein harmloser zweiter Fehler.
+- **Market von Farming for Blockheads leer (4.12.2026, V1.6.6, Issue #121):** Not Enough Recipe Book (NERB) baut außer im
+  Modus `DISCOVERED` keine Rezept-Anzeigen (`RecipeManager.finalizeRecipeLoading` bekommt statt `unpackRecipeInfo` eine
+  leere Liste). Seit 26.x schicken Mods ihre Rezeptlisten oft als solche Anzeigen (`listDisplaysForRecipe`), der Market
+  von Farming for Blockheads ebenso. Er blieb deshalb leer. Fix in Beach Craft 3.4.9 (Compat-Mixin, nur mit beiden Mods):
+  bei leerer Anzeigeliste die Anzeigen der Market-Rezepte allein bauen.
+  - **Lehre:** Optimierungs-Mods, die „unnötige“ Vanilla-Daten weglassen, brechen still andere Mods, die genau diese
+    Daten nutzen. Bei „GUI zeigt nichts“ zuerst prüfen, ob die Daten auf dem Server ankommen (Test-Szene mit Log der
+    Zahlen auf Server und Client), dann nach Mixins auf die beteiligten Vanilla-Methoden suchen.

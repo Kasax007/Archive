@@ -973,6 +973,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Journale; Probelauf 3,2 MB, alle acht Bündel geprüft).
   - 4.12. 05:51 UTC: 0,85 (≈ 6 %/h zuletzt; 0,93 gegen 07:15 UTC). Ab jetzt keine neuen Aufträge mehr. 32 von ORIGIN1 geänderte
     Stimmzeilen veröffentlicht (`c4336cd`, 1143 von 1143). Platte 4,0 GB.
+  - 4.12. 06:05 UTC: Spur E fertig mit CANTEEN (12 Funde behoben; Entscheidungen `dd1b70f`, Plan `5346a4d`); wegen des Endspurts
+    kein neuer Auftrag (BROADCAST1 als Nächstes). `/tmp/canteen-review` (664 MB) gelöscht.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -965,6 +965,7 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   - 4.12. 03:30 UTC: Spur D fertig mit CREATURES1C (10 Funde behoben, 1 widerlegt; Entscheidungen `1583822`: Tiefe-9-Balance
     der Grips und weniger Helfer für Grindle als erste Schritte von CREATURES1D; Umrisse ≤ 0,65 im Ort, ≤ 0,70 über Orte).
     CREATURES1D gestartet (`wtod2rd7i` / `wf_4bb115c5-64e`). Offener roter Test der Kantine (`kitchenetteInEveryGreenRoom`) bei Spur E.
+  - 4.12. 03:57 UTC: 0,74 (≈ 5,2 %/h seit 00:19; 0,85 gegen 06:05, 0,93 gegen 07:35 UTC)
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1391,4 +1391,4 @@ keine Angebote, ein Smaragd kaufte nur Nether Agave.
   installieren. V1.6.6 hat 1.14.2 (9930083).
 - **Bau:** erstmals mit `tools/repack.py` aus den V1.6.5-Zips. Getauscht: Quest Icons 1.3.5, Beach Craft 3.4.9,
   Tamacraft 1.3.5, Presence Footsteps 1.14.2.
-- **Dateien:** Client 10031246, Server-Pack 10031248 (hochgeladen 10:10 UTC). Modpack-Repo `26.3` = `d3c3da9`.
+- **Dateien:** Client 10031246, Server-Pack 10031248 (hochgeladen 10:10 UTC, freigegeben 10:22 UTC). Modpack-Repo `26.3` = `d3c3da9`.

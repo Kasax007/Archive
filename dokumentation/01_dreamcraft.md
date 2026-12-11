@@ -1392,3 +1392,12 @@ keine Angebote, ein Smaragd kaufte nur Nether Agave.
 - **Bau:** erstmals mit `tools/repack.py` aus den V1.6.5-Zips. Getauscht: Quest Icons 1.3.5, Beach Craft 3.4.9,
   Tamacraft 1.3.5, Presence Footsteps 1.14.2.
 - **Dateien:** Client 10031246, Server-Pack 10031248 (hochgeladen 10:10 UTC, freigegeben 10:22 UTC). Modpack-Repo `26.3` = `d3c3da9`.
+
+
+## V1.6.7 (11.12.2026): Mod-Update
+
+Wochen-Update ohne neue Inhalte: Quest Icons 1.3.6, Beach Craft 3.4.10 und Tamacraft 1.3.6, je nur „Bug fixes“.
+- **Ablauf:** Am Morgen vorbereitet (Jars, Changelogs, Probelauf von `tools/weekly/weekly_upload.py --dry-run`,
+  Server-Pack-Start in 74 s ohne Fehler). Um 17:00 MEZ lief der ganze Upload in einem Durchgang: Mods hochladen,
+  Freigabe abwarten, Packs mit `repack.py` bauen, alle Manifest-Dateien prüfen, Packs hochladen.
+- **Dateien:** Client 10219097, Server-Pack 10219098 (beide um 16:20 UTC freigegeben). Modpack-Repo `26.3` = `9501ec0`.

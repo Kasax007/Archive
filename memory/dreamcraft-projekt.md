@@ -599,7 +599,7 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Dreamcraft V1.6.6 = 10031246, Server-Pack 10031248 (10:10 UTC, freigegeben 10:22; mit `tools/repack.py` aus V1.6.5
   gebaut). `hasServerPack` false bei V1.6.6 und CC v4.6: der Nutzer markiert.
 
-## Stand 11.12.2026 – Wochen-Update 5 (vorbereitet, Upload 17:00 MEZ)
+## Stand 11.12.2026 – Wochen-Update 5 (vorbereitet, um 17:00 MEZ hochgeladen)
 
 - **Auftrag:** „Bitte bereite unsere wöchentliche Update Runde vor und lade alles heute um 17 Uhr hoch.“ Keine neuen
   Meldungen (Issue #121 hat der Melder nach V1.6.6 selbst geschlossen: „fixed in the latest update“).
@@ -612,3 +612,8 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   baut und prüft ohne Upload (am Morgen erfolgreich). Plan dieser Woche: `tools/weekly/plan-2026-12-11.json`.
 - **Zeitplan:** Erinnerung per `send_later` auf 2026-12-11 17:00 Europe/Berlin (trig_01Xi4XZjmgWPbEfDVF8sn87g); der
   Upload läuft dann aus dieser Sitzung.
+- **Upload 17:00 MEZ (16:00 UTC), alles in einem Lauf von `weekly_upload.py`, fertig um 17:20:** Quest Icons 1.3.6 =
+  10218927, Beach Craft 3.4.10 = 10218928, Tamacraft 1.3.6 = 10218929, Challenge Craft 1.1.9 = 10218930 (Mods
+  freigegeben nach 5–8 min). Dreamcraft V1.6.7 = 10219097, Server-Pack 10219098; Challenge-Craft-Modpack v4.7 =
+  10219102, Server-Pack 10219103 (alle vier um 16:20 UTC freigegeben). GitHub-Release CC v1.1.9 per `publish.yml`,
+  `26.3` von BC/QI/TC vorgespult. Server-Packs (`hasServerPack` false) markiert der Nutzer.

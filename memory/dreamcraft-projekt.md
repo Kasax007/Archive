@@ -598,3 +598,17 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Challenge-Craft-Modpack v4.6 = 10031069, Server-Pack 10031070.
   Dreamcraft V1.6.6 = 10031246, Server-Pack 10031248 (10:10 UTC, freigegeben 10:22; mit `tools/repack.py` aus V1.6.5
   gebaut). `hasServerPack` false bei V1.6.6 und CC v4.6: der Nutzer markiert.
+
+## Stand 11.12.2026 – Wochen-Update 5 (vorbereitet, Upload 17:00 MEZ)
+
+- **Auftrag:** „Bitte bereite unsere wöchentliche Update Runde vor und lade alles heute um 17 Uhr hoch.“ Keine neuen
+  Meldungen (Issue #121 hat der Melder nach V1.6.6 selbst geschlossen: „fixed in the latest update“).
+- **Vorbereitet (morgens):** Quest Icons 1.3.6, Beach Craft 3.4.10, Tamacraft 1.3.6, Challenge Craft 1.1.9 (nur
+  Versionssprung, „Bug fixes“), Branches `release/…` gepusht. Manifeste von V1.6.6 und CC v4.6 vorher geprüft: alle
+  Dateien laden.
+- **Neues Werkzeug `tools/weekly/weekly_upload.py`** (Modpack-Repo, mit README): Plan-JSON → Mods hochladen →
+  Freigabe abwarten → Packs per `repack.py` aus den Vorgänger-Zips (von CurseForge geladen) → alle Manifest-Dateien
+  prüfen → Pack und Server-Pack hochladen → Freigabe abwarten. State-Datei verhindert doppelte Uploads; `--dry-run`
+  baut und prüft ohne Upload (am Morgen erfolgreich). Plan dieser Woche: `tools/weekly/plan-2026-12-11.json`.
+- **Zeitplan:** Erinnerung per `send_later` auf 2026-12-11 17:00 Europe/Berlin (trig_01Xi4XZjmgWPbEfDVF8sn87g); der
+  Upload läuft dann aus dieser Sitzung.

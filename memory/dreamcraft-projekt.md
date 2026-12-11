@@ -618,7 +618,7 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   10219102, Server-Pack 10219103 (alle vier um 16:20 UTC freigegeben). GitHub-Release CC v1.1.9 per `publish.yml`,
   `26.3` von BC/QI/TC vorgespult. Server-Packs (`hasServerPack` false) markiert der Nutzer.
 
-## Stand 11.12.2026 (Abend) – Discord-Feedback, V1.6.8 und Beach Craft 3.4.11 vorbereitet (nicht hochgeladen)
+## Stand 11.12.2026 (Abend) – Discord-Feedback, V1.6.8 und Beach Craft 3.4.11 (abends hochgeladen)
 
 - **Feedback (Discord, 11.12.):**
   - Mariλan: Fell (`naturalist:fur`) und Zahn (`naturalist:tooth`, von Naturalist-Haien) haben keinen Nutzen.
@@ -662,6 +662,9 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   `weekly_upload.py --dry-run`: alle 253 Manifest-Dateien laden, Zip-Unterschied zu V1.6.7 nur Manifest, drei
   Kapiteldateien und README (Server: README und Beach-Craft-Jar). Server-Pack auf der V1.6.7-Testwelt: oben in 39 s,
   0 Fehler, 365 Mods, 372 Quests.
-- **Offen:** Upload. Frage an den Nutzer: heute oder mit der Wochenrunde am 18.12. Bis zur Antwort nichts hochladen.
-  Nach dem Upload: `pack/mods.json` und `modlist-26.3.md` auf die neue Beach-Craft-Datei, `26.3` von Kasax_Raft_Mod
-  vorspulen, State-Datei und IDs einchecken.
+- **Upload (Nutzer: „In beachcraft passt. Hochladen“), ein Lauf von `weekly_upload.py`, 19:05–19:22 UTC:** Beach Craft
+  3.4.11 = 10222767 (freigegeben 19:10), Dreamcraft V1.6.8 = 10222901 (19:16), Server-Pack 10222904 (19:22). Alle
+  253 Manifest-Dateien laden, im Server-Pack `raft-3.4.10` → `raft-3.4.11`. IDs in
+  `tools/weekly/state-2026-12-11-v168.json` (Modpack-Repo `26.3` = `0ff99f7`). `26.3` von Kasax_Raft_Mod auf
+  `3021ae92` vorgespult. Beach Craft und Quest Icons stehen nicht in `pack/mods.json`/`modlist-26.3.md` mit Datei-ID,
+  dort war nichts zu ändern. Server-Pack markiert der Nutzer (`hasServerPack`).

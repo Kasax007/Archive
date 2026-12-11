@@ -1,8 +1,8 @@
 # 08 – Offen und zu testen (Checkliste)
 
 **Stand 11.12.2026 (Abend).** Die Wochenrunde vom 11.12. ist hochgeladen und freigegeben. Aus dem Discord-Feedback
-sind Dreamcraft V1.6.8 und Beach Craft 3.4.11 fertig und getestet, aber noch nicht hochgeladen. Der Nutzer
-entscheidet: heute oder mit der Wochenrunde am 18.12. (siehe 01, V1.6.8).
+kamen abends Beach Craft 3.4.11 (10222767) und Dreamcraft V1.6.8 (10222901, Server-Pack 10222904) dazu, alle
+freigegeben (siehe 01, V1.6.8). Den Server-Pack markiert der Nutzer.
 
 **Stand 14.11.2026 (Wochenend-Update).** Alle sechs Projekte haben auf CurseForge eine neue Datei für 26.3 (Fabric):
 Beach Craft 3.4.3, Tamacraft 1.3.1, Quest Icons 1.3.1, Challenge Craft 1.1.5, Dreamcraft V1.6.1 und das
@@ -79,9 +79,8 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   (geht nur von Hand). Für das Challenge-Craft-Modpack v4 war die Markierung am 1.11. noch offen.
 
 ## C. Dreamcraft – zu testen
-- [ ] **V1.6.8 und Beach Craft 3.4.11 hochladen** (Plan `tools/weekly/plan-2026-12-11-v168.json`, erst Beach Craft,
-  dann Pack und Server-Pack). Danach `pack/mods.json` und `modlist-26.3.md` auf die neue Beach-Craft-Datei,
-  `26.3` von Kasax_Raft_Mod vorspulen, Server-Pack markieren (Nutzer).
+- [x] **V1.6.8 und Beach Craft 3.4.11 hochgeladen** und freigegeben (11.12., 10222901/10222904 und 10222767).
+- [ ] Server-Pack 10222904 als Server Pack markieren (Nutzer, von Hand).
 - [ ] **Datenpaket `wover-packs` in Einzelspieler-Welten:** prüfen, ob es beim zweiten Öffnen einer neu erstellten Welt
   dazukommt. Der `surface_vent`-Fix von V1.6.5 wirkt sonst nur auf Servern (harmlos).
 - [ ] Die drei neuen Industrie-Quests (Mixed Metal, Advanced Alloy, Advanced Machine Frame) einmal mit echten

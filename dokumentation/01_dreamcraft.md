@@ -1403,7 +1403,7 @@ Wochen-Update ohne neue Inhalte: Quest Icons 1.3.6, Beach Craft 3.4.10 und Tamac
 - **Dateien:** Client 10219097, Server-Pack 10219098 (beide um 16:20 UTC freigegeben). Modpack-Repo `26.3` = `9501ec0`.
 
 
-## V1.6.8 (11.12.2026, vorbereitet, noch nicht hochgeladen): Feedback aus dem Discord
+## V1.6.8 (11.12.2026, abends): Feedback aus dem Discord
 
 - **Meldungen:**
   - Mariλan: Fell und Zähne von Naturalist haben keinen Nutzen.
@@ -1434,5 +1434,6 @@ Wochen-Update ohne neue Inhalte: Quest Icons 1.3.6, Beach Craft 3.4.10 und Tamac
   - Bilder des Industrie-Kapitels und der Hinweis-Quest geprüft.
   - Probelauf des Uploads: alle 253 Manifest-Dateien laden.
   - Server-Pack auf einer V1.6.7-Welt: oben in 39 s, 0 Fehler, 365 Mods.
-- **Stand:** Modpack-Repo `26.3` = `4754695`, Plan `tools/weekly/plan-2026-12-11-v168.json` (erst Beach Craft
-  3.4.11, dann Pack und Server-Pack). Hochladen erst nach Antwort des Nutzers (heute oder Wochenrunde 18.12.).
+- **Dateien:** Beach Craft 3.4.11 = 10222767, Client 10222901, Server-Pack 10222904 (hochgeladen ab 19:05 UTC mit
+  `tools/weekly/weekly_upload.py` und `plan-2026-12-11-v168.json`, alle drei bis 19:22 UTC freigegeben).
+  Modpack-Repo `26.3` = `0ff99f7`.

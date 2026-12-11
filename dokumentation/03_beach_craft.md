@@ -937,7 +937,7 @@ Kleines Update zum Wochenende (Auftrag: jedes Projekt einmal für 26.3 aktualisi
   = `5cd91f5`, `26.3` nachgezogen.
 - **Nicht dabei:** Modrinth, NeoForge 26.3 und 1.21.1 stehen weiter auf 3.4.2.
 
-## 15. Beach Craft 3.4.11 (11.12.2026, vorbereitet, noch nicht hochgeladen)
+## 15. Beach Craft 3.4.11 (11.12.2026, nur Fabric 26.3)
 
 Die Wochen-Updates 3.4.4 bis 3.4.10 stehen in 01 (Dreamcraft) und im Gedächtnis. 3.4.7 und 3.4.9 brachten
 Compat-Mixins für BetterEnd und den Market von Farming for Blockheads.
@@ -957,5 +957,6 @@ Compat-Mixins für BetterEnd und den Market von Farming for Blockheads.
 - **Geprüft:**
   - Dreamcraft-Client in neuer Welt: alle drei Rezepte geladen.
   - Server nur mit Fabric API und Beach Craft, ohne Naturalist: Start in 13 s, 0 Fehler.
-- **Stand:** Branch `release/3.4.11` = `3021ae92`, Changelog `docs/curseforge/changelog-3.4.11+26.3.md`. `26.3` wird
-  nach dem Upload nachgezogen.
+- **Hochgeladen:** CurseForge 10222767 „Beach Craft 3.4.11 (Minecraft 26.3)“, freigegeben (19:10 UTC). Branch
+  `release/3.4.11` = `3021ae92`, `26.3` nachgezogen. Changelog `docs/curseforge/changelog-3.4.11+26.3.md`.
+- **Nicht dabei:** Modrinth, NeoForge und 1.21.1.

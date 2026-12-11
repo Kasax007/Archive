@@ -1401,3 +1401,38 @@ Wochen-Update ohne neue Inhalte: Quest Icons 1.3.6, Beach Craft 3.4.10 und Tamac
   Server-Pack-Start in 74 s ohne Fehler). Um 17:00 MEZ lief der ganze Upload in einem Durchgang: Mods hochladen,
   Freigabe abwarten, Packs mit `repack.py` bauen, alle Manifest-Dateien prüfen, Packs hochladen.
 - **Dateien:** Client 10219097, Server-Pack 10219098 (beide um 16:20 UTC freigegeben). Modpack-Repo `26.3` = `9501ec0`.
+
+
+## V1.6.8 (11.12.2026, vorbereitet, noch nicht hochgeladen): Feedback aus dem Discord
+
+- **Meldungen:**
+  - Mariλan: Fell und Zähne von Naturalist haben keinen Nutzen.
+  - Mariλan: Quests mit doppelten Items (Schneidebrett, Messer, Kochtopf) zählen nur eine Variante.
+  - Mamut: bleibt am Ende von „Sparks of Industry“ an der Industrial Centrifuge hängen und sieht eine
+    Aluminium-Schleife.
+- **Entscheidung des Nutzers:** Leder, Haizahn und Knochenmehl aus Fell und Zähnen, Varianten in den Quests, Hinweis
+  und drei Zwischen-Quests. Wolle aus Fell ist abgelehnt.
+- **Rezepte (in Beach Craft 3.4.11, nur mit Naturalist):** 2 Fell → 1 Leder, 1 Zahn → 1 Haizahn von Beach Craft,
+  2 Zähne → 4 Knochenmehl. Sie liegen im Mod und nicht im Datenpaket `wover-packs/dreamcraft-fixes` (siehe 07,
+  „Mods im Pack“): eine neue Einzelspieler-Welt läuft ihre erste Sitzung ohne dieses Paket.
+- **Quests nehmen jede Variante:**
+  - Gießkanne: Additional Additions und Farming for Blockheads.
+  - Schneidebrett: Farmer's Delight und Cooking for Blockheads.
+  - Kochtopf: Farmer's Delight und Beach Craft.
+  - Reis: Beach Craft und Farmer's Delight.
+  - Jedes Messer zählte schon vorher (`#c:tools/knife`).
+- **Weg zur Industrial Centrifuge:**
+  - Drei neue Quests: Mixed Metal (3 Refined Iron, 3 Bronze, 3 Zinn), Advanced Alloy (Barren schmelzen, im Compressor
+    zur Platte pressen) und Advanced Machine Frame (Basic Frame, 2 Advanced-Alloy-Platten, 2 Carbon-Platten).
+  - „The Dream Never Sleeps“ braucht jetzt auch den Frame. Die Quest erklärt das Zentrifugen-Rezept ohne Aluminium:
+    Refined Iron in den Ecken, Advanced Circuit oben und unten, in der Mitte Frame, Extractor, Frame.
+  - Aluminium kommt erst später aus Industrial Electrolyzer und Industrial Blast Furnace.
+  - Das Buch hat jetzt 372 Quests in 16 Kapiteln. Fertige Quests bleiben fertig.
+- **Getestet:**
+  - Client in neuer Welt: die drei Rezepte sind geladen.
+  - `qcheck.py` gegen das Spiel: 372 Quests, 0 Probleme.
+  - Bilder des Industrie-Kapitels und der Hinweis-Quest geprüft.
+  - Probelauf des Uploads: alle 253 Manifest-Dateien laden.
+  - Server-Pack auf einer V1.6.7-Welt: oben in 39 s, 0 Fehler, 365 Mods.
+- **Stand:** Modpack-Repo `26.3` = `4754695`, Plan `tools/weekly/plan-2026-12-11-v168.json` (erst Beach Craft
+  3.4.11, dann Pack und Server-Pack). Hochladen erst nach Antwort des Nutzers (heute oder Wochenrunde 18.12.).

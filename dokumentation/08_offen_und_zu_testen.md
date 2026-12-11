@@ -1,5 +1,9 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 11.12.2026 (Abend).** Die Wochenrunde vom 11.12. ist hochgeladen und freigegeben. Aus dem Discord-Feedback
+sind Dreamcraft V1.6.8 und Beach Craft 3.4.11 fertig und getestet, aber noch nicht hochgeladen. Der Nutzer
+entscheidet: heute oder mit der Wochenrunde am 18.12. (siehe 01, V1.6.8).
+
 **Stand 14.11.2026 (Wochenend-Update).** Alle sechs Projekte haben auf CurseForge eine neue Datei für 26.3 (Fabric):
 Beach Craft 3.4.3, Tamacraft 1.3.1, Quest Icons 1.3.1, Challenge Craft 1.1.5, Dreamcraft V1.6.1 und das
 Challenge-Craft-Modpack v4.3. Jede enthält mindestens eine echte kleine Korrektur. Noch offen: dieselben Versionen auf
@@ -75,6 +79,13 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   (geht nur von Hand). Für das Challenge-Craft-Modpack v4 war die Markierung am 1.11. noch offen.
 
 ## C. Dreamcraft – zu testen
+- [ ] **V1.6.8 und Beach Craft 3.4.11 hochladen** (Plan `tools/weekly/plan-2026-12-11-v168.json`, erst Beach Craft,
+  dann Pack und Server-Pack). Danach `pack/mods.json` und `modlist-26.3.md` auf die neue Beach-Craft-Datei,
+  `26.3` von Kasax_Raft_Mod vorspulen, Server-Pack markieren (Nutzer).
+- [ ] **Datenpaket `wover-packs` in Einzelspieler-Welten:** prüfen, ob es beim zweiten Öffnen einer neu erstellten Welt
+  dazukommt. Der `surface_vent`-Fix von V1.6.5 wirkt sonst nur auf Servern (harmlos).
+- [ ] Die drei neuen Industrie-Quests (Mixed Metal, Advanced Alloy, Advanced Machine Frame) einmal mit echten
+  Maschinen durchspielen.
 - [ ] **V1.3 wie ein Spieler installieren** (`tools/prodtest`): `cf_install.py <Client> <Server>`, Hauptmenü bei
   854×480, 1366×768 und 1920×1080, jeden Knopf klicken (Mods, Rent a Server, Quit), Welt laden, J drücken.
 - [ ] **Quest-Buch mit echten Klicks:** erste Prolog-Quest abhaken, Belohnung abholen, „Claim all“, eine Auswahl-Belohnung
@@ -157,6 +168,8 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
     keine rohen Tag-IDs mehr. Dreamcraft bekommt 3.4.1 beim nächsten größeren Update.
 
 ## E. Quest Icons – zu testen
+- [ ] **Quest Icons 1.3.7** mit der nächsten Wochenrunde: „X or 1 other item“ statt „… other items“ (`26.3` =
+  `71081dd`, noch nicht veröffentlicht).
 - [x] Quest Icons 1.2.0 und 1.3.0 hochgeladen und freigegeben (1.3.0: 26.3 = 9501059, 26.2 = 9501060, dazu 6 Ports).
 - [ ] FTB-Import mit einem eigenen oder freien FTB-Buch ausprobieren: `/quests import ftbquests` (Vorschau), Bericht
   `config/questsicons/ftbquests-import-report.txt` lesen, dann `run`.

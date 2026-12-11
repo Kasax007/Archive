@@ -138,3 +138,15 @@
   - **Lehre:** Optimierungs-Mods, die „unnötige“ Vanilla-Daten weglassen, brechen still andere Mods, die genau diese
     Daten nutzen. Bei „GUI zeigt nichts“ zuerst prüfen, ob die Daten auf dem Server ankommen (Test-Szene mit Log der
     Zahlen auf Server und Client), dann nach Mixins auf die beteiligten Vanilla-Methoden suchen.
+- **Datenpaket des Packs fehlt in neuen Einzelspieler-Welten (11.12.2026, V1.6.8):** WorldWeaver fügt die Pakete aus
+  `wover-packs/` nur in `ServerPacksSource.createPackRepository(Path, DirectoryValidator)` hinzu. Das passiert beim
+  Serverstart und wenn eine Welt von der Platte geladen wird. Beim Erstellen einer Welt (`CreateWorldScreen`) nutzt
+  Minecraft ein anderes Repository. Die erste Sitzung läuft dann ohne `wover/dreamcraft-fixes`, die `level.dat` kennt
+  das Paket nicht. Die Fell- und Zahn-Rezepte waren deshalb im Client-Test nicht da, obwohl das Log „Found new data
+  pack … loading it automatically“ meldete.
+  - **Fix:** Die Rezepte liegen in Beach Craft 3.4.11, mit Ladebedingung auf Naturalist.
+  - **Lehre:** Was sofort wirken muss, gehört in einen Mod. Ein Datenpaket des Packs nur für Server oder Korrekturen
+    nutzen, die in der ersten Sitzung fehlen dürfen.
+- **Rezepte in 26.3 laden wie Registry-Einträge:** Ein einziges Rezept, das sich nicht lesen lässt, bricht das Laden der
+  Welt oder den Serverstart ab („Errors in element … Failed to parse …“). Jede neue Rezept-JSON vor dem Release im
+  Spiel laden (dctest `-Precipes=a,b`). Die Ladebedingung von Fabric heißt `"fabric:load_conditions"`.

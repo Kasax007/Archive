@@ -617,3 +617,51 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   freigegeben nach 5–8 min). Dreamcraft V1.6.7 = 10219097, Server-Pack 10219098; Challenge-Craft-Modpack v4.7 =
   10219102, Server-Pack 10219103 (alle vier um 16:20 UTC freigegeben). GitHub-Release CC v1.1.9 per `publish.yml`,
   `26.3` von BC/QI/TC vorgespult. Server-Packs (`hasServerPack` false) markiert der Nutzer.
+
+## Stand 11.12.2026 (Abend) – Discord-Feedback, V1.6.8 und Beach Craft 3.4.11 vorbereitet (nicht hochgeladen)
+
+- **Feedback (Discord, 11.12.):**
+  - Mariλan: Fell (`naturalist:fur`) und Zahn (`naturalist:tooth`, von Naturalist-Haien) haben keinen Nutzen.
+    Quests mit doppelten Items (Schneidebrett, Messer, Kochtopf) nehmen nur eine Variante an.
+  - Mamut: hängt am Ende von „Sparks of Industry“ an der Industrial Centrifuge und sieht eine Aluminium-Schleife.
+- **Entscheidung des Nutzers:** „A2, B1, B2 C, D1, D2 umsetzen“. A1 (4 Fell → Wolle) ist abgelehnt.
+  A2 = 2 Fell → 1 Leder, B1 = 1 Zahn → 1 Haizahn von Beach Craft, B2 = Zahn → Knochenmehl (umgesetzt als
+  2 Zähne → 4 Knochenmehl, damit es nicht mit B1 kollidiert), C = Quests nehmen jede Variante, D1 = Hinweis in der
+  letzten Industrie-Quest, D2 = drei Zwischen-Quests.
+- **Beach Craft 3.4.11** (Branch `release/3.4.11` = `3021ae92`; `26.3` erst nach dem Upload vorspulen): drei Rezepte in
+  `data/raft/recipe/compat/naturalist/` mit `"fabric:load_conditions"` (`fabric:all_mods_loaded`, `naturalist`), dazu
+  Rezeptbuch-Advancements. Ohne Naturalist ändert sich nichts. Jar `build/libs/raft-3.4.11+26.3.jar`, Changelog
+  `docs/curseforge/changelog-3.4.11+26.3.md`.
+- **Warum nicht im Datenpaket des Packs:** Die Rezepte lagen zuerst in `wover-packs/dreamcraft-fixes` und luden im
+  Client-Test nicht (`loaded=false`). WorldWeaver hängt die wover-packs nur in
+  `ServerPacksSource.createPackRepository(Path, DirectoryValidator)` ein (Serverstart, Welt von der Platte laden). Eine
+  neu erstellte Einzelspieler-Welt (`CreateWorldScreen`) läuft ihre erste Sitzung ohne das Paket, ihre `level.dat`
+  kennt es nicht. Auf Servern ist es aktiv. Ob es beim zweiten Öffnen der Welt dazukommt, ist ungetestet. Der
+  `surface_vent`-Fix von V1.6.5 ist davon genauso betroffen, aber harmlos. **Regel:** Was sofort wirken muss, gehört in
+  einen Mod.
+- **Dreamcraft V1.6.8** (Modpack-Repo `26.3` = `4754695`, Generator `tools/dc_quests.py` und `dc_quests_island.py`):
+  - Quests nehmen Varianten (Item-Liste in Quest Icons): Gießkanne (Additional Additions und Farming for Blockheads),
+    Schneidebrett (Farmer's Delight und Cooking for Blockheads), Kochtopf (Farmer's Delight und Beach Craft, Settler und
+    Insel), Reis (Beach Craft und Farmer's Delight). Messer war schon `#c:tools/knife`.
+  - Drei neue Quests im Industrie-Kapitel: Mixed Metal (D56C5597D14E9FCA), Advanced Alloy (EBE8661F25AA434D),
+    Advanced Machine Frame (C79AADD8D332FF6F). „The Dream Never Sleeps“ (F357039F77C476A7) braucht jetzt auch den Frame
+    und hat zwei Tipps: die Zentrifuge braucht kein Aluminium (Rezept mit Refined Iron in den Ecken, Advanced Circuit
+    oben und unten, Mitte Frame–Extractor–Frame), Aluminium kommt später aus Industrial Electrolyzer und Industrial
+    Blast Furnace.
+  - Buch: 16 Kapitel, 372 Quests (vorher 369). Fertige Quests bleiben fertig, auch mit neuen Voraussetzungen.
+  - Changelog `docs/curseforge/changelog-26.3-V1.6.8.md`.
+- **Quest Icons** `26.3` = `71081dd` (unveröffentlicht, für 1.3.7 in der nächsten Wochenrunde): bei zwei erlaubten Items
+  „X or 1 other item“ statt „X or 1 other items“.
+- **Werkzeuge:** dctest `-Precipes=a,b` (RegDump prüft diese Rezepte), `tools/qcheck.py` kennt Item-Listen und
+  `@mod`, `weekly_upload.py` hat das Feld `overlay` im Pack-Plan. Plan `tools/weekly/plan-2026-12-11-v168.json`
+  (Beach Craft 3.4.11, dann Dreamcraft V1.6.8 aus V1.6.7 = 10219097/10219098). Das Overlay `$SP/ovl168` ist eine Kopie von
+  `pack/overrides/config/questsicons/quests` und `pack/overrides/wover-packs/dreamcraft-fixes` (aus dem Repo neu
+  anlegen, falls der Scratchpad weg ist).
+- **Tests:** Client in neuer Welt: die drei `raft:compat/naturalist/*`-Rezepte geladen. `qcheck.py --game`: 372 Quests,
+  0 Probleme. Server nur mit Fabric API und Beach Craft 3.4.11 (ohne Naturalist): oben in 13 s, 0 Fehler. Probelauf
+  `weekly_upload.py --dry-run`: alle 253 Manifest-Dateien laden, Zip-Unterschied zu V1.6.7 nur Manifest, drei
+  Kapiteldateien und README (Server: README und Beach-Craft-Jar). Server-Pack auf der V1.6.7-Testwelt: oben in 39 s,
+  0 Fehler, 365 Mods, 372 Quests.
+- **Offen:** Upload. Frage an den Nutzer: heute oder mit der Wochenrunde am 18.12. Bis zur Antwort nichts hochladen.
+  Nach dem Upload: `pack/mods.json` und `modlist-26.3.md` auf die neue Beach-Craft-Datei, `26.3` von Kasax_Raft_Mod
+  vorspulen, State-Datei und IDs einchecken.

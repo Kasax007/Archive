@@ -936,3 +936,26 @@ Kleines Update zum Wochenende (Auftrag: jedes Projekt einmal für 26.3 aktualisi
 - **Hochgeladen:** CurseForge 9608842 „Beach Craft 3.4.3 (Minecraft 26.3)“, freigegeben. Branch `release/3.4.3`
   = `5cd91f5`, `26.3` nachgezogen.
 - **Nicht dabei:** Modrinth, NeoForge 26.3 und 1.21.1 stehen weiter auf 3.4.2.
+
+## 15. Beach Craft 3.4.11 (11.12.2026, vorbereitet, noch nicht hochgeladen)
+
+Die Wochen-Updates 3.4.4 bis 3.4.10 stehen in 01 (Dreamcraft) und im Gedächtnis. 3.4.7 und 3.4.9 brachten
+Compat-Mixins für BetterEnd und den Market von Farming for Blockheads.
+
+- **Neu: Kompatibilität mit Naturalist** (Wunsch aus dem Dreamcraft-Discord). Fell und Zähne von Naturalist hatten
+  keinen Nutzen. Drei formlose Rezepte:
+  - 2 Fell → 1 Leder.
+  - 1 Zahn → 1 Haizahn von Beach Craft.
+  - 2 Zähne → 4 Knochenmehl.
+- **Aufbau:**
+  - Die Rezepte liegen in `data/raft/recipe/compat/naturalist/`, mit `"fabric:load_conditions"`
+    (`fabric:all_mods_loaded`, `naturalist`).
+  - Dazu kommen Rezeptbuch-Advancements unter `advancement/recipes/misc/compat/naturalist/`.
+  - Ohne Naturalist lädt nichts davon.
+- **Warum im Mod:** Im Datenpaket des Modpacks (`wover-packs`) fehlten die Rezepte in der ersten Sitzung einer neuen
+  Einzelspieler-Welt (siehe 07).
+- **Geprüft:**
+  - Dreamcraft-Client in neuer Welt: alle drei Rezepte geladen.
+  - Server nur mit Fabric API und Beach Craft, ohne Naturalist: Start in 13 s, 0 Fehler.
+- **Stand:** Branch `release/3.4.11` = `3021ae92`, Changelog `docs/curseforge/changelog-3.4.11+26.3.md`. `26.3` wird
+  nach dem Upload nachgezogen.

@@ -1028,6 +1028,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     11:17: Am Build-Lock warten fünf Läufe, einer läuft: Der Lock ist der Engpass, nicht die Spurenzahl.
     Regel ab jetzt: Spur nur anhalten, wenn die Hochrechnung über ≈ 0,93 liegt oder der Wert vor 14:30 schon 0,85 erreicht.
     Stimmen: alle 1143 Zeilen fertig, der Supervisor findet nichts Neues (prüft alle zehn Minuten den Haupt-Checkout).
+  - 11:20 0,59/0,24 (Sprung durch Fs Neustart); 11:48 0,60/0,33; 11:55 0,60/0,35: sechs Spuren ohne Neustart ≈ 0,19 pro
+    Stunde, Hochrechnung 15:00 ≈ 0,93 (an der Grenze, alle sechs laufen weiter; vor 15:00 keine neue Aufgabe starten).
+    Lock-Schlange 11:55: sechs warten (der älteste 36 min, flock ist nicht fair), ein Lauf aktiv. Volle Spieltests (~35 min
+    am Lock) am Ende jedes Baus sind der größte Brocken. G hat seinen Stand auf den Sitzungs-Branch gelegt (`f493237a`).
+    Stimme: Sir Gallopwoods neues Intro veröffentlicht (`aeaa590e`, 1143 von 1143).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

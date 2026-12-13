@@ -1073,6 +1073,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Sonnenschirms über `uniques3d.py`; der Setpiece-Test zählt die großen Gesichter der Idol Steps als Stücke und prüft den
     Gesichtsblock an jedem Gesichtsplatz); gefilterte Tests grün, der volle Lauf steht noch aus. Main `901e7555` (UI2A-Bericht).
     Laufen: A (Hörphase, hält den Lock), B (zweite Prüfung „breaks“), G (Kette aus Balance, Last und Idol-Tests).
+    **16:51:** Woche 0,73, Fenster 0,44 (≈ 0,30/h seit 16:15). Zuordnung der Tokens je Agent (`$S/wf13/burn.py <seit> <run-Ordner…>`,
+    gewichtet wie der Preis): die Prüfer kosten am meisten (A „echoes“ 1,5 M in 7 min, B „breaks“ 2,7 M), G-Bau 21 %, ich 4 %.
+    A hat seinen Bau fertig (Bericht `e76107e6` auf main, golden zweimal, volle Spieltests). **16:55 A angehalten** in der
+    Prüfung „breaks“ (Prüfung „echoes“ fertig). Weiter ohne Verlust: `Workflow({scriptPath: $S/wf13/crawl-origin1-a11-r13.js,
+    resumeFromRunId: "wf_a9ccb01d-949"})` – Bau und erste Prüfung kommen aus dem Zwischenspeicher. Es laufen B (Behebungen seit
+    16:43) und G (voller Spieltest, hält den Lock).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1089,6 +1089,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     **Entscheidungen zu W6:** den Test von der Ursache her beheben; jede Stimmung der Idol Steps bekommt eigenes Licht
     (Leuchter und Kohlebecken wie die Stunden der Toy Chest), nicht nur Partikel; Balance so lassen. Als Notiz im FIX-Auftrag:
     `crawl-idolsteps-g1-r13d.js` (BUILD unverändert, also Bau aus dem Zwischenspeicher; Werkzeug `$S/wf13/fixnote.py`).
+    **18:02:** Woche 0,76 (Warnschwelle 0,75 überschritten), Fenster 0,70 (17:45 0,66, 17:56 0,67). Eichung der gewichteten
+    Tokens (`burn.py`): ≈ 55–59 M je 1,0 Fenster (15:01–17:27 stimmig). 17:27–18:02 aber nur 2,5 M von hier (≈ 0,045) bei
+    +0,14 im Fenster: **≈ 0,1 kam von außerhalb dieses Containers** (keine andere Cloud-Sitzung läuft; vermutlich die eigene
+    Nutzung des Besitzers). Bis 20:00 nichts mehr starten; B (Behebungen, wartet auf seinen Spieltest, ≈ 0,05/h) läuft zu Ende.
+    Bei 1,0 wäre auch die Nutzung des Besitzers bis 20:00 gesperrt.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

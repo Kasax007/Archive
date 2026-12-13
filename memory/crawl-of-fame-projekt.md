@@ -1100,6 +1100,15 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     **19:14:** Woche 0,78, Fenster 0,83 (18:42 0,82, 18:56 0,83): der Verbrauch von außerhalb hat aufgehört. Bs voller
     Spieltest: **733 von 733 grün**; B lässt noch den Golden Path laufen (hält den Lock), dann Bericht und Push. Bis 20:00 nichts
     Neues; um 20:01 A, G, H wieder starten.
+    **19:30 B fertig (UI2A):** alle 16 Funde der Prüfer behoben (Statuszeile und Show-Karte nie mehr über dem Fadenkreuz,
+    Chat-Overlay verliert keine langen Zeilen mehr, Todeskarte überlebt einen Relog, Hardcore sagt, dass man Zuschauer wird …),
+    dazu der rote Golden-Test (Zeitrennen mit der Wache des Laufs, `4822169f`, `5a1e25e8`). Origin `792ef0b8`: volle Spieltests
+    733/733, Golden Path PASS auf jeder Tiefe, ui2a_tour 77/77 in sieben Größen, hud_layers 19/19, prod.sh sauber.
+    Sprachzeile des Gaffers (`orientation.arms.power`) veröffentlicht (`1bbed07b`, 1144/1144).
+    **Entscheidungen zu Bs offenen Punkten:** (1) Musik duckt unter Stimmen nur −3,4 dB statt −11 dB – Priorität 1 des
+    Besitzers, geht als Notiz in As FIX (`crawl-origin1-a11-r13b.js`, Bau und erste Prüfung bleiben im Zwischenspeicher).
+    (2) Toast neben dem Panel eines offenen Bildschirms: in die nächste UI-Aufgabe (UI2B). (3) Bs nächste Aufgabe UI2B startet
+    heute Nacht nicht: das Budget reicht nur, um A, G, H, D, F, E zu Ende zu bringen, dann Jar 11.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

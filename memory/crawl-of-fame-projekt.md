@@ -1033,6 +1033,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Lock-Schlange 11:55: sechs warten (der älteste 36 min, flock ist nicht fair), ein Lauf aktiv. Volle Spieltests (~35 min
     am Lock) am Ende jedes Baus sind der größte Brocken. G hat seinen Stand auf den Sitzungs-Branch gelegt (`f493237a`).
     Stimme: Sir Gallopwoods neues Intro veröffentlicht (`aeaa590e`, 1143 von 1143).
+  - 12:22 0,62/0,45; 12:30 0,62/0,47: ≈ 0,21 pro Stunde seit 11:55, Hochrechnung 15:00 ≈ 0,98. **12:32 D und F angehalten**
+    (TaskStop, keine Restprozesse; D: Berichtsentwurf `docs/reports/CREATURES1D.md` ungesichert im Worktree, F sauber).
+    Alle Spuren warteten nur noch auf den Lock (B volle Spieltests aktiv, dahinter F Balance bis 60 min, D volle Spieltests,
+    A, G, H je ein Lauf: gut zweieinhalb Stunden Lock-Arbeit). Wartende Spuren verbrauchen trotzdem: jede fragt alle zehn
+    Minuten nach und liest dabei ihren ganzen Kontext. Neustart ab 15:00 mit `crawl-creatures1d-d2-r13b.js` und
+    `crawl-farlantern-f1-r13c.js` (Notiz „STOPPED AGAIN 12:32“). Weiter laufen A, B, G, H.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

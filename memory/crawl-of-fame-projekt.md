@@ -1039,6 +1039,9 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     A, G, H je ein Lauf: gut zweieinhalb Stunden Lock-Arbeit). Wartende Spuren verbrauchen trotzdem: jede fragt alle zehn
     Minuten nach und liest dabei ihren ganzen Kontext. Neustart ab 15:00 mit `crawl-creatures1d-d2-r13b.js` und
     `crawl-farlantern-f1-r13c.js` (Notiz „STOPPED AGAIN 12:32“). Weiter laufen A, B, G, H.
+  - 13:00 0,63/0,55; 13:03 0,63/0,56: vier Spuren ≈ 0,16 pro Stunde (≈ 0,04 je Spur: die Kontexte wachsen gegen Ende eines
+    Baus, H schreibt gerade viel), Hochrechnung 15:00 ≈ 0,88. Nichts geändert. Folgerung für das Fenster 15–20 Uhr: vier bis
+    fünf Spuren (≈ 0,17 pro Stunde), nicht sechs. Verhältnis Woche zu Fenster weiter ≈ 1 : 7,6.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1094,6 +1094,9 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     +0,14 im Fenster: **≈ 0,1 kam von außerhalb dieses Containers** (keine andere Cloud-Sitzung läuft; vermutlich die eigene
     Nutzung des Besitzers). Bis 20:00 nichts mehr starten; B (Behebungen, wartet auf seinen Spieltest, ≈ 0,05/h) läuft zu Ende.
     Bei 1,0 wäre auch die Nutzung des Besitzers bis 20:00 gesperrt.
+    **18:37:** Woche 0,77, Fenster 0,81. Von hier seit 18:02 nur 1,1 M (≈ 0,02), Rest ≈ 0,09 von außerhalb (≈ 0,15/h seit 17:27).
+    B hat den roten Golden-Test selbst behoben (`4822169f`: der Crawler der Welle behält seinen Platz) und wartet auf seinen
+    vollen Spieltest (bis ≈ 19:05), dann Bericht. B kostet beim Warten fast nichts, also läuft B zu Ende (Halt erst ab 0,93).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1131,6 +1131,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     6 Commits lokal), G zweite Prüfung, H noch im Bau (letzter crawltest-Lauf hält den Lock seit 20:48; main `5a6f3b7a`).
     Bis 01:00 nur ≈ 0,16/h im Schnitt (≈ 2,5 Spuren): D/F nur starten, solange das Fenster unter der Linie
     0,35 (21:13) → 0,5 (22:00) → 0,65 (23:00) → 0,85 (00:20) bleibt.
+    **21:48:** Woche 0,82, Fenster 0,35 (≈ 0,19/h; Linie bei 0,46). A behebt noch (9 Commits lokal), G zweite Prüfung (viele
+    Bilder), H im Bau mit dem Golden Path (`f9f7459f`). Keine Spur fertig, nichts gestartet.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

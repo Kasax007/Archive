@@ -1066,6 +1066,13 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     schon (`db3762b3`), wartet auf den Lock für die gefilterten Tests. **Neuer Plan für Jar 11 und die Bildertour:** erst am Ende
     des Schubs (bei ≈ 0,88–0,90 Woche, etwa 00–01 Uhr UTC keine neuen Aufgaben mehr, Spuren landen lassen), dann Jar 11 und
     die Bilder aus dem fertigen Stand; das übernimmt ein eigener Agent mit kleinem Kontext (billiger als mein großer).
+    **16:15:** Woche 0,71, Fenster 0,26 (16:05 0,22). Seit 15:35 ≈ 0,25/h, bis 20:00 wären es ≈ 1,2: **H um 16:20 wieder
+    angehalten** (wartete auf den Lock; sauber, Kopf `ce803a3e`, zehn Commits nur auf `lane-h`; weiter mit
+    `crawl-rooms1b-h1-r13d.js`). Teuer war vor allem Bs erster Prüfer (Protokoll 21 MB in 30 min, viele Einzelbilder) und mein
+    eigener voller Kontext vor der Zusammenfassung. G hat die vier roten Tests behoben (`62a6fe41`: eigenes 3D-Modell des
+    Sonnenschirms über `uniques3d.py`; der Setpiece-Test zählt die großen Gesichter der Idol Steps als Stücke und prüft den
+    Gesichtsblock an jedem Gesichtsplatz); gefilterte Tests grün, der volle Lauf steht noch aus. Main `901e7555` (UI2A-Bericht).
+    Laufen: A (Hörphase, hält den Lock), B (zweite Prüfung „breaks“), G (Kette aus Balance, Last und Idol-Tests).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

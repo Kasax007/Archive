@@ -17,7 +17,7 @@ THE MACHINE (read before you start):
 - Never touch /home/user/dungeon-crawler-steve itself (the main checkout: the voice recorder reads it) or another worktree under /home/user/wt. Never delete a .gradle folder. Never kill a process you did not start, never pkill -f with a pattern, never stop the shared Gradle daemon.
 - One Minecraft run at a time on this machine: every game run, test run and production run goes through the build lock (/home/user/ref/build.lock). tools/dev/gametest.sh, golden.sh, prod.sh and tools/crawltest/run.sh take it themselves (tools/dev/locked.sh); other lanes use it too, so a wait of 30 to 50 minutes is normal. Start a long run in the background and wait for its end with a loop in one Bash call (timeout up to 590 s, then look again); do not reread files while you wait.
 - How things run: the header of each script in tools/dev, tools/crawltest/README.md, tools/dev/jc.sh (compile check), docs/ for the game itself (docs/PLACES.md lists the places).
-- Cost matters tonight: look at pictures as contact sheets (many small ones on one image), not one by one; read logs with grep and tail, not whole.
+- Cost matters tonight: look at pictures as contact sheets (many small ones on one image), not one by one; read logs with grep and tail, not whole. Every look while you wait costs as much as a page of work, so chain the long runs: write one shell script that runs them one after another (each through the lock) and appends a line per step to a summary file, start it in the background (setsid nohup), and look at the summary only every ten minutes (one Bash call that waits up to 590 s for the next line).
 - Commits: you do not change the mod's code. If a check fails, run it once more; if it fails again, find out why, write it down and go on with the next check (the lead decides). In the Archive (/home/user/Archive, branch claude/determined-edison-xwiksi) commit with the footer
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Fk46danY3K4UfAnhvNcHi6
@@ -72,7 +72,7 @@ const PIC_SCHEMA = {
 }
 
 phase('Jar')
-const jar = await agent(JAR, { label: 'Jar 11', phase: 'Jar', model: 'opus', effort: 'high', schema: JAR_SCHEMA })
+const jar = await agent(JAR, { label: 'Jar 11', phase: 'Jar', effort: 'high', schema: JAR_SCHEMA })
 phase('Pictures')
-const pics = await agent(PICTURES(jar && jar.workdir ? jar.workdir : '/home/user/wt/b'), { label: 'showcase pictures', phase: 'Pictures', model: 'opus', effort: 'high', schema: PIC_SCHEMA })
+const pics = await agent(PICTURES(jar && jar.workdir ? jar.workdir : '/home/user/wt/b'), { label: 'showcase pictures', phase: 'Pictures', effort: 'high', schema: PIC_SCHEMA })
 return { jar, pics }

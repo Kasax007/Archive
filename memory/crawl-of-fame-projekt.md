@@ -1051,6 +1051,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     `1610f0a4`, H mit zwei ungesicherten Dateien: `docs/PLACES.md`, `docs/reports/ROOMS1B.md`). Neustart-Skripte
     `crawl-idolsteps-g1-r13c.js`, `crawl-rooms1b-h1-r13c.js`; in allen vier Neustart-Skripten jetzt der Hinweis, dass einzelne
     Bilder das Teuerste sind (Kontaktbögen nehmen). Je Spur ≈ 0,05 pro Stunde: **ein Fenster trägt nur gut drei Spuren.**
+  - **14:20 B hat UI2A gepusht** (`83132183`) und meldet vier rote Spieltests auf origin `aeaa590e` ohne UI2A (in einem sauberen
+    Worktree geprüft): setpiece „props in every place“ in Tiefe eins/fünf/neun („idol_steps: COMBAT#.. has no piece“) und
+    models „world models for every held piece“ („own model of the unique dames_parasol“). Ursache: Gs Zwischen-Push `f493237a`.
+    Gs Neustart-Skript beginnt jetzt mit „FIRST, BEFORE ANYTHING ELSE“: die vier reparieren, gefiltert testen, sofort pushen.
+    Um 15:05 startet G zuerst (statt H). Workflow-Agenten nehmen keine SendMessage an („still running in a workflow“):
+    Hinweise nur über Neustart-Skripte. Jar 11 nur aus einem grünen Stand.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

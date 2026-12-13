@@ -1042,6 +1042,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
   - 13:00 0,63/0,55; 13:03 0,63/0,56: vier Spuren ≈ 0,16 pro Stunde (≈ 0,04 je Spur: die Kontexte wachsen gegen Ende eines
     Baus, H schreibt gerade viel), Hochrechnung 15:00 ≈ 0,88. Nichts geändert. Folgerung für das Fenster 15–20 Uhr: vier bis
     fünf Spuren (≈ 0,17 pro Stunde), nicht sechs. Verhältnis Woche zu Fenster weiter ≈ 1 : 7,6.
+  - 13:19 0,64/0,61; 13:28 0,64/0,63; 13:40 0,65/0,67: vier Spuren ≈ 0,18 pro Stunde (≈ 0,045 je Spur), Hochrechnung 15:00
+    ≈ 0,91. Lock 13:40: A hält ihn seit 26 min (Bilderlauf), dahinter G 51 min, H 35 min, B 29 min. **Plan 15–20 Uhr: nur vier
+    Spuren** (A, B, G, H laufen weiter). D und F erst, wenn eine dieser Spuren ihren ganzen Workflow beendet hat (D und F
+    vor neuen Aufgaben, weil ihre Arbeit schon halb steht); Review-Phasen kosten doppelt (zwei Prüfer).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

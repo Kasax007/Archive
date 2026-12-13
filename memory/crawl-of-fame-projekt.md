@@ -1022,6 +1022,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     10:13 0,56/0,03; 10:35 0,57/0,07: vier Spuren nur ≈ 0,11 pro Stunde (sie warten viel auf den Build-Lock und verbrauchen
     dabei nichts). **10:42 H und G wieder gestartet** (Notiz „STOPPED AGAIN“ im BUILD; H `wf_5b6d270a-62e`, G
     `wf_3596b129-547`). Ziel je Fenster ≈ 0,85, damit 0,95 in der Nacht vor dem Reset erreicht wird.
+  - 11:09 0,58/0,18; 11:12 0,58/0,19: sechs Spuren seit 10:42 ≈ 0,19 pro Stunde (Hochrechnung 15:00 ≈ 0,91).
+    **11:14 C fertig** (Toy-Chest-Fixes 13 von 14, 682 Spieltests, `991748bb`; Entscheidungen des Leads `238ee63a`,
+    gameTest-Server jetzt 4G). **11:14 F wieder gestartet** auf Cs Platz (`wf_9c9a83b9-29c`, Notiz im BUILD).
+    11:17: Am Build-Lock warten fünf Läufe, einer läuft: Der Lock ist der Engpass, nicht die Spurenzahl.
+    Regel ab jetzt: Spur nur anhalten, wenn die Hochrechnung über ≈ 0,93 liegt oder der Wert vor 14:30 schon 0,85 erreicht.
+    Stimmen: alle 1143 Zeilen fertig, der Supervisor findet nichts Neues (prüft alle zehn Minuten den Haupt-Checkout).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

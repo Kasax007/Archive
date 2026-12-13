@@ -14,7 +14,7 @@ Bring whatever you own. If you die down there, it stays down there.
 2. **Walk through the red curtain.** Friends who take the same door within five minutes are one **cast** and share one dungeon. Everyone else gets a dungeon of their own.
 3. **Rehearse.** The first floor begins backstage, in the Rehearsal Wing: the Gaffer walks new crawlers through ten small sets, a minute of doing each, and hands out the starter kit. Old hands walk straight through.
 4. **Beat the clock.** Every floor is on air for a limited time. When the airtime is over, the set is struck, with everybody who is still on it. The stairwells down open after the first quarter; some are guarded by a boss.
-5. **Rest in the green rooms.** Monsters stay out. This is where you open your prize crates, spend your points and catch your breath.
+5. **Rest in the green rooms.** Monsters stay out. This is where you spend your points and catch your breath. Prize crates open anywhere out of a fight after ten seconds of tape (key U), and at once in a green room.
 6. **Die, and you are written out.** You wake up at your spawn point. Everything you carried lies in a *Remains* box where you fell, and your cast can pick it up.
 7. **Win,** and you leave through the gold curtain with everything you carry, plus **Prize Trunks** with your stash, your sealed crates, your coins and the Finale crate. From floor 3 on you can also **cash out** at a stairwell and go home with what you have.
 
@@ -26,9 +26,9 @@ Runs can be repeated as often as you like. Every run builds a new dungeon and dr
 - **Your crawler** — five stats, levels, 24 skills that grow by use, and a HUD made for the show
 - **Loot worth showing** — gear in six rarities with more than fifty affixes, armour sets, unique items, potions, bombs, trinkets, coins; one Power number and a card on every piece that says what it is, how it plays and whether it beats what you wear
 - **Weapons you can feel** — every weapon and shield is a 3D model in your hand, and every weapon class swings its own way: a dagger flicks, a maul winds up; other players see it too
-- **Prize crates** — won from bosses, achievements, fan mail and sponsors, opened at the Unboxing Booth with a show of their own
+- **Prize crates** — won from bosses, achievements, fan mail and sponsors, opened with a show of their own: anywhere out of a fight once the crew has cut the tape, at once in a green room
 - **Magic** — 36 spells in six schools, learned from tomes or cast from scrolls
-- **Roles and makeovers** — on floor 3 the Casting Office offers you a role and a new look, picked from how you played so far
+- **Roles and makeovers** — once your cast puts down its first Guest Star, the Casting Office opens in every green room and offers you a role and a new look, picked from how you played so far
 - **The show** — an Emcee who comments on everything, achievements for glory and for stupidity, Hype, Fans, sponsors, interviews, a season recap and a server leaderboard
 - **Voices** — the Emcee, the Gaffer, every vendor and inhabitant, the late-night host and the sponsors' announcer speak their lines (English), one at a time, with the text on screen
 - **Sidekicks** — from the second floor the Animal Department offers three of six studio animals; yours follows you down, fights at your side and is hooked off stage instead of dying

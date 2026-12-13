@@ -1097,6 +1097,9 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     **18:37:** Woche 0,77, Fenster 0,81. Von hier seit 18:02 nur 1,1 M (≈ 0,02), Rest ≈ 0,09 von außerhalb (≈ 0,15/h seit 17:27).
     B hat den roten Golden-Test selbst behoben (`4822169f`: der Crawler der Welle behält seinen Platz) und wartet auf seinen
     vollen Spieltest (bis ≈ 19:05), dann Bericht. B kostet beim Warten fast nichts, also läuft B zu Ende (Halt erst ab 0,93).
+    **19:14:** Woche 0,78, Fenster 0,83 (18:42 0,82, 18:56 0,83): der Verbrauch von außerhalb hat aufgehört. Bs voller
+    Spieltest: **733 von 733 grün**; B lässt noch den Golden Path laufen (hält den Lock), dann Bericht und Push. Bis 20:00 nichts
+    Neues; um 20:01 A, G, H wieder starten.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

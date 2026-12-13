@@ -1140,6 +1140,16 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     in `wt/h` liegen `f9f7459f` und 3 Dateien – nächste Woche weiter: Golden Path zu Ende, Push, dann Prüfungen).
     D, F, E bleiben bis nächste Woche liegen. A (Behebungen, 10 Commits lokal) und G (Behebungen seit 22:20) laufen; Stand für
     Jar 11 festlegen, sobald beide gelandet sind (≈ 00:00).
+    **22:30 A fertig (ORIGIN1, origin `c0e2ef65`):** alle neun Funde behoben – Erfolg „First Billing“ statt „Headliner“,
+    Seltenheits-Etikett „RARE CASTING“, Showmanship-Stufe 20 „Name in lights“; die Finale-Arena heißt auf der Karte „Headliner
+    Arena“; Kistenarten „Curtain Call“ und „Call Sheet“ statt Boss/Crawler (weg von den Kistennamen der Buchreihe); README
+    und CurseForge-Text (`5e6035b`, nur im Archiv, nicht hochgeladen) nennen die neuen Regeln; Klebeband-Chip bleibt nach
+    dem Tod nicht hängen. Volle Spieltests 753/754 (der eine war der neue Test, danach nur testseitig behoben).
+    **Musik unter Stimmen:** die Mischung stimmt (−11 dB, 250 ms); die alte Messung war falsch (Raumton und tiefe Töne des
+    Emcee), jetzt korrigiert. **Entscheidungen:** (1) Monstergeräusche treten unter einer Stimme ≈ 5 dB zurück (eigene
+    Treffer und Spielergeräusche nicht) – im Kampf liegt der Kampf als Ganzes nur 4,7 dB unter der Stimme; nächste Woche in
+    der Audio-Aufgabe. (2) `/crawl where` nennt die Finale-Arena noch nach dem Raumtyp: klein, nächste Woche. (3) Die
+    Generatoren für Erfolge und Profil-Texte laufen der Datei hinterher: nächste Woche neu erzeugen und abgleichen.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

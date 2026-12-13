@@ -1017,6 +1017,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Neue Sicherung: `crawl-of-fame/voice-pipeline/work-backup-2026-12-13` (Referenzen, state.json, Werkzeuge).
     Erste Aufnahme veröffentlicht (`faff6e70`, cook, 1143 von 1143). Zum Anhören offen: `emcee/canteen.emcee.recipe`,
     `network/rules.objective.freight.done` (durch das PA-Preset hört der Erkenner nur einen Teil).
+  - Verbrauch (Woche / fünf Stunden): 09:49 0,55/0,53; 09:55 0,56/0,55 (acht Spuren ≈ 0,33 pro Stunde im Fünf-Stunden-
+    Fenster, ≈ 0,041 je Spur). **09:58 E, F, G, H angehalten** (keine Restprozesse). Neues Fenster ab 10:00 (Reset 15:00):
+    10:13 0,56/0,03; 10:35 0,57/0,07: vier Spuren nur ≈ 0,11 pro Stunde (sie warten viel auf den Build-Lock und verbrauchen
+    dabei nichts). **10:42 H und G wieder gestartet** (Notiz „STOPPED AGAIN“ im BUILD; H `wf_5b6d270a-62e`, G
+    `wf_3596b129-547`). Ziel je Fenster ≈ 0,85, damit 0,95 in der Nacht vor dem Reset erreicht wird.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

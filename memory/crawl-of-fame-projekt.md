@@ -1109,6 +1109,13 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Besitzers, geht als Notiz in As FIX (`crawl-origin1-a11-r13b.js`, Bau und erste Prüfung bleiben im Zwischenspeicher).
     (2) Toast neben dem Panel eines offenen Bildschirms: in die nächste UI-Aufgabe (UI2B). (3) Bs nächste Aufgabe UI2B startet
     heute Nacht nicht: das Budget reicht nur, um A, G, H, D, F, E zu Ende zu bringen, dann Jar 11.
+    **20:01 Container-Neustart** (uptime 0 min; Platte, Scratchpad, Worktrees und Workflow-Protokolle heil; nichts lief).
+    Altes Fenster endete bei 0,85, Woche 0,78; neues Fenster 20–01 (resetsAt 1797210000) bei 0. Neu gestartet:
+    Aufnahme-Dauerläufer (`setsid nohup tools/content/voice/lead/supervise.sh` aus dem Haupt-Checkout), dann
+    **A** (`w0s6nnxbl`, `crawl-origin1-a11-r13b.js`, resume `wf_a9ccb01d-949`: Bau und „echoes“ aus dem Zwischenspeicher,
+    „breaks“ neu), **G** (`w00wis50l`, `crawl-idolsteps-g1-r13d.js`, resume `wf_8d34f230-17c`: Bau aus dem Zwischenspeicher),
+    **H** (`w3ugbc4x1`, `wf_69917f80-37b`, `crawl-rooms1b-h1-r13d.js`, neuer Lauf). Schätzung: A, G, H zusammen ≈ 0,7 des
+    Fensters bis etwa 23:30, dann Woche ≈ 0,88 → Schlussphase (Jar 11 und Bilder).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

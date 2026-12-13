@@ -988,6 +988,22 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (Stimmen-Supervisor läuft weiter), alles nur Lokale in `crawl-of-fame/pause-2026-12-04/` gesichert (Bundles B, C,
     D, F, G, H; Diffs C, H; Berichte D, F; Journale; README mit dem Weg zurück), Check-in ausgeschaltet. Auftrag vom
     3.12. („bis auf die letzten 5 %“) erfüllt. Das Wochenfenster beginnt am 7.12. um 13:00 UTC neu.
+- **13.12. Neustart nach der Pause:** 08:35 UTC Auftrag des Besitzers: „setze fort … sodass wir vor meinem Reset oder
+  circa heute Abend auf 95 % … kommen; nutze alle Ressourcen“. Stand 08:37 UTC: 0,49 (Reset 14.12. 13:00 UTC; daneben
+  ein Fünf-Stunden-Fenster `five_hour`, auch im Blick behalten). Der Container war neu (nur gepushte Stände da):
+  - JDK 25 neu aus der Adoptium-API: jetzt `/opt/jdk25/jdk-25.0.5.1+2`, Symlink `jdk-25.0.5+8` (Pfad der Skripte).
+  - Der Klon des Mod-Repos war **flach** (50 Commits): das Bundle von Spur H brauchte `git fetch --unshallow`.
+  - **Maven Central antwortet mit HTTP 429** (zu viele Anfragen): Gradle-Lauf einfach wiederholen (`$S/gradle_retry.sh`
+    wiederholt bis zu sechsmal). Eine Umleitung auf den Google-Spiegel per Init-Skript in `~/.gradle/init.d` wurde vom
+    Auto-Modus abgelehnt; nicht wieder versuchen.
+  - Alter Scratchpad-Pfad (`/tmp/claude-0/-home-user/e2686f39-…/scratchpad`, steht in Skripten und Aufträgen) ist ein
+    Symlink auf den neuen (`/tmp/claude-0/s/559050386847/scratchpad`). Skripte des Tages in `$S/wf13`.
+  - `/home/user/ref`: classpaths.txt, mcsrc (genSources + entpackt), mcassets (Client-Jar), raft und cc (Branch 26.3).
+  - Spuren 08:44 UTC gestartet (BUILD mit Notiz „RESUMED 13.12.“, C als reiner FIX-Lauf mit den 14 Funden):
+    A ORIGIN1 `wf_a9ccb01d-949`, B UI2A `wf_037a6008-8ac`, C Toy-Chest-Fixes `wf_4578d414-6bb`, D CREATURES1D
+    `wf_6cbce46a-d3a`, E BROADCAST1 `wf_056496f0-0b1`, F Far Lantern `wf_9dd25b1f-5b5`, G Idol Steps `wf_709c5c9f-ee1`,
+    H ROOMS1B `wf_5c273167-081`. Stimmen-Pipeline baut ein Hintergrund-Agent neu auf (Referenzen aus der Sicherung
+    vom 23.11., cook/posy/wendell neu passend zu ihren veröffentlichten Zeilen, state.json aus dem Repo).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

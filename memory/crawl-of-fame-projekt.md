@@ -1150,6 +1150,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Treffer und Spielergeräusche nicht) – im Kampf liegt der Kampf als Ganzes nur 4,7 dB unter der Stimme; nächste Woche in
     der Audio-Aufgabe. (2) `/crawl where` nennt die Finale-Arena noch nach dem Raumtyp: klein, nächste Woche. (3) Die
     Generatoren für Erfolge und Profil-Texte laufen der Datei hinterher: nächste Woche neu erzeugen und abgleichen.
+    **22:50:** wöchentlich 0,85, Fenster 0,60 (22:45; nur G läuft, ≈ 0,12/h). G hat drei lokale Commits (Weeping/Greedy Face
+    gemildert, die Schlange in eckigen Ringen um die Stufen). Jar 11 startet, sobald G gelandet ist (spätestens 01:00).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

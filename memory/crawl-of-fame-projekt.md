@@ -1079,6 +1079,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Prüfung „breaks“ (Prüfung „echoes“ fertig). Weiter ohne Verlust: `Workflow({scriptPath: $S/wf13/crawl-origin1-a11-r13.js,
     resumeFromRunId: "wf_a9ccb01d-949"})` – Bau und erste Prüfung kommen aus dem Zwischenspeicher. Es laufen B (Behebungen seit
     16:43) und G (voller Spieltest, hält den Lock).
+    **17:27:** Woche 0,75, Fenster 0,56 (≈ 0,20/h seit 16:51, bis 20:00 ≈ 1,07). G hat den Bau fertig (Bericht `67f66fc8` auf
+    main: Schlange und Gott nach dem letzten Abstimmen gemessen). **17:28 G angehalten** in der ersten Prüfung („elsewhere“, seit
+    17:17). Weiter ohne Verlust: `Workflow({scriptPath: $S/wf13/crawl-idolsteps-g1-r13c.js, resumeFromRunId: "wf_8d34f230-17c"})`.
+    Es läuft nur noch B (Behebungen, 3 Commits und 3 Dateien offen; kostet ≈ 0,09/h). Reihenfolge zum Weiterlaufen: A, G, H, D, F, E.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1116,6 +1116,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     „breaks“ neu), **G** (`w00wis50l`, `crawl-idolsteps-g1-r13d.js`, resume `wf_8d34f230-17c`: Bau aus dem Zwischenspeicher),
     **H** (`w3ugbc4x1`, `wf_69917f80-37b`, `crawl-rooms1b-h1-r13d.js`, neuer Lauf). Schätzung: A, G, H zusammen ≈ 0,7 des
     Fensters bis etwa 23:30, dann Woche ≈ 0,88 → Schlussphase (Jar 11 und Bilder).
+    **20:37:** Woche 0,80, Fenster 0,13 (≈ 0,22/h; gewichtet 8,4 M ≈ 0,15, kein Verbrauch von außen). A: Prüfung „breaks“
+    fertig, Behebungen laufen. G: Prüfung „elsewhere“ fertig, zweite läuft. H: Bau auf main (`6f31277e`, Bericht in 60 Zeilen),
+    letzte Prüfläufe. Linear wären es 1,09 um 01:00, aber die teuren Prüfungen liegen vorn und A, G enden bald: Schätzung
+    ≈ 0,67 um 23:30. Nichts angehalten; Grenze: über 0,35 um 21:13 oder über 0,5 um 22:00 → jüngsten Schritt anhalten.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

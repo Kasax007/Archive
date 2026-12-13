@@ -1004,6 +1004,19 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     `wf_6cbce46a-d3a`, E BROADCAST1 `wf_056496f0-0b1`, F Far Lantern `wf_9dd25b1f-5b5`, G Idol Steps `wf_709c5c9f-ee1`,
     H ROOMS1B `wf_5c273167-081`. Stimmen-Pipeline baut ein Hintergrund-Agent neu auf (Referenzen aus der Sicherung
     vom 23.11., cook/posy/wendell neu passend zu ihren veröffentlichten Zeilen, state.json aus dem Repo).
+  - **Fünf-Stunden-Fenster:** 08:37 UTC Woche 0,49 / fünf Stunden 0,01; 09:28 UTC 0,54 / **0,40**. Ein Fünf-Stunden-
+    Fenster fasst nur etwa 12–13 % des Wochenbudgets; acht Spuren füllen ein frisches Fenster in gut zwei Stunden (dann
+    brechen alle Agenten ab). Regel: jedes Fenster unter 0,90 halten, also drei bis vier Spuren gleichzeitig. Am 4.12.
+    gab es dieses Fenster in den Meldungen noch nicht (nur `seven_day`). Folge: 0,95 erst in der Nacht zum 14.12.
+  - **Stimmen wieder da (09:36 UTC, Hintergrund-Agent):** Umgebungen mit uv (`--torch-backend cpu`, `--exclude-newer
+    2026-11-13`); c311 braucht zusätzlich `setuptools<81` (sonst fehlt `pkg_resources` für das Wasserzeichen). Modelle
+    5,7 GB in `$VH/hf`. 34 Referenzen aus der Sicherung vom 23.11. sind nachweislich die benutzten (Sprecher-Encoder,
+    ±0,02 zur gespeicherten Ähnlichkeit); cook, posy, wendell: neue Entwürfe wichen ab (0,72–0,87), daher Referenzen
+    aus ihren eigenen veröffentlichten Zeilen (Preset `room`), mit `.keep`. state.json aus den Publish-Commits
+    rekonstruiert; `$VH/out_ogg` braucht Kopien aller veröffentlichten Dateien, sonst nimmt synth.py alles neu auf.
+    Neue Sicherung: `crawl-of-fame/voice-pipeline/work-backup-2026-12-13` (Referenzen, state.json, Werkzeuge).
+    Erste Aufnahme veröffentlicht (`faff6e70`, cook, 1143 von 1143). Zum Anhören offen: `emcee/canteen.emcee.recipe`,
+    `network/rules.objective.freight.done` (durch das PA-Preset hört der Erkenner nur einen Teil).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

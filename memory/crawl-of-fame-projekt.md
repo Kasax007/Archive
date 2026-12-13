@@ -1127,6 +1127,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     `build_page.py` nach `$S/showcase/jar11`); ich veröffentliche die Seite. **Plan:** wenn A fertig ist, D starten; wenn G
     fertig ist, F; Stand festlegen, wenn A, G, H, D, F gelandet sind (spätestens ≈ 01:30), dann Jar 11 und Bilder
     (≈ 3 h Lock-Zeit), Seite gegen 04:30 UTC; Woche dann ≈ 0,94.
+    **21:11:** Woche 0,81, Fenster 0,23 (≈ 0,18/h seit 20:37; Grenzlinie 0,35). A behebt (Ducking gemessen, `bc3b8afb`,
+    6 Commits lokal), G zweite Prüfung, H noch im Bau (letzter crawltest-Lauf hält den Lock seit 20:48; main `5a6f3b7a`).
+    Bis 01:00 nur ≈ 0,16/h im Schnitt (≈ 2,5 Spuren): D/F nur starten, solange das Fenster unter der Linie
+    0,35 (21:13) → 0,5 (22:00) → 0,65 (23:00) → 0,85 (00:20) bleibt.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1061,6 +1061,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     mit A und B allein nach 14:17 ≈ 0,10 pro Stunde). Neues Fenster ab 15:01 (Reset 20:00, resetsAt 1797192000):
     15:01 0,68/0,01. **15:06 G neu gestartet** (`w4tz9spbb`, `wf_8d34f230-17c`, Skript `crawl-idolsteps-g1-r13c.js`, zuerst die
     vier roten Tests). Es laufen A, B, G.
+  - 15:19 0,68/0,05; 15:29 0,68/0,07; 15:35 0,69/0,09: drei Spuren (mit Gs Neustart) ≈ 0,14 pro Stunde, Hochrechnung 20:00 ≈ 0,71.
+    **15:41 H neu gestartet** (`w7018txrf`, `wf_1aa82731-dd9`, `crawl-rooms1b-h1-r13c.js`). G hat das Modell des Sonnenschirms
+    schon (`db3762b3`), wartet auf den Lock für die gefilterten Tests. **Neuer Plan für Jar 11 und die Bildertour:** erst am Ende
+    des Schubs (bei ≈ 0,88–0,90 Woche, etwa 00–01 Uhr UTC keine neuen Aufgaben mehr, Spuren landen lassen), dann Jar 11 und
+    die Bilder aus dem fertigen Stand; das übernimmt ein eigener Agent mit kleinem Kontext (billiger als mein großer).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1152,6 +1152,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Generatoren für Erfolge und Profil-Texte laufen der Datei hinterher: nächste Woche neu erzeugen und abgleichen.
     **22:50:** wöchentlich 0,85, Fenster 0,60 (22:45; nur G läuft, ≈ 0,12/h). G hat drei lokale Commits (Weeping/Greedy Face
     gemildert, die Schlange in eckigen Ringen um die Stufen). Jar 11 startet, sobald G gelandet ist (spätestens 01:00).
+    **23:25:** wöchentlich 0,86, Fenster 0,64 (23:20). G: sechs lokale Commits (jede Stimmung brennt in den Feuern des Raums,
+    Leuchtmoos ohne Raster, Ankunftshalle, Schlange größer, Smiling God 350 Leben). Neuer Auftrag **FIGHTVOX** für Bahn A
+    (Monstergeräusche treten unter einer Stimme ≈ 5 dB zurück, Warnlaute bleiben hörbar, mit listen.py gemessen; dazu
+    `/crawl where` und die Generatoren): `crawl-of-fame/briefs/crawl-fightvox-a14.js`, Start erst um 01:00 im neuen Fenster.
+    Workflow-Skripte ohne Modellangaben (Agenten erben das Modell der Sitzung).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

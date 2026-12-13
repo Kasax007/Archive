@@ -1133,6 +1133,13 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     0,35 (21:13) → 0,5 (22:00) → 0,65 (23:00) → 0,85 (00:20) bleibt.
     **21:48:** Woche 0,82, Fenster 0,35 (≈ 0,19/h; Linie bei 0,46). A behebt noch (9 Commits lokal), G zweite Prüfung (viele
     Bilder), H im Bau mit dem Golden Path (`f9f7459f`). Keine Spur fertig, nichts gestartet.
+    **22:21:** Woche **0,85**, Fenster 0,54 (+0,19 in 33 min, ≈ 0,3/h; Linie 0,55). Gewichtet von hier nur 5,3 M – die
+    Eichung driftet: wartende Agenten legen ihren Cache bei jedem Blick nach ≈ 10 min neu an (cc 1,3 M in 9 Zügen je Agent),
+    das zählt offenbar mehr als gedacht. Woche:Fenster jetzt ≈ 1:6,5. **Neue Rechnung:** bis 0,95 bleiben ≈ 0,10 Woche
+    ≈ 0,7 Fenster; Jar 11 und Bilder brauchen ≈ 0,3. **22:24 H angehalten** (Bau größtenteils auf main bis `5a6f3b7a`;
+    in `wt/h` liegen `f9f7459f` und 3 Dateien – nächste Woche weiter: Golden Path zu Ende, Push, dann Prüfungen).
+    D, F, E bleiben bis nächste Woche liegen. A (Behebungen, 10 Commits lokal) und G (Behebungen seit 22:20) laufen; Stand für
+    Jar 11 festlegen, sobald beide gelandet sind (≈ 00:00).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

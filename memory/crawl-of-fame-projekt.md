@@ -1057,6 +1057,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Gs Neustart-Skript beginnt jetzt mit „FIRST, BEFORE ANYTHING ELSE“: die vier reparieren, gefiltert testen, sofort pushen.
     Um 15:05 startet G zuerst (statt H). Workflow-Agenten nehmen keine SendMessage an („still running in a workflow“):
     Hinweise nur über Neustart-Skripte. Jar 11 nur aus einem grünen Stand.
+  - 14:29 0,67/0,84; 14:33 0,67/0,85; 14:54 0,67/0,87; 14:59 0,67/0,88: **Fenster 10–15 Uhr endete bei 0,88** (Ziel getroffen;
+    mit A und B allein nach 14:17 ≈ 0,10 pro Stunde). Neues Fenster ab 15:01 (Reset 20:00, resetsAt 1797192000):
+    15:01 0,68/0,01. **15:06 G neu gestartet** (`w4tz9spbb`, `wf_8d34f230-17c`, Skript `crawl-idolsteps-g1-r13c.js`, zuerst die
+    vier roten Tests). Es laufen A, B, G.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

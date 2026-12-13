@@ -1046,6 +1046,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     ≈ 0,91. Lock 13:40: A hält ihn seit 26 min (Bilderlauf), dahinter G 51 min, H 35 min, B 29 min. **Plan 15–20 Uhr: nur vier
     Spuren** (A, B, G, H laufen weiter). D und F erst, wenn eine dieser Spuren ihren ganzen Workflow beendet hat (D und F
     vor neuen Aufgaben, weil ihre Arbeit schon halb steht); Review-Phasen kosten doppelt (zwei Prüfer).
+  - 14:06 0,66/0,77; 14:12 0,66/0,80: vier Spuren plötzlich ≈ 0,24 pro Stunde (G las viele Einzelbilder: sein Protokoll wuchs in
+    35 min von 1,9 auf 8,4 MB), Hochrechnung 15:00 ≈ 0,99. **14:17 G und H angehalten** (keine Restprozesse; G sauber auf
+    `1610f0a4`, H mit zwei ungesicherten Dateien: `docs/PLACES.md`, `docs/reports/ROOMS1B.md`). Neustart-Skripte
+    `crawl-idolsteps-g1-r13c.js`, `crawl-rooms1b-h1-r13c.js`; in allen vier Neustart-Skripten jetzt der Hinweis, dass einzelne
+    Bilder das Teuerste sind (Kontaktbögen nehmen). Je Spur ≈ 0,05 pro Stunde: **ein Fenster trägt nur gut drei Spuren.**
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

@@ -1120,6 +1120,13 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     fertig, Behebungen laufen. G: Prüfung „elsewhere“ fertig, zweite läuft. H: Bau auf main (`6f31277e`, Bericht in 60 Zeilen),
     letzte Prüfläufe. Linear wären es 1,09 um 01:00, aber die teuren Prüfungen liegen vorn und A, G enden bald: Schätzung
     ≈ 0,67 um 23:30. Nichts angehalten; Grenze: über 0,35 um 21:13 oder über 0,5 um 22:00 → jüngsten Schritt anhalten.
+    **Schlussphase vorbereitet (20:55):** `$S/wf13/crawl-release-jar11.js` (Workflow mit `args: {commit}`): Agent „Jar 11“
+    (in `wt/b` losgelöst auf dem Stand: jc, Namen, Audio, Stimmen, alle Spieltests, prod.sh both, hud_layers, journey,
+    golden.sh, Jar ins Archiv statt Jar 10, Link), dann Agent „showcase pictures“ (≈ 20 crawltest-Skripte nach
+    `/home/user/shots/JAR11`, Kontaktbögen, 70–110 Bilder, deutsches Manifest `crawl-of-fame/showcase/jar11.json`, Seite mit
+    `build_page.py` nach `$S/showcase/jar11`); ich veröffentliche die Seite. **Plan:** wenn A fertig ist, D starten; wenn G
+    fertig ist, F; Stand festlegen, wenn A, G, H, D, F gelandet sind (spätestens ≈ 01:30), dann Jar 11 und Bilder
+    (≈ 3 h Lock-Zeit), Seite gegen 04:30 UTC; Woche dann ≈ 0,94.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

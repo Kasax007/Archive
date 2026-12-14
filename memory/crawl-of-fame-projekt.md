@@ -1233,6 +1233,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (`crawl-of-fame/pause-2026-12-14`, a0b3b93: Bundles D/E/F/H, H-Diff, D-Bericht, README); alle Skripte der Runde 13
     ohne Modellangaben in `briefs/`, Werkzeuge in `briefs/lead-tools/`. FIGHTVOX: volle Spieltests 1 Fehler
     (`crate_game_tests_trunks_at_the_feet_are_the_winners`: „trunks at the feet: 0 on tick 10“), golden.sh läuft.
+- **14.12. 06:16–06:30 UTC: DER STOPP.** Woche 0,95 um 06:16 (Ziel des Nutzers erreicht; Reset 14.12. 13:00 UTC).
+    FIGHTVOX-Bau fertig und gepusht (`f94ae7a4`, `ad0bb437`; golden.sh PASS, volle Spieltests bis auf den Kisten-Test
+    bestanden, der allein besteht und von anderen Tests abhängt); Ziele der Prügelei nicht erreicht (Stimme 6,3 dB über
+    dem Kampf, Gaffer-Hinweis 83 %). Um 06:21 FIGHTVOX in den Prüfungen angehalten (`TaskStop wkma25yls`), keine
+    Restprozesse, Bausperre frei. Stillstand-Bündel fertig: `crawl-of-fame/pause-2026-12-14/README.md` (Spuren,
+    Entscheidungen, Fortsetzen; FIGHTVOX mit `-r16.js` und `resumeFromRunId wf_76b1c5d6-051`). Check-in-Trigger aus.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

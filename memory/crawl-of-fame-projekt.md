@@ -1219,6 +1219,16 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Stimme treten die eigenen Laute des Spielers (Quelle PLAYERS: Schmerz, Schläge, Schritte) um ~6 dB zurück, gleiche
     Rampe; reicht das nicht, Stimmen um bis zu 2 dB lauter, wo die Spitzen Luft haben. Vorher prüfen, ob das verlorene
     Ende des Gaffer-Hinweises Verdeckung ist oder ein Abschneiden.
+- **14.12. 05:30 UTC:** Release-Workflow fertig (2 Agenten). **Bildertour veröffentlicht:** Artifact
+    https://claude.ai/artifact/4CQK7YoipTuyJfEjAoKhMH (Titel „Crawl of Fame Bildertour“, 110 Bilder in 21 Abschnitten, Stand
+    88729698; Manifest `crawl-of-fame/showcase/jar11.json`, Archiv ea09ffc; Seite aus `build_page.py`, danach von Hand: Titel
+    ohne Gedankenstrich, Hinweis Testspieler auf der Bestenliste, Abschnitt „Noch offen“). Quelle zum Neu-Veröffentlichen:
+    `/home/user/showcase_jar11` (gleicher Pfad = gleiche URL). **Vom Bilder-Agenten gesehen (nächste Woche):** Kamera zu nah
+    in Eingangsräumen (f5, f6, f8, f10, w3) und bei Regel-/Augen-Bildern (w3, w4, f6, f9); schwarze Flocken und schwebende
+    Blöcke um die Under-the-Bed-Kreaturen (lineup_w4); orientation-Skript kennt den zweiten Schritt der Generalprobe nicht
+    (Seil am Sandsack, ROOMS1 c28d8717); journey j05/j06 zielen auf Kisten statt Monster; magic tab_spells öffnet auf
+    Season; o28 Gaffer-Text mitten im Tippen; leere Bewohner-Räume (f4_npc); Bosskarte doppelt (lineup_f5/f8 card_boss4);
+    f10_look02 ohne Decke; nicht fotografiert: hud_layers, season, canteen_look, hall_looks, line-ups w2/w3/f4/f6/f7/f9.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

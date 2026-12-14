@@ -1157,6 +1157,8 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (Monstergeräusche treten unter einer Stimme ≈ 5 dB zurück, Warnlaute bleiben hörbar, mit listen.py gemessen; dazu
     `/crawl where` und die Generatoren): `crawl-of-fame/briefs/crawl-fightvox-a14.js`, Start erst um 01:00 im neuen Fenster.
     Workflow-Skripte ohne Modellangaben (Agenten erben das Modell der Sitzung).
+    **00:00 (14.12.):** wöchentlich 0,86, Fenster 0,67 (23:41). G: acht lokale Commits, alle elf Funde angegangen (auch die
+    Lichtflecken: klein, in die Türen geschickt); volle Spieltests laufen seit 23:52. Danach Push, dann Jar 11.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

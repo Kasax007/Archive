@@ -1211,6 +1211,14 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - **14.12. 04:25 UTC:** Woche 0,92, Fenster 0,37. Nur noch der Bilder-Agent läuft (Bildergalerie zu Jar 11):
     20 Szenen fertig (Bühneneingang, Show, Sidekick, Orientierung, Reise, Bühnen, Garderobe, Touren W1–W6 und
     F4–F10, Line-up W1), alle ohne Fehler, je ~3 min. Danach: Seite veröffentlichen, dann DER STOPP bei 0,94–0,95.
+- **14.12. 04:35–05:10 UTC:** FIGHTVOX neu gestartet (`crawl-fightvox-a14-r15.js`, Lauf `wf_76b1c5d6-051`; wartet mit
+    den langen Tests auf die Bilder). Woche 0,93 (05:01), Fenster 0,44. Bilder: alle 33 Szenen fertig (05:06; ui2a_tour mit
+    1 CHECK FAIL), nur noch die Wiederholung von orientation. FIGHTVOX-Messung bei −9 dB (`c2ddbff6`): Monster allein
+    −6,8 dB (Warnschreie bleiben bei −2 dB), Stimme 6,3 dB über dem Kampf (Ziel 8), Wörter Emcee 98 %, Gaffer-Hinweis 83 %.
+    Rest ist vor allem der eigene Schmerzlaut des Spielers bei jedem Treffer. **Entscheidung (Lead, 05:15):** unter einer
+    Stimme treten die eigenen Laute des Spielers (Quelle PLAYERS: Schmerz, Schläge, Schritte) um ~6 dB zurück, gleiche
+    Rampe; reicht das nicht, Stimmen um bis zu 2 dB lauter, wo die Spitzen Luft haben. Vorher prüfen, ob das verlorene
+    Ende des Gaffer-Hinweises Verdeckung ist oder ein Abschneiden.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

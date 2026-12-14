@@ -1174,6 +1174,9 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Plätzen) in einem Chunk ohne Entity-Ticks; die Tests laden ihre Chunks jetzt fest und warten, bis sie ticken
     (`bf1cef7c`); H's `f9f7459f` als `88729698`. **Pin für Jar 11: `88729698`**, Release-Workflow `wf_0b60c774-16a`
     läuft seit 00:29 (alle Prüfungen, Jar ins Archiv, dann die Bilder).
+    **01:03:** wöchentlich 0,87; das Fenster 20–01 endete bei 0,74, neues Fenster 01–06 (resetsAt 1797228000). Release:
+    volle Spieltests 756/757 in 13 min (der eine, ein Kantinen-Test, bestand allein – wackelt, nächste Woche ansehen), prod,
+    hud_layers und journey grün; golden folgt. **FIGHTVOX gestartet** (`wf_1fe6db7a-b1d`, Bahn A).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

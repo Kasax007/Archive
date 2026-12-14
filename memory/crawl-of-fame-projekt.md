@@ -1229,6 +1229,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (Seil am Sandsack, ROOMS1 c28d8717); journey j05/j06 zielen auf Kisten statt Monster; magic tab_spells öffnet auf
     Season; o28 Gaffer-Text mitten im Tippen; leere Bewohner-Räume (f4_npc); Bosskarte doppelt (lineup_f5/f8 card_boss4);
     f10_look02 ohne Decke; nicht fotografiert: hud_layers, season, canteen_look, hall_looks, line-ups w2/w3/f4/f6/f7/f9.
+- **14.12. 05:35–05:58 UTC:** Woche 0,94 (05:34 und 05:57), Fenster 0,53. Stillstand-Bündel als Entwurf im Archiv
+    (`crawl-of-fame/pause-2026-12-14`, a0b3b93: Bundles D/E/F/H, H-Diff, D-Bericht, README); alle Skripte der Runde 13
+    ohne Modellangaben in `briefs/`, Werkzeuge in `briefs/lead-tools/`. FIGHTVOX: volle Spieltests 1 Fehler
+    (`crate_game_tests_trunks_at_the_feet_are_the_winners`: „trunks at the feet: 0 on tick 10“), golden.sh läuft.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

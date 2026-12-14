@@ -8,6 +8,24 @@ export const meta = {
   ],
 }
 
+// ======================================================================================================
+// LEAD DECISION (14.12. 02:25 UTC), binding for the reviewers and the fixer of FIGHTVOX:
+// The build measured the brawl (3 stage rats and 2 lint golems at point-blank, fightvox_listen.txt): with the monsters
+// 5 dB down, the fight as a whole ends only 2.5 dB under the voice and the recogniser loses words of the Emcee's line.
+// The voice must win the brawl, so the monsters step back about 9 dB (FightMix.HOSTILE gain 0.35), not 5.
+// Tells (wind-ups, telegraphs, a boss's tell) stay at -2 dB. The ramp stays 250 ms, starting one ramp before the voice.
+// The player's own sounds keep their level.
+// Acceptance in that brawl:
+//   - the fight as a whole at least 8 dB under the voice line;
+//   - every word of every line recognised;
+//   - the monsters alone 8 to 10 dB down, and back after the line;
+//   - the music still about -11 dB;
+//   - no audible pumping, and no sound left down after a line.
+// If 9 dB still loses words, report the numbers instead of going deeper than 10 dB. The voices' own level
+// (normalising the clips louder) is next week's question.
+// docs/VOICE.md, the report and the game tests say the new number. A delivery still at -5 dB counts as a finding (wrong).
+// ======================================================================================================
+
 const REPORT = {
   type: 'object',
   properties: {

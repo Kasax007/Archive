@@ -1197,6 +1197,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     vier Zeilen und deckt den Suchchip (hud_layers J); (3) ein 1×1-Ruheraum im Overgrowth auf Tiefe 5 bekommt bei manchen
     Seeds keine Bildschirmwand (Kantinen-Test). Der Gadget-Agent (Bahn C) behebt alle drei seit 02:58 (60 min).
     Bilder-Agent läuft (Szenen nach `/home/user/shots/JAR11`). Wöchentlich 0,90, Fenster 0,19 (02:52).
+    **03:33 FIGHTVOX pausiert** (Verbrauch: Fenster 0,31 um 03:27, ≈ 0,2/h mit drei Agenten; wöchentlich 0,91; die Bilder
+    kamen wegen des Locks nur langsam voran – 4 Szenen in einer Stunde). Neun lokale Commits in `wt/a`
+    (`3c76a988..080ae995`), volle Spieltests 759/760 (nur der bekannte Kantinen-Fehler), golden lief und wurde per PID
+    beendet. Fortsetzung nächste Woche: `crawl-of-fame/briefs/crawl-fightvox-a14-r14.js` (BUILD-Notiz: −9 dB anwenden, neu
+    messen, Prüfkette, Push; danach Reviews und Fix).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

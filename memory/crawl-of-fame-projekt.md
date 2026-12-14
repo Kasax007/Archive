@@ -1170,6 +1170,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Constrictor darf in der Aufstellung seinen Körper zeigen (nächste Woche). (5) Die zwei Gadget-Tests: sofort ein
     Agent in `wt/c` (Ursache suchen, beheben, H's `f9f7459f` – Golden Path wartet auf das Klappbrett – mit hinein), danach
     der Pin für Jar 11.
+    **00:28 Gadget-Tests behoben** (Bahn C, 16 min): kein Spielfehler – der Boden der Tests lag manchmal (≈ 3 von 16
+    Plätzen) in einem Chunk ohne Entity-Ticks; die Tests laden ihre Chunks jetzt fest und warten, bis sie ticken
+    (`bf1cef7c`); H's `f9f7459f` als `88729698`. **Pin für Jar 11: `88729698`**, Release-Workflow `wf_0b60c774-16a`
+    läuft seit 00:29 (alle Prüfungen, Jar ins Archiv, dann die Bilder).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

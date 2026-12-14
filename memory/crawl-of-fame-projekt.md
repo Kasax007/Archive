@@ -1177,6 +1177,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     **01:03:** wöchentlich 0,87; das Fenster 20–01 endete bei 0,74, neues Fenster 01–06 (resetsAt 1797228000). Release:
     volle Spieltests 756/757 in 13 min (der eine, ein Kantinen-Test, bestand allein – wackelt, nächste Woche ansehen), prod,
     hud_layers und journey grün; golden folgt. **FIGHTVOX gestartet** (`wf_1fe6db7a-b1d`, Bahn A).
+    **01:40:** wöchentlich 0,88, Fenster 0,07 (≈ 0,1/h). Release: golden läuft (mit Mehrspieler). hud_layers fand beim
+    zweiten Lauf drei Überlappungen (F: Dummy-Panel unter dem Banner; H, J: Suchchip unter dem Chat) – um 19:30 bei B
+    noch 19/19, also durch eine spätere Landung (ROOMS1B oder ORIGIN1); nach Release und FIGHTVOX beheben, wenn das
+    Budget reicht, sonst nächste Woche. FIGHTVOX: fünf Commits (Mixin in die Sound-Engine, Warnlaute weniger, Tests,
+    Generatoren, Messskript), Prüfkette wartet auf das Lock.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

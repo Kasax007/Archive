@@ -1,0 +1,34 @@
+97a62c28 W5: listen script for the Far Lantern (arrival, ambience, fight, gravity low, off and settling, generator, boss)
+6fd568e6 Far Lantern: the breach's tears keep the deck's lights (an edge light torn away left a walkway at light 6 in the coolant hold)
+63cbdf6e W5: retake script (the Kill Screen at ten blocks from every side and below, the Gravity rule in play)
+cc67baf0 WIP: W5 report draft
+6b932c11 WIP: the generator keeps clear of every doorway, edge lights all the way to the breach pool, stairs test signs a role
+13942bcc WIP: Ilka's quest names the Guest Stars (the boss ranks of ORIGIN1)
+f8fe9a36 WIP: the Anchorling lashes the hold round it (tell ring, then a sweep that throws back), Captain's damage at the band's top
+4f51f129 WIP: edge lights along the breach arena's ways in, medic test starts its injection at once, reach diagnostics at the walking level
+79484067 WIP: low and off gravity warn in the HUD line (no check mark that reads as done)
+11e753ad WIP: the crew's silhouettes apart (Half-Thawed bent under its pod, the Officer's riot shield, the Medic's drip pole, the Empty Suit bulky), boxes fitted to the models
+eef8e8bb WIP: fourth script picks up the play script's camera
+5a14e394 WIP: breach walkways light 9 (the walk over them stays at 8), reach test names the wall between the sides
+efafdcd0 WIP: the room's gravity at a glance (a cool blue edge when low, deeper with rising motes when off); play script faces the room
+960ff178 WIP: engine arenas get glow panels on a grid of five
+212ccc4e WIP: console from the plan anywhere near the main door, breach arena inner lamps, reach test steps up and down, mite test with its AI on
+ee31a326 WIP: clips script ends with Player One in the arenas of Arcade Zero
+ef7d8310 WIP: breath meter named Breath, rule-in-play script at the console, card and play in one run
+88c180ac Arcade Zero: a dark score board shows its dim lamps in the district's colour (no black squares in Player One's title screen)
+0c257a9f WIP: lantern spots decided from the plan (vents, console, alcoves, cameras), mite hits on the way down, damage tests after armour, reach diagnostics
+4b6a9ac8 WIP: third script in the world whose arenas hold Player One
+32c9ceb5 WIP: third picture script (Player One in arenas 2 and 3, lantern arenas, rule in play)
+66b17531 WIP: lantern arenas lit, theme rail is iron bars, test slots inside the world, arrival hint registered
+73361cdc WIP: crawltest scripts for the Far Lantern (clips, title cards at 480x270, the rule in play)
+9ffb5bfa WIP: two dishes of the Far Lantern (Airlock Dumplings soften the breath, Zero-G Goulash)
+cbd84ec8 WIP: searchable props in the station (works skin)
+927c82a9 WIP: cracked wall in the Far Lantern's hull
+74c387ee WIP: balance sim fights the Far Lantern bosses the way a crawler does
+8e925944 WIP: Far Lantern game tests, place in the drawn seasons
+4aa75763 WIP: lantern uniques, people and quests, achievements, advancement, voice script lines
+c15f82f4 WIP: lantern pose command, line-up and second picture script
+1972f3f7 WIP: lantern ambience, sound fixes
+80389362 WIP: lantern sounds, gametest beam helper, look fixes (grating, engine base, crew windows), bridge and reactor dressing
+94ed6105 WIP: Far Lantern rule (gravity, generators, air), texts
+729c24a0 WIP: Far Lantern kit, theme, looks, stages, cast (plans, paint, clips, kinds, abilities)

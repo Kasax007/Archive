@@ -1,0 +1,5 @@
+5457a42f Broadcast: commands for looking (go, extra, on/off), crawltest scripts, sheets, listening checks, docs (WIP)
+dfd438a5 Broadcast: game tests; a run's end takes its rooms off air by slot (WIP)
+902fab6a Broadcast: the screen's model and pictures, its idents, its texts and the anchor's script (WIP)
+f5e96afc Broadcast: the big screen's picture, its sound and its option (client, WIP)
+c10c0717 Broadcast: the record of a run, the running order and the green rooms on air (server)

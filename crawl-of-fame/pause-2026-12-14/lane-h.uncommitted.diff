@@ -1,0 +1,287 @@
+diff --git a/tools/crawltest/gen_golden.py b/tools/crawltest/gen_golden.py
+index d401295a..60568da9 100755
+--- a/tools/crawltest/gen_golden.py
++++ b/tools/crawltest/gen_golden.py
+@@ -278,6 +278,9 @@ def depth(lines, d):
+             'cmd give @p crawloffame:clapper 1',
+             'wait 10',
+             'holditem crawloffame:clapper',
++            '# away from the release (a use on it pulls the lever again instead of clapping)',
++            'pitch -60',
++            'wait 5',
+             'use',
+             'wait 30 render',
+             f'shot {p}_d4_gadget',
+diff --git a/tools/crawltest/scripts/golden_dev.txt b/tools/crawltest/scripts/golden_dev.txt
+index 3fe01abc..5ff02b3f 100644
+--- a/tools/crawltest/scripts/golden_dev.txt
++++ b/tools/crawltest/scripts/golden_dev.txt
+@@ -7,111 +7,154 @@ gui 2
+ chat on
+ cmd gamerule keep_inventory false
+ pcmd crawltest golden seed 20261114
+-# ---- the Overworld: the Stage Door, walked on foot (the carpet, the stairs, the curtain)
+-log STAGE overworld
+-pcmd tag @s add crawl_rehearse
+-pcmd crawl door tp
+-settle 20
+-shot g00_stage_door
+-check outside, no run yet | crawltest golden stage 0
+-walk curtain 600
++pcmd crawl start
+ settle 10
+-# ---- the Rehearsal Wing as a newcomer: every beat, walking from set to set with the movement keys
+-log STAGE wing
+-wait 120 render
+-shot g01_wing_arrival
+-check in the wing at depth 1 | crawltest golden stage 1 wing
+-check a newcomer rehearses | crawltest wing at welcome
+-walk srv wing welcome
+-waitfor 600 after welcome: sheet | crawltest wing at sheet
+-walk srv wing sheet
+-pcmd crawltest wing act
+-wait 30
+-waitfor 600 after sheet: arms | crawltest wing at arms
+-walk srv wing arms
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-waitfor 600 after arms: wardrobe | crawltest wing at wardrobe
+-walk srv wing wardrobe
+-pcmd crawltest wing act
+-wait 30
+-waitfor 600 after wardrobe: magic | crawltest wing at magic
+-walk srv wing magic
+-pcmd crawltest wing act
+-wait 30
+-waitfor 600 after magic: prizes | crawltest wing at prizes
+-walk srv wing prizes
+-pcmd crawltest wing act
+-wait 30
+-waitfor 600 after prizes: green_room | crawltest wing at green_room
+-walk srv wing green_room
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-waitfor 600 after green_room: map | crawltest wing at map
+-walk srv wing map
+-pcmd crawltest wing act
+-wait 30
+-pcmd crawltest wing act
+-wait 30
+-waitfor 600 after map: audience | crawltest wing at audience
+-walk srv wing audience
+-waitfor 600 step showy | crawltest wing step showy
+-waitgaffer 400
+-holditem crawloffame:shortsword
+-act jump srv prop crowd
+-wait 20
++pcmd crawl floor 2
++# ---- depth 2: prop_storage
++log STAGE depth 2
++settle 10
++# between the floors: whatever the show brings, answered through its screen
++showbreak g02_0_interview
++check the interview accepted in the stairwell above was held | crawltest golden interviewed
++wait 80 render
++shot g02_a_arrival
++check depth 2 reached on foot | crawltest golden stage 2
++check the place of depth 2 | crawltest place 2 prop_storage
++pcmd crawltest golden outfit 2
++wait 40
++# a sidekick from the Pet Carrier of the entry room, through its screen
++walk srv spot pet.carrier 600
++face srv station pet.carrier
++use
++wait 30 render
++screen OfferScreen
++ui cardX(0) TOP CARD_W CARD_H
++wait 10 render
++ui cardX(offers.size()-1)+CARD_W-180 TOP+CARD_H+13 180 20
++wait 10 render
++shot g02_b_carrier
++uis (width-240)/2+12 (height-74)/2+48 104 18
+ wait 40 render
+-shot g02_wing_08_audience
+-waitfor 600 after audience: dress | crawltest wing at dress
+-check no line of the guard | crawltest golden guard
+-walk srv wing dress
+-waitfor 600 step search | crawltest wing step search
+-waitgaffer 400
+-# ROOMS1: the costume rail searched with the use key held, the sandbag dropped on the dummy
+-walk block crawloffame:costume_rail 300
+-face block crawloffame:costume_rail
++screen none
++check a sidekick at heel | crawltest golden sidekick
++# CANTEEN: a plate from the cook of the entry room, taken through the canteen screen and eaten standing
++walk srv spot canteen.hatch 600
++face srv station canteen.hatch
++use
++wait 30 render
++screen CanteenScreen
++keyc 30
++wait 5 render
++keyc 40
++wait 60 render
++shot g02_b_plate
++screen none
++hold use 70
++wait 20 render
++shot g02_b_eaten
++check a meal at work | crawl canteen fed
++# out of the entry room on foot
++walk srv exit 600
++wait 20 render
++shot g02_c_out
++# one room fought for real: the attack key against the monsters of the place
++pcmd crawltest golden go combat
++settle 5
++walk srv into combat 600
++fight 2400
++collect
++rest
++wait 20 render
++shot g02_d_after_fight
++check alive after the fight | crawltest golden stage 2
++# ROOMS1B: a person in trouble freed at the release of their fix, then a gadget used (the clapperboard)
++pcmd crawltest golden rescue
++settle 5
++wait 60
++check a person in trouble | crawltest golden rescue
+ wait 10 render
+-shot g02_wing_dress_rail
+-hold use 50
+-wait 4 render
+-shot g02_wing_dress_found
+-waitfor 600 step set_piece | crawltest wing step set_piece
+-waitgaffer 400
+-walk block crawloffame:rope_cleat 300
+-face block crawloffame:rope_cleat
++use
++wait 30 render
++shot g02_d3_rescue
++check a person freed | crawltest golden stat rescue.freed
++cmd give @p crawloffame:clapper 1
++wait 10
++holditem crawloffame:clapper
++# away from the release (a use on it pulls the lever again instead of clapping)
++pitch -60
++wait 5
++use
++wait 30 render
++shot g02_d4_gadget
++check a gadget used | crawltest golden stat gadget.used
++# ORIGIN1: the first district boss of the season (unless a guarded stairwell of depth 1 was the first) opens
++# the Casting Office: one exchange of blows, then the command; the Emcee announces it
++rest
++pcmd crawltest golden go boss
++settle 5
++walk srv into boss 600
++fight 900 24 boss
++check a blow of the crawler hurt the boss, then the command | crawltest golden finish
++# a boss of a death scene (Prop Storage's four) is marked dead when its scene ends: the crawler stays for it
++waitfor 600 the Casting Office is open | crawltest golden casting 1
++wait 20 render
++shot g02_e_office
++rest
++# a role signed at the Casting Desk of a green room (the stairs of the next floor wait for it), through its screen
++pcmd crawltest golden go green
++settle 5
++walk srv into green 600
++wait 20
++walk block crawloffame:casting_desk 400
++face block crawloffame:casting_desk
++use
++wait 30 render
++screen CastingScreen
++uiarea sign:
+ wait 10 render
+-shot g02_wing_dress_cleat
++uiarea confirm_yes
++wait 40 render
++shot g02_e_casting
++esc
++wait 10
++screen none
++check a role signed | crawltest golden role
++# the rule of the place: a freight switch
++pcmd crawltest golden go objective
++settle 5
++walk srv into objective 600
++fight 2400
++collect
++rest
++walk srv spot objective 600
++face srv station objective
+ use
+-strip g02_wing_dress_drop 6 4
+-waitfor 200 the sandbag came down on the dummy | crawltest wing reached fight
+-# the rat of the cage, fought with the attack key (it never dies: "Cut!" at a third); a rat that came at the
+-# crawler on the way to the mark was fought there already
+-waitfor 600 the rat is out | crawltest wing reached fight
+-fight 900 16 only stage_rat
++wait 30 render
++esc
++shot g02_f_rule
++check the rule was met | crawltest golden stat objectives
++check alive after the rule | crawltest golden stage 2
++# the stairs: the locked share of the clock waited out with the time command, then walked into on foot
++pcmd crawltest golden clock
++# when every stairwell lies behind a boss arena: its boss, one exchange of blows, then the command
++rest
++pcmd crawltest golden go guard
++settle 5
++walk srv into guard 600
++fight 900 24 boss
++check a blow of the crawler hurt the boss, then the command | crawltest golden finish
++wait 60
++rest
++pcmd crawltest golden go stairs
++settle 5
++# what waits at the stairwell's door first: a fight on its steps carries a crawler down past the stairwell
++fight 400 12 part
++walk srv into stairs 600
+ wait 40 render
+-shot g02_wing_09_dress
+-waitfor 600 after dress: curtain | crawltest wing at curtain
++shot g02_g_stairs
++# the show's interview: its invitation comes in the stairwell (to a crawler with the fans for it), accepted with
++# its chat button's command
++check the show's invitation, accepted | crawltest golden accept
+ check no line of the guard | crawltest golden guard
+-# out through the curtain, on foot
+-walk srv wingcurtain 600
+-settle 10
+-wait 60 render
+-shot g03_out_of_the_wing
+-check out of the wing | crawltest wing in 0
++walk curtain 800
+ checks
+diff --git a/tools/crawltest/scripts/golden_path.txt b/tools/crawltest/scripts/golden_path.txt
+index f8427bc6..da2a51f4 100644
+--- a/tools/crawltest/scripts/golden_path.txt
++++ b/tools/crawltest/scripts/golden_path.txt
+@@ -380,6 +380,9 @@ check a person freed | crawltest golden stat rescue.freed
+ cmd give @p crawloffame:clapper 1
+ wait 10
+ holditem crawloffame:clapper
++# away from the release (a use on it pulls the lever again instead of clapping)
++pitch -60
++wait 5
+ use
+ wait 30 render
+ shot g02_d4_gadget

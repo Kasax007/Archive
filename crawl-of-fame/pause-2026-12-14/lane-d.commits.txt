@@ -1,0 +1,18 @@
+0b61fdef Fight script: the background artist faces the crawler and is found out by a step into his four blocks, checked inside his fifteen-tick clip
+20cda17c Mister Exclusive's camera back at 1.4: at 2.0 his fights cost the same (he keeps his distance)
+b34447a9 Backlot bosses' blows weighed: Mister Exclusive's camera 2.0, Merrybolt's cane 1.2 (balance.sh at depths 1 and 4)
+769af77d Shop Steward Grindle hits for 3 and his picket sign weighs 1.2 (with two helpers a wave he still ran 186-620 % of health)
+776be2e3 Tour scripts: a disguised kind holds its disguise (not every disguise is a crate)
+5bb83573 Mister Exclusive's camera stays on his chest when he falls
+42f4198a CREATURES1D wip: one client script for tour, line-up and fight
+6d9146d6 BacklotCastGameTests: the flash test inside the structure, the director with a target
+82a68270 Blows: a measuring switch (CRAWL_BALANCE_NOBLOWS) to weigh wind-ups against the same build
+85e7b696 Shop Steward Grindle's wave: two minions, three of his helpers alive at most (the fight is about him)
+f8db8a3e Grips: 4 % less per depth (the measured rooms at depth 9 sat near the top of their bands, 7 % would push the far rooms under)
+6440fe92 Prop Storage's grips deal 7 % less for every depth below their classic floor (their rooms at depths 5 and 9 ran over the bands)
+f7953292 CREATURES1D wip: the director's camera on its jib above his head
+16aa13c1 CREATURES1D wip: tour, line-up and fight scripts for the Backlot
+25cf3e32 CREATURES1D wip: the Backlot's clips, blows, releases and deaths; the flash at its release; ACTION and CUT clips
+0300009b CREATURES1D wip: the Backlot's thirteen plans and painted textures (backlot.py)
+cf5c349f BalanceSim: CRAWL_BALANCE_FACTION fights the rooms of one faction's districts
+e9b51e76 Foreman of his own: long legs under a chest pushed out, leaning back (0.73 -> 0.62 against the rat wrangler)

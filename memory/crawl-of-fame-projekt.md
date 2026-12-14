@@ -1208,6 +1208,9 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     19/19); (3) `84e08446` Ein-Kachel-Ruheraum mit drei Türen bekommt Bildschirmwand und Eck-Küche (Scan über 18 600
     Ruheräume, Test). **Entscheidung:** Hebel, deren Rettung anders endete (Schlüssel, Halten, gescheitert), lassen
     Klicks künftig ebenfalls durch – nächste Woche; stage_door rooms_have_their_places im nächsten vollen Lauf prüfen.
+- **14.12. 04:25 UTC:** Woche 0,92, Fenster 0,37. Nur noch der Bilder-Agent läuft (Bildergalerie zu Jar 11):
+    20 Szenen fertig (Bühneneingang, Show, Sidekick, Orientierung, Reise, Bühnen, Garderobe, Touren W1–W6 und
+    F4–F10, Line-up W1), alle ohne Fehler, je ~3 min. Danach: Seite veröffentlichen, dann DER STOPP bei 0,94–0,95.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

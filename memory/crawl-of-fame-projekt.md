@@ -1186,6 +1186,17 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (0)“ (das Klappbrett im Golden-Path-Skript; H arbeitete daran, `f9f7459f` reichte nicht, Rest liegt ungepusht in
     `wt/h`); Leben, Mehrspieler und die übrigen Tiefen grün. Der Release-Agent wiederholt den Pfad (golden2). FIGHTVOX
     nimmt gerade seine Kampf-Aufnahme auf (fightvox_listen, CT_AUDIO=1).
+    **02:25 Entscheidung FIGHTVOX:** die Messung im Gedränge (3 Ratten, 2 Golems direkt am Spieler) ergab mit −5 dB nur
+    2,5 dB Abstand und verlorene Wörter → Monster **−9 dB** (Verstärkung 0,35), Warnlaute −2 dB, eigene Geräusche gleich;
+    Ziel ≥ 8 dB und jedes Wort erkannt. Steht im archivierten Auftrag (`5dce573`), den Reviews und Fix lesen
+    (Workflow-Agenten nehmen keine Nachrichten).
+    **02:55 Jar 11 fertig:** `crawl-of-fame/builds/crawloffame-0.1.0-mc26.3-zwischenstand-11.jar` (75 MB, Stand
+    `88729698`, Archiv `291554a`, Jar 10 entfernt). Prüfungen: Spieltests 756/757, prod sauber, journey 15/15, golden
+    Leben und Mehrspieler grün. Drei echte Fehler, genau eingegrenzt: (1) ein gezogener Rettungshebel schluckt weiter
+    Rechtsklicks, ein Gadget in der Hand lässt sich davor nicht benutzen (golden Tiefe 2); (2) der Chat hält mindestens
+    vier Zeilen und deckt den Suchchip (hud_layers J); (3) ein 1×1-Ruheraum im Overgrowth auf Tiefe 5 bekommt bei manchen
+    Seeds keine Bildschirmwand (Kantinen-Test). Der Gadget-Agent (Bahn C) behebt alle drei seit 02:58 (60 min).
+    Bilder-Agent läuft (Szenen nach `/home/user/shots/JAR11`). Wöchentlich 0,90, Fenster 0,19 (02:52).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

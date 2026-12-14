@@ -1202,6 +1202,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (`3c76a988..080ae995`), volle Spieltests 759/760 (nur der bekannte Kantinen-Fehler), golden lief und wurde per PID
     beendet. Fortsetzung nächste Woche: `crawl-of-fame/briefs/crawl-fightvox-a14-r14.js` (BUILD-Notiz: −9 dB anwenden, neu
     messen, Prüfkette, Push; danach Reviews und Fix).
+    **03:50 drei Fehler behoben** (Bahn C, `88729698..76a8bbca`): (1) `71a1e6a1` ein gezogener Hebel und eine offene Falle
+    lassen Klicks durch (Gadget davor geht; Test); (2) `76a8bbca` der Chat liest den Suchchip aus demselben Bild und hält
+    vier Zeilen nur, wo sie passen; das Emcee-Banner hält beim Einschieben Abstand zum Dummy-Panel (hud_layers zweimal
+    19/19); (3) `84e08446` Ein-Kachel-Ruheraum mit drei Türen bekommt Bildschirmwand und Eck-Küche (Scan über 18 600
+    Ruheräume, Test). **Entscheidung:** Hebel, deren Rettung anders endete (Schlüssel, Halten, gescheitert), lassen
+    Klicks künftig ebenfalls durch – nächste Woche; stage_door rooms_have_their_places im nächsten vollen Lauf prüfen.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

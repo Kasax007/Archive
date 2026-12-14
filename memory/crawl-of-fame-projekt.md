@@ -1159,6 +1159,17 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Workflow-Skripte ohne Modellangaben (Agenten erben das Modell der Sitzung).
     **00:00 (14.12.):** wöchentlich 0,86, Fenster 0,67 (23:41). G: acht lokale Commits, alle elf Funde angegangen (auch die
     Lichtflecken: klein, in die Türen geschickt); volle Spieltests laufen seit 23:52. Danach Push, dann Jar 11.
+    **00:10 G fertig (W6-Review, origin `088abf6c`):** alle elf Funde behoben oder widerlegt – jede Stimmung brennt in den
+    Feuern des Raums (Licht je Stimmung, `/crawl idol show <look>`), kleine Lichtflecken auch vor der Tür, Leuchtmoos in
+    Büscheln, Schlange 4,15 Blöcke hoch und 17,5 lang und erreicht die Treppenspitze, Cordelias neue Zeile (Text, nicht
+    vertont – Phasenzeilen sind nirgends vertont), Smiling God 350 Leben (im Band). Volle Spieltests grün bis auf zwei
+    Gadget-Tests (Lockvogel, Krachmacher: „die Ratte kam nicht“), die schon auf `c0e2ef65` scheitern.
+    **Entscheidungen:** (1) Lachen und Brennen ändern nur die Flammenfarbe (≈ 1 %): ruhige Räume bleiben bei Licht 15; die
+    zwei Stimmungen bekommen nächste Woche ein eigenes sichtbares Zeichen. (2) Die Balance-Simulation lernt, Kohlebecken
+    zu kippen (nächste Woche); (3) Balance-Durchgang mit mehreren Läufen je Zelle (nächste Woche); (4) der lauernde
+    Constrictor darf in der Aufstellung seinen Körper zeigen (nächste Woche). (5) Die zwei Gadget-Tests: sofort ein
+    Agent in `wt/c` (Ursache suchen, beheben, H's `f9f7459f` – Golden Path wartet auf das Klappbrett – mit hinein), danach
+    der Pin für Jar 11.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

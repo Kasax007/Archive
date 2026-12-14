@@ -1182,6 +1182,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     noch 19/19, also durch eine spätere Landung (ROOMS1B oder ORIGIN1); nach Release und FIGHTVOX beheben, wenn das
     Budget reicht, sonst nächste Woche. FIGHTVOX: fünf Commits (Mixin in die Sound-Engine, Warnlaute weniger, Tests,
     Generatoren, Messskript), Prüfkette wartet auf das Lock.
+    **02:18:** wöchentlich 0,89, Fenster 0,12 (≈ 0,12/h). Release: golden FAIL nur an einer Stelle – Tiefe 2 „a gadget used
+    (0)“ (das Klappbrett im Golden-Path-Skript; H arbeitete daran, `f9f7459f` reichte nicht, Rest liegt ungepusht in
+    `wt/h`); Leben, Mehrspieler und die übrigen Tiefen grün. Der Release-Agent wiederholt den Pfad (golden2). FIGHTVOX
+    nimmt gerade seine Kampf-Aufnahme auf (fightvox_listen, CT_AUDIO=1).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

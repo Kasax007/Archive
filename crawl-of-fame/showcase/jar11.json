@@ -1,0 +1,709 @@
+{
+ "title": "Crawl of Fame – so sieht es jetzt aus",
+ "lede": "Diese Seite zeigt den Mod so, wie er gerade ist: die Show rund um den Crawler, alle Orte, die Kreaturen und Bosse, die Oberfläche sowie Gegenstände, Rollen und Magie. Alle Bilder stammen vom Stand 88729698 vom 14.12.2026.",
+ "meta": {
+  "Stand": "88729698",
+  "Datum": "14.12.2026",
+  "Bilder": "110"
+ },
+ "foot": "Alle Bilder sind echte Aufnahmen aus dem Spiel, gemacht vom automatischen Testlauf auf genau diesem Stand.",
+ "sections": [
+  {
+   "id": "show",
+   "title": "Die Show",
+   "intro": "So beginnt alles: vom Studiogebäude in der Welt über den Emcee und das Tutorial bis zum Rückblick nach dem Lauf.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/stagedoor/gen_front_day.png",
+     "caption": "Die Stage Door steht mitten in der normalen Welt: ein Studiogebäude mit rotem Teppich, das man beim Erkunden findet.",
+     "source": "stagedoor · gen_front_day"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stagedoor/greeting.png",
+     "caption": "Am Eingang begrüßt der Emcee jeden Neuen mit einem frechen Spruch – ab hier ist alles Fernsehen.",
+     "source": "stagedoor · greeting"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stagedoor/v1_hall.png",
+     "caption": "Drinnen führt die „Now Casting“-Halle zwischen Absperrkordeln die Treppe hinunter.",
+     "source": "stagedoor · v1_hall"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stagedoor/v1_landing.png",
+     "caption": "Unten wartet der rote Vorhang: Wer hindurchgeht, landet im ersten Stockwerk des Dungeons.",
+     "source": "stagedoor · v1_landing"
+    },
+    {
+     "src": "/home/user/shots/JAR11/show/start_banner.png",
+     "caption": "Zum Start einer Season zeigt die Line-up-Karte, welche Orte heute drankommen – nur die Reihenfolge bleibt geheim.",
+     "source": "show · start_banner"
+    },
+    {
+     "src": "/home/user/shots/JAR11/journey/j01_arrival_card.png",
+     "caption": "Jedes Stockwerk beginnt mit einer Karte: Name des Ortes, seine Regel und die Sendezeit, die noch bleibt.",
+     "source": "journey · j01_arrival_card"
+    },
+    {
+     "src": "/home/user/shots/JAR11/orientation/o03_welcome_talk.png",
+     "caption": "Im Tutorial, dem Rehearsal Wing, erklärt der Gaffer die Grundlagen Schritt für Schritt.",
+     "source": "orientation · o03_welcome_talk"
+    },
+    {
+     "src": "/home/user/shots/JAR11/orientation/o10_wardrobe.png",
+     "caption": "Der Gaffer zeigt die Garderobe; die Aufgabenliste rechts sagt immer, was als Nächstes zu tun ist.",
+     "source": "orientation · o10_wardrobe"
+    },
+    {
+     "src": "/home/user/shots/JAR11/orientation/o14_green.png",
+     "caption": "Auch der Green Room gehört zur Probe: Hier ruht man sich aus und kauft am Automaten ein.",
+     "source": "orientation · o14_green"
+    },
+    {
+     "src": "/home/user/shots/JAR11/show/hud_hype_top_gui3.png",
+     "caption": "Der Emcee kommentiert live: Banner oben, Erfolge rechts – jede gute Aktion bringt Fans und Hype.",
+     "source": "show · hud_hype_top_gui3"
+    },
+    {
+     "src": "/home/user/shots/JAR11/sidekick/offers_hover.png",
+     "caption": "In der Animal Department wählt man einen tierischen Begleiter für die ganze Season; jede Karte zeigt Eigenart und Fähigkeit.",
+     "source": "sidekick · offers_hover"
+    },
+    {
+     "src": "/home/user/shots/JAR11/show/recap.png",
+     "caption": "Nach dem Lauf fasst der Season Recap alles zusammen: Stockwerke, Kills, Fans und neue Erfolge.",
+     "source": "show · recap"
+    },
+    {
+     "src": "/home/user/shots/JAR11/show/board_gui3.png",
+     "caption": "Die Crawl of Fame ist die Bestenliste: Zuerst zählt das tiefste Stockwerk, dann die Fans.",
+     "source": "show · board_gui3"
+    }
+   ]
+  },
+  {
+   "id": "understage",
+   "title": "The Understage",
+   "intro": "Der Ort, an dem jede erste Season beginnt: die Unterbühne mit Holzböden, Kulissen und Scheinwerfern.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/dressing_looks/look11_2.png",
+     "caption": "Ein goldener Thron auf rotem Podest – einer der zwölf Looks, in denen die Kampfräume gebaut werden.",
+     "source": "dressing_looks · look11_2"
+    },
+    {
+     "src": "/home/user/shots/JAR11/dressing_looks/look2_1.png",
+     "caption": "Eine kleine Bühne mit Stuhlreihen davor: Hier kämpft man wie vor Publikum.",
+     "source": "dressing_looks · look2_1"
+    },
+    {
+     "src": "/home/user/shots/JAR11/dressing_looks/look0_2.png",
+     "caption": "Kisten, Bühnentechnik und schon die ersten Gegner, die auf den Crawler warten.",
+     "source": "dressing_looks · look0_2"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stages/f1_boss_high.png",
+     "caption": "Die Bossbühne der Understage von oben: eine Arena mit Vorhang und Scheinwerferbrücken.",
+     "source": "stages · f1_boss_high"
+    }
+   ]
+  },
+  {
+   "id": "propstorage",
+   "title": "Prop Storage",
+   "intro": "Das Requisitenlager: Regale, Kisten und Lastenaufzüge, die man über Schalter freischaltet.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/stages/f2_look00.png",
+     "caption": "Zwischen gestapelten Kisten und Kulissenschildern führt der Weg durch das Lager.",
+     "source": "stages · f2_look00"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stages/f2_look03.png",
+     "caption": "Riesige Regale voller Requisiten machen jeden Raum zu einem kleinen Labyrinth.",
+     "source": "stages · f2_look03"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stages/f2_zone.png",
+     "caption": "Die große Bühne des Zonenbosses mit gelb markierter Kampffläche.",
+     "source": "stages · f2_zone"
+    }
+   ]
+  },
+  {
+   "id": "backlot",
+   "title": "The Backlot",
+   "intro": "Das Außengelände des Studios: Kulissenstraßen mit Fassaden, Schildern und Laternen.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/stages/f3_look03.png",
+     "caption": "Kulissenhäuser mit Schaufenstern bilden eine kleine Stadt mitten im Kampfraum.",
+     "source": "stages · f3_look03"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stages/f3_look08.png",
+     "caption": "Bunte Fassaden, Kioske und ein gemalter Himmel: Der Backlot sieht aus wie ein echtes Filmset.",
+     "source": "stages · f3_look08"
+    },
+    {
+     "src": "/home/user/shots/JAR11/stages/f3_boss_high.png",
+     "caption": "Die Bossbühne mit Absperrung, bereit für die große Szene.",
+     "source": "stages · f3_boss_high"
+    }
+   ]
+  },
+  {
+   "id": "boiler",
+   "title": "The Boiler Room",
+   "intro": "Hier entstehen die Spezialeffekte: Eisen, Rohre, Laufstege über glühender Schlacke – und Dampf, der in Wellen kommt.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_f4/f4_corridor_vent.png",
+     "caption": "Die gelb gestreiften Gänge sind Dampfleitungen: Die Anzeigen klettern, bis es zischt.",
+     "source": "tour_f4 · f4_corridor_vent"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f4/f4_rule_vent.png",
+     "caption": "Die Regel Pressure: Auf dem Höhepunkt schießt heißer Dampf durch den gestreiften Gang – schnell raus!",
+     "source": "tour_f4 · f4_rule_vent"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f4/f4_valve_room.png",
+     "caption": "Im Ventilraum öffnet man die Überdruckventile, und der Druck sinkt für alle.",
+     "source": "tour_f4 · f4_valve_room"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f4/f4_boss_ring.png",
+     "caption": "Die Ringarena des Bezirksbosses unter dem roten Bühnenvorhang.",
+     "source": "tour_f4 · f4_boss_ring"
+    }
+   ]
+  },
+  {
+   "id": "archive",
+   "title": "The Sunken Archive",
+   "intro": "Jede Folge, die je gedreht wurde, in einem überfluteten Filmarchiv – und das Wasser steigt und fällt.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_f5/f5_safe.png",
+     "caption": "Der Green Room steht halb unter Wasser, ist aber trotzdem ein sicherer Ort zum Durchatmen.",
+     "source": "tour_f5 · f5_safe"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f5/f5_look00_high.png",
+     "caption": "Regale voller Filmdosen und ein Becken in der Mitte, von oben gesehen.",
+     "source": "tour_f5 · f5_look00_high"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f5/f5_rule_rising.png",
+     "caption": "Die Regel The Tide: Die Abflüsse blubbern, gleich läuft das Wasser zurück in die tiefen Räume.",
+     "source": "tour_f5 · f5_rule_rising"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f5/f5_sluice_room.png",
+     "caption": "Im Schleusenraum dreht man die Räder, die das Wasser des Stockwerks steuern.",
+     "source": "tour_f5 · f5_sluice_room"
+    }
+   ]
+  },
+  {
+   "id": "overgrowth",
+   "title": "The Overgrowth",
+   "intro": "Eine Naturdoku, die niemand abgesetzt hat: ein Gewächshaus voller Pilze, Ranken und Sporen.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_f6/f6_corridor.png",
+     "caption": "Glasrippen, Ziegel und Moos: Schon die Gänge sind zugewachsen.",
+     "source": "tour_f6 · f6_corridor"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f6/f6_look05.png",
+     "caption": "Riesige leuchtende Pilze über violettem Sporenboden mitten im Kampfraum.",
+     "source": "tour_f6 · f6_look05"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f6/f6_look02.png",
+     "caption": "Die violetten Flächen zeigen, wo die Luft dick ist – dort füllt sich das Sporen-Messgerät.",
+     "source": "tour_f6 · f6_look02"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f6/f6_boss_ring.png",
+     "caption": "Die Ringarena des Bezirksbosses, beleuchtet von blauen Pilzlampen.",
+     "source": "tour_f6 · f6_boss_ring"
+    }
+   ]
+  },
+  {
+   "id": "cold",
+   "title": "Cold Storage",
+   "intro": "Das Kühlhaus des Senders: Eis, Stahl, gefrorene Requisiten – und eine Kälte, die man im Blick behalten muss.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_f7/f7_look04.png",
+     "caption": "Kühlregale, Laufstege und Schnee unter kaputten Lüftungen; die Gegner stehen schon bereit.",
+     "source": "tour_f7 · f7_look04"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f7/f7_rule_full.png",
+     "caption": "Die Regel Cold: Ist das Kälte-Messgerät voll, friert der Bildschirm zu – höchste Zeit für ein Kohlebecken.",
+     "source": "tour_f7 · f7_rule_full"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f7/f7_freezer.png",
+     "caption": "Ein Gefrierraum mit orange-weißen Isolierwänden und einem Warnplakat.",
+     "source": "tour_f7 · f7_freezer"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f7/f7_boss.png",
+     "caption": "Die Eisarena des Bosses mit Tribünen ringsum und fallendem Schnee.",
+     "source": "tour_f7 · f7_boss"
+    }
+   ]
+  },
+  {
+   "id": "highroller",
+   "title": "The High Roller Hall",
+   "intro": "Die Spielshow in der Spielshow: Gold, roter Teppich, Kronleuchter und ein riesiges Glücksrad.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_f8/f8_corridor2.png",
+     "caption": "Goldene Säulen und roter Teppich schon im Gang – hier ist alles Casino.",
+     "source": "tour_f8 · f8_corridor2"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f8/f8_look04.png",
+     "caption": "Ein Kampfraum voller Spieltische, Chips-Muster und Goldschmuck.",
+     "source": "tour_f8 · f8_look04"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f8/f8_rule_spin.png",
+     "caption": "Die Regel The Wheel: Jeder Kampf beginnt mit einem Dreh – diesmal Sugar Glass, alle teilen doppelt aus.",
+     "source": "tour_f8 · f8_rule_spin"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f8/f8_boss.png",
+     "caption": "Die Bossbühne unter Kronleuchtern, umringt von rotem Samt.",
+     "source": "tour_f8 · f8_boss"
+    }
+   ]
+  },
+  {
+   "id": "deadair",
+   "title": "Dead Air",
+   "intro": "Zwischen den Kanälen: Plattformen in schwarzer Leere unter einem Himmel aus Rauschen.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_f9/f9_corridor.png",
+     "caption": "Lange Gänge aus Bildschirmwänden, an der Seite ein altes Sendungsschild.",
+     "source": "tour_f9 · f9_corridor"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f9/f9_look02.png",
+     "caption": "Stege aus hellem Licht verbinden die Inseln über der Leere – wer fällt, verliert viel.",
+     "source": "tour_f9 · f9_look02"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f9/f9_transmitter.png",
+     "caption": "Ein Senderraum mit Boden im Testbild-Regenbogen.",
+     "source": "tour_f9 · f9_transmitter"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f9/f9_rule_set_on.png",
+     "caption": "Die Regel Signal: Hier springt ein Fernseher an – drei Sender müssen laufen, damit die Treppen aufgehen.",
+     "source": "tour_f9 · f9_rule_set_on"
+    }
+   ]
+  },
+  {
+   "id": "finalcurtain",
+   "title": "The Final Curtain",
+   "intro": "Das Finale, live vor allen: das Hauptstudio mit rotem Samt, Gold und vollen Rängen.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_f10/f10_look06.png",
+     "caption": "Publikum auf den Rängen und Tische im Saal: Hier kämpft man vor Zuschauern.",
+     "source": "tour_f10 · f10_look06"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f10/f10_applause.png",
+     "caption": "Über der Bühne leuchtet das große STAGE-Schild.",
+     "source": "tour_f10 · f10_applause"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f10/f10_zone.png",
+     "caption": "Die Hauptarena mit leuchtendem Gitterboden – darunter warten Bühnenfallen.",
+     "source": "tour_f10 · f10_zone"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_f10/f10_exit.png",
+     "caption": "Der goldene Vorhang ist der Ausgang: Wer hier durchgeht, hat die Season gewonnen.",
+     "source": "tour_f10 · f10_exit"
+    }
+   ]
+  },
+  {
+   "id": "hollowmere",
+   "title": "Hollowmere Manor",
+   "intro": "Ein Herrenhaus, das der Sender für die Quote gekauft hat: Täfelungen, Porträts, Kerzenlicht.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_w1/w1_corridor2.png",
+     "caption": "Der Gang durch den Wintergarten unter einem Glasdach im Mondlicht.",
+     "source": "tour_w1 · w1_corridor2"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w1/w1_look01.png",
+     "caption": "Ein Speisezimmer mit langer Tafel; die Kerzenleuchter hängen an Ketten von der Decke.",
+     "source": "tour_w1 · w1_look01"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w1/w1_rule_dark.png",
+     "caption": "Die Regel Candlelight: Brennen die Kerzen herunter, werden die Geister unverwundbar – und im Dunkeln wächst ein Schatten.",
+     "source": "tour_w1 · w1_rule_dark"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w1/w1_safe.png",
+     "caption": "Der Green Room des Herrenhauses mit grün-weißem Fliesenboden.",
+     "source": "tour_w1 · w1_safe"
+    }
+   ]
+  },
+  {
+   "id": "suntomb",
+   "title": "The Sun Tomb",
+   "intro": "Das Grab eines alten Königs mit neuem Besitzer: bemalte Gänge, Sandhallen und Lichtstrahlen.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_w2/w2_corridor3.png",
+     "caption": "Bemalte Gänge in Ocker und Türkis unter einem Sternenhimmel.",
+     "source": "tour_w2 · w2_corridor3"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w2/w2_look04.png",
+     "caption": "Lichtstrahlen fallen durch das Dach in eine Sandhalle mit türkisen Becken.",
+     "source": "tour_w2 · w2_look04"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w2/w2_eye_drowned.png",
+     "caption": "In den versandeten Hallen krabbeln Käfer über den Boden; tiefer Sand bremst und versteckt.",
+     "source": "tour_w2 · w2_eye_drowned"
+    }
+   ]
+  },
+  {
+   "id": "arcade",
+   "title": "Arcade Zero",
+   "intro": "Der erste Hit des Senders, immer noch eingesteckt: das Innere eines Spielautomaten und das Spiel darin.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_w3/w3_bonus.png",
+     "caption": "Der Bonusraum im Raster: schwarzer Raum mit leuchtenden Linien und Automaten.",
+     "source": "tour_w3 · w3_bonus"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w3/w3_look01.png",
+     "caption": "Neonlinien in Türkis und Pink formen Rampen und Plattformen.",
+     "source": "tour_w3 · w3_look01"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w3/w3_look08.png",
+     "caption": "Attract Mode: eine knallbunte Landschaft aus großen, flachen Blöcken.",
+     "source": "tour_w3 · w3_look08"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w3/w3_eye_cabinet.png",
+     "caption": "Im Inneren des Automaten trifft man auf Gegner wie den Capacitor.",
+     "source": "tour_w3 · w3_eye_cabinet"
+    }
+   ]
+  },
+  {
+   "id": "toychest",
+   "title": "The Toy Chest",
+   "intro": "Eine Kindheit, für immer lizenziert: Hier sind die Crawler so klein wie Spielzeug.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_w4/w4_look03.png",
+     "caption": "Das Spielzimmer: Wände aus riesigen Bauklötzen und Teppichstraßen in Grundfarben.",
+     "source": "tour_w4 · w4_look03"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w4/w4_corridor.png",
+     "caption": "Unter dem Bett: dunkle Dielen und leuchtende Sterne an der Wand.",
+     "source": "tour_w4 · w4_corridor"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w4/w4_eye_playroom.png",
+     "caption": "Die Regel Lights Out: Es ist Schlafenszeit, das Spielzeug schläft – jetzt kommen die Dinge unter dem Bett heraus.",
+     "source": "tour_w4 · w4_eye_playroom"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w4/w4_musicroom.png",
+     "caption": "Im Spieluhr-Raum hält man die Stunde an oder dreht sie weiter.",
+     "source": "tour_w4 · w4_musicroom"
+    }
+   ]
+  },
+  {
+   "id": "idolsteps",
+   "title": "The Idol Steps",
+   "intro": "Ein verlorener Tempel, gefunden von den Location Scouts: Steinhallen, Blätterdach und geflutete Krypten.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/tour_w6/w6_corridor_b.png",
+     "caption": "Ein Gang unter dem grünen Blätterdach, gesäumt von Steinwänden.",
+     "source": "tour_w6 · w6_corridor_b"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w6/w6_look08.png",
+     "caption": "Die Krypta: knietiefes Wasser und blau leuchtende Pflanzen.",
+     "source": "tour_w6 · w6_look08"
+    },
+    {
+     "src": "/home/user/shots/JAR11/tour_w6/w6_watcher2.png",
+     "caption": "Die Regel Faces: Riesige Steingesichter beobachten den Raum, und ihr Blick verändert den Kampf.",
+     "source": "tour_w6 · w6_watcher2"
+    }
+   ]
+  },
+  {
+   "id": "creatures",
+   "title": "Kreaturen",
+   "intro": "Jeder Ort hat drei eigene Fraktionen mit Gegnern, die man an ihrem Aussehen erkennt.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/lineup_w1/lineup_household.png",
+     "caption": "Der Haushalt von Hollowmere Manor: eine Ritterrüstung und Möbel, die zurückschlagen.",
+     "source": "lineup_w1 · lineup_household"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_w1/lineup_restless.png",
+     "caption": "Die Restless sind Geister – im Kerzenlicht kann man sie treffen, im Dunkeln nicht.",
+     "source": "lineup_w1 · lineup_restless"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_w4/w4_lineup_regiment.png",
+     "caption": "Das Regiment aus The Toy Chest: Nussknacker-Soldaten und ein Springteufel-Kasten.",
+     "source": "lineup_w4 · w4_lineup_regiment"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_w4/w4_lineup_cuddlies.png",
+     "caption": "Die Kuscheltiere: Teddys und Stoffpuppen, die gar nicht so kuschelig sind.",
+     "source": "lineup_w4 · w4_lineup_cuddlies"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_w6/w6_lineup_hunters.png",
+     "caption": "Die Schatzjäger der Idol Steps, mit Hut und Klinge unterwegs.",
+     "source": "lineup_w6 · w6_lineup_hunters"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_f5/lineup_archivists.png",
+     "caption": "Die Archivare des Sunken Archive stehen knietief im Wasser des Green Room.",
+     "source": "lineup_f5 · lineup_archivists"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_f8/lineup_house_staff.png",
+     "caption": "Das Hauspersonal der High Roller Hall in Anzug und Uniform.",
+     "source": "lineup_f8 · lineup_house_staff"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_f10/lineup_fan_club.png",
+     "caption": "Der Fanclub im Finale: kostümierte Fans, die ihren Stars bis zum Schluss folgen.",
+     "source": "lineup_f10 · lineup_fan_club"
+    }
+   ]
+  },
+  {
+   "id": "bosses",
+   "title": "Bosse",
+   "intro": "Jeder Boss tritt mit eigener Titelkarte auf und hat eine Eigenheit, die man lernen kann.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/mob_boss/boss_card_a.png",
+     "caption": "Vor jedem Bosskampf dunkelt das Bild ab, und eine Karte stellt den Boss vor – hier Grandmother Lint.",
+     "source": "mob_boss · boss_card_a"
+    },
+    {
+     "src": "/home/user/shots/JAR11/mob_boss/boss_fight_third.png",
+     "caption": "Grandmother Lint mitten im Kampf, mit Lebensleiste oben am Bildschirm.",
+     "source": "mob_boss · boss_fight_third"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_w1/card_boss3.png",
+     "caption": "Lady Hollowmere, die Hausherrin, tanzt seit hundert Jahren auf ihrem Ball.",
+     "source": "lineup_w1 · card_boss3"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_w1/tell_zone.png",
+     "caption": "The Twelfth Stroke: eine lebende Standuhr, Zonenboss von Hollowmere Manor.",
+     "source": "lineup_w1 · tell_zone"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_w6/w6_lineup_god.png",
+     "caption": "The Smiling God, Boss der Idol Steps: ein Steingesicht so groß wie eine Wand, mit glühenden Augen.",
+     "source": "lineup_w6 · w6_lineup_god"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_f5/card_boss3.png",
+     "caption": "Director's Cut aus dem Sunken Archive: Zerschneidet man ihn, gibt es zwei kürzere, schnellere Fassungen.",
+     "source": "lineup_f5 · card_boss3"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_f8/card_zone.png",
+     "caption": "Jackpot, der größte Preisautomat des Senders, würfelt seine nächste Attacke aus.",
+     "source": "lineup_f8 · card_zone"
+    },
+    {
+     "src": "/home/user/shots/JAR11/lineup_f10/card_boss2.png",
+     "caption": "The Network's Darling, Gaststar im Finale, bekommt in jedem Akt ein neues Gadget dazu.",
+     "source": "lineup_f10 · card_boss2"
+    }
+   ]
+  },
+  {
+   "id": "ui",
+   "title": "Oberfläche",
+   "intro": "Die Anzeigen im Spiel, aufgenommen in normaler Bildschirmgröße.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/ui2a_tour/s480_c01_boss.png",
+     "caption": "Ein Bosskampf mit voller Anzeige: Leben, Fans und Status links, Bosslebensleiste oben, der Emcee in der Mitte.",
+     "source": "ui2a_tour · s480_c01_boss"
+    },
+    {
+     "src": "/home/user/shots/JAR11/ui2a_tour/s480_e01_wheel_spin.png",
+     "caption": "Das Glücksrad hat gedreht: Das Ergebnis Jackpot steht groß im Bild.",
+     "source": "ui2a_tour · s480_e01_wheel_spin"
+    },
+    {
+     "src": "/home/user/shots/JAR11/ui2a_tour/s480_d01_death.png",
+     "caption": "Die Todeskarte „Written Out“ erklärt, was passiert ist und was man behält.",
+     "source": "ui2a_tour · s480_d01_death"
+    },
+    {
+     "src": "/home/user/shots/JAR11/map/map10_screen_hover.png",
+     "caption": "Die große Karte zeigt erkundete Räume; fährt man mit der Maus darüber, steht da, was im Raum ist.",
+     "source": "map · map10_screen_hover"
+    },
+    {
+     "src": "/home/user/shots/JAR11/map/map13_gui3.png",
+     "caption": "Die Minikarte oben rechts zeigt beim Laufen den Weg durchs Stockwerk.",
+     "source": "map · map13_gui3"
+    },
+    {
+     "src": "/home/user/shots/JAR11/ui_tour/c_02_stats.png",
+     "caption": "Im Crawler-Bildschirm verteilt man Punkte auf Strength, Agility, Vitality, Mind und Charm.",
+     "source": "ui_tour · c_02_stats"
+    },
+    {
+     "src": "/home/user/shots/JAR11/ui_tour/c_07_achievements.png",
+     "caption": "Die Erfolge-Seite listet alles, was man schon freigeschaltet hat, mit Belohnung.",
+     "source": "ui_tour · c_07_achievements"
+    },
+    {
+     "src": "/home/user/shots/JAR11/ui_tour/c_09_settings.png",
+     "caption": "Eigene Einstellungen für die Show, zum Beispiel Schadenszahlen oder Banner im Chat.",
+     "source": "ui_tour · c_09_settings"
+    },
+    {
+     "src": "/home/user/shots/JAR11/ui_tour/c_18_shop_hover.png",
+     "caption": "Im Laden zeigt jede Ware beim Darüberfahren genau, was sie tut und was sie kostet.",
+     "source": "ui_tour · c_18_shop_hover"
+    },
+    {
+     "src": "/home/user/shots/JAR11/ui_tour/c_22_damage_numbers.png",
+     "caption": "Schadenszahlen fliegen beim Treffer aus dem Gegner, daneben laufen Erfolge ein.",
+     "source": "ui_tour · c_22_damage_numbers"
+    }
+   ]
+  },
+  {
+   "id": "items",
+   "title": "Gegenstände und Modelle",
+   "intro": "Waffen, Rüstungen und Schmuck mit eigenen Karten, Werten und 3D-Modellen.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/items_tour/c_03_card_weapon.png",
+     "caption": "Jede Waffe hat eine Karte mit Schaden pro Sekunde, Technik und Vergleich zur aktuellen Waffe.",
+     "source": "items_tour · c_03_card_weapon"
+    },
+    {
+     "src": "/home/user/shots/JAR11/items_tour/c_08_card_unique.png",
+     "caption": "Ein Unikat wie The Encore bringt eine eigene Fähigkeit mit.",
+     "source": "items_tour · c_08_card_unique"
+    },
+    {
+     "src": "/home/user/shots/JAR11/items_tour/c_14_stash_card.png",
+     "caption": "Im Lager sortiert und filtert man die Beute und sieht zu jedem Teil seine Karte.",
+     "source": "items_tour · c_14_stash_card"
+    },
+    {
+     "src": "/home/user/shots/JAR11/items_tour/c_38_armoury.png",
+     "caption": "Die Rüstkammer erklärt jede Waffenart mit ihren Werten.",
+     "source": "items_tour · c_38_armoury"
+    },
+    {
+     "src": "/home/user/shots/JAR11/models_tour/a_stands.png",
+     "caption": "Sechs Rüstungssets auf Ständern, jedes mit eigenem Modell und Farben.",
+     "source": "models_tour · a_stands"
+    },
+    {
+     "src": "/home/user/shots/JAR11/models_tour/a_spotlight_q.png",
+     "caption": "Das Spotlight-Set: ein rosa gestreiftes Showkostüm, von schräg vorn.",
+     "source": "models_tour · a_spotlight_q"
+    },
+    {
+     "src": "/home/user/shots/JAR11/models_tour/fp_block_riot_shield.png",
+     "caption": "Der Riot Shield in der eigenen Hand: ein großes Schild mit Sichtfenster.",
+     "source": "models_tour · fp_block_riot_shield"
+    },
+    {
+     "src": "/home/user/shots/JAR11/models_tour/fp_crossbow_loaded.png",
+     "caption": "Eine geladene Armbrust aus der Sicht des Spielers.",
+     "source": "models_tour · fp_crossbow_loaded"
+    }
+   ]
+  },
+  {
+   "id": "roles",
+   "title": "Rollen und Magie",
+   "intro": "Rollen und Makeovers verändern den Crawler, Zauber aus sechs Schulen geben ihm neue Möglichkeiten.",
+   "items": [
+    {
+     "src": "/home/user/shots/JAR11/roles/stations.png",
+     "caption": "Im Green Room stehen Makeover-Stuhl und Casting Desk bereit.",
+     "source": "roles · stations"
+    },
+    {
+     "src": "/home/user/shots/JAR11/roles/desk.png",
+     "caption": "Am Casting Desk unterschreibt man eine Rolle: Jede Karte zeigt Boni, Perks, Fähigkeit und Startausrüstung.",
+     "source": "roles · desk"
+    },
+    {
+     "src": "/home/user/shots/JAR11/roles/chair.png",
+     "caption": "Im Makeover-Stuhl wählt man einen neuen Look mit eigenen Stärken und Schwächen.",
+     "source": "roles · chair"
+    },
+    {
+     "src": "/home/user/shots/JAR11/roles/look_stage_devil.png",
+     "caption": "Das Makeover Stage Devil: Hörner, Schwanz und Dreizack – mit echtem Bonus.",
+     "source": "roles · look_stage_devil"
+    },
+    {
+     "src": "/home/user/shots/JAR11/magic/bar_gui3.png",
+     "caption": "Die Zauberleiste unten zeigt alle gelernten Zauber und ihre Abklingzeit.",
+     "source": "magic · bar_gui3"
+    },
+    {
+     "src": "/home/user/shots/JAR11/magic/school_mending_circle.png",
+     "caption": "Ein Heilkreis aus der Schule der Heilung legt sich um den Crawler.",
+     "source": "magic · school_mending_circle"
+    },
+    {
+     "src": "/home/user/shots/JAR11/magic/tooltip_tome.png",
+     "caption": "Ein Zauberbuch erklärt vor dem Lesen genau, was der Zauber tut.",
+     "source": "magic · tooltip_tome"
+    }
+   ]
+  }
+ ]
+}

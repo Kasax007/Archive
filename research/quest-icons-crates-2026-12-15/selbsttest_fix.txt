@@ -1,0 +1,15 @@
+crates: one crate, empty inventory: the server has 3 (0=3 emerald): OK
+crates: one crate, empty inventory: the client shows the same: OK
+crates: one crate, empty inventory: nothing on the ground: OK
+crates: one crate behind tools: the server has 3 (0=1 wooden_pickaxe, 1=1 wooden_axe, 2=5 bread, 3=3 emerald): OK
+crates: one crate behind tools: the client shows the same: OK
+crates: one crate behind tools: nothing on the ground: OK
+crates: a sword from the rare crate while holding a sword: the server has 2 (0=1 iron_sword, 1=1 iron_sword): OK
+crates: a sword from the rare crate while holding a sword: the client shows the same: OK
+crates: a sword from the rare crate while holding a sword: nothing on the ground: OK
+crates: two crates: the server has 6 (1=6 emerald): OK
+crates: two crates: the client shows the same: OK
+crates: two crates: nothing on the ground: OK
+crates: one crate while having emeralds: the server has 13 (1=13 emerald): OK
+crates: one crate while having emeralds: the client shows the same: OK
+crates: one crate while having emeralds: nothing on the ground: OK

@@ -1,0 +1,23 @@
+Quest Icons 1.3.6+26.3
+common #1, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+common #2, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+common #3, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+rare #1, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+rare #2, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+rare #3, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+epic #1, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+epic #2, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+epic #3, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+legendary #1, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+legendary #2, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+legendary #3, empty inventory: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {}
+common, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:torch=32} | ground {} | client = server | server {minecraft:bread=12, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=52}
+rare, crate behind tools in slot 5: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {minecraft:bread=12, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+epic, crate behind tools in slot 5: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {minecraft:bread=12, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+legendary, crate behind tools in slot 5: NOTHING | crates left 0 | gained {} | ground {} | client = server | server {minecraft:bread=12, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+common, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:emerald=3} | ground {} | client = server | server {minecraft:emerald=3}
+rare, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:diamond=2} | ground {} | client = server | server {minecraft:diamond=2}
+epic, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:totem_of_undying=1} | ground {} | client = server | server {minecraft:totem_of_undying=1}
+legendary, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:elytra=1} | ground {} | client = server | server {minecraft:elytra=1}
+RESULT empty inventory, one crate: 12 of 12 openings gave nothing
+RESULT other cases: 3 of 8 openings gave nothing

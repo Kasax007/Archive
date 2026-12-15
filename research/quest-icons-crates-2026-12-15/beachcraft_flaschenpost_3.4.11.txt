@@ -1,0 +1,12 @@
+CHECK PASS one bottle: the letter arrives (1)
+CHECK FAIL one bottle: the empty bottle arrives (0)
+CHECK FAIL one bottle: the empty bottle is in the hand (0)
+CHECK PASS one bottle: nothing on the ground (1)
+CHECK PASS behind tools: the letter arrives (1)
+CHECK FAIL behind tools: the empty bottle arrives (0)
+CHECK PASS stack of two, first: one message is left in the hand (1)
+CHECK PASS stack of two, first: the empty bottle arrives (1)
+CHECK PASS stack of two, second: two empty bottles (1)
+CHECK PASS stack of two, second: two letters (1)
+CHECK PASS stack of two, second: no message left (1)
+CHECKS passed 8 failed 3

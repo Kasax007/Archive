@@ -960,3 +960,13 @@ Compat-Mixins für BetterEnd und den Market von Farming for Blockheads.
 - **Hochgeladen:** CurseForge 10222767 „Beach Craft 3.4.11 (Minecraft 26.3)“, freigegeben (19:10 UTC). Branch
   `release/3.4.11` = `3021ae92`, `26.3` nachgezogen. Changelog `docs/curseforge/changelog-3.4.11+26.3.md`.
 - **Nicht dabei:** Modrinth, NeoForge und 1.21.1.
+
+## 16. Beach Craft 3.4.12 (in Vorbereitung für die Wochenrunde am 18.12.2026)
+
+- **Fix: Message in a Bottle.** Bei der letzten Flaschenpost ging die leere Glasflasche verloren; die Briefe kamen an.
+  Es ist derselbe Fehler wie bei den Loot-Kisten von Quest Icons (siehe 02, Abschnitt 4): Die Flasche landete im
+  frei gewordenen Slot, und Minecraft leerte ihn nach dem Benutzen. Jetzt wird die letzte Flaschenpost in der Hand
+  zur leeren Flasche, wie bei einem getrunkenen Trank.
+- **Branch und Test:** Branch `release/3.4.12` = `c88ce1ec`, gepusht. `26.3` bleibt bis zum Upload beim Stand von
+  3.4.11. Test `tools/bctest/scripts/message_bottle.txt`: mit 3.4.11 8 PASS und 3 FAIL, mit Fix 11/11.
+- **Changelog:** `docs/curseforge/changelog-3.4.12+26.3.md`. Die Version wird erst in der Wochenrunde hochgezählt.

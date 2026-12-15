@@ -116,6 +116,11 @@ Advancement), wird die Aufgabe mit **einer** Meldung im Log abgeschaltet, statt 
   dass sie leer ist, und bleibt in der Hand.
 - Kisten sind normale Items und taugen deshalb selbst als Quest-Belohnung.
 - Seit 1.1.0 kommen große Belohnungen in normalen Stapeln.
+- **Bis 1.3.6 ging die Beute der letzten Kiste oft verloren** (Meldung vom 15.12.2026). Hatte man das Item noch nicht
+  (oder war es nicht stapelbar), landete es im Slot der Kiste, und Minecraft leerte diesen Slot nach dem Benutzen.
+  Ab 1.3.7 (`26.3` = `c9b97ac`) meldet `use()` mit `heldItemTransformedTo`, was wirklich in der Hand liegt. Seitdem
+  liegt die Beute im Slot der Kiste. Geprüft mit dem Selbsttest-Schritt `crates` und im Dreamcraft-Pack
+  (`research/quest-icons-crates-2026-12-15/`).
 - Was in Dreamcraft in den vier Tabellen liegt, steht in [01_dreamcraft.md](01_dreamcraft.md#loot-kisten-in-dreamcraft).
 
 ### Mystery Reward (`questsicons:quest_reward`)

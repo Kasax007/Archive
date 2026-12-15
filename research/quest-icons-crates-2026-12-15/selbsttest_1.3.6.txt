@@ -1,0 +1,18 @@
+crates: one crate, empty inventory: the server has 3 (): FAILED
+crates: one crate, empty inventory: the client shows the same: FAILED
+crates: one crate, empty inventory: nothing on the ground: OK
+crates: one crate behind tools: the server has 3 (0=1 wooden_pickaxe, 1=1 wooden_axe, 2=5 bread): FAILED
+crates: one crate behind tools: the client shows the same: FAILED
+crates: one crate behind tools: nothing on the ground: OK
+crates: a sword from the rare crate while holding a sword: the server has 2 (1=1 iron_sword): FAILED
+crates: a sword from the rare crate while holding a sword: the client shows the same: FAILED
+crates: a sword from the rare crate while holding a sword: nothing on the ground: OK
+crates: two crates: the server has 6 (1=6 emerald): OK
+crates: two crates: the client shows the same: OK
+crates: two crates: nothing on the ground: OK
+crates: one crate while having emeralds: the server has 13 (1=13 emerald): OK
+crates: one crate while having emeralds: the client shows the same: OK
+crates: one crate while having emeralds: nothing on the ground: OK
+java.lang.AssertionError: self-test checks failed: [crates: one crate, empty inventory: the server has 3 (), crates: one crate, empty inventory: the client shows the same, crates: one crate behind tools: the server has 3 (0=1 wooden_pickaxe, 1=1 wooden_axe, 2=5 bread), crates: one crate behind tools: the client shows the same, crates: a sword from the rare crate while holding a sword: the server has 2 (1=1 iron_sword), crates: a sword from the rare crate while holding a sword: the client shows the same]
+net.fabricmc.loader.impl.FormattedException: java.lang.AssertionError: self-test checks failed: [crates: one crate, empty inventory: the server has 3 (), crates: one crate, empty inventory: the client shows the same, crates: one crate behind tools: the server has 3 (0=1 wooden_pickaxe, 1=1 wooden_axe, 2=5 bread), crates: one crate behind tools: the client shows the same, crates: a sword from the rare crate while holding a sword: the server has 2 (1=1 iron_sword), crates: a sword from the rare crate while holding a sword: the client shows the same]
+Caused by: java.lang.AssertionError: self-test checks failed: [crates: one crate, empty inventory: the server has 3 (), crates: one crate, empty inventory: the client shows the same, crates: one crate behind tools: the server has 3 (0=1 wooden_pickaxe, 1=1 wooden_axe, 2=5 bread), crates: one crate behind tools: the client shows the same, crates: a sword from the rare crate while holding a sword: the server has 2 (1=1 iron_sword), crates: a sword from the rare crate while holding a sword: the client shows the same]

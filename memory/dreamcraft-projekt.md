@@ -756,3 +756,49 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Nicht dabei:** die anderen Loader und Minecraft-Versionen (wie bei allen Wochen-Updates nur Fabric 26.3) und die
   CurseForge-Beschreibung (nennt das Theme noch nicht; ändert der Nutzer auf der Website, falls gewünscht).
 
+
+## Stand 15.12.2026 – Loot-Kisten verlieren die Beute (Meldung, behoben; Release mit der Wochenrunde 18.12.)
+
+- **Meldung (vom Nutzer weitergegeben, 15.12.):** „I do believe that items aren't given from the loot crates unless you
+  already have them in your inventory, from what I've noticed“. Auftrag: prüfen.
+- **Ergebnis: echter Fehler in Quest Icons (alle Versionen mit Loot Crates bis 1.3.6).** `LootCrateItem.use()`
+  verkleinert den Stapel und gibt die Beute mit `Inventory.add`. Ist es die letzte Kiste, wird ihr Slot frei. Gibt es
+  keinen Stapel der Beute mit Platz, kommt sie in den ersten freien Slot, oft genau diesen. Danach macht Minecraft
+  (26.3 `ItemStack.use` + `ServerPlayerGameMode.useItem`) aus dem einfachen `SUCCESS` „die Hand hält den leeren
+  Kisten-Stapel“ und setzt die Hand auf leer. Die Beute ist weg, ohne Drop, Client und Server gleich. Hat man das Item
+  schon, landet es auf dem vorhandenen Stapel (genau die Beobachtung). Nicht stapelbare Beute (Elytra, Totem,
+  Werkzeug) verschwand sogar dann, wenn man schon eins hatte.
+- **Fix:** `use()` gibt `InteractionResult.SUCCESS.heldItemTransformedTo(sp.getItemInHand(hand))` zurück. Quest Icons
+  `26.3` = `c9b97ac`, gepusht, kommt mit **1.3.7** am 18.12. Der Changelog ist ergänzt.
+- **Geprüft:**
+  - Neuer Selbsttest-Schritt `crates`: 5 Fälle im Überlebensmodus mit der echten Benutzen-Taste, je Server, Client und
+    Boden. Alt: 6 FAILED (genau die 3 Fehlerfälle). Neu: **198/198** und „all checks passed“. Dazu 35/35 Unit-Tests.
+  - Echtes Dreamcraft-Pack mit der dctest-Szene `crates` (Modpack-Development `26.3` = `fbf1caf`,
+    `./dcrun.sh crates -Pscene=crates`):
+    - Eine Kiste, leeres Inventar: mit 1.3.6 gaben **12 von 12** Öffnungen nichts, mit Fix 0 von 12.
+    - Kiste hinter Werkzeugen: mit 1.3.6 3 von 4 ohne Beute, mit Fix 0.
+    - Für den Fix-Lauf wurde die Jar in `tools/dctest/build/run/client/mods` getauscht (Skript
+      `$SP/qi/run_pack_fixed.sh`). Danach liegt wieder die Release-Jar dort (sha `f0406a7a…`).
+  - Bilder und Logs in `research/quest-icons-crates-2026-12-15/`.
+- **Gleicher Fehlertyp in Beach Craft:** Bei der letzten Message in a Bottle ging die leere Glasflasche verloren (die
+  Briefe kamen an). Fix auf Branch **`release/3.4.12` = `c88ce1ec`** (gepusht; `26.3` bleibt bis zum Upload beim
+  Release-Stand). Die letzte Flaschenpost wird in der Hand zur leeren Flasche, wie ein getrunkener Trank. Changelog
+  `docs/curseforge/changelog-3.4.12+26.3.md` steht, die Version in `gradle.properties` wird erst in der Runde
+  hochgezählt. Test `tools/bctest/scripts/message_bottle.txt`: vorher 8 PASS / 3 FAIL, jetzt 11/11.
+  - `tools/bctest/run.sh` nimmt jetzt `$SP/ref/build.lock` und das JDK unter `/opt/jdk25`. Die alten festen Pfade
+    gab es im Container nicht mehr.
+  - Lehre: Der Elternordner des Ausgabeordners muss existieren, sonst ist `readlink -f` leer und das Log landet in
+    `/gradle.log`.
+- **Nicht betroffen** (geprüft): Supply Barrel und Trash Cube (lassen fallen), Mystery Reward (gibt, solange sie noch
+  in der Hand ist), Tamacraft-Items, Challenge Craft.
+- **Für die Wochenrunde 18.12.:**
+  - Quest Icons 1.3.7 von `26.3`.
+  - Beach Craft 3.4.12 von `release/3.4.12`, danach `26.3` vorspulen.
+  - Dreamcraft V1.6.9 nimmt beide neuen Datei-IDs (über `tools/weekly`/`mkpack.py` wie immer). Damit erreicht der Fix
+    die Spieler.
+- **Antwort an den Melder (Entwurf; der Nutzer postet selbst):** „Thanks, you were right! If you opened your last
+  crate (or a single one) and didn't have that item yet, the loot went into the crate's slot and the game cleared that
+  slot right after, so it was gone. If you already had the item, it stacked onto your stack, which is why it seemed to
+  work only then. Items that don't stack, like an elytra or a totem, could vanish even then. It's fixed in Quest Icons
+  1.3.7, which comes with the next Dreamcraft update. Until then: crates opened from a stack of two or more are safe,
+  only the last one is affected, and an empty hotbar slot to the left of it catches the loot.“

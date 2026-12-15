@@ -1,0 +1,23 @@
+Quest Icons 1.3.6+26.3
+common #1, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:lantern=4} | ground {} | client = server | server {minecraft:lantern=4}
+common #2, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:cooked_beef=6} | ground {} | client = server | server {minecraft:cooked_beef=6}
+common #3, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:bone_meal=16} | ground {} | client = server | server {minecraft:bone_meal=16}
+rare #1, empty inventory: GOT LOOT | crates left 0 | gained {jewelry:sapphire=2} | ground {} | client = server | server {jewelry:sapphire=2}
+rare #2, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:golden_apple=2} | ground {} | client = server | server {minecraft:golden_apple=2}
+rare #3, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:gold_block=1} | ground {} | client = server | server {minecraft:gold_block=1}
+epic #1, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:shulker_shell=2} | ground {} | client = server | server {minecraft:shulker_shell=2}
+epic #2, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:shulker_shell=2} | ground {} | client = server | server {minecraft:shulker_shell=2}
+epic #3, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:diamond=5} | ground {} | client = server | server {minecraft:diamond=5}
+legendary #1, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:enchanted_golden_apple=2} | ground {} | client = server | server {minecraft:enchanted_golden_apple=2}
+legendary #2, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:netherite_ingot=2} | ground {} | client = server | server {minecraft:netherite_ingot=2}
+legendary #3, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:music_disc_pigstep=1} | ground {} | client = server | server {minecraft:music_disc_pigstep=1}
+common, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:gold_ingot=3} | ground {} | client = server | server {minecraft:bread=12, minecraft:gold_ingot=3, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+rare, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:ender_pearl=4} | ground {} | client = server | server {minecraft:bread=12, minecraft:ender_pearl=4, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+epic, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:netherite_scrap=1} | ground {} | client = server | server {minecraft:bread=12, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:netherite_scrap=1, minecraft:torch=20}
+legendary, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:netherite_upgrade_smithing_template=2} | ground {} | client = server | server {minecraft:bread=12, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:netherite_upgrade_smithing_template=2, minecraft:torch=20}
+common, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:name_tag=1} | ground {} | client = server | server {minecraft:name_tag=1}
+rare, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:ender_pearl=4} | ground {} | client = server | server {minecraft:ender_pearl=4}
+epic, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:shulker_shell=2} | ground {} | client = server | server {minecraft:shulker_shell=2}
+legendary, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:netherite_upgrade_smithing_template=2} | ground {} | client = server | server {minecraft:netherite_upgrade_smithing_template=2}
+RESULT empty inventory, one crate: 0 of 12 openings gave nothing
+RESULT other cases: 0 of 8 openings gave nothing

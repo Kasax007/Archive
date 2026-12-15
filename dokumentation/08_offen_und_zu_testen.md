@@ -1,5 +1,10 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 15.12.2026 (später Nachmittag).** Gemeldet: „Loot-Kisten geben die Items nur, wenn man sie schon hat“. Das
+stimmt, es war ein Fehler in Quest Icons. Die Beute der letzten Kiste wurde gelöscht. Er ist behoben und geprüft,
+auch im Dreamcraft-Pack: mit 1.3.6 gaben 12 von 12 Kisten nichts, mit Fix 0 von 12. Der Fix kommt mit 1.3.7 am 18.12.
+(unten in E). Derselbe Fehler bei der Flaschenpost von Beach Craft ist auf `release/3.4.12` behoben (unten in E).
+
 **Stand 15.12.2026 (Nachmittag).** Quest Icons bekommt ein einstellbares Farbschema (Theme) für das Questbuch,
 gewünscht von Darkfiend009 auf CurseForge. Es ist gebaut und getestet und kommt mit der Wochenrunde am 18.12. als 1.3.7
 (unten in E).
@@ -185,6 +190,11 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   Spieler; Wunsch von Darkfiend009 auf CurseForge, Auftrag 15.12.; siehe 02, Abschnitt 17). Beides liegt auf `26.3`, noch nicht veröffentlicht.
   Changelog `docs/curseforge/changelog-1.3.7+26.3.md` steht. Nach dem Upload bekommt der Nutzer die Antwort an
   Darkfiend009 (Entwurf im Gedächtnis, Stand 15.12.).
+- [ ] **Loot-Kisten-Fix** (`c9b97ac`, ebenfalls in 1.3.7): Die letzte Kiste löschte die Beute, wenn man das Item
+  noch nicht hatte. Er ist im Selbsttest (198/198) und im Dreamcraft-Pack geprüft. Dreamcraft V1.6.9 muss die neue
+  Quest-Icons-Datei bekommen. Danach bekommt der Nutzer die Antwort an den Melder (Entwurf im Gedächtnis, Stand 15.12.).
+- [ ] **Beach Craft 3.4.12** von `release/3.4.12` (`c88ce1ec`) mit dem Flaschenpost-Fix hochladen, danach `26.3`
+  vorspulen und die neue Datei in Dreamcraft V1.6.9 nehmen.
 - [x] Quest Icons 1.2.0 und 1.3.0 hochgeladen und freigegeben (1.3.0: 26.3 = 9501059, 26.2 = 9501060, dazu 6 Ports).
 - [ ] FTB-Import mit einem eigenen oder freien FTB-Buch ausprobieren: `/quests import ftbquests` (Vorschau), Bericht
   `config/questsicons/ftbquests-import-report.txt` lesen, dann `run`.

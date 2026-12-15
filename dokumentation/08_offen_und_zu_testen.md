@@ -2,7 +2,7 @@
 
 **Stand 15.12.2026.** Discord-Frage von ehue (Waffen-Fähigkeiten auf den Zifferntasten) im Spiel getestet, Antwort an
 den Nutzer gegeben. Dabei gefunden: Zwei Quests in „4. Paths of Power“ sagen, das Zauberbuch gehöre in die Nebenhand. In
-26.3 wirkt es nur im Zauberbuch-Platz (Entscheidung unten in A).
+26.3 wirkt es nur im Zauberbuch-Platz. Der Nutzer hat die Korrektur für die Wochenrunde am 18.12. freigegeben (unten in A).
 
 **Stand 11.12.2026 (Abend).** Die Wochenrunde vom 11.12. ist hochgeladen und freigegeben. Aus dem Discord-Feedback
 kamen abends Beach Craft 3.4.11 (10222767) und Dreamcraft V1.6.8 (10222901, Server-Pack 10222904) dazu, alle
@@ -73,9 +73,10 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   der 7 fehlenden Dreamcraft-Mods fragen (Vorlage `curseforge/modrinth/AUTOREN-ANFRAGE.md`).
 - [x] **Beach Craft 3.4.0** fertig, 26.3 (9512111) und 1.21.1 (9518456) hochgeladen und freigegeben (8./9.11.).
 
-- [ ] **Questbuch „Paths of Power“ (vorgeschlagen 15.12.):** In „The Spell Binding Table“ und „A Book of Spells“ den
-  Satz „hold the book in your offhand“ durch den Zauberbuch-Platz ersetzen und einen Satz zu den Tasten ergänzen
-  („Spell Hotbar Slot“ in den Controls belegen). Text in `tools/dc_quests.py`. Mit der Wochenrunde 18.12. als V1.6.9?
+- [ ] **Questbuch „Paths of Power“ (freigegeben 15.12.: „Ja korrigieren wenn wir den Wochen Update machen“):** In „The
+  Spell Binding Table“ und „A Book of Spells“ den Satz „hold the book in your offhand“ durch den Platz „Spell Book“
+  oben links im Inventar ersetzen und einen Satz zu den Tasten ergänzen („Spell Hotbar Slot“ in den Controls belegen).
+  Text in `tools/dc_quests.py`, Entwürfe im Gedächtnis (Stand 15.12.). Kommt mit der Wochenrunde 18.12. als V1.6.9.
 
 ## B. Risiken und Aufräumen
 - [ ] **Die Build-Werkzeuge hängen am flüchtigen Scratchpad.** `mkpack.py` hat den Scratchpad-Pfad dieser Sitzung fest

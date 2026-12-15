@@ -698,8 +698,20 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   `spell_container_from_offhand_any` = false, das Buch hat `slot: "spell/book"`). Es wirkt nur im eigenen
   Zauberbuch-Platz (Trinkets-Kästchen oben links am Inventar, neben der Rüstung). Zwei Quests in „4. Paths of Power“
   sagen „hold it in your offhand“: „The Spell Binding Table“ (B19B75E1AAAF1E51) und „A Book of Spells“
-  (3516415A254F4A2F), Text in `tools/dc_quests.py` Zeilen 382/386. Korrektur dem Nutzer vorgeschlagen (für die
-  Wochenrunde 18.12., Entscheidung offen).
+  (3516415A254F4A2F), Text in `tools/dc_quests.py` Zeilen 382/386.
+- **Entscheidung des Nutzers (15.12.): „Ja korrigieren wenn wir den Wochen Update machen“.** In der nächsten
+  Wochenrunde (18.12.) mit Dreamcraft V1.6.9 erledigen, vorher nichts hochladen. Der Platz heißt im Spiel „Spell Book“
+  (`trinkets.slot.spell.book`). Textentwürfe (vor dem Einbau das leere Kästchen im Inventar ansehen):
+  - „The Spell Binding Table“: „&7At the &eSpell Binding Table&7 you bind &eSpell Scrolls&7 to a &eSpell Book&7 for
+    levels and lapis. Put the book into the &eSpell Book&7 slot at the top left of your inventory and its spells join
+    your weapon's spells.“
+  - „A Book of Spells“: „&7Craft or find a &eSpell Book&7, bind a scroll to it and put it into the &eSpell Book&7 slot
+    at the top left of your inventory: its spells join the spells of your weapon. Every class has its own books and
+    scrolls.“ Dazu: „&7Book spells use the number keys 2, 3, 4 … To keep 1-9 for your items, bind &eSpell Hotbar
+    Slot&7 keys in Options > Controls > Key Binds (search \"spell hotbar\").“
+  - Optional im Einstieg „Paths of Power“ (8B0905B72719884C): Mit Schild oder Essen in der Nebenhand rutscht die
+    Fähigkeit der Waffe auf Taste 1; Abhilfe wie oben.
+  - Danach `qcheck.py --game` und den Client-Test wie bei V1.6.8.
 - **Keine Pack-Änderung an den Tasten:** Dreamcraft liefert kein `options.txt` aus, und ein mitgeliefertes würde die
   Einstellungen der Spieler überschreiben. Ein Default-Options-Mod (YOSBR 0.1.2 nennt 26.3) würde nur neuen Installationen
   helfen, ehue also nicht.

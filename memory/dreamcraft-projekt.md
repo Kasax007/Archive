@@ -668,3 +668,43 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   `tools/weekly/state-2026-12-11-v168.json` (Modpack-Repo `26.3` = `0ff99f7`). `26.3` von Kasax_Raft_Mod auf
   `3021ae92` vorgespult. Beach Craft und Quest Icons stehen nicht in `pack/mods.json`/`modlist-26.3.md` mit Datei-ID,
   dort war nichts zu ändern. Server-Pack markiert der Nutzer (`hasServerPack`).
+
+## Stand 15.12.2026 – Discord ehue: Waffen-Fähigkeiten blockieren die Zifferntasten (getestet)
+
+- **Frage (ehue, #general, 15.12.):** „Wenn ich zu meinem Schwert wechseln will, löse ich die Fähigkeit aus“, und in
+  den Controls findet er nichts zum Umbelegen. Auftrag des Nutzers: „Teste und gib mir eine Antwort“.
+- **Ursache (Spell Engine 1.10.9, RPG Series):** Die Fähigkeit einer Waffe liegt auf Rechtsklick. Hält die Nebenhand
+  etwas Benutzbares (Schild, Essen), bekommt der Rechtsklick dieses Item, und die Fähigkeit rutscht auf „Spell Hotbar
+  Slot 1“. Die Zauber eines Zauberbuchs kommen auf Slot 2, 3, 4. Diese Tastenbelegungen sind leer und fallen auf die
+  Zifferntasten 1–9 zurück (Client-Option `spell_hotbar_N_defer` = `HOTBAR_KEY_N`). Eine Ziffer, die einer Fähigkeit
+  gehört, wählt keinen Slot mehr (Mixin `SpellHotbarMinecraftClient.selectSlot_Wrap`). Die kleine Leiste links neben
+  der Hotbar zeigt die Taste über jeder Fähigkeit.
+- **Getestet im Spiel (dctest `-Pscene=spellkeys`, Läufe `spellkeys3` bis `spellkeys6`, alle Exit 0; Tasten 4 Ticks
+  gehalten, Fähigkeit an `spell_engine:spell_projectile` erkannt):**
+  - Dolch und Fackel: Rechtsklick wirft „Fan of Knives“.
+  - Dolch und Schild: Taste 1 wirft die Messer und bleibt auf dem Dolch (= ehues Fehler). Ebenso mit Brot.
+  - Eigene Taste für „Spell Hotbar Slot 1“ (X oder Maus 4): Die Taste wirft die Messer, 1 wechselt wieder zum Schwert.
+    Mit Zauberstab und Zauberbuch: eigene Tasten für Slot 2–4, dann wechselt auch 3.
+  - Das Mausrad wechselt immer, auch mit der Standardbelegung.
+  - „Bypass Spell Hotbar“ (Standard: Linke Alt) wirkt, wenn er auf einer freien Taste liegt (G gehalten → 1 wechselt).
+    Linke Alt selbst geht im Pack nicht: Sie öffnet das Radialmenü von Effortless Building (ein Screen, der alle Tasten
+    loslässt). Linke Alt belegen dreifach: Bypass, `key.effortlessbuilding.open_radial_menu`,
+    `key.shouldersurfing.free_look`.
+  - Freie Tasten im Pack: Maus 4, Caps Lock, Rechte Alt. Maus 5 = Ping Wheel. X = nur „Load Toolbar Activator“
+    (Kreativ) und F3+X.
+  - Mod Menu → Spell Engine → „Spell Hotbar Slot N fallback“ = NONE: Ziffern wechseln immer, die Fähigkeit hat dann
+    ohne eigene Taste keine Taste.
+- **Nebenbefund Questbuch:** Ein Zauberbuch in der Nebenhand bringt in 26.3 nichts (Server-Option
+  `spell_container_from_offhand_any` = false, das Buch hat `slot: "spell/book"`). Es wirkt nur im eigenen
+  Zauberbuch-Platz (Trinkets-Kästchen oben links am Inventar, neben der Rüstung). Zwei Quests in „4. Paths of Power“
+  sagen „hold it in your offhand“: „The Spell Binding Table“ (B19B75E1AAAF1E51) und „A Book of Spells“
+  (3516415A254F4A2F), Text in `tools/dc_quests.py` Zeilen 382/386. Korrektur dem Nutzer vorgeschlagen (für die
+  Wochenrunde 18.12., Entscheidung offen).
+- **Keine Pack-Änderung an den Tasten:** Dreamcraft liefert kein `options.txt` aus, und ein mitgeliefertes würde die
+  Einstellungen der Spieler überschreiben. Ein Default-Options-Mod (YOSBR 0.1.2 nennt 26.3) würde nur neuen Installationen
+  helfen, ehue also nicht.
+- **Werkzeug:** dctest `-Pchecks=cast` (Tasten halten, Projektile zählen, Belegung von Alt/X/Z/Caps/Maus 4/5 loggen),
+  `-Pchecks=book` (Nebenhand gegen Zauberbuch-Platz, Inventar-Bild). Lehre: `TestInput.pressKey` drückt und lässt im
+  selben Tick los; Spell Engine sieht das nie (es prüft `isDown()` im Tick), die Hotbar-Wahl schon (`consumeClick`).
+  Deshalb `holdKeyFor(key, 4)`. Abklingzeiten mit `SpellCooldownManager.reset(null)` löschen, sonst bleibt die
+  Gruppe `group:weapon`. Modpack-Repo `26.3` = `10fefae`. Bilder in `research/spell-hotbar-2026-12-15/`.

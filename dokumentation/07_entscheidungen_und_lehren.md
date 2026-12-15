@@ -150,3 +150,11 @@
 - **Rezepte in 26.3 laden wie Registry-Einträge:** Ein einziges Rezept, das sich nicht lesen lässt, bricht das Laden der
   Welt oder den Serverstart ab („Errors in element … Failed to parse …“). Jede neue Rezept-JSON vor dem Release im
   Spiel laden (dctest `-Precipes=a,b`). Die Ladebedingung von Fabric heißt `"fabric:load_conditions"`.
+- **Tasten im Client-Test und doppelt belegte Tasten (15.12.2026, Spell Engine):** `TestInput.pressKey` drückt und lässt
+  im selben Tick los. Vanilla zählt den Klick (`consumeClick`), Mods, die im Tick `isDown()` prüfen (Spell Engine), sehen
+  ihn nie. Deshalb Tasten wie ein Spieler 3–4 Ticks halten (`holdKeyFor`). Eine Modifikator-Taste kann im Pack mehrere
+  Besitzer haben: Linke Alt öffnet das Radialmenü von Effortless Building, und dieser Screen lässt alle Tasten los. Darum
+  griff „Bypass Spell Hotbar“ nicht.
+  - **Lehre:** Vor einem Tipp an Spieler die Belegung der Taste im Pack loggen (alle `KeyMapping`s mit derselben Taste),
+    und Quest-Texte zu Mod-Mechaniken gegen die aktuelle Mod-Version prüfen. Das Zauberbuch in der Nebenhand stammte
+    aus älteren Versionen von Spell Engine.

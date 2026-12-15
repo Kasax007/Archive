@@ -1,5 +1,9 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 15.12.2026 (Nachmittag).** Quest Icons bekommt ein einstellbares Farbschema (Theme) für das Questbuch,
+gewünscht von Darkfiend009 auf CurseForge. Es ist gebaut und getestet und kommt mit der Wochenrunde am 18.12. als 1.3.7
+(unten in E).
+
 **Stand 15.12.2026.** Discord-Frage von ehue (Waffen-Fähigkeiten auf den Zifferntasten) im Spiel getestet, Antwort an
 den Nutzer gegeben. Dabei gefunden: Zwei Quests in „4. Paths of Power“ sagen, das Zauberbuch gehöre in die Nebenhand. In
 26.3 wirkt es nur im Zauberbuch-Platz. Der Nutzer hat die Korrektur für die Wochenrunde am 18.12. freigegeben (unten in A).
@@ -176,8 +180,11 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
     keine rohen Tag-IDs mehr. Dreamcraft bekommt 3.4.1 beim nächsten größeren Update.
 
 ## E. Quest Icons – zu testen
-- [ ] **Quest Icons 1.3.7** mit der nächsten Wochenrunde: „X or 1 other item“ statt „… other items“ (`26.3` =
-  `71081dd`, noch nicht veröffentlicht).
+- [ ] **Quest Icons 1.3.7** mit der Wochenrunde am 18.12.: „X or 1 other item“ statt „… other items“ (`71081dd`) und
+  das neue **Theme** (Knopf im Questbuch, Vorlage in den Buch-Einstellungen; Wunsch von Darkfiend009 auf CurseForge,
+  Auftrag 15.12. „Nehme das noch mit auf“; siehe 02, Abschnitt 17). Beides liegt auf `26.3`, noch nicht veröffentlicht.
+  Changelog `docs/curseforge/changelog-1.3.7+26.3.md` steht. Nach dem Upload bekommt der Nutzer die Antwort an
+  Darkfiend009 (Entwurf im Gedächtnis, Stand 15.12.).
 - [x] Quest Icons 1.2.0 und 1.3.0 hochgeladen und freigegeben (1.3.0: 26.3 = 9501059, 26.2 = 9501060, dazu 6 Ports).
 - [ ] FTB-Import mit einem eigenen oder freien FTB-Buch ausprobieren: `/quests import ftbquests` (Vorschau), Bericht
   `config/questsicons/ftbquests-import-report.txt` lesen, dann `run`.

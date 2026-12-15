@@ -46,6 +46,8 @@ keine. Seit 1.2.0 holt `/quests import ftbquests` ein FTB-Quests-Buch herüber (
 - **Kapitel-Fortschritt:** Prozentanzeige; seit 1.1.0 steht dort 99 % statt eines Hakens, wenn noch eine Quest fehlt.
 - **Toasts:** Ein Popup meldet „Quest completed!“ und „Chapter completed!“ (seit 1.1.0 nur von der Quest, die das
   Kapitel wirklich abschließt).
+- **Theme (ab 1.3.7):** Der Knopf **Theme** oben rechts (links neben ✕) wechselt die Farben des Buchs: „Book default“,
+  acht Vorlagen oder „Custom…“ mit eigener Farbe. Mehr in Abschnitt 17.
 
 ### Pins
 - Im Quest-Fenster **Pin** klicken: bis zu 4 angeheftete Quests stehen oben links im Bildschirm, jeweils mit dem
@@ -168,7 +170,7 @@ config/questsicons/quests/
 - Texte können `&`-Farbcodes, Übersetzungsschlüssel in geschweiften Klammern (`{mypack.quest.title}`) und JSON-Text.
 - Beschreibungen können Bilder zeigen: `{image:namespace:path.png width:120 height:60}`.
 - **`data.snbt`:** `title`, `icon`, `default_quest_shape`, `default_reward_team`, `give_book_on_first_join`,
-  `background`.
+  `background`, ab 1.3.7 `theme` (Vorlage oder `custom`, fehlt bei Purple) und `theme_color` (nur bei `custom`).
 - **Kapitel:** `id`, `filename`, `title`, `subtitle`, `icon`, `group`, `order_index`, `default_quest_shape`,
   `hide_until_startable`, `quests`, `images`.
 - **Quest:** `id`, `title`, `subtitle`, `icon`, `x`, `y`, `shape`, `size`, `dependencies`,
@@ -500,3 +502,49 @@ Kleines Update zum Wochenende (Auftrag: jedes Projekt einmal für 26.3 aktualisi
 - **Hochgeladen:** CurseForge 9608844 „Quest Icons 1.3.1 (Minecraft 26.3)“, freigegeben. Branch `release/1.3.1`
   = `1d9e683`, `26.3` nachgezogen.
 - **Nicht dabei:** Modrinth, NeoForge und die anderen Minecraft-Versionen stehen weiter auf 1.3.0.
+
+## 17. Farbschemas (Themes), kommt mit 1.3.7 (Wunsch vom 15.12.2026)
+
+**Anlass:** Darkfiend009 fragte auf CurseForge nach dem Import seines FTB-Buchs: „Is there a customization option i may
+have missed to change the purple overall theme?“ Kasax007 antwortete „Not yet will add it to the to do list :)“.
+Auftrag des Nutzers am 15.12.: „Nehme das noch mit auf“. Das Theme kommt mit der Wochenrunde am 18.12. als 1.3.7
+(nur Fabric 26.3).
+
+**Für Spieler:**
+- Knopf **Theme** in der oberen Leiste des Buchs. Das Menü zeigt vor jedem Namen ein Farbkästchen und einen Haken
+  bei der aktuellen Wahl.
+- **Book default (…)**: das Theme, das das Buch vorgibt (Standard: Purple). **Purple** ist der alte Look.
+- Vorlagen **Blue, Cyan, Green, Red, Orange, Pink, Gray**.
+- **Custom…** öffnet ein kleines Formular mit einem Farbfeld (z. B. `2E7D32`). Das Buch übernimmt Farbton und Sättigung
+  dieser Farbe. Die Helligkeit bleibt die des alten Looks, damit alles lesbar bleibt.
+- Die Wahl gilt sofort, auch in den Editor-Fenstern. Sie wird pro Spieler in `config/questsicons/client.json`
+  gespeichert: `{"theme": "book" | Vorlage | "custom", "theme_color": "#RRGGBB"}`.
+- Grün (erledigt), Gold (Belohnungen, Auswahl) und Rot (Fehler) bleiben in jedem Theme gleich.
+
+**Für Pack-Macher:**
+- Buch-Einstellungen (Edit → **Book**) haben die Felder **Theme** und **Theme colour**.
+- Jeder Spieler, der „Book default“ behält, bekommt dieses Theme.
+- In `data.snbt` steht es als `theme: "green"`. Bei `custom` kommt `theme_color` dazu: Der Editor schreibt eine Zahl,
+  von Hand geht auch `"#2E7D32"`. Groß- und Kleinschreibung des Namens ist egal. Ein unbekannter Name ergibt Purple
+  und eine Zeile im Log. Purple selbst wird nicht geschrieben.
+
+**Technik (Branch `26.3`):**
+- `quest/ThemePalette`: reine Farbrechnung ohne Minecraft-Klassen, 25 Farben. Purple sind genau die alten Werte.
+  Jede Vorlage dreht den Farbton aller Farben um denselben Winkel und behält Helligkeit und Alpha: blue 218°,
+  cyan 186°, green 138° (Sättigung × 0,9), red 356°, orange 26°, pink 322°, gray 220° (Sättigung × 0,12).
+  „custom“ nimmt Farbton und Sättigung der Farbe. Die Grundfarbe `7E0CC9` ergibt wieder Purple, unbekannte Namen
+  ebenfalls.
+- `client/gui/Theme`: die Farben als statische Felder. `Theme.update()` vor jedem Frame (QuestBookScreen und
+  QiScreen) rechnet nur neu, wenn sich die Wahl geändert hat.
+- `client/ClientSettings`: liest und schreibt `client.json`. Eine fehlende oder kaputte Datei lässt die Standardwerte
+  (mit einer Zeile im Log).
+- **Geprüft:**
+  - Unit-Tests `ThemePaletteTest` (11) und `ClientSettingsTest` (3); alle 35 Unit-Tests des Mods laufen grün. Für alle Vorlagen und zehn eigene Farben (auch
+    Schwarz, Weiß, Gelb) hat der Text auf Feldern einen WCAG-Kontrast von mindestens 7, Akzent und Kapitelnamen
+    mindestens 4,5.
+  - Neuer Schritt `theme` im Selbsttest `runSelftest`: Menü, fünf Vorlagen, Custom `00897B`, Buch-Theme Green über das
+    Formular, die eigene Wahl des Spielers schlägt das Buch. Danach wieder Purple.
+  - Der Selbsttest braucht im Container einen Bildschirm: `Xvfb :97 …` und `DISPLAY=:97 SDL_VIDEO_FORCE_EGL=1`. Sonst
+    bricht er mit „Unable to initialize SDL: No available video device“ ab.
+- **Changelog:** `docs/curseforge/changelog-1.3.7+26.3.md`. Die Versionsnummer wird erst in der Wochenrunde
+  hochgezählt.

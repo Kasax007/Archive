@@ -720,3 +720,32 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   selben Tick los; Spell Engine sieht das nie (es prüft `isDown()` im Tick), die Hotbar-Wahl schon (`consumeClick`).
   Deshalb `holdKeyFor(key, 4)`. Abklingzeiten mit `SpellCooldownManager.reset(null)` löschen, sonst bleibt die
   Gruppe `group:weapon`. Modpack-Repo `26.3` = `10fefae`. Bilder in `research/spell-hotbar-2026-12-15/`.
+
+## Stand 15.12.2026 – Quest Icons: Farbschema (Theme), Wunsch von Darkfiend009
+
+- **Wunsch (CurseForge, Kommentar von Darkfiend009, ein Monat alt):** „Importing worked flawlessly! Is there a
+  customization option i may have missed to change the purple overall theme?“ Kasax007 antwortete damals „Not yet will
+  add it to the to do list :)“. Auftrag des Nutzers 15.12.: „Nehme das noch mit auf“. Gedeutet als: Bau es jetzt und
+  bring es mit der Wochenrunde am 18.12. als **Quest Icons 1.3.7** (nur Fabric 26.3) heraus. Vorher nichts hochladen.
+- **Umsetzung (Branch `26.3` = `079698b`, gepusht, noch unveröffentlicht):** Knopf **Theme** in der oberen Leiste des Questbuchs mit „Book
+  default (…)“, Purple (alter Look), Blue, Cyan, Green, Red, Orange, Pink, Gray und „Custom…“ (Formular mit Farbfeld).
+  Die Wahl des Spielers liegt in `config/questsicons/client.json`. Die Buch-Einstellungen (Edit → Book) haben
+  **Theme** und **Theme colour** als Vorgabe für alle, die „Book default“ behalten (`data.snbt`: `theme: "green"`,
+  bei `custom` auch `theme_color`, als Zahl oder `"#2E7D32"`). Grün, Gold und Rot behalten in jedem Theme ihre
+  Bedeutung. Klassen: `quest/ThemePalette` (Farbrechnung, auch für den Server), `client/gui/Theme`,
+  `client/ClientSettings`. Einzelheiten in `dokumentation/02_quest_icons.md`, Abschnitt 17.
+- **Geprüft:** 35/35 Unit-Tests (neu: `ThemePaletteTest` mit WCAG-Kontrast für alle Vorlagen und zehn eigene Farben,
+  `ClientSettingsTest`). Im Selbsttest `runSelftest` sind 176/176 Checks grün, davon 37 im neuen Schritt `theme`.
+  Die Screenshots sehen in allen Themes lesbar aus (`research/quest-icons-theme-2026-12-15/`). Für den Selbsttest im Container braucht es Xvfb:
+  `Xvfb :97 -screen 0 1920x1080x24 &` und `DISPLAY=:97 SDL_VIDEO_FORCE_EGL=1 sh ./gradlew runSelftest` unter dem
+  Build-Lock. Ohne Bildschirm kommt „Unable to initialize SDL: No available video device“. Lehre: Ein Formularfeld
+  findet der Test nur, wenn es `box()` liefert (beim Farbfeld fehlte das).
+- **Changelog** `docs/curseforge/changelog-1.3.7+26.3.md` ist fertig (Theme und „X or 1 other item“). Die Version
+  in `gradle.properties` erst in der Wochenrunde hochzählen.
+- **Antwort an Darkfiend009 (Entwurf; der Nutzer postet sie nach dem Upload selbst):** „It's in now! Quest Icons 1.3.7
+  adds a Theme button at the top of the quest book: pick one of eight colour themes, or Custom... for any colour you
+  like. As a pack maker you can also set the default theme for all players in the book settings (Edit → Book →
+  Theme). Thanks for the idea!“
+- **Nicht dabei:** die anderen Loader und Minecraft-Versionen (wie bei allen Wochen-Updates nur Fabric 26.3) und die
+  CurseForge-Beschreibung (nennt das Theme noch nicht; ändert der Nutzer auf der Website, falls gewünscht).
+

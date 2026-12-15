@@ -181,8 +181,8 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 
 ## E. Quest Icons – zu testen
 - [ ] **Quest Icons 1.3.7** mit der Wochenrunde am 18.12.: „X or 1 other item“ statt „… other items“ (`71081dd`) und
-  das neue **Theme** (Knopf im Questbuch, Vorlage in den Buch-Einstellungen; Wunsch von Darkfiend009 auf CurseForge,
-  Auftrag 15.12. „Nehme das noch mit auf“; siehe 02, Abschnitt 17). Beides liegt auf `26.3`, noch nicht veröffentlicht.
+  das neue **Theme** als Feature für Pack-Entwickler (Theme in den Buch-Einstellungen, sperrbarer Theme-Knopf für
+  Spieler; Wunsch von Darkfiend009 auf CurseForge, Auftrag 15.12.; siehe 02, Abschnitt 17). Beides liegt auf `26.3`, noch nicht veröffentlicht.
   Changelog `docs/curseforge/changelog-1.3.7+26.3.md` steht. Nach dem Upload bekommt der Nutzer die Antwort an
   Darkfiend009 (Entwurf im Gedächtnis, Stand 15.12.).
 - [x] Quest Icons 1.2.0 und 1.3.0 hochgeladen und freigegeben (1.3.0: 26.3 = 9501059, 26.2 = 9501060, dazu 6 Ports).

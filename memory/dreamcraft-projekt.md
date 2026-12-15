@@ -727,25 +727,32 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   customization option i may have missed to change the purple overall theme?“ Kasax007 antwortete damals „Not yet will
   add it to the to do list :)“. Auftrag des Nutzers 15.12.: „Nehme das noch mit auf“. Gedeutet als: Bau es jetzt und
   bring es mit der Wochenrunde am 18.12. als **Quest Icons 1.3.7** (nur Fabric 26.3) heraus. Vorher nichts hochladen.
-- **Umsetzung (Branch `26.3` = `079698b`, gepusht, noch unveröffentlicht):** Knopf **Theme** in der oberen Leiste des Questbuchs mit „Book
+- **Nachtrag des Nutzers: „Also für meinen mod quest icons als feature für Entwickler“.** Auf Nachfrage gewählt:
+  **Entwickler können den Theme-Knopf sperren** (Buch-Einstellung „Theme button“, Standard erlaubt) und **keine
+  einzelnen Farben** (Vorlagen und eine eigene Grundfarbe reichen). Der Kern ist also die Einstellung des
+  Pack-Entwicklers; der Knopf für Spieler ist die Zugabe, die der Entwickler abschalten kann.
+- **Umsetzung (Branch `26.3` = `079698b`, dazu die Sperre `b9ad12f`, gepusht, noch unveröffentlicht):** Knopf **Theme** in der oberen Leiste des Questbuchs mit „Book
   default (…)“, Purple (alter Look), Blue, Cyan, Green, Red, Orange, Pink, Gray und „Custom…“ (Formular mit Farbfeld).
   Die Wahl des Spielers liegt in `config/questsicons/client.json`. Die Buch-Einstellungen (Edit → Book) haben
   **Theme** und **Theme colour** als Vorgabe für alle, die „Book default“ behalten (`data.snbt`: `theme: "green"`,
-  bei `custom` auch `theme_color`, als Zahl oder `"#2E7D32"`). Grün, Gold und Rot behalten in jedem Theme ihre
+  bei `custom` auch `theme_color`, als Zahl oder `"#2E7D32"`), und **Theme button** (`allow_player_theme: false`
+  blendet den Knopf aus, dann gilt für alle das Buch-Theme). Grün, Gold und Rot behalten in jedem Theme ihre
   Bedeutung. Klassen: `quest/ThemePalette` (Farbrechnung, auch für den Server), `client/gui/Theme`,
   `client/ClientSettings`. Einzelheiten in `dokumentation/02_quest_icons.md`, Abschnitt 17.
 - **Geprüft:** 35/35 Unit-Tests (neu: `ThemePaletteTest` mit WCAG-Kontrast für alle Vorlagen und zehn eigene Farben,
-  `ClientSettingsTest`). Im Selbsttest `runSelftest` sind 176/176 Checks grün, davon 37 im neuen Schritt `theme`.
+  `ClientSettingsTest`). Im Selbsttest `runSelftest` sind 183/183 Checks grün, davon 44 im neuen Schritt `theme`
+  (mit Sperre).
   Die Screenshots sehen in allen Themes lesbar aus (`research/quest-icons-theme-2026-12-15/`). Für den Selbsttest im Container braucht es Xvfb:
   `Xvfb :97 -screen 0 1920x1080x24 &` und `DISPLAY=:97 SDL_VIDEO_FORCE_EGL=1 sh ./gradlew runSelftest` unter dem
   Build-Lock. Ohne Bildschirm kommt „Unable to initialize SDL: No available video device“. Lehre: Ein Formularfeld
   findet der Test nur, wenn es `box()` liefert (beim Farbfeld fehlte das).
 - **Changelog** `docs/curseforge/changelog-1.3.7+26.3.md` ist fertig (Theme und „X or 1 other item“). Die Version
   in `gradle.properties` erst in der Wochenrunde hochzählen.
-- **Antwort an Darkfiend009 (Entwurf; der Nutzer postet sie nach dem Upload selbst):** „It's in now! Quest Icons 1.3.7
-  adds a Theme button at the top of the quest book: pick one of eight colour themes, or Custom... for any colour you
-  like. As a pack maker you can also set the default theme for all players in the book settings (Edit → Book →
-  Theme). Thanks for the idea!“
+- **Antwort an Darkfiend009 (Entwurf; der Nutzer postet sie nach dem Upload selbst):** „It's in now! With Quest Icons
+  1.3.7 you can change the quest book's colours for your pack: turn on edit mode, click Book and pick a Theme - one of
+  eight presets or Custom with any colour you like. It is saved in data.snbt, so it ships with your pack. Players also
+  get a Theme button to pick their own colours; switch it off in the same settings if everyone should see your look.
+  Thanks for the idea!“
 - **Nicht dabei:** die anderen Loader und Minecraft-Versionen (wie bei allen Wochen-Updates nur Fabric 26.3) und die
   CurseForge-Beschreibung (nennt das Theme noch nicht; ändert der Nutzer auf der Website, falls gewünscht).
 

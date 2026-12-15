@@ -802,3 +802,64 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   work only then. Items that don't stack, like an elytra or a totem, could vanish even then. It's fixed in Quest Icons
   1.3.7, which comes with the next Dreamcraft update. Until then: crates opened from a stack of two or more are safe,
   only the last one is affected, and an empty hotbar slot to the left of it catches the loot.“
+
+## Stand 15.12.2026 – Discord ehue: Werkzeug wird vor dem Bruch getauscht (IPN Auto Refill, getestet)
+
+- **Frage (ehue, Discord, 15.12.):** „the notification when your item is low durability and it replaces it with another
+  … i wouldnt want it to replace before it breaks basically / is that possible as a player to change?“ Auftrag des
+  Nutzers: „Check and give answer“.
+- **Ursache:** Kein Fehler. Das ist **Auto Refill von Inventory Profiles Next 2.3.8** (Client-Mod). Dreamcraft lässt die
+  IPN-Standardwerte; die Pack-Config schaltet nur die Nachfüll-Symbole ab. Werte: „Replace Tools Before They Break“ = true,
+  „Damage Threshold“ 10 (Absolute Value), 3 Warnungen im Abstand 5 in der Aktionsleiste („Small“) mit Ton.
+  - Tausch nur, wenn ein passendes Werkzeug im Inventar liegt. Sonst meldet IPN „replace failed“, und das Werkzeug bricht.
+  - Nach einem Bruch legt Auto Refill ein gleiches Werkzeug aus dem Inventar nach.
+  - Logik: `AutoRefillHandler$ItemSlotMonitor.shouldHandleItem`.
+- **Getestet** mit dctest `-Pscene=refill` (Modpack-Repo `26.3` = `32598b3`), Läufe `refill1` (alle) und `refill2`
+  (`-Pchecks=A,B,E`), beide Exit 0. Aufbau: Eisenspitzhacke abgenutzt in der Hand, frische im ersten Inventarplatz,
+  Angriffstaste auf Stein gehalten.
+  - **A, wie ausgeliefert:** Warnung bei 25, 20, 15 („Durability is: 25 Replacing at: 10“). Bei 10 getauscht, die alte
+    Spitzhacke liegt mit 10 im Inventar.
+  - **B, „Replace Tools Before They Break“ aus (ab 27):** keine Warnung, benutzt bis 1, bricht. Im nächsten Tick liegt
+    die Ersatz-Spitzhacke in der Hand.
+  - **E, wie B, dazu „Notifications Without Tool Protection“ an:** Warnung bei 15, 10, 5, danach Bruch und Ersatz.
+  - **C, „Allow Some Non Enchanted Gear to Break“ an:** unverzauberte Eisenspitzhacke (max. 250, unter „Max Durability
+    Threshold“ 500) bricht und wird ersetzt. Eine mit Effizienz I wird weiter bei 10 getauscht.
+  - **D, Linke Alt gehalten** („Disable Refill for Tools While Holding“ = Alt): geht im Pack nicht. Linke Alt öffnet das
+    Radialmenü von Effortless Building (wie beim Spell-Engine-Test). Kein Abbau, IPN tauscht nicht und legt nach dem
+    Bruch nichts nach. Nicht empfehlen.
+- **Weg zu den Einstellungen** (geprüft): Esc → Listen-Symbol „Mods“ (ganz rechts in der Symbol-Reihe) →
+  „Inventory Profiles“ suchen → Einstellungs-Symbol oben rechts. Oder im Spiel R halten und C drücken.
+  - R ist im Pack auch Combat Roll, Walkers, JEI-Rezept, Tech-Reborn-Sprint und Iris-Neuladen; C ist auch Zoomify.
+  - IPNs Zahnrad im Inventar ist seit V1.4.3 ausgeblendet.
+  - Reiter „Auto Refill“: die Option steht auf der ersten Seite. Oben gibt es Sprung-Überschriften (General, Items
+    Matching, Non Enchanted Items, Notifications) und ein Suchfeld.
+- **Vermutlich bei Pack-Updates zurückgesetzt:** IPN speichert in `config/inventoryprofilesnext/inventoryprofiles.json`,
+  also in der Datei, die Dreamcraft in den Overrides ausliefert. Laut CurseForge-Support überschreibt ein Versionswechsel
+  eigene Änderungen am Pack-Inhalt, außer bei „Update to new Profile“. Nicht selbst mit der App geprüft.
+- **Keine Pack-Änderung gemacht.** Der IPN-Standard schützt Werkzeuge. Möglich, falls der Nutzer will:
+  - `AutoRefillSettings.refill_before_tool_break: false` in der Pack-Config ändert es für alle.
+  - Pack-Configs nur kopieren, wenn sie fehlen (Mod wie YOSBR oder Dovetail): Spieler-Einstellungen überleben Updates.
+    Das ist ein größerer Umbau und betrifft alle Configs.
+- **Antwort an ehue (Entwurf; der Nutzer postet selbst):** „That's the Auto Refill feature of Inventory Profiles Next
+  (IPN), and yes, you can turn it off for yourself. Press Esc, click the small list icon (Mods) at the right end of the
+  row of icons, search for "Inventory Profiles", click it and then the settings icon at the top right. (In game you can
+  also hold R and press C, but R is also the combat roll key.) In the Auto Refill tab, set "Replace Tools Before They
+  Break" to false. Your tool is then used until it breaks, and IPN puts the next matching tool from your inventory into
+  your hand right after. The low durability warnings stop too. If you want to keep a warning, also turn on
+  "Notifications Without Tool Protection" (under Notifications): you get a heads-up at 15, 10 and 5 durability, but no
+  swap. If you only want plain tools to break, leave it on and turn on "Allow Some Non Enchanted Gear to Break"
+  instead: unenchanted tools with less than 500 max durability (wood, stone, copper, iron, gold) break, enchanted ones and
+  diamond or netherite are still swapped. One heads-up: a Dreamcraft update can reset IPN's settings, so check it again
+  after updating.“ Dazu das Bild `research/ipn-auto-refill-2026-12-15/02_einstellung_fuer_discord.png`.
+- **Werkzeug und Lehren:**
+  - Szene `refill`: Der Server setzt den Block nach jedem Abbau neu und räumt Drops mit `kill @e[type=item]` je Tick.
+    `holdKey(o -> o.keyAttack)` baut im Überlebensmodus ab.
+  - Aktionsleiste lesen: 26.3 `mc.gui.hud` (Klasse `net.minecraft.client.gui.Hud`), Felder `overlayMessageString` und
+    `overlayMessageTime` per Reflection.
+  - IPN-Optionen per Reflection: `AutoRefillSettings.INSTANCE.getX().setValue(boolean)`, nur im Speicher. Vor dem
+    Einstellungs-Screen zurückgesetzt; die Config des Test-Clients war danach byte-gleich.
+  - Der Einstellungs-Screen ist `org.anti_ad.mc.common.gui.screen.ConfigScreenBase`. Reiter über das Feld
+    `navigationButtonsInfo` (kotlin.Pair mit Label) und `setSelectedIndex`. Über Mod Menu:
+    `ModMenu.getConfigScreen(modid, parent)`.
+  - IPN-Tasten sind SDL-Scancodes: R+C = [21, 6], Linke Alt = [226].
+  - `-Pchecks=` wählt die Läufe (A, B, C, D, E, M). Bilder und Logs in `research/ipn-auto-refill-2026-12-15/`.

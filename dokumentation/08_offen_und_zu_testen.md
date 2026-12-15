@@ -1,5 +1,11 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 15.12.2026 (Abend).** Discord-Frage von ehue im Spiel getestet: Werkzeuge werden kurz vor dem Bruch getauscht.
+Das ist Auto Refill von Inventory Profiles Next, kein Fehler. Jeder Spieler kann es selbst abschalten (Esc → Mods →
+Inventory Profiles Next → Auto Refill → „Replace Tools Before They Break“). Antwort an den Nutzer gegeben, keine
+Pack-Änderung. Offen nur, falls gewünscht: Ein Pack-Update setzt die IPN-Einstellungen der Spieler vermutlich zurück
+(siehe Gedächtnis, Abschnitt IPN Auto Refill).
+
 **Stand 15.12.2026 (später Nachmittag).** Gemeldet: „Loot-Kisten geben die Items nur, wenn man sie schon hat“. Das
 stimmt, es war ein Fehler in Quest Icons. Die Beute der letzten Kiste wurde gelöscht. Er ist behoben und geprüft,
 auch im Dreamcraft-Pack: mit 1.3.6 gaben 12 von 12 Kisten nichts, mit Fix 0 von 12. Der Fix kommt mit 1.3.7 am 18.12.

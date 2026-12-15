@@ -1,0 +1,77 @@
+[refill] Inventory Profiles Next 2.3.8
+[refill] setting ENABLE_AUTO_REFILL = true
+[refill] setting REFILL_BEFORE_TOOL_BREAK = true
+[refill] setting TOOL_DAMAGE_THRESHOLD = 10
+[refill] setting THRESHOLD_UNIT = Absolute Value
+[refill] setting AUTO_REFILL_WAIT_TICK = 0
+[refill] setting ALLOW_BREAK_FOR_NON_ENCHANTED = false
+[refill] setting TOOL_MAX_DURABILITY_THRESHOLD = 500
+[refill] setting ALLOW_ALERTS_WITHOUT_TOOL_PROTECTION = false
+[refill] setting VISUAL_DURABILITY_NOTIFICATION = true
+[refill] setting TYPE_VISUAL_DURABILITY_NOTIFICATION = Small
+[refill] setting AUDIO_DURABILITY_NOTIFICATION = true
+[refill] setting NUMBER_OF_NOTIFICATIONS = 3
+[refill] setting NOTIFICATION_STEP = 5
+[refill] setting VISUAL_REPLACE_SUCCESS_NOTIFICATION = true
+[refill] setting AUDIO_REPLACE_SUCCESS_NOTIFICATION = true
+[refill] setting DISABLE_FOR_LOYALTY_ITEMS = true
+[refill] setting AUTO_REFILL_TEMP_DISABLE_REFILL_FOR_TOOLS = keys [226]
+[refill] hotkey OPEN_CONFIG_MENU = keys [21, 6]
+[spellkeys] key key.keyboard.r is used by [keybinds.combat_roll.roll, key.jei.showRecipe, key.techreborn.quantumSuitSprint, key.walkers_ability, iris.keybind.reload]
+[spellkeys] key key.keyboard.c is used by [key.saveToolbarActivator, key.debug.crash, key.debug.copyLocation, zoomify.key.zoom, key.trade_cycling.cycle_trades]
+[spellkeys] key key.keyboard.left.alt is used by [keybindings.spell_engine.bypass_spell_hotbar, key.shouldersurfing.free_look, key.effortlessbuilding.open_radial_menu]
+[refill] A pack settings, iron pickaxe with 27 left: start | hand minecraft:iron_pickaxe with 27 left | first inventory slot minecraft:iron_pickaxe with 250 left
+[refill] A pack settings, iron pickaxe with 27 left: blocks mined 19
+[refill] A pack settings, iron pickaxe with 27 left: durability in the hand: 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 250 249 248
+[refill] A pack settings, iron pickaxe with 27 left:   t25 action bar: "IPN  - "Iron Pickaxe" Durability is: 25 Replacing at: 10" (hand 25 left)
+[refill] A pack settings, iron pickaxe with 27 left:   t98 action bar: "IPN  - "Iron Pickaxe" Durability is: 20 Replacing at: 10" (hand 20 left)
+[refill] A pack settings, iron pickaxe with 27 left:   t171 action bar: "IPN  - "Iron Pickaxe" Durability is: 15 Replacing at: 10" (hand 15 left)
+[refill] A pack settings, iron pickaxe with 27 left:   t244 action bar: "IPN  - "Iron Pickaxe" replaced with "Iron Pickaxe"" (hand 250 left)
+[refill] A pack settings, iron pickaxe with 27 left:   t244 SWAPPED: hand 10 -> 250 left, the worn pickaxe went to the first inventory slot (minecraft:iron_pickaxe, 10 left), iron pickaxes 2
+[refill] RESULT A pack settings, iron pickaxe with 27 left: SWAPPED before breaking, at 10 left | alerts 4 | end: hand minecraft:iron_pickaxe 247 left, first inventory slot minecraft:iron_pickaxe 10 left, iron pickaxes 2
+[refill] set REFILL_BEFORE_TOOL_BREAK = false
+[refill] B 'Replace Tools Before They Break' off, iron pickaxe with 27 left: start | hand minecraft:iron_pickaxe with 27 left | first inventory slot minecraft:iron_pickaxe with 250 left
+[refill] B 'Replace Tools Before They Break' off, iron pickaxe with 27 left: blocks mined 29
+[refill] B 'Replace Tools Before They Break' off, iron pickaxe with 27 left: durability in the hand: 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 empty 250 249 248
+[refill] B 'Replace Tools Before They Break' off, iron pickaxe with 27 left:   t403 BROKE: the hand is empty (the pickaxe had 1 left), iron pickaxes left 1
+[refill] B 'Replace Tools Before They Break' off, iron pickaxe with 27 left:   t404 action bar: "IPN  - "Iron Pickaxe" replaced with "Iron Pickaxe"" (hand 250 left)
+[refill] B 'Replace Tools Before They Break' off, iron pickaxe with 27 left:   t404 REFILLED: fresh pickaxe in the hand (250 left), first inventory slot now empty, iron pickaxes 1
+[refill] RESULT B 'Replace Tools Before They Break' off, iron pickaxe with 27 left: BROKE, then a fresh pickaxe was put in the hand | alerts 1 | end: hand minecraft:iron_pickaxe 247 left, first inventory slot empty, iron pickaxes 1
+[refill] set REFILL_BEFORE_TOOL_BREAK = true
+[refill] set REFILL_BEFORE_TOOL_BREAK = false
+[refill] set ALLOW_ALERTS_WITHOUT_TOOL_PROTECTION = true
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left: start | hand minecraft:iron_pickaxe with 27 left | first inventory slot minecraft:iron_pickaxe with 250 left
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left: blocks mined 29
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left: durability in the hand: 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 empty 250 249 248
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left:   t180 action bar: "IPN  - "Iron Pickaxe" Durability is: 15 " (hand 15 left)
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left:   t253 action bar: "IPN  - "Iron Pickaxe" Durability is: 10 " (hand 10 left)
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left:   t326 action bar: "IPN  - "Iron Pickaxe" Durability is: 5 " (hand 5 left)
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left:   t398 BROKE: the hand is empty (the pickaxe had 1 left), iron pickaxes left 1
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left:   t399 action bar: "IPN  - "Iron Pickaxe" replaced with "Iron Pickaxe"" (hand 250 left)
+[refill] E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left:   t399 REFILLED: fresh pickaxe in the hand (250 left), first inventory slot now empty, iron pickaxes 1
+[refill] RESULT E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left: BROKE, then a fresh pickaxe was put in the hand | alerts 4 | end: hand minecraft:iron_pickaxe 247 left, first inventory slot empty, iron pickaxes 1
+[refill] set ALLOW_ALERTS_WITHOUT_TOOL_PROTECTION = false
+[refill] set REFILL_BEFORE_TOOL_BREAK = true
+[refill] setting ENABLE_AUTO_REFILL = true
+[refill] setting REFILL_BEFORE_TOOL_BREAK = true
+[refill] setting TOOL_DAMAGE_THRESHOLD = 10
+[refill] setting THRESHOLD_UNIT = Absolute Value
+[refill] setting AUTO_REFILL_WAIT_TICK = 0
+[refill] setting ALLOW_BREAK_FOR_NON_ENCHANTED = false
+[refill] setting TOOL_MAX_DURABILITY_THRESHOLD = 500
+[refill] setting ALLOW_ALERTS_WITHOUT_TOOL_PROTECTION = false
+[refill] setting VISUAL_DURABILITY_NOTIFICATION = true
+[refill] setting TYPE_VISUAL_DURABILITY_NOTIFICATION = Small
+[refill] setting AUDIO_DURABILITY_NOTIFICATION = true
+[refill] setting NUMBER_OF_NOTIFICATIONS = 3
+[refill] setting NOTIFICATION_STEP = 5
+[refill] setting VISUAL_REPLACE_SUCCESS_NOTIFICATION = true
+[refill] setting AUDIO_REPLACE_SUCCESS_NOTIFICATION = true
+[refill] setting DISABLE_FOR_LOYALTY_ITEMS = true
+[refill] setting AUTO_REFILL_TEMP_DISABLE_REFILL_FOR_TOOLS = keys [226]
+[refill] hotkey OPEN_CONFIG_MENU = keys [21, 6]
+[refill] SUMMARY
+[refill]   A pack settings, iron pickaxe with 27 left: SWAPPED before breaking, at 10 left | alerts 4 | end: hand minecraft:iron_pickaxe 247 left, first inventory slot minecraft:iron_pickaxe 10 left, iron pickaxes 2
+[refill]   B 'Replace Tools Before They Break' off, iron pickaxe with 27 left: BROKE, then a fresh pickaxe was put in the hand | alerts 1 | end: hand minecraft:iron_pickaxe 247 left, first inventory slot empty, iron pickaxes 1
+[refill]   E 'Replace Tools Before They Break' off and 'Notifications Without Tool Protection' on, iron pickaxe with 27 left: BROKE, then a fresh pickaxe was put in the hand | alerts 4 | end: hand minecraft:iron_pickaxe 247 left, first inventory slot empty, iron pickaxes 1
+[refill] done

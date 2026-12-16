@@ -1171,3 +1171,33 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Lehren:** Gradle in den Mod-Repos immer mit `--no-daemon` (sonst bleibt je Lauf ein Daemon mit bis zu 0,9 GB).
   Ein `git worktree` des Archivs checkt 6,7 GB aus. Für Doku-Commits neben dem TikTok-Agenten deshalb den
   Sparse-Klon `$SP/arc` nehmen (`dokumentation/`, `memory/`, `research/dreamcraft-releases/`).
+
+## Stand 16.12.2026 (spät) – Community-Server: Chatnachricht, Schutz, Standard-Server, ServerCore
+
+- **Aufträge des Nutzers (16.12.):**
+  - Alle 45 Minuten eine Chatnachricht auf dem Community-Server: eigener Server, Code (diktiert „K6007“, gemeint
+    KASAX007) für 25 % im ersten Monat, klickbarer Link mit Dreamcraft 26.3 vorausgewählt. „Bitte prüft es.“
+  - Ist der Server bereit für V1.6.12, und steht er im Pack als Standard-Community-Server? Ist der Spawn geschützt?
+    „Über solche Sachen musst du dir auch Gedanken machen.“
+  - Sicht- und Simulationsweite dynamisch nach TPS wie früher (er erinnerte „Maximum 32“; die alte ServerCore-Config
+    hatte 10).
+- **Umsetzung** (Einzelheiten in `dokumentation/01_dreamcraft.md`, Community-Server, „Stand am Abend des 16.12.“):
+  - Datenpaket `tools/community-server/dreamcraft-server-ads` (Modpack `9bda7da`), Spieltest-Szene `chatad`
+    (`ChatAd.java`), Link im Browser geprüft ($17.99 → $13.49).
+  - Spawn-Schutz 16 und Chunk-Loader-Grenze (100 Chunks pro Spieler und Welt, 3 Tage offline) beim Einspielen.
+    Werkzeug `$SP/p1/deploy_ads.py`: sichert die Dateien, startet nur neu, wenn niemand online ist.
+  - Quest Icons 1.3.8: `default_servers` (`54a6e09`; `DefaultServers`, `DefaultServerRunner`, 7 Unit-Tests,
+    Selbsttest-Schritt mit Screenshot `qi_default_servers`). Dreamcraft V1.6.12 trägt den Community-Server ein
+    (`3d5d18b`). Release-Check: `KeyDump` schreibt die Serverliste, die Phase `keys` prüft sie bei Neuinstallation
+    und Update (`56238bc`).
+  - ServerCore 1.5.21 (CurseForge 550579/9702473, `env: server`) im V1.6.12-Serverpack. Die Config wird nach dem
+    ersten Start abgestimmt (Probestart `$SP/p1/sc_smoke.py`).
+- **Offene Fragen an den Nutzer:** PvP auf dem Server aus? Höchste Sichtweite (Vorschlag 16)? Bisects öffentliche
+  Serverliste im Partner-Panel freischalten? Warum fehlen die täglichen Backups seit 14.12.?
+- **Lehren:**
+  - Bisect: manuelle Backups sind gesperrt (Limit 0).
+  - „Starcatcher“ ist Bisects Schlafmodus, nicht die öffentliche Serverliste.
+  - `files/contents` liest nur per POST.
+  - Spawn-Schutz und Chunk-Loader-Config wirken erst nach einem Neustart.
+  - Bei Gradle in QI muss JAVA_HOME auf `/opt/jdk25/jdk-25*` zeigen. Ohne das meldet der Build „release version 25
+    not supported“, und ein Daemon auf Java 21 bleibt stehen.

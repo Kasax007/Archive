@@ -1627,7 +1627,8 @@ API-Schlüssel steht im Netzwerk-Geheimnis der Umgebung; der Proxy fügt ihn ein
   - Im Log stehen 80-mal „unsafe terrain read“ aus `terralith:fortified_village` und `graveyard:overrun_taiga_village`.
   - Dazu die bekannte Taverne `nova_structures:tavern/tavern_event_farm_jungle` (Tippfehler `axys` in der Mod) und
     einmal ein fehlender Spawner.
-- Bisects Serverliste („Starcatcher“) war während der Vorgenerierung aus und ist wieder an.
+- Bisects Schlafmodus „Starcatcher“ (der Server schläft, wenn niemand online ist, und wacht beim Verbinden auf) war
+  während der Vorgenerierung aus und ist wieder an. Mit Bisects öffentlicher Serverliste hat er nichts zu tun.
 
 **Offen:**
 - Claims, Homes und Schutz:
@@ -1651,3 +1652,63 @@ API-Schlüssel steht im Netzwerk-Geheimnis der Umgebung; der Proxy fügt ihn ein
   - Der Mod-Manager findet für 26.3 nichts.
   - SFTP: Port 2022, das Passwort fehlt.
 - Helfer `tools/bisecthosting.py` im Modpack-Repo.
+
+### Stand am Abend des 16.12.: Chatnachricht, Schutz, Serverliste, Last
+
+**Chatnachricht alle 45 Minuten** (Wunsch des Nutzers):
+- Datenpaket `tools/community-server/dreamcraft-server-ads` im Modpack-Repo, auf dem Server unter
+  `world/datapacks/dreamcraft-server-ads`.
+- Text: „[Dreamcraft] Want your own server? Use my code KASAX007 for 25% off your first month! [Get your server]“.
+  Beim Darüberfahren stehen Code und Rabatt; der Klick öffnet nach Rückfrage die Bisect-Bestellung.
+- Link: `modredirect.php?pid=597&configoption[2553]=25893&configoption[29]=27187&source=mod&aid=4395` (in der Datei
+  sind die eckigen Klammern als `%5B`/`%5D` geschrieben, sonst ist es keine gültige URL).
+  - Im Browser geprüft: Dreamcraft 26.3 Fabric ist vorausgewählt, 6 GB für $17.99; mit KASAX007 kostet der erste
+    Monat $13.49.
+  - Die Meldung „Insufficient RAM“ auf der Bestellseite erscheint bei jedem Plan, auch beim alten 1.20.1-Link. Sie
+    kommt von der Seite, nicht vom Link.
+- `load` stellt einen Timer auf 54.000 Ticks, `announce` sendet und stellt ihn neu. Der leere Server pausiert
+  (`pause-when-empty-seconds=60`), dann steht auch der Timer: Die Nachricht kommt nur, wenn jemand spielt.
+- Spieltest: Szene `chatad` im Test-Harness (`ChatAd.java`, `-Pdatapack=…`). Geprüft werden der Timer, der Text, der
+  Link in jedem Teil, der Hover, der Klick bis zum Bestätigungsdialog und die Wiederholung nach `tick sprint`.
+- Rabattcode: Der Nutzer diktierte „K6007“; gemeint ist sein Code KASAX007.
+
+**Spawn-Schutz und Chunk-Loader** (kommen mit dem Neustart für die Chatnachricht, Werkzeug `$SP/p1/deploy_ads.py`):
+- `spawn-protection` war 0, wird 16: Im Bereich von 33×33 Blöcken dürfen dann nur Ops bauen, abbauen und Eimer
+  ausschütten. Spieler ohne Bett respawnen im Radius 10 um den Spawn, also darin.
+- Gegen TNT, Lava von außerhalb, Mobs und PvP hilft das nicht. Dafür kommt mit V1.6.12 ein Server-Claim von OPAC über
+  den Spawn. Ledger kann Griefing zurückrollen.
+- Chunk Loaders: `maxLoadedChunksPerPlayer` war -1 (unbegrenzt), wird 100 pro Spieler und Welt; ein Ultimate-Loader
+  (81 Chunks) läuft also noch voll. `inactivityTimeout` sinkt von 10080 auf 4320 Minuten (3 Tage offline).
+- Vor jeder Änderung liegt eine Kopie daneben (`server.properties.bak-…`, `config/chunkloaders-common.toml.bak-…`).
+
+**Spielregeln (gelesen am 16.12., Log-Zeit MEZ):** `pvp` true, `players_sleeping_percentage` 100, `keep_inventory`
+false, `mob_griefing` true, `respawn_radius` 10, `spawn_monsters` true. In 26.3 heißen die Regeln in snake_case
+(`keepInventory` gibt „Incorrect argument“). Vorschläge an den Nutzer: PvP aus, Schlafen ab 30 %.
+
+**Backups:** Die täglichen Sicherungen reichen bis 14.12.; für den 15. und 16. gibt es keine. Manuelle Backups sind
+gesperrt (`feature_limits.backups = 0`). Der Nutzer sollte im Panel nachsehen, warum die täglichen ausbleiben.
+
+**Community-Server in der Serverliste des Packs:**
+- Quest Icons 1.3.8 hat die Pack-Option `default_servers`. Dreamcraft V1.6.12 trägt damit „Dreamcraft Community
+  Server“ (209.102.254.137) oben in die Mehrspieler-Liste ein.
+- Das passiert einmal pro Spielordner (Journal `config/questsicons/applied_default_servers.txt`). Eigene Server der
+  Spieler bleiben in ihrer Reihenfolge, eine schon vorhandene Adresse kommt nicht doppelt, und ein gelöschter Eintrag
+  kommt nicht wieder. `servers.dat` selbst darf das Pack nie mitliefern.
+- Geprüft: 7 Unit-Tests, ein Schritt im Selbsttest von Quest Icons und im Release-Check die Phase `keys`
+  (Neuinstallation und Update mit zwei eigenen Servern des Spielers).
+- Bisects eigene öffentliche Serverliste (`api/v1/public_servers?id=27187`) ist leer. Freischalten kann sie nur der
+  Modpack-Autor im Partner-Panel. Danach stellt man am Server unter Settings → Server Properties
+  `discoverability=public` und einen Anzeigenamen ein und startet neu.
+
+**Sicht- und Simulationsweite (ServerCore):**
+- Die 1.20.1-Welt lief mit ServerCore 1.3.9 dynamisch (`config/servercore.toml`): Ziel 35 ms pro Tick, Sichtweite
+  4–10, Simulationsweite 2–10, Chunk-Tick 2–10, Mobcap 30–100 %. In `server.properties` standen 14 und 7. Das
+  Maximum war also 10, nicht 32, wie der Nutzer sich erinnerte.
+- V1.6.12 bekommt ServerCore 1.5.21 (CurseForge 550579, Datei 9702473) nur im Serverpack.
+- Die Standardwerte von 1.5.21 sind spielfreundlich: Activation Range aus, Enderperlen und Zufalls-Ticks wie in
+  Vanilla. Die dynamische Leiter senkt der Reihe nach Chunk-Tick 10→6, Mobcap 100→50 %, Simulation 10→6, dann
+  weiter bis 2 und 30 % und zuletzt die Sichtweite.
+- Vorschlag an den Nutzer: Sichtweite 6–16, Simulationsweite 4–10. Bei Simulationsweite 32 ticken pro Spieler rund
+  4.200 Chunks, das hält der Server nicht.
+- Die Config entsteht beim ersten Start (`config/servercore/config.yml` und `optimizations.yml`). Sie wird danach
+  abgestimmt und ins Serverpack gelegt.

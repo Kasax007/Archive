@@ -1488,3 +1488,46 @@ fertigen Fixes sofort draußen haben („warum hast du nicht direkt alles geupda
   `plan-2026-12-16-v1610.json`, freigegeben bis 08:15 UTC; Modpack-Repo `26.3` = `09535d5`). Der erste Upload des Server-Packs brach mit „Connection reset“ ab; CurseForge hatte
   keine Datei angelegt. `weekly_upload.py` wertet so einen Abbruch jetzt als Fehlversuch und prüft vor jedem neuen
   Versuch, ob die Datei schon da ist. Beach Craft `26.3` ist auf `release/3.4.12` vorgespult.
+
+## V1.6.11 (16.12.2026): Crafting-Fixes, Pflicht-Testliste vor jedem Release
+
+Prio 1 vom Nutzer: Ein Spieler legte Holz ins Crafting-Feld im Inventar, und die Bretter erschienen nicht.
+- **Nachgestellt** mit dem Testclient (`-Pscene=crafting`, echte Mausklicks), im Einzelspieler und auf dem Server-Pack
+  (der Testclient verbindet sich per `-Pserver`):
+  - Normales Holz funktioniert in V1.6.10: Stamm → Bretter, Stöcke, Werkbank, Shift-Klick, 3×3 an der Werkbank.
+  - Alle 10.114 Crafting-Rezepte des Packs wurden aus ihren Zutaten gelegt, 0 nicht gefunden.
+- **Gefundene Lücken:**
+  - **Verbranntes Holz:** Die verkohlten und versengten Stämme und Hölzer von The Graveyard hatten kein
+    Bretter-Rezept, und ihre Bretter zählten nicht als Bretter. Sie stehen in verbrannten Bäumen, eingestürzten Häusern
+    und an Galgen. Das ist die wahrscheinliche Ursache der Meldung.
+  - **Knochenstäbe** (The Graveyard) ließen sich nie craften. Der Mod erlaubt nur freigeschaltete Stab-Rezepte, und im
+    Pack schaltet der Rezeptbuch-Mod NERB (`recipeBookMode: DISABLED`) nie ein Rezept frei.
+  - **Hinweis für Server:** Mit `/gamerule limited_crafting true` lässt sich in diesem Pack gar nichts craften (geprüft).
+    Standard ist `false`.
+- **Fixes:**
+  - **Beach Craft 3.4.13** (10356216): Verkohlte und versengte Stämme und Hölzer ergeben je 4 Bretter. Beide Bretter
+    zählen als `#minecraft:planks` (Stöcke, Werkbank, Truhen, Werkzeuge). Das gilt nur, wenn The Graveyard installiert
+    ist.
+  - **`config/nerb-server.json5`:** `recipeWhitelist: ["regex:graveyard:.*_bone_staff"]`. Die fünf Stab-Rezepte
+    schalten sich wieder wie vorgesehen frei, sobald man einen Stab besitzt.
+- **Neu: Release-Check vor jedem Upload (Pflicht):** `tools/dctest/release_check.py` läuft auf genau den Zips, die
+  hochgeladen werden (etwa 40 Minuten, Bericht `report.md`). Ein einziges FAIL bedeutet: kein Upload. Er prüft:
+  - Crafting im Einzelspieler und auf dem Server, mit dem Durchlauf über alle Rezepte, alle Stämme und alle Bretter.
+  - Kochtisch und Loot-Kisten.
+  - Server-Pack: Start, Neustart auf der eigenen Welt, Datenpaket des Packs aktiv, Join-Prüfung.
+  - Details stehen in `tools/dctest/README.md` im Modpack-Repo.
+- **Ergebnis für V1.6.11:** 46 Prüfungen, alle PASS. Bericht und Bilder liegen in
+  `research/dreamcraft-v1611-2026-12-16/`.
+  - Einzelspieler: 21 Crafting-Prüfungen samt Durchlauf über 10.116 Rezepte, 159 Stämme und 54 Bretter, dazu
+    Kochtisch und 2 Kisten-Prüfungen.
+  - Server-Pack: 22 Prüfungen (Start, Neustart, Datenpaket aktiv, Beitritt, 18 Crafting-Prüfungen).
+  - Der erste Lauf scheiterte nur am Server-Start, weil das Skript Java 21 aus `JAVA_HOME` nahm. `java()` nimmt
+    jetzt nur ein Java 25.
+  - Der getestete Client-Zip unterschied sich vom hochgeladenen nur in der Beach-Craft-Datei-ID (Platzhalter des
+    Probelaufs). Der Server-Pack war gleich.
+- **Dateien:** Client 10356649, Server-Pack 10356652, beide hochgeladen um 14:48 UTC (Plan `plan-2026-12-16-v1611.json`, Overlay nur
+  `config/nerb-server.json5`). Modpack-Repo `26.3` = `707420a`. Beach Craft `26.3` ist auf `release/3.4.13` =
+  `b148eb93` vorgespult.
+- **Upload-Skript:** Der Probelauf nimmt jetzt für schon hochgeladene Mods die echten Datei-IDs. Mods also zuerst
+  hochladen, dann sind die geprüften Zips die, die hochgehen. Bei V1.6.11 waren alle Einträge und CRCs gleich. Ein
+  Probelauf lädt nie einen Mod hoch; vorher hätte er einen Mod hochgeladen, der in keinem Pack steht.

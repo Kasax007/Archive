@@ -1034,3 +1034,81 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   der Nutzer gepostet.
 - **Offen (Nutzer):** Beschreibung und Kurzbeschreibung auf CurseForge einfügen. Die Modrinth-Fassung ist unverändert
   (Stand 12.11.) und wird auf Wunsch nachgezogen.
+
+## Stand 16.12.2026 (Nachmittag) – PRIO 1 „Im Inventar kann man nichts craften“ → V1.6.11 und Pflicht-Testliste
+
+- **Auftrag (Nutzer, wörtlich):** „Achtung, wichtig, Prio 1. Anscheinend haben Spieler das Problem, dass sie im
+  Inventar nichts craften können. Ein Spieler hat Holz ins Inventar gelegt und versucht, daraus Planks zu machen, aber
+  diese wurden nicht angezeigt … jetzt machen, alles andere pausieren … wenn Problem, dann fixen und hochladen und
+  große Testliste bauen vor neuen Versionsreleasen ab in Zukunft.“
+- **Nachgestellt** (dctest `-Pscene=crafting`, `Crafting.java`, echte Mausklicks):
+  - V1.6.10 wie veröffentlicht, Einzelspieler und Server-Pack: 2×2 und 3×3 funktionieren (Stamm → Bretter, Stöcke,
+    Werkbank, Shift-Klick, Spitzhacke).
+  - Rezept-Durchlauf: 10.114 Rezepte, 0 nicht gefunden, 44 „ein anderes Rezept gewinnt“ (gleiche Zutaten, harmlos).
+  - Auf dem Server öffnet die Werkbank `fuzs.visualworkbench…VisualCraftingMenu`.
+- **Echte Lücken:**
+  1. **The Graveyard 4.0.0:** `charred_*` und `scorched_*` (Stamm, Holz, entrindet) haben kein Bretter-Rezept, die
+     Bretter stehen nicht in `#minecraft:planks`. Diese Blöcke stehen in den Strukturen burnt_stump, burnt_tree_1/2,
+     collapsed_house_1/2, fallen_beam, gallows und gallows_hill. Wahrscheinliche Ursache der Meldung.
+  2. **Knochenstäbe:** `StaffRecipeLock` lässt nur Stab-Rezepte durch, die der Spieler freigeschaltet hat. Freigeschaltet
+     werden sie durch das Advancement `graveyard:recipes/<farbe>_bone_staff` (einen Stab besitzen; der Lich droppt
+     einen). NERB `DISABLED` schaltet nie etwas frei, also war kein Stab craftbar. Auf dem Server FAIL, nach dem Fix PASS.
+  3. **Diagnose:** `/gamerule limited_crafting true` mit NERB `DISABLED` lässt gar nichts craften (Ergebnis leer).
+     Standard ist `false`; Serverbetreibern sagen.
+  - Andere Holz-Sonderfälle sind gewollt:
+    - `betternether:gloomwood_transition_log` nur mit einem Gloomwood-Stamm.
+    - Amaranita (BetterEnd) hat gar keine Rezepte.
+    - Stalagnate- und Mushroom-Fir-Stiele (BetterNether) haben eigene `stem_to_log`-Rezepte.
+- **Fix, Teil 1: Beach Craft 3.4.13** (`release/3.4.13` = `b148eb93`, CurseForge **10356216**, hochgeladen 14:21,
+  freigegeben 14:27):
+  - `data/raft/recipe/compat/graveyard/{charred,scorched}_planks_from_logs.json`: `#graveyard:charred_logs` → 4
+    Bretter, `#graveyard:scorched_logs` → 4 Bretter, jeweils mit Load-Condition und Rezept-Advancement.
+  - `data/minecraft/tags/item/planks.json`: beide Bretter als optionale Einträge.
+  - 8 versengte Bretter + Kohle ergeben weiter verkohlte Bretter. Rezepte werden nach ID sortiert geprüft, und
+    `charred_planks` kommt vor `scorched_planks`.
+  - Bewusst in Beach Craft statt im Pack-Datenpaket: `wover-packs/dreamcraft-fixes` fehlt in der ersten Sitzung einer
+    neuen Einzelspielerwelt.
+- **Fix, Teil 2: `config/nerb-server.json5`** im Pack mit `recipeWhitelist: ["regex:graveyard:.*_bone_staff"]`.
+  Die übrigen Werte entsprechen dem generierten Standard (`DISABLED`, `clearRecipeBookData: true`).
+- **Testclient gegen das Server-Pack** (`-Pserver=127.0.0.1:25598 -Puser=DcTester`, Server offline, Spieler op):
+  - WorldWeaver wies den Dev-Client ab (1599 statt 1580 Definitionen). Grund: 13 BetterEnd- und 6 BetterNether-Debug-
+    Items mit der Bedingung `wover:dev_environment`.
+  - `mixin/NoDebugItemsMixin` lässt `DevEnvironment.test()` bei `-Pserver` false liefern. Danach: „Join check: the 1580
+    block and item definitions of this game are the server's“.
+  - Nach einem Inventar-Screen fängt der erste Rechtsklick nur die Maus; der zweite öffnet die Werkbank.
+  - `dcrun.sh` hat jetzt `DC_DISPLAY` (Standard 96).
+- **Release-Check (ab jetzt Pflicht vor jedem Dreamcraft-Upload):** `tools/dctest/release_check.py --client-zip
+  --server-zip --jars --out`, etwa 40 Minuten unter dem Build-Lock.
+  - Testclient: aus dem Manifest der Zip (eigene Mods per Mod-ID aus dem Jar-Ordner, Fabric API und Neruina aus dem
+    Dev-Start).
+  - Szenen: Crafting im Einzelspieler (mit Durchlauf), Kochtisch, Kisten.
+  - Server-Pack: Start, Neustart auf der eigenen Welt, `/datapack list enabled` (Pack-Datenpaket aktiv), Join,
+    Crafting auf dem Server.
+  - Ausgabe `report.md`/`report.json`, Exit 1 bei FAIL.
+  - Ablauf: Dry-Run, dann Release-Check, dann Upload. Mods dürfen schon während des Checks hochgeladen werden (Plan mit
+    `"packs": []` und derselben State-Datei).
+  - Doku: `tools/dctest/README.md` (Abschnitt „Release check“) und `tools/weekly/README.md`.
+  - Dem Nutzer am 16.12. die Liste gezeigt, mit Vorschlägen zum Ergänzen: Marktplatz, Quest-Check bei jedem Release,
+    Update-Test, Zauber-Tasten, Dimensionen, BC-Checkliste, Shader und Leistung. Seine Antwort steht noch aus.
+- **V1.6.11:** Release-Check 46/46 PASS. Im ersten Lauf startete der Server mit Java 21; `java()` nimmt jetzt nur
+  Java 25. Client 10356649, Server-Pack 10356652 (hochgeladen 14:48 UTC). Bericht: `research/dreamcraft-v1611-2026-12-16/`.
+  - Modpack-Repo `26.3` = `707420a`. Der Probelauf von `weekly_upload.py` nimmt die echten IDs schon hochgeladener Mods
+    und lädt nie einen Mod hoch.
+  - Die Hauptarbeitskopie `/home/user/Modpack-Development` steht noch auf `af10706`, mit den uncommitteten
+    Film-Änderungen des TikTok-Agenten. Er wurde gebeten, vor seinem Commit zu mergen: `build.gradle` (`-Puser`)
+    und `dctest.mixins.json` überschneiden sich.
+  - Plan `tools/weekly/plan-2026-12-16-v1611.json`, State `state-2026-12-16-v1611.json`.
+  - Overlay `$SP/ovl1611`, nur `config/nerb-server.json5`.
+  - Unterschied zu V1.6.10: im Client nur Manifest und `nerb-server.json5`; im Server-Pack dazu die Jar
+    3.4.12 → 3.4.13.
+- **Neuer Auftrag (Nutzer, 16.12.):** Beim nächsten Update die Spell-Hotbar-Tasten 1–4 auf andere Tasten legen. Ein
+  zweiter Spieler konnte mit einer Waffe in der Hand nicht per Taste 1 wechseln. Eigene Belegungen der Spieler dürfen
+  nicht überschrieben werden.
+  - Vorschlag an den Nutzer: X, Z, Feststelltaste, Maustaste 4. Laut Tasten-Scan vom 15.12. sind alle Buchstaben
+    belegt; frei sind nur Feststelltaste, Maustaste 4 und Alt Gr, X nur im Kreativmodus.
+  - Default Options 26.3.0.1 (Blay09, braucht Balm) setzt nur den Standard. Jede Taste, die schon in `options.txt`
+    steht, gilt als „gesehen“ und bleibt (`KeyMappingDefaultsHandler`, `collectSeenKeys`). Bestehende Spieler bekämen
+    die neuen Tasten also nicht; dafür braucht es eine einmalige Umstellung, z. B. als Quest-Icons-Feature.
+  - Ziel: V1.6.12 mit der Wochenrunde 18.12.
+- **Bisect:** Der Nutzer hat tägliche automatische Backup-Slots. Meine frühere Aussage „0 Backups“ war falsch oder
+  unvollständig; das prüfe ich beim Server-Thema neu.

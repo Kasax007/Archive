@@ -132,6 +132,16 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   (geht nur von Hand). Für das Challenge-Craft-Modpack v4 war die Markierung am 1.11. noch offen.
 
 ## C. Dreamcraft – zu testen
+- [ ] **Release-Testliste ergänzen (deine Wahl, 16.12.):** Vorschläge sind Marktplatz, Quest-Check bei jedem Release,
+  Update-Test mit einer Welt der Vorversion, Zauber-Tasten, alle Dimensionen, Beach-Craft-Checkliste, Shader und
+  Leistung. Die Liste selbst steht in `tools/dctest/README.md` (Modpack-Repo).
+- [ ] **Spell-Hotbar-Tasten (V1.6.12):** Zauber 1–4 auf freie Tasten legen (Vorschlag: X, Z, Feststelltaste,
+  Maustaste 4), ohne eigene Belegungen der Spieler zu überschreiben. „Default Options“ setzt nur neue Standards; wer
+  das Pack schon gespielt hat, behält „unbelegt“. Für diese Spieler braucht es eine einmalige Umstellung.
+- [x] **V1.6.11 hochgeladen** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
+- [ ] Server-Pack 10356652 als Server Pack markieren (Nutzer, von Hand).
+- [ ] **Spieler mit dem Crafting-Problem:** Rückfrage, welches Holz es war (verbrannter Graveyard-Baum?), ob
+  Einzelspieler oder Server und welche Pack-Version. Auf Servern muss `limited_crafting` aus sein.
 - [x] **V1.6.8 und Beach Craft 3.4.11 hochgeladen** und freigegeben (11.12., 10222901/10222904 und 10222767).
 - [ ] Server-Pack 10222904 als Server Pack markieren (Nutzer, von Hand).
 - [ ] **Datenpaket `wover-packs` in Einzelspieler-Welten:** prüfen, ob es beim zweiten Öffnen einer neu erstellten Welt

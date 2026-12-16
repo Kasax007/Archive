@@ -41,6 +41,7 @@
 | **CurseForge-Beschreibungen von Hand einfügen** | Für Projektbeschreibungen gibt es keine API. Deshalb liegt jede als fertiges HTML für die Quellcode-Ansicht im Repo. |
 | **Server-Pack von Hand markieren** | `isServerPack` wird beim API-Upload ignoriert. |
 | **Geht ein Update raus, kommt alles Fertige mit** (seit 16.12.2026) | V1.6.9 brachte nur den Kochtisch-Fix. Der Kisten-Fix für die Quest-Belohnungen, der Flaschenpost-Fix und die Zauberbuch-Texte waren fertig, aber für die Wochenrunde am 18.12. zurückgehalten. Deine Antwort: „warum hast du nicht direkt alles geupdated … Das ist ja dumm“. Deshalb kam am selben Tag V1.6.10. Fertige und getestete Fixes warten nicht auf einen Termin. |
+| **Vor jedem Dreamcraft-Upload läuft der Release-Check** (seit 16.12.2026, V1.6.11) | Ein Spieler konnte keine Bretter craften. Bis dahin prüfte nichts vor einem Release das Crafting. Dein Auftrag: „große Testliste bauen vor neuen Versionsreleasen ab in Zukunft“. `tools/dctest/release_check.py` prüft die fertigen Zips: Crafting im Einzelspieler und auf dem Server (alle ~10.100 Rezepte), Kochtisch, Loot-Kisten, Start und Neustart des Server-Packs. Hochgeladen wird nur bei PASS. Jeder Fehler, der Spieler erreicht, bekommt dort einen eigenen Check. |
 | **Challenge Craft: Fixes nur auf einem Branch, keine Versionsänderung** | Jede Änderung von `mod_version` auf `26.3`/`26.3-lockout-bot` veröffentlicht automatisch – das braucht dein Go. |
 | **Tamagotchi 1.2.0 nicht selbst veröffentlicht** | Release läuft über Tag/Workflow; eine Sitzung darf keine Tags pushen und ein Release ist nach außen sichtbar. |
 | **Beach Craft 3.0.0 nicht hochgeladen** | Das Berechtigungssystem hat den Upload blockiert – du entscheidest. |
@@ -110,6 +111,23 @@
   einmal zum SIGKILL.
 - Der Testrechner ist langsam (neues Gebiet 3–5 min bei Sichtweite 8): `rd 5`, Läufe bündeln; höchstens 2 JVMs
   gleichzeitig, nie `pkill -f` mit einem Muster aus dem eigenen Befehl.
+- **Testclient auf dem Server-Pack** (`-Pserver=HOST:PORT`, Server im Offline-Modus): WorldWeaver weist einen
+  Dev-Client ab („blocks and items do not match“, 1599 statt 1580). 19 Debug-Items von BetterEnd/BetterNether hängen an
+  der Bedingung `wover:dev_environment` und sind im Dev-Start an. `mixin/NoDebugItemsMixin` schaltet sie ab wie in
+  einem echten Client.
+- Nach dem Schließen eines Inventar-Screens fängt der erste Rechtsklick nur die Maus, erst der zweite öffnet einen
+  Block (Werkbank). Tests klicken deshalb bis zu dreimal.
+- **Rezepte, die erst freigeschaltet werden müssen, gehen im Pack nicht:** NERB `DISABLED` schaltet nie ein Rezept
+  frei. Betroffen waren die Knochenstäbe von The Graveyard (Lösung: `recipeWhitelist` in `config/nerb-server.json5`)
+  und jede Welt mit `/gamerule limited_crafting true`. Bei neuen Mods mit „Rezept freischalten“-Mechanik daran denken.
+- Inhalte, die in einer neuen Einzelspielerwelt sofort gelten müssen (Rezepte, Tags), gehören in einen Mod, nicht ins
+  Pack-Datenpaket `wover-packs/dreamcraft-fixes`. Das wird erst geladen, wenn eine Welt von der Platte kommt.
+- `dcrun.sh` nie ändern, während ein Lauf es benutzt: `dash` liest das Skript beim Start, eine Änderung mittendrin
+  bringt Syntaxfehler.
+- **Release-Check und Upload:** Der Server-Pack braucht Java 25. Das `JAVA_HOME` des Containers zeigt auf Java 21; im
+  ersten V1.6.11-Lauf kam deshalb `UnsupportedClassVersionError`. Der Probelauf von `weekly_upload.py` nimmt für
+  schon hochgeladene Mods die echten Datei-IDs. Darum die Mods zuerst hochladen: Dann sind die geprüften Zips genau
+  die, die hochgehen. Bei V1.6.11 wurde das Eintrag für Eintrag verglichen.
 
 ### Mods im Pack
 - Mods, die im preLaunch Chat-Klassen laden, zerstören die Mixins anderer Mods (FrozenLib, ModernFix-mVUS, SpectreLib).

@@ -1531,3 +1531,88 @@ Prio 1 vom Nutzer: Ein Spieler legte Holz ins Crafting-Feld im Inventar, und die
 - **Upload-Skript:** Der Probelauf nimmt jetzt für schon hochgeladene Mods die echten Datei-IDs. Mods also zuerst
   hochladen, dann sind die geprüften Zips die, die hochgehen. Bei V1.6.11 waren alle Einträge und CRCs gleich. Ein
   Probelauf lädt nie einen Mod hoch; vorher hätte er einen Mod hochgeladen, der in keinem Pack steht.
+
+## Community-Server bei BisectHosting (16.12.2026)
+
+Der Nutzer will wieder einen Community-Server. Sein Bisect-Server („Dreamcraft Community Server“, 22 GB RAM) lief
+noch mit der 1.20.1-Welt. Am 16.12. wurde er über die Panel-API komplett auf Dreamcraft 26.3 umgestellt. Der
+API-Schlüssel steht im Netzwerk-Geheimnis der Umgebung; der Proxy fügt ihn ein.
+
+**Die alte Welt ist erhalten:**
+- Ein eigener Instanz-Slot ging nicht, weil Bisect Instanzen auf 15 GB begrenzt und die alte Welt 28,6 GB hat.
+- Deshalb liegen alle alten Dateien im Ordner `/alte-welt-1.20.1/` auf demselben Server. Dazu gehören die Welt
+  `worldNew` (7.599 Regionsdateien, 22,7 GB), Configs und Mods. Nach dem Verschieben stimmten Anzahl und Bytes überein.
+- `ops.json`, `whitelist.json`, die Bann-Listen, `server-icon.png` und `eula.txt` liegen zusätzlich im Hauptordner.
+- Das tägliche Backup vom 15.12. (02:01) enthält die alte Welt vollständig.
+- Die Instanz trägt jetzt den Namen „Dreamcraft 26.3 (1.20.1-Welt in alte-welt-1.20.1)“.
+
+**Installation:**
+- Bisects Katalog-Jar „Dreamcraft 26.3 Fabric“ (Stand V1.6.10) wurde mit `type: "update"` darübergespielt. Damit
+  laufen Java 25 (`adopt25`), 22 GB und G1.
+- **Vorsicht:** `install` ohne Instanzname löscht alle Dateien.
+- Danach wurde der Server an den getesteten Server-Pack V1.6.11 angeglichen:
+  - Bisect hatte 8 Mods deaktiviert: deathbackup, durabilitytooltip, entityculling, fancymenu, gpumemleakfix,
+    notenoughanimations, skinlayers3d, sound-physics-remastered. Alle sind wieder aktiv; es laufen 211 Mods wie im
+    Server-Pack.
+  - `config/nerb-server.json5` aus V1.6.11 ergänzt (Knochenstäbe).
+  - Die Brett-Rezepte aus Beach Craft 3.4.13 liegen als Datenpaket `wover-packs/beachcraft-3413-recipes` bei. Grund:
+    Jars lassen sich über die API nicht hochladen, und die Beach-Craft-Jar bleibt 3.4.12, bis Bisect V1.6.11 übernimmt.
+- **`server.properties`:**
+
+  | Einstellung | Wert | Bisect-Standard | Pack-Standard |
+  | --- | --- | --- | --- |
+  | Sichtweite | 8 | 7 | 10 |
+  | Simulationsweite | 6 | 7 | 8 |
+
+  Weitere Werte:
+  - normal
+  - kein Spawn-Schutz
+  - Fliegen erlaubt
+  - `max-tick-time=120000`
+  - `sync-chunk-writes=false`
+  - Whitelist aus
+  - MOTD „Dreamcraft 26.3 - Community Server“
+
+  Die alte Datei liegt in der Ablage.
+- Sprachchat läuft auf Port 25566 (`{{server_port_1}}` aus den Bisect-Ports 25565–25569).
+
+**Geprüft:**
+- Erster Start in 6 s, Neustart in 0,7 s, beide ohne ERROR.
+- Beide Datenpakete aktiv. Quest-Buch mit 16 Kapiteln und 372 Quests, Weltvoreinstellung `wover:normal`.
+- **Vorgeneriert mit Chunky:**
+
+  | Dimension | Radius | Chunks | Dauer |
+  | --- | --- | --- | --- |
+  | Oberwelt (um den Spawn) | 2.500 | 99.225 | 12:09 |
+  | Nether | 1.000 | 16.129 | 2:34 |
+  | End | 1.500 | 35.721 | 2:53 |
+  | Raft-Dimension | 1.000 | 16.129 | 1:56 |
+
+  - Absturz gab es keinen.
+  - Im Log stehen 80-mal „unsafe terrain read“ aus `terralith:fortified_village` und `graveyard:overrun_taiga_village`.
+  - Dazu die bekannte Taverne `nova_structures:tavern/tavern_event_farm_jungle` (Tippfehler `axys` in der Mod) und
+    einmal ein fehlender Spawner.
+- Bisects Serverliste („Starcatcher“) war während der Vorgenerierung aus und ist wieder an.
+
+**Offen:**
+- Claims, Homes und Schutz:
+  - Geplant sind Open Parties and Claims (Client und Server, mit Xaero-Karte) und Essential Commands (nur Server),
+    beide in V1.6.12.
+  - Ledger (Block- und Kisten-Protokoll mit Rollback) und Neruina (Absturz-Entities) sind schon im Pack.
+- Sobald Bisect eine neue Version übernimmt: im Panel `update` installieren. Danach die Angleichung wiederholen
+  (deaktivierte Mods, `server.properties`) und das Beach-Craft-Datenpaket löschen, wenn die Jar 3.4.13 oder neuer ist.
+- Zwei alte Zeitpläne „Server Restart 1“ sind noch aktiv, liefen aber seit 2024 nicht mehr. Sie bleiben unverändert.
+
+**Was über die API geht und was nicht (Starbase/Pterodactyl):**
+- **Geht:**
+  - Dateien: anlegen, kopieren, umbenennen bzw. verschieben, Text schreiben.
+    - Beim Schreiben (`files/write` mit JSON `{file, content}`) entfernt das Panel den letzten Zeilenumbruch.
+    - Ein Roh-Body ergibt eine leere Datei.
+  - Server: Strom, Befehle, Starcatcher, Instanz umbenennen, Backups lesen.
+- **Geht nicht:**
+  - Jars hochladen: Der Upload läuft über den Wings-Host auf Port 8080, und der Proxy kann nur 443.
+  - `files/pull`: meldet Erfolg, aber es kommt nichts an.
+  - `wget`: nur für Bisect-Mitarbeiter.
+  - Der Mod-Manager findet für 26.3 nichts.
+  - SFTP: Port 2022, das Passwort fehlt.
+- Helfer `tools/bisecthosting.py` im Modpack-Repo.

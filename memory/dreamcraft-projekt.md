@@ -1110,5 +1110,19 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     steht, gilt als „gesehen“ und bleibt (`KeyMappingDefaultsHandler`, `collectSeenKeys`). Bestehende Spieler bekämen
     die neuen Tasten also nicht; dafür braucht es eine einmalige Umstellung, z. B. als Quest-Icons-Feature.
   - Ziel: V1.6.12 mit der Wochenrunde 18.12.
-- **Bisect:** Der Nutzer hat tägliche automatische Backup-Slots. Meine frühere Aussage „0 Backups“ war falsch oder
-  unvollständig; das prüfe ich beim Server-Thema neu.
+- **Bisect-Community-Server (16.12., fertig):** „Dreamcraft Community Server“ (22 GB) läuft mit 26.3 und ist an V1.6.11
+  angeglichen.
+  - Die alte 1.20.1-Welt liegt in `/alte-welt-1.20.1/`. Eine Extra-Instanz ging nicht (15-GB-Grenze, die Welt hat 28,6 GB).
+  - Tägliche Backups laufen; das vom 15.12. enthält die alte Welt komplett.
+  - Vorgeneriert: Oberwelt r2500, Nether r1000, End r1500, Raft r1000.
+  - Ablauf, Einstellungen und API-Grenzen: `dokumentation/01_dreamcraft.md`, Abschnitt „Community-Server“. Helfer
+    `tools/bisecthosting.py`.
+  - **Regeln:**
+    - Vor jeder Änderung Backup prüfen.
+    - `install` ohne Instanzname = Dateien löschen.
+    - Löschen, Zurücksetzen oder Wipe nur mit ausdrücklicher Zustimmung.
+  - **Nach jedem Bisect-Update** (Katalog-Jar, `type: "update"`):
+    - die 8 von Bisect deaktivierten Mods wieder aktivieren;
+    - `server.properties` zurück auf 8/6 und die MOTD;
+    - das Datenpaket `beachcraft-3413-recipes` löschen, sobald die Jar 3.4.13 oder neuer ist.
+  - Claims und Homes kommen mit V1.6.12 (Open Parties and Claims, Essential Commands).

@@ -1266,8 +1266,9 @@ Dream“ frei. Rezepte und Sockel im Detail: [02_quest_icons.md](02_quest_icons.
   kopiert vorher Mods und Configs nach `build/run/client`. Szenen: `boot`, `smoke` (Welt erstellen, umsehen),
   `quests` (Kapitel-Screenshots `-Pchapters=all`, Fenster/GUI-Skalen `-Pwin`, `-Pgui`, Quests öffnen `-Pquests`,
   Dimension besuchen und `/locate` mit `-Pvisit`/`-Plocate`, Registry-Dump `-Pdump`) und `film`.
-- `KeyFix` füllt spät registrierte Tastenbelegungen, `mixin/ScreenshotLeakMixin` behebt ein Speicherleck der
-  Fabric-Gametest-API (8 MB pro Bild), `FilmSound` + `SoundLogMixin` protokollieren alle Spielgeräusche für die Videos.
+- `KeyFix` füllt spät registrierte Tastenbelegungen und behält Tasten, die Mods beim Client-Start umlegen (sonst
+  setzt der Fabric-Game-Test sie vor dem Test im Speicher zurück, siehe Testliste), `mixin/ScreenshotLeakMixin`
+  behebt ein Speicherleck der Fabric-Gametest-API (8 MB pro Bild), `FilmSound` + `SoundLogMixin` protokollieren alle Spielgeräusche für die Videos.
 - **V1.3 wurde so geprüft:** Smoke-Lauf und Kapitel-Screenshots (Ordner `$SP/v13/run/`), Registry-Dump mit
   Dream-Star-Rezept-Check (`dream_star` geladen, `dream_star_vanilla` nicht, Sockel geladen), `qcheck.py` ohne Fehler.
   Gelaufen ist das mit den Jars aus `$SP/ownjars` (Quest Icons 1.1.0, Beach Craft 3.0.0, Tamagotchi 1.2.0). Der
@@ -1550,15 +1551,20 @@ Ein einziges FAIL heißt: kein Upload. Ein voller Lauf dauert etwa eine Stunde u
 | Kontinuität (Spiel) | Gegen die letzte Version fehlt kein Item, Block, Mob, Blockentity-Typ, Effekt, Trank, Beruf, keine Verzauberung, kein Biom, keine Struktur und keine Dimension. Jede ID, die das Questbuch nennt, existiert. |
 | Crafting | Inventar (2×2) und Werkbank mit echten Mausklicks: Stamm zu Brettern, Stöcke, Werkbank, Werkzeug, Shift-Klick. Dazu ein Durchlauf über alle Crafting-Rezepte (über 10.000), alle Stämme und alle Bretter. |
 | Weitere Szenen | Kochtisch (Cooking for Blockheads), Loot-Kisten (keine Öffnung bleibt leer). |
-| Server | Erster Start mit neuer Welt und Neustart. Die Datenpakete des Packs sind aktiv, und das Questbuch ist mit allen Kapiteln und Quests geladen. Chunky erzeugt in allen vier Dimensionen Chunks ohne Fehler. Der Testclient tritt bei, bekommt das ganze Questbuch, öffnet es mit J und craftet auf dem Server. |
+| Tasten | Neue Installation ohne `options.txt`: Jede Tasten-Migration des Packs (Quest Icons, `key_migrations` in `pack_options.json`) läuft genau einmal, die verlegten Tasten liegen im Spiel und in `options.txt` dort, wo das Pack sie haben will, und keine Taste ist doppelt belegt, die es in der letzten Version nicht war. Update: Mit der `options.txt` und dem Tasten-Journal der letzten Version bleiben alle anderen Belegungen des Spielers erhalten, eine verlegte Taste landet nur dann am neuen Platz, wenn der Spieler sie nie geändert hat, und das Update erzeugt keine neue Doppelbelegung. Die Tasten jeder Version liegen mit in der Vergleichsbasis (`keys.json`, `options.txt`). |
+| Server | Erster Start mit neuer Welt und Neustart. Die Datenpakete des Packs sind aktiv, und das Questbuch ist mit allen Kapiteln und Quests geladen. Chunky erzeugt in allen vier Dimensionen Chunks ohne Fehler. Der Testclient tritt bei, bekommt das ganze Questbuch, öffnet es mit J und craftet auf dem Server. Die Befehle, die Spieler brauchen (Essential Commands: `/home`, `/tpa`, `/back`, `/spawn`, `/warp`; Open Parties and Claims: `/opac`), gibt es, die abgeschalteten (zum Beispiel `/fly`, `/heal`, `/workbench`) nicht; Liste in `tools/dctest/server_commands.json`. |
 | Kontinuität (Welt) | Auf dem Server wird eine Vergleichswelt gebaut: jeder Block des Spiels einmal und ein Item jeder Art in Truhen, dazu die erste Quest jedes Kapitels als erledigt. Sie wird als Vergleichsbasis dieser Version gespeichert. Die nächste Version startet die Welt der letzten mit dem neuen Server-Pack: Kein Block und kein Item darf fehlen, der Client tritt bei, und die erledigten Quests sind noch erledigt. |
 | Logs | Kein unbekannter ERROR in Client- und Server-Logs. Bekannte, harmlose Meldungen stehen mit Grund in `tools/dctest/known_errors.json`. |
 
 - **Nach dem Upload:** `release_check.py --promote OUT` legt die Version als Vergleichsbasis ins Archiv
   (`research/dreamcraft-releases/<Version>/`: Fakten der Zips, Registry, Vergleichswelt, Bericht).
+- **Fallen im Game-Test (gefunden 16.12.):** Der Fabric-Client-Game-Test merkt sich die Optionen beim Erzeugen
+  und setzt sie vor dem Test im Speicher zurück; Tasten, die ein Mod beim Client-Start umlegt, wären im Spiel
+  wieder alt (in `options.txt` aber neu). `KeyFix` übernimmt sie deshalb in einer späten CLIENT_STARTED-Phase.
+  Minecraft 26.3 nutzt SDL-Scancodes: In Bytecode heißt `bipush 8` die Taste E, `52` Apostroph, `10` G.
 - **Nicht automatisch:** Shader und Bildrate, zwei echte Spieler gleichzeitig, macOS und Windows. Das bleibt Handarbeit
   bei größeren Änderungen.
-- **Einzelne Szenen** laufen auch allein (`--only static,world,crafting,cooking,crates,server`); Details in
+- **Einzelne Szenen** laufen auch allein (`--only static,world,crafting,cooking,crates,keys,server`); Details in
   `tools/dctest/README.md`.
 
 ## Community-Server bei BisectHosting (16.12.2026)

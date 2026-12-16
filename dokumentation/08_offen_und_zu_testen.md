@@ -1,5 +1,15 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 16.12.2026 (Beschreibung).** Dreamcraft ist auf CurseForge gefeatured. Dafür gibt es eine neue, kürzere
+Projektbeschreibung V16 („Less is more“, siehe 06): 14 statt 56 Bilder, davon 9 neue eigene, die meisten aus neuen
+Shader-Aufnahmen. Die Seite ist halb so hoch. Die Bilder sind online (Modpack-Repo `26.3` = `7021b57`).
+**Für dich offen:**
+- Beschreibung einfügen: Übergabeseite → Karte Dreamcraft → „HTML kopieren“ → CurseForge → Description
+  bearbeiten → Source → alles ersetzen → speichern.
+- Kurzbeschreibung ersetzen (Karte Dreamcraft → „Kurzbeschreibung kopieren“): „251 mods, one story: 372 quests
+  guide you through magic, machines, new worlds, an endless sea and rare pets. Minecraft 26.3 Fabric.“
+- Die Modrinth-Beschreibung ist unverändert (Stand 12.11.). Eine passende Fassung gibt es auf Wunsch.
+
 **Stand 16.12.2026 (später).** Gleich nach V1.6.9 kam **Dreamcraft V1.6.10** mit allen fertigen Fixes (Wunsch des
 Nutzers, siehe 01, V1.6.10):
 - Quest Icons 1.3.7 (10350876) mit dem Loot-Kisten-Fix und dem Farbschema.

@@ -37,8 +37,12 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Die Welcome-Screens von BetterX und Terralith sind ausgeschaltet.
 - **Bekannte harmlose Logs:** In Dungeons and Taverns lassen sich zwei Vorlagen nicht laden (Tippfehler im Mod:
   `axys`, `chisled_polished_blackstone`). Die Teile fehlen dann einfach, das Spiel stürzt nicht ab.
-- **Subtle Effects:** Am 2. November (Geburtstag des Mods) zeigt die Mod Partyhüte und kreisende Köpfe. Für
-  Aufnahmen `enableEasterEggs = false` setzen.
+- **Subtle Effects:** Partyhüte und kreisende Kopf-Kopien (unter Iris auch schwebend) sind das Easter Egg der Mod
+  (`enableEasterEggs`). Für Spieler kommt es nur an Halloween (31.10.) und am Geburtstag der Mod (3.–5.10.,
+  `HolidayHelper`). In einem Dev-Start (`ConfigApiJava.platform().isDev()`, also im Test-Harness) ist es immer an.
+  Die frühere Notiz „2. November“ war dieser Harness-Effekt (geprüft 16.12.). Im Test-Client steht deshalb
+  `enableEasterEggs = false` in `tools/dctest/build/run/client/config/subtle_effects/general.toml` (nicht im Repo,
+  in einem neuen Container wieder setzen).
 
 ## Testen (Container)
 
@@ -962,3 +966,65 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Wochenrunde 18.12.:** Quest Icons, Beach Craft und Dreamcraft hatten ihr Update diese Woche schon. Am 18.12. kommen
   nur Tamacraft, Challenge Craft und das Challenge-Craft-Pack, außer es gibt bis dahin wieder echte Fixes für die
   anderen.
+
+## Stand 16.12.2026 – Beschreibung V16 für die Featured-Phase („Less is more“)
+
+- **Auslöser:** Dreamcraft ist auf CurseForge gefeatured. Der Nutzer wollte eine neue Beschreibung: „Less is more,
+  aber schön designed“, vom Handy aus einfügbar, gern mit neuen Grafiken und Ingame-Bildern, „High-Quality“, weil die
+  Featured-Phase viel Traffic bringen kann.
+- **Ergebnis (Modpack-Repo `26.3` = `7021b57`):**
+  - `docs/curseforge/description.html` aus `description_v16.template.html`.
+    - 14 statt 56 Bilder: 9 eigene `*_v16` und 5 Bisect-Grafiken (`bh_header`, `bh_promo`, `bh_1`, `bh_4`, `bh_5`).
+    - 226 statt 340 Wörter außerhalb der Spoiler.
+    - Die Seite ist halb so hoch (Vorschau 5.583 statt 11.319 px bei 1048 px Breite).
+    - Nur erlaubte Tags, der einzige Stil ist `text-align:center`.
+  - Reihenfolge der Seite:
+    1. Bisect-Kopf, Überschrift „A story-driven adventure on Minecraft 26.3“, ein Satz zum Pack.
+    2. Bisect-Zeile mit Promo-Banner.
+    3. Trailer-Bild (Link zu YouTube G-whF3xKTQ4), darunter die Zahlen.
+    4. Zeile „Minecraft 26.3 · Fabric · regular updates · server pack included“, dann `bh_1`.
+    5. Sechs Karten: Quests, Magie, Welten, Technik, Meer (aus Beach Craft), Pets (aus Tamacraft). Dann
+       „And so much more…“ und `bh_4`.
+    6. Start in vier Schritten und das RAM-Tutorial.
+    7. Zwei Spoiler (Server-Pack starten; Mods, die zurückkommen), `bh_5`, Spoiler mit der Mod-Liste, Schluss.
+  - Kein eingebetteter Video-Block mehr. Das Trailer-Bild verlinkt auf YouTube.
+  - Die Bilder baut `docs/curseforge/make_images_v16.py` aus den Quellen in `docs/curseforge/src_v16/`.
+    - Karten: Der Text steht auf einer Seite, der Spieler auf der anderen (Ausschnitt über `zoom`/`focus`).
+    - `wrap()` bricht die Zeilen ausgewogen um.
+    - Questbuch-Karte: `BOOK_CROP` 0,697 zeigt Kapitel-Liste und Karte ohne die Knöpfe. Das Fenster passt sich dem
+      Platz neben dem Titel an.
+  - Neue Kurzbeschreibung (Vorschlag, 131 Zeichen): „251 mods, one story: 372 quests guide you through magic,
+    machines, new worlds, an endless sea and rare pets. Minecraft 26.3 Fabric.“
+    - Bisher: „251 mods and a 348-quest story on …“ (348 ist veraltet).
+    - Der Name „Dreamcraft - Quests & Adventure“ bleibt.
+- **Standbilder (dctest, Shader an, 1920×1080):**
+  - Shots `castle`, `village`, `duel`, `tech`, `petsfront` in `Film.java`, gesteuert mit `-Pstillsonly`, `-Ptimes`,
+    `-Pfov` und `-Pwarm`.
+  - In `petsfront` stehen die Pets neben dem Spieler, die Kamera schaut von vorn.
+  - Questbuch: `-Pqdone=$(python3 tools/dctest/qdone.py prologue:1 settler:1 deep:1 industry:0.45 power:0.3
+    kitchen:0.6 island:0.4 pets:0.25 creatures:0.3)` markiert Quests in Abhängigkeitsreihenfolge als erledigt.
+    Gewählt wurde der Screenshot `q_g3_c03_power`.
+  - Ein Shader-Bild braucht auf llvmpipe rund 4,5 min.
+- **Lehren:**
+  - Partyhüte und schwebende Kopf-Kopien kommen vom Easter Egg von Subtle Effects, das im Dev-Start immer an ist
+    (siehe Pack-Technik).
+  - 26.3: Toasts schließt man mit `mc.gui.toastManager().clear()` (es gibt kein `getToastManager()`). Den offenen
+    Screen liefert `mc.gui.screen()`. `PackTest` räumt die Toasts vor jedem Questbuch-Screenshot weg.
+  - Nach Shader-Aufnahmen `config/iris.properties` zurücksetzen, damit die Shader wieder aus sind.
+- **Übergabeseite** https://claude.ai/artifact/8ueVVjUpMDcYKjFBUNtdKL, Version 26 (`1797413831-f44f`):
+  - Die Dreamcraft-Karte steht zuerst: Chip „Neu: Featured-Fassung“, Kurzbeschreibung zum Kopieren, Vorschau.
+  - Die anderen fünf sind als „unverändert seit 12.11.“ markiert, ohne die veralteten Versionsnummern.
+  - So gebaut:
+    1. Die alte Seite mit `Artifact read` holen. Ihr JSON `desc-data` enthält alle Texte (CurseForge-HTML,
+       Modrinth-Markdown, YouTube-Texte).
+    2. Daraus eine neue `config.json` erzeugen. Das Skript `$SP/hand/mkconfig.py` lag nur im Scratchpad.
+    3. `build.py config.json out` ausführen.
+  - `build.py`: `"preview": "keep"` verweist auf die schon veröffentlichte `<key>-preview.jpg`. Beim Veröffentlichen an
+    dieselbe URL nur geänderte Dateien in `files` angeben, die übrigen bleiben.
+  - `preview.js`: Die Spaltenbreite steht in `PREVIEW_WIDTH`.
+  - Tests:
+    - `test.js config.json SITE`: alle Prüfungen bestanden.
+    - `test_meta.js [SITE] [SHOTS]` sucht die Karten mit Kurzbeschreibung jetzt selbst. Vorher war `#bc` fest
+      eingetragen; seit 16.12. hat nur Dreamcraft eine Kurzbeschreibung.
+- **Offen (Nutzer):** Beschreibung und Kurzbeschreibung auf CurseForge einfügen. Die Modrinth-Fassung ist unverändert
+  (Stand 12.11.) und wird auf Wunsch nachgezogen.

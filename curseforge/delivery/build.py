@@ -8,7 +8,7 @@ python3 build.py config.json out_dir
 config.json: {"date": "...", "intro": "...", "projects": [{"key", "name", "chip": ["new"|"upd"|"same", label],
   "ids", "about": [html paragraphs or "- " list items], "html": path, "preview": path or null, "url",
   "video": null or {"label", "yt_title", "yt_desc": path, "hint"}}], "footer": "..."}
-Preview pictures are written next to the page as <key>-preview.jpg.
+Preview pictures are written next to the page as <key>-preview.jpg ("preview": "keep" uses the one already published).
 """
 import json
 import re
@@ -49,10 +49,12 @@ for p in cfg['projects']:
 
     preview = ''
     if p.get('preview'):
-        im = Image.open(p['preview']).convert('RGB')
-        if im.width > 1040:
-            im = im.resize((1040, round(im.height * 1040 / im.width)), Image.LANCZOS)
-        im.save(os.path.join(out, f'{k}-preview.jpg'), quality=80, optimize=True, progressive=True)
+        # "keep": the picture <key>-preview.jpg is already published with the page and stays as it is
+        if p['preview'] != 'keep':
+            im = Image.open(p['preview']).convert('RGB')
+            if im.width > 1040:
+                im = im.resize((1040, round(im.height * 1040 / im.width)), Image.LANCZOS)
+            im.save(os.path.join(out, f'{k}-preview.jpg'), quality=80, optimize=True, progressive=True)
         preview = f'''
       <details class="preview">
         <summary>Vorschau der Seite <span class="muted">(Bild{', ohne Video' if video else ''})</span></summary>

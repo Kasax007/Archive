@@ -1284,3 +1284,17 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - Offen (Nutzer): einfügen in der Source-Ansicht, Kurzbeschreibung mit 255 Mods.
 - **Lehre:** Live-Beschreibung lesen mit `curl https://api.cfwidget.com/545167` (Feld `description`, gerendert) und
   gegen `docs/curseforge/description.html` vergleichen. Dem Nutzer immer raten, nur in der Source-Ansicht zu ändern.
+
+## Stand 17.12.2026 (00:00 UTC) – Warten auf den Bisect-Katalog, Server-Pack-Markierung prüfbar
+
+- Der Server-Pack 10365464 ist markiert (22:26:50 UTC, `dateModified`). Der Bisect-Katalog (Jar 3770) stand um
+  23:45 UTC noch auf 1.6.11. Früher kam er 24 bis 29 Minuten nach der Markierung (V1.6.10: 08:28 → 08:56,
+  V1.6.11: 15:27 → 15:50). Sein `updated_at` zeigt seit etwa 22:12 UTC „2026-12-17T03:45:29Z“, eine Zeit in der
+  Zukunft. Vielleicht liest Bisect dann neu ein; sicher ist das nicht.
+- `serverupdate1612.sh` (PID 10576) fragt bis etwa 08:15 UTC und zieht dann selbst um. Steht der Katalog am Morgen
+  noch auf 1.6.11, soll der Nutzer Bisect bitten, den Eintrag neu einzulesen. Andere Wege gibt es nicht:
+  `files/pull` antwortet 204, es kommt aber nichts an; `files/wget` ist nur für Mitarbeiter; SFTP läuft auf Port 2022.
+- **Server-Pack-Markierung prüfen geht automatisch:** `https://www.curseforge.com/api/v1/mods/<Projekt>/files/<Datei>`
+  mit User-Agent `Kasax007-release/1.0` liefert beim Hauptfile `hasServerPack`. Die Liste aller Versionen gibt
+  `…/files?pageSize=50&sort=dateCreated&sortDescending=true`. Ergebnis vom 16.12. steht in 08: Bei Dreamcraft fehlen
+  V1.1, V1.2.1, V1.4.2, V1.6.1, V1.6.2, V1.6.7 und V1.6.9 (optional). Im Challenge-Craft-Pack ist alles markiert.

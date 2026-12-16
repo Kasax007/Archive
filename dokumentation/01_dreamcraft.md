@@ -500,6 +500,8 @@ Testclient abgeschaltet (`display_minimap = false`); im Pack selbst ist sie an.
 Fehler (Oberwelt 1521 Chunks in 1:43, Raft-Dimension 729 Chunks, früher auch Nether und End).
 
 **Von Hand nötig:** Auf CurseForge muss die Zusatzdatei als **Server Pack markiert** werden – das geht nicht per API.
+Ob es geschehen ist, zeigt die Website-API: `https://www.curseforge.com/api/v1/mods/545167/files/<Hauptfile>`
+liefert `hasServerPack` (User-Agent `Kasax007-release/1.0`; Stand aller Versionen in 08).
 
 ---
 

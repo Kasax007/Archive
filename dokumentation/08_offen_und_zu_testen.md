@@ -100,7 +100,7 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [x] **Tamagotchi 1.2.0 hochgeladen** (4.11.) – Datei 9431312 direkt über die CurseForge-API, freigegeben.
   - [ ] GitHub-Release/Tag `v1.2.0` fehlt noch (Tag-Push geht aus der Sitzung nicht), siehe [04](04_tamagotchi.md).
 - [x] **Dreamcraft V1.3 gebaut, getestet und hochgeladen** (4.11.) – Client 9431378, Server-Pack 9431379.
-  - [ ] Auf CurseForge prüfen, ob 9431379 als Server Pack markiert ist (geht nur von Hand).
+  - [x] 9431379 ist als Server Pack markiert (geprüft am 16.12. über die Website-API, siehe 07).
 - [ ] **Neue Beschreibungen einfügen** (Quellcode-Ansicht, siehe [06](06_videos_und_beschreibungen.md#4-die-curseforge-beschreibungen-finale-fassungen)):
   - [ ] Quest Icons: Seite für 1.2 (FTB-Import, 26.2) erst einfügen, wenn 1.2.0 freigegeben ist; dazu die neue
     Kurzbeschreibung von der Übergabeseite.
@@ -115,7 +115,8 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   Challenge Craft ab v4.1), seit V1.5.1/v4.2 mit `pack_edit_mode=false`.
 - [ ] **BisectHosting RAM-Empfehlung für Challenge Craft (Pack 27138)** steht auf 8 GB für 1–4 Spieler; die
   Beschreibung bestellt 4 GB. In der Partnerkonsole auf 4 GB senken, damit Bestellseite und Menü dasselbe empfehlen.
-- [ ] Dreamcraft V1.4.2: Server-Pack 9499399 auf CurseForge als Server Pack markieren (geht nur von Hand).
+- [ ] Dreamcraft V1.4.2: Server-Pack 9499399 ist noch nicht als Server Pack markiert (Stand 16.12.). Optional, siehe
+  den nächsten Punkt.
 
 - [ ] **CurseForge-Beschreibungen neu einfügen** (Übergabeseite Version 20): Dreamcraft, Challenge-Craft-Modpack und
   -Mod haben Bisect-Links ohne eckige Klammern (CurseForge hatte den alten Link geleert).
@@ -137,8 +138,13 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   1.1.0, Beach Craft 3.0.0, Tamagotchi 1.2.0), `pack/overrides` (zurzeit identisch mit dem Repo), `client_only.json`
   und `srv/fabric-server-launch.jar`. Geht der Scratchpad verloren, muss das neu entstehen (`tools/pack.py fetch`,
   Overrides aus dem Repo kopieren, Jars bauen oder von CurseForge laden) und der Pfad `SP` angepasst werden.
-- [ ] Server-Packs früherer Versionen: ob V1 bis V1.2.1 auf CurseForge als Server Pack markiert sind, ist **unklar**
-  (geht nur von Hand). Für das Challenge-Craft-Modpack v4 war die Markierung am 1.11. noch offen.
+- [ ] **Server-Packs früherer Versionen** (geprüft am 16.12., 23:55 UTC, über die Website-API, siehe 07):
+  - Dreamcraft 26.3, markiert: V1, V1.2, V1.3, V1.4, V1.4.1, V1.4.3, V1.5, V1.5.1, V1.6, V1.6.3 bis V1.6.6,
+    V1.6.8, V1.6.10, V1.6.11 und V1.6.12.
+  - Dreamcraft 26.3, **nicht markiert:** V1.1, V1.2.1, V1.4.2, V1.6.1, V1.6.2, V1.6.7 und V1.6.9. Jede hat ihren
+    Server-Pack als Zusatzdatei. Markieren ist optional: Der Bisect-Katalog und die CurseForge-App nehmen die
+    neueste Version, und die ist markiert.
+  - Challenge-Craft-Modpack: v3 bis v4.7 sind alle markiert; v1 und v2 (26.2) hatten keinen Server-Pack.
 
 ## C. Dreamcraft – zu testen
 - [ ] **Release-Testliste ergänzen (deine Wahl, 16.12.):** Vorschläge sind Marktplatz, Quest-Check bei jedem Release,
@@ -158,17 +164,21 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   `/spawn` „no spawn set“.
 - [x] **V1.6.12 hochgeladen und freigegeben** (16.12., 22:06 UTC; Client 10365462 um 22:11, Server-Pack 10365464 um 22:16).
   Release-Check 111/115 im ersten Lauf, nach den Fixes 65/65 PASS (RUN3).
-- [ ] Server-Pack 10365464 als Server Pack markieren (Nutzer, von Hand). Erst danach zeigt der Bisect-Katalog
-  „Dreamcraft 26.3 Fabric“ V1.6.12 (etwa 45 Minuten), und der Community-Server kann umziehen (`bisect1612.py`).
+- [x] Server-Pack 10365464 ist markiert (16.12., 22:26:50 UTC). Danach zieht der Bisect-Katalog „Dreamcraft 26.3
+  Fabric“ nach: bei V1.6.10 nach 29 Minuten (markiert 08:28, Katalog 08:56), bei V1.6.11 nach 24 Minuten (15:27 →
+  15:50). Bei V1.6.12 stand er um 23:45 UTC noch auf 1.6.11 (`updated_at` zeigt seltsamerweise 17.12., 03:45:29Z,
+  also eine Zeit in der Zukunft). `serverupdate1612.sh` fragt bis etwa 08:15 UTC alle 5 Minuten und zieht den
+  Community-Server dann selbst um (`bisect1612.py`). Steht der Katalog am 17.12. morgens noch auf 1.6.11: Bisect
+  bitten, den Katalog-Eintrag (Jar 3770, Modpack 27187) neu einzulesen.
 - [ ] **Bisect-Tagessicherung:** Die vom 16.12. fehlt. Die API zeigt 13 Sicherungen (3.12. bis 15.12., je etwa
   02:00 UTC), bei jedem Aufruf eine andere Teilmenge. `bisect1612.py install` sichert die Welt deshalb vorher selbst
   als Zip nach `/sicherung-vor-V1.6.12`.
 - [x] **V1.6.11 hochgeladen und freigegeben** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
-- [ ] Server-Pack 10356652 als Server Pack markieren (Nutzer, von Hand).
+- [x] Server-Pack 10356652 ist markiert (16.12., 15:27 UTC).
 - [ ] **Spieler mit dem Crafting-Problem:** Rückfrage, welches Holz es war (verbrannter Graveyard-Baum?), ob
   Einzelspieler oder Server und welche Pack-Version. Auf Servern muss `limited_crafting` aus sein.
 - [x] **V1.6.8 und Beach Craft 3.4.11 hochgeladen** und freigegeben (11.12., 10222901/10222904 und 10222767).
-- [ ] Server-Pack 10222904 als Server Pack markieren (Nutzer, von Hand).
+- [x] Server-Pack 10222904 ist markiert.
 - [ ] **Datenpaket `wover-packs` in Einzelspieler-Welten:** prüfen, ob es beim zweiten Öffnen einer neu erstellten Welt
   dazukommt. Der `surface_vent`-Fix von V1.6.5 wirkt sonst nur auf Servern (harmlos).
 - [ ] Die drei neuen Industrie-Quests (Mixed Metal, Advanced Alloy, Advanced Machine Frame) einmal mit echten

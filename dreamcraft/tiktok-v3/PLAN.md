@@ -1,12 +1,44 @@
 # Dreamcraft 26.3 – TikTok v3 („The Dream“): Plan
 
-Stand: 16.12.2026, Phase 1 (Vorproduktion). Noch nichts gefilmt außer Testbildern. Phase 2 (Drehen, Sprecher,
-Schnitt) beginnt erst nach Freigabe.
+Stand: 16.12.2026, Phase 2 (Dreh und Schnitt, freigegeben). Phase 1 (Vorproduktion, Kalibrierung) ist abgeschlossen;
+was sich seitdem geändert hat, steht in Abschnitt 0. Die Abschnitte 1–6 sind der Plan aus Phase 1.
 
-**Auftrag:** Neuer Trailer für das Modpack Dreamcraft (CurseForge 545167, Minecraft 26.3, Fabric, V1.6.10), etwa
+**Auftrag:** Neuer Trailer für das Modpack Dreamcraft (CurseForge 545167, Minecraft 26.3, Fabric, V1.6.11), etwa
 2–3 Minuten, hochkant 1080×1920, 30 fps, Englisch, mit Shadern und hoher Sichtweite. Er soll zeigen, worauf wir am
 stolzesten sind und was in Dreamcraft am bekanntesten und coolsten ist, so dass Zuschauer denken: „Wow, das geht
 hier – das will ich machen, das will ich entdecken.“ Also ein echter Modpack-Showcase, keine Feature-Liste.
+
+## 0. Phase 2: Entscheidungen und Änderungen
+
+**Antworten des Nutzers auf die Fragen aus Phase 1** (Abschnitt 10): Länge etwa 2:05–2:15; Hook ist der Leviathan;
+eigene Mods nur als kleine Einblendung („Beach Craft – made for Dreamcraft“, „Tamacraft“, „Quest Icons“), nicht im
+Sprechertext; ein durchgehender Kevin-MacLeod-Track; Shader-Hinweis ja; Sichtweite wie vorgeschlagen; nur hochkant.
+Dazu: „meinen Skin verwenden und Namen … IWAL“, und es soll vor allem die **Vielfalt** zeigen. Der Rest liegt beim
+Creative Director.
+
+| Thema | Phase 1 | Phase 2 |
+| --- | --- | --- |
+| Spieler | „Dreamer“, Standard-Skin Alex | **iwaL** mit eigenem Skin und Umhang (`-Puser=iwaL -Pskin -Pcape`, Skin-Mixin im Harness; Kontaktbogen geprüft). Der Account „Ival“ ist jemand anderes |
+| Musik | „Five Armies“, „Heroic Age“ oder „Achilles“ | **„Five Armies“** (2:36), CC BY 4.0. „Heroic Age“ ist nur 1:37 lang und reicht nicht für 2:06 |
+| Sprechertext | 11 Absätze, 280 Wörter | 13 Absätze, 301 Wörter (Abschnitt 4 unten ist der alte Stand; der gültige steht in `tools/script.py`): P03 „… you open the *quest book*, and it shows you the way, chapter by chapter.“; P07 „… with strange jungles, and even a *friend* in the flames.“; neu P11 „And there is *so much more*.“ (Montage), P12 Zahlenkarte, P13 Schluss |
+| Vielfalt | 33 Shots, ein Highlight pro Shot | Zusätzlich eine Montage „…so much more“ mit sieben 1-s-Clips (Rucksack, Wegstein, Schnecke reiten, wilde Tiere, Moobloom, Friedhof, Bau-Zauberstab) und eine Zahlenkarte **251 MODS · 372 QUESTS · 16 CHAPTERS · 1 DREAM** (Zahlen geprüft) |
+| Questbuch | Buch als schwebendes Feld über dem Spieler | Spieler liest (von vorn), danach die echte Questbuch-GUI in voller Auflösung (`questbook_gui`; GUI-Maßstab höchstens 3 bei 1080 Breite, gut lesbar) |
+| Einblendungen | Titel, Kapitel-Etiketten, Fortschrittsbalken | dazu: Hook-Zeile „*251 MODS.* ONE DREAM.“, Logo mit Glühen, Shader-Hinweis „FILMED WITH SHADERS · INCLUDED, JUST SWITCH THEM ON“, „THE LEVIATHAN“, Mod-Etiketten, Montage-Etiketten, Zahlenkarte, Endkarte mit vier Kacheln aus dem echten Footage |
+| Klassen-Shots | ein Schnitt pro Klassenname | Kamera schräg hinter dem Spieler (Spieler und Ziele im Bild); Ziele sind Husks (brennen in der Sonne nicht); Paladin und Bogenschütze kommen bei „Every class fights in its own way“ noch einmal mit ihrer Aktion |
+| Sets | feste Abstände von einer Blumenwiese | `place()`: jedes Set sucht sein eigenes flaches Stück Land (mindestens 32 Blöcke von den anderen), Bäume ringsum werden entfernt |
+| Gebirge (wake_vista, glide, outro) | `alpine_highlands` → `peak` → `vantage` | Gipfelsuche über Generatorhöhen: Ringe alle 64 Blöcke, Bergsteigen zum lokalen Gipfel, Abhang in 16 Richtungen; gefunden: Gipfel auf Höhe 276 mit 101 Blöcken Abhang |
+| Quarry | Set mit Strom | QuarryPlus bekommt seinen 11×11-Abbaubereich nur beim Platzieren durch einen Spieler (`setPlacedBy`), nicht per `/setblock`: der Harness ruft `setPlacedBy` selbst auf |
+| Taverne | `locate structure` | nur Tavernen offener Biome; der Spieler steht 7 Blöcke vor der Eingangstür (Suche nach Türen im Bauwerk mit freiem Himmel davor) |
+| Burg | Drohne vom Spieler zur Burg | Spieler 30 Blöcke vor den Mauern auf der Seite, von der das Gelände am wenigsten verdeckt; Schneise durch den Wald; Kamera zieht über der Schulter zurück |
+| Zeitpunkte | – | Baum fällt bei „the whole tree comes down“, Diamant bricht bei „you find diamonds“ (Wortzeiten der Sprachaufnahme) |
+| Floß | Begleitfahrt knapp über dem Wasser | 6 s: Drohne kommt aus 16 m Höhe über dem endlosen Meer herunter bis neben das Floß |
+| Drache | Drache kreist um die Säulen, Kamera folgt ihm | In den Scouts B–D war der kreisende Drache nur ein Fleck hinter einer Säule (70–110 Blöcke weit). Jetzt **schwebt** ein Drache (Phase 10, schlagende Flügel) vor dem Spieler und schaut ihn an; der Drache des Kampfes wird weit weg eingefroren, damit nur einer im Bild ist. Scout E (34 Blöcke vor, 20 hoch): sichtbar, aber nur ein Fünftel der Bildbreite, und iwaL rutschte links aus dem Bild (die Kamera stand 1,1 rechts, die halbe Bildbreite sind nur 25°). Jetzt 24 vor und 15 hoch, Kamera 0,6 rechts und 3 hinter dem Spieler |
+| Leviathan | tief vor dem Spieler, Boss steigt dahinter auf | 210 Bilder: Altar, Blasen, Aufstieg, Brüllen (um Bild 65), Abtauchen; Blick fest auf die Beckenmitte (11,5 Blöcke vor dem Spieler). Scout C: aus 4 m Abstand nur ein kleiner Kopf. Scout E (Sichtfeld 56, 2,4 hinter und 2,4 über dem Spieler): der Hinterkopf füllte die Bildmitte unten und verdeckte den Boss, der ein Viertel der Breite hatte. Jetzt Teleobjektiv (Sichtfeld 38) tief hinter der linken Schulter mit langsamer Fahrt nach vorn: der Boss (etwa 2 Blöcke breit) links der Mitte, iwaL ab den Oberschenkeln rechts, beide auf einer Höhe |
+| Biom-Shots (P02) | Bryce Canyon im Orbit, Himmelsinseln in der Seitfahrt | Scouts C–E: Bryce Canyon zeigte nie einen Canyon (erst Fichten auf dem Plateau, dann ein Fluss an der Kante, dazu Laubreste der Schneise). Ersetzt durch **Lavender Valley** (Terralith: lila Laub, Alium und Flieder; Shot `biome_lavender`): flaches trockenes Land im Biom, offenste Richtung, Kran von der Schulter nach oben, Vormittag. Himmelsinseln: Spieler 2 Blöcke vor der Inselkante (Scout E: die Drohne 9 Blöcke hinter ihm stand im Hügel der Insel); jetzt ein Kran dicht hinter ihm, Blick hinaus und über die Kante nach unten |
+| Taverne | `locate structure`, Tür-Suche | Tavernen offener Biome, zuerst Schnee; findet die Tür-Suche nichts, steht der Spieler südlich vor dem Bauwerk; im Schnitt ab 1,1 s (vorher ist er nur am Bildrand) |
+| Zeitpunkte im Shot | – | Aktionen laufen in Spiel-Ticks (20 pro s), die Bilder in 30 pro s. Axt (Baum), Spitzhacke (Diamant) und der zweite Zauber (Mutant) waren in Bildern gerechnet und kamen zu spät; neu gesetzt (Baum fällt bei „comes down“, Diamant bricht bei „diamonds“) |
+| Schnittanker | – | Dorf ab 0,8 s (eine Laterne vor der Linse), Lavendel 1,4 s und Inseln 2,5 s (vorher 0,6 / 2,1 s), Drache 1,5 s |
+| Moobloom (Montage) | Herde vor dem Spieler, Kamera 8 Blöcke vorn | Scout E: vor dem Settle gerufen, war die Herde beim ersten Bild weggelaufen. Jetzt erst nach dem Settle gerufen, ohne KI (`NoAI`), dicht neben dem Spieler; Kamera 5 Blöcke vorn |
 
 ## 1. Was v3 besser macht als v2
 
@@ -112,7 +144,7 @@ bei ~2,6 Wörtern pro Sekunde etwa 108 s Sprache, mit Titel, Musikmomenten und E
 | Nr. | Text | Shots |
 | --- | --- | --- |
 | P01 Hook | You fall asleep in Minecraft, and you wake up in a *dream* with *two hundred and fifty one* mods. | leviathan (Roar), class_wizard × mutant, glide, elytra; Titel |
-| P02 Welt | This is *Dreamcraft*. *One hundred and fifty seven* new biomes are out there, and every one of them is waiting for you. | wake_vista, biome_bryce, biome_sky, glide |
+| P02 Welt | This is *Dreamcraft*. *One hundred and fifty seven* new biomes are out there, and every one of them is waiting for you. | wake_vista, biome_lavender, biome_sky, glide |
 | P03 Prolog | It starts small. You chop a single log, and the *whole tree* comes down. Then you open the quest book: *three hundred and seventy two* quests in *sixteen* chapters show you the way. | tree_fall, questbook |
 | P04 Siedler | You find villages and taverns, build a home, grow your crops and cook *real meals*. And if you are lucky, a rare pet starts to follow you. *Ten* of them are hiding in the dream. | village_walk, tavern, kitchen, farm, pets_meadow |
 | P05 Tiefe | Then you dig deeper. You find *diamonds*, you build machines that make *power* and double your ores, and a *quarry* digs the mine for you. | cave_diamonds, tech_workshop, quarry |
@@ -144,7 +176,7 @@ Rang = Platz in der Highlight-Tabelle (Abschnitt 2). „Brücke“ = verbindende
 | 3 | 0:03 | glide (Hook) | Hängegleiter (10) über neuen Welten (3) | „Hang Glider“, Explorer's Atlas – Vorgriff | Sprung von der Klippe, Gleitflug über ein Tal |
 | 4 | 0:05 | elytra (Hook) + Titel | End und Elytra (7) | „Wings“, 7. The End of the Dream – Vorgriff aufs Endgame | Flug über leuchtende End-Inseln; „251 MODS. ONE DREAM.“ |
 | 5 | 0:08 | wake_vista | Neue Welten mit Shadern (3) | „Above the Clouds“ (auf einem Berg stehen), Explorer's Atlas – EARLY | Sonnenaufgang, Kamera steigt über der Schulter auf, Tal mit Sichtweite 24 |
-| 6 | 0:11 | biome_bryce | 157 neue Biome (3) | „Bryce Canyon“, Explorer's Atlas – EARLY | Roter Canyon im Nachmittagslicht, Kamera kreist |
+| 6 | 0:11 | biome_lavender (bis Scout E: biome_bryce) | 157 neue Biome (3) | Explorer's Atlas – EARLY | Lila Lavendeltal am Vormittag, Kran von der Schulter nach oben |
 | 7 | 0:14 | biome_sky | 157 neue Biome (3) | Explorer's Atlas – EARLY (oder „Islands in the Sky“, falls der Scout einen Himmelsturm findet) | Schwebende Inseln, Kamera gleitet an der Kante entlang, Blick in die Tiefe |
 | 8 | 0:16 | glide | Hängegleiter (10) | „Hang Glider“, Explorer's Atlas – EARLY | Absprung von der Klippe, Gleitflug ins Tal („every one of them is waiting for you“) |
 | 9 | 0:18 | tree_fall | FallingTree (10) | „Punch a Tree“, Prologue – EARLY | Ein Schlag, der ganze Baum fällt, Blätter rieseln |
@@ -186,7 +218,7 @@ je 10 Bildern Vorlauf und Nachlauf. Spalte „Harness“: ✔ = geht schon, ＋ 
 | ID | Stufe | Ort und Aufbau (wie der Harness ihn findet) | Spieler | Kamera | RD | Zeit / Wetter | Länge (Bilder) | Mods | Harness |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | wake_vista | EARLY | Terralith `alpine_highlands` (Kalibrierung fand ihn bei 1525 80 1921): `findLand` → `peak(48)` → `vantage` | steht am Grat, schaut ins Tal | FilmCam: startet über der Schulter, steigt auf 8 m und zieht 12 m zurück | 24 | Sonnenaufgang 23 300 → 23 900 (Zeitraffer `time add` pro Tick) | 3,5 s (125) | Terralith, Tectonic, Complementary | ✔ (Zeitraffer ＋ als perTick) |
-| biome_bryce | EARLY | `terralith:bryce_canyon` per `findLand`, höchster Fels per `vantage` | steht auf rotem Fels | Orbit 40° um den Spieler, leicht steigend | 20 | 10 500 (Nachmittag) | 2,5 s (95) | Terralith | ✔ |
+| biome_lavender | EARLY | `terralith:lavender_valley` (sonst `lavender_forest`, `cherry_grove`) per `spreadIn` + `findLand` (flach), offenste Richtung per `vantage` | steht im Lavendel | Kran von der Schulter auf 5 m, Schneise nur im Kamerakorridor | 20 | 3 500 (Vormittag) | 2,5 s (75) | Terralith | ✔ |
 | biome_sky | EARLY | `terralith:skylands_*` oder `mirage_isles` per `findLand`, Kante der Insel | steht an der Kante | Schiebefahrt seitlich, Blick in die Tiefe | 20 | 1 500 | 2,0 s (80) | Terralith | ✔ |
 | glide | EARLY | Klippe in `painted_mountains`/`alpine_highlands` mit Tal davor (`peak`, Richtung per `vantage`) | läuft los, springt, öffnet den Hängegleiter (`hangglider:hang_glider`, Rechtsklick) | Verfolgerkamera hinten-oben, dann seitlich | 24 | 11 300 (goldenes Licht), Wind im Film-Lauf aus | 2,5 s + 1,5 s Hook (140) | Hang Glider, Terralith | ＋ (Tasten/Maus zu bestimmten Bildern, Gleiterwind aus) |
 | tree_fall | EARLY | Wald (`minecraft:forest`/`birch_forest`) per `findLand`, freistehender Baum 3 Blöcke vor dem Spieler | Überleben, Axt, schlägt den Stamm: der ganze Baum fällt auf einmal (FallingTree, `INSTANTANEOUS`), Blätter rieseln | halbnah seitlich, tief | 12 | 2 500 | 5,0 s (170) | FallingTree, Falling Leaves | ＋ (Abbau per gehaltener Maustaste) |
@@ -252,51 +284,76 @@ Die Hook-Bilder stammen aus leviathan, class_wizard/mutant, glide und elytra. Mi
 
 ## 7. Kalibrierung und Renderzeit
 
-Messung 16.12. (Complementary Reimagined r5.9.3, llvmpipe auf 4 CPUs, Xvfb, Heap 6 GB).
-
-**Stand:** Der erste Kalibrier-Lauf (`cal_vista@16, cal_vista@24, cal_walk@24`) musste um 13:13 für dringende
-Tests des Packs abgebrochen werden, bevor Bilder entstanden. Er wird wiederholt, sobald der Lock frei ist. Bisher
-gemessen:
+Messung 16.12. (Complementary Reimagined r5.9.3, llvmpipe auf 4 CPUs, Xvfb, Heap 6 GB), Läufe `cal3` bis `cal5`:
 
 | Messgröße | Wert |
 | --- | --- |
 | Lock bis Testbeginn (Gradle ~1 min, Spielstart mit Iris und Complementary ~3 min) | ~4 min |
-| Welt erzeugen (Seed `dreamcraft-film`) | 58 s |
-| Speicher (RSS) im Titelmenü / nach Welt / bei Shot-Beginn | 6,4 / 8,2 / 8,8 GB (Heap 3,8 von 6 GB) |
-| Ort suchen (`alpine_highlands` per `findLand`, dann `peak`) | 64 s, gefunden bei 1525 80 1921 |
+| Welt erzeugen (Seed `dreamcraft-film`) | 52–63 s |
+| `cal_walk` RD 16 (Spieler läuft, Kamera fährt rückwärts) | Setzen 44 s, 2 024 ms pro Bild |
+| `cal_vista` RD 16 (Kamera steigt über der Schulter auf) | Setzen 33–42 s, 1 795 ms pro Bild (2 413 ms, während parallel die Sprachaufnahme lief) |
+| `cal_vista` RD 24 | Setzen 68 s, 1 848 ms pro Bild |
+| Speicher | RSS bis 10,8 GB (HWM), Heap 5,7 von 6 GB bei RD 24 |
+| Scout ohne Shader (RD 10, jedes 3. Bild gezeichnet) | 0,3–1,2 s pro gezeichnetem Bild, 15–60 s pro Shot, 31 Shots in 20 min |
 
-**Befund aus dem Lauf:** Das Setzen bei RD 16 war nach 2 min noch nicht fertig. Wahrscheinlicher Grund: Dynamic FPS
-(im Pack) drosselt ein unfokussiertes Fenster auf 1 Bild/s, und unter Xvfb gilt das Test-Fenster als unfokussiert.
-Jeder Tick ohne gezeichnetes Bild wartet dann bis zu einer Sekunde, beim Setzen wie zwischen den Filmbildern. Der
-Film-Lauf schaltet Dynamic FPS jetzt per Reflexion aus (`noDynamicFps()`); ob das reicht, zeigt `cal2`.
+**Korrigierter Befund:** Nicht Dynamic FPS bremste das Setzen, sondern drei andere Dinge: die AFK-Bildrate (ohne
+Eingabe zeichnet der Client nach einiger Zeit nur noch wenige Bilder pro Sekunde), Sodiums Budget für Chunk-Uploads
+pro Bild und dass eine geänderte Sichtweite erst nach `broadcastOptions()` beim Server ankommt. Der Film-Lauf nutzt
+jetzt FlawlessFrames und „Build All“ von Sodium, Bildrate 260, keine AFK-Grenze und schickt die Optionen nach jeder
+Änderung der Sichtweite an den Server.
 
-Geplante Messung (Lauf `cal2`): je 60 Bilder `cal_vista` bei RD 16 und 24 (gleicher Ort, freie Kamera steigt über
-der Schulter auf) und `cal_walk` bei RD 16 (Spieler läuft, Kamera fährt rückwärts vor ihm her). Gemessen werden
-Setzzeit (Server und Client getrennt), Millisekunden pro Bild (davon Ticks, Screenshot, Auslese-Ticks), RSS/HWM,
-dazu Kontaktbogen und Flacker-Prüfung (Bilddifferenzen).
+**Hochrechnung:** rund 3 600 Bilder mit Shadern bei ~1,8–2,4 s pro Bild sind etwa 2 h reine Renderzeit, dazu ~45 s
+Setzen pro Shot und ~1 min Welt pro Lauf: gut 2,5 h in sieben Läufen.
+
+**Gemessen im Dreh (S1–B3 am 16.12., Complementary Reimagined, Heap 6 GB):**
+
+| Shot | RD | Setzen | pro Bild |
+| --- | --- | --- | --- |
+| wake_vista (neuer Ort, Gipfel auf Höhe 276) | 24 | 156 s | 1 659 ms |
+| glide, outro (gleicher Ort) | 24 | 0 s | 1 920 / 1 635 ms |
+| castle_reveal | 20 | 70 s | 1 750 ms |
+| tree_fall, questbook, farm, pets_meadow | 12 | 0–27 s | 1 427–1 814 ms |
+| village_walk, tavern | 16 | 15–37 s | 1 509–1 609 ms |
+| kitchen | 8 | 0 s | 1 346 ms |
+| questbook_gui (nur GUI) | 12 | 0 s | 953 ms |
+| Klassen, mutant (B3) | 16 | 0–44 s | 1 499–1 683 ms |
+| tech_workshop, quarry (B3) | 10 / 12 | 0 s | 1 407 / 1 343 ms |
+
+S1: 550 Bilder in 25 min, S2: 790 Bilder in 34 min, B3: 595 Bilder in 27 min (je ~3–4 min Spielstart und ~50 s Welt). Höchster Speicher:
+VmHWM 11,7 GB (castle_reveal, RD 20), Heap bis 6,1 von 6 GB. Mit Shadern also 1,35–1,9 s pro Bild, etwas
+schneller als in der Kalibrierung (~1,8 s bei RD 16 und 24).
 
 ## 8. Ablauf Phase 2
 
-Jeder Stapel ist ein eigener Lauf unter `flock $SP/ref/build.lock` (höchstens ~90 min, dazwischen Lock frei),
-höchstens 5–7 Shots pro JVM. Shader an (`iris.properties` vorher sichern, danach zurück), Easter Egg aus.
+Jeder Stapel ist ein eigener Lauf unter `flock $SP/ref/build.lock` (höchstens ~60 min, dazwischen Lock frei),
+Skript `$SP/tt3/film.sh` (sichert `iris.properties` und die Gleiter-Konfiguration und stellt sie danach wieder her;
+`SHADERS=0` für Scouts, `NOWIND=1` schaltet den Gleiter-Wind ab). Gefundene Orte stehen in `$SP/tt3/poses.txt`
+(gescheiterte Suchen werden nicht gemerkt). Jede Welt wird neu erzeugt; derselbe Seed liefert dieselben Orte.
 
-| Stapel | Inhalt | Shots | Bilder (ca.) |
+| Stapel | Inhalt | Sichtweite | Zeit (UTC) |
 | --- | --- | --- | --- |
-| S0 Scout | ohne Shader, RD 12: alle Orte suchen, Posen in `poses.json`, Welt `dc3` behalten; prüft Beach-Craft-Orte, Leviathan-Altar, Gleiter, Zauber, Drache | – | Standbilder |
-| S1 Landschaft | wake_vista, glide, biome_bryce, biome_sky, outro (RD 24/20) | 5 | 670 |
-| S2 Leben | tree_fall, village_walk, tavern, farm, pets_meadow, kitchen, questbook | 7 | 955 (falls zu lang: zwei Läufe) |
-| S3 Kampf | class_wizard, class_paladin, class_archer, class_rogue, mutant, castle_reveal | 6 | 600 |
-| S4 Tiefe | cave_diamonds, tech_workshop, quarry | 3 | 390 |
-| S5 Nether und End | nether_portal, nether_jungle, ember_pup, end_islands, dragon, elytra | 6 | 705 |
-| S6 Meer | raft_sail, sharks, lighthouse, dive_city, leviathan | 5 | 700 |
-| S7 Finale | dream_star, Ersatz-Takes nach dem Kontaktbogen | 1+ | 230+ |
+| Scout A | 31 Overworld-Shots ohne Shader, jedes 3. Bild | 10 (Burg 12, Höhle 8) | 16:17–16:37 |
+| Scout B | Nether, End, Endloses Meer, Leviathan und die nach Scout A korrigierten Shots | 10 | 16:45–17:14 |
+| Scout C | 20 nach Scout B korrigierte Shots | 10 | 17:23–17:39 |
+| Scout D | biome_bryce, biome_sky, dragon, village_walk | 10 | 17:40–17:46 |
+| S1 Landschaft | wake_vista, glide, outro, castle_reveal | 24 / 20 | 17:47–18:12 |
+| S2 Leben | tree_fall, questbook, questbook_gui, village_walk, tavern, kitchen, farm, pets_meadow | 8–16 | 18:14–18:48 (der erste Start um 18:12 brach beim Kompilieren ab) |
+| Pause | Lock für den Release-Check des Koordinators | – | 18:49–19:58 |
+| Scout E | nach Scout D geänderte Shots: biome_bryce, biome_sky, m_moobloom, cave_diamonds, dragon, raft_sail, sharks, dive_city, leviathan | 10 | 19:58–20:07 |
+| B3 Kampf und Technik | class_wizard, class_paladin, class_archer, class_rogue, mutant, tech_workshop, quarry | 10–16 | 20:07–20:34 |
+| Pause | Lock für den Koordinator: Baseline V1.6.11, Release-Check V1.6.12 (Veröffentlichung für den Community-Server), zwei kurze Client-Läufe | – | 20:34–~22:20 |
+| B4 Höhle, Nether und End | cave_diamonds, nether_portal, nether_jungle, ember_pup, end_islands, dragon (neu: 24 vor, 15 hoch), elytra | 8–16 | |
+| B5 Biome und Meer | biome_lavender (neu), biome_sky und m_moobloom (nach Scout E geändert), raft_sail, sharks, lighthouse, dive_city, leviathan (Sichtfeld 38) | 10–20 | |
+| B6 Finale | dream_star, sechs Montage-Clips, tree_fall (neu, Axt früher), Nachdrehs aus B4/B5 | 8–12 | |
 
-Danach ohne Spiel-JVM: Footage als MP4 pro Shot nach `footage/dc3/` (CRF 16, mit `.sounds.jsonl`), Sprecher
-(Kokoro in `$SP/tts`, jeder Absatz mit faster-whisper geprüft), Schnitt mit den Werkzeugen aus `tiktok/tools`
-(erweitert um Fortschrittsbalken und Kapitel-Etiketten), echte Spielgeräusche wie im Beach-Craft-Review, Musik
-etwa 14 dB unter der Stimme und in Pausen lauter, loudnorm auf ~−14 LUFS, Kontaktbogen und Flacker-Prüfung, dann
-die vier Fassungen (mit/ohne Untertitel × mit/ohne Musik), SRT, Sprachspur, Post-Text mit Hashtags und
-Musik-Credit. Abgabe in `dreamcraft/tiktok-v3/`.
+**Wichtig:** `film.sh` kompiliert vor jedem Lauf den aktuellen Quelltext. Änderungen für spätere Stapel deshalb erst
+mit `compileJava` prüfen, wenn kein eigenes Spiel läuft (sonst lädt das laufende Spiel neue Klassen nach).
+
+Danach ohne Spiel-JVM: Footage als MP4 pro Shot nach `footage/dc3/` (CRF 16, mit `.sounds.jsonl` und `.shot.json`),
+Schnitt mit `tools/tt3.py` (Fortschrittsbalken, Kapitel-Etiketten, Einblendungen, echte Spielgeräusche unter der
+Stimme, Musik etwa 14 dB unter der Stimme und in Pausen lauter, loudnorm auf ~−14 LUFS), Kontaktbogen und
+Flacker-Prüfung, Whisper auf dem Mix (Ziel > 99 % Wörter), dann die vier Fassungen (mit/ohne Untertitel × mit/ohne
+Musik), SRT, Sprachspur, Post-Text mit Hashtags und Musik-Credit. Abgabe in `dreamcraft/tiktok-v3/`.
 
 ## 9. Risiken
 
@@ -317,17 +374,4 @@ Musik-Credit. Abgabe in `dreamcraft/tiktok-v3/`.
 
 ## 10. Offene Fragen an den Nutzer
 
-1. **Länge:** etwa 2:05–2:15 wie geplant (280 Wörter Sprechertext), oder lieber unter 2:00 (bessere
-   Zuschauerbindung auf TikTok) und die lange Fassung für YouTube?
-2. **Hook:** Leviathan als allererstes Bild (stärkstes Bild, verrät aber das Endgame) oder Mutant Zombie mit
-   Feuerzauber?
-3. **Eigene Mods beim Namen nennen?** Vorschlag: nicht im Sprechertext, sondern als kleine Einblendung („Beach Craft –
-   made for Dreamcraft“, „Tamacraft“, „Quest Icons“).
-4. **Skin:** Standard-Alex („Dreamer“) oder ein eigener Skin? Ein eigener Skin bräuchte die Skin-Datei und einen Weg,
-   ihn im Offline-Client zu laden.
-5. **Musik:** ein durchgehender epischer Kevin-MacLeod-Track statt „Overworld“. Vorschläge (alle auf incompetech,
-   CC BY 4.0): „Five Armies“, „Heroic Age“, „Achilles“.
-6. **Shader-Hinweis** im Bild („Filmed with Complementary Reimagined – included, off by default“): ja?
-7. **Sichtweite:** 24 nur für drei Weitblicke (wake_vista, glide, outro), 20 für Canyon, Himmelsinseln und Burg,
-   sonst 16 oder weniger (Renderzeit) – einverstanden?
-8. **Nur Hochkant?** Eine 16:9-Fassung hieße jeden Shot zweimal filmen. Vorschlag: nur 1080×1920.
+Alle beantwortet (siehe Abschnitt 0).

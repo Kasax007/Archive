@@ -1091,7 +1091,7 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   - Dem Nutzer am 16.12. die Liste gezeigt, mit Vorschlägen zum Ergänzen: Marktplatz, Quest-Check bei jedem Release,
     Update-Test, Zauber-Tasten, Dimensionen, BC-Checkliste, Shader und Leistung. Seine Antwort steht noch aus.
 - **V1.6.11:** Release-Check 46/46 PASS. Im ersten Lauf startete der Server mit Java 21; `java()` nimmt jetzt nur
-  Java 25. Client 10356649, Server-Pack 10356652 (hochgeladen 14:48 UTC). Bericht: `research/dreamcraft-v1611-2026-12-16/`.
+  Java 25. Client 10356649, Server-Pack 10356652 (hochgeladen 14:48 UTC, freigegeben 14:58/15:03 UTC). Bericht: `research/dreamcraft-v1611-2026-12-16/`.
   - Modpack-Repo `26.3` = `707420a`. Der Probelauf von `weekly_upload.py` nimmt die echten IDs schon hochgeladener Mods
     und lädt nie einen Mod hoch.
   - Die Hauptarbeitskopie `/home/user/Modpack-Development` steht noch auf `af10706`, mit den uncommitteten

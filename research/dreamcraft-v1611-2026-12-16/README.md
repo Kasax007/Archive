@@ -37,4 +37,5 @@ schon in früheren Testläufen vor (V1.6.10 und davor). Sie ist also nicht neu; 
 ## Dateien auf CurseForge
 
 - Beach Craft 3.4.13: 10356216 (hochgeladen 14:21 UTC, freigegeben 14:27 UTC).
-- Dreamcraft V1.6.11: Client 10356649 (hochgeladen 14:48 UTC), Server-Pack 10356652 (hochgeladen 14:48 UTC).
+- Dreamcraft V1.6.11: Client 10356649 (hochgeladen 14:48 UTC, freigegeben 14:58 UTC) und Server-Pack 10356652
+  (hochgeladen 14:48 UTC, freigegeben 15:03 UTC).

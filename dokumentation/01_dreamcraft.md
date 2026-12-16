@@ -1525,7 +1525,7 @@ Prio 1 vom Nutzer: Ein Spieler legte Holz ins Crafting-Feld im Inventar, und die
     jetzt nur ein Java 25.
   - Der getestete Client-Zip unterschied sich vom hochgeladenen nur in der Beach-Craft-Datei-ID (Platzhalter des
     Probelaufs). Der Server-Pack war gleich.
-- **Dateien:** Client 10356649, Server-Pack 10356652, beide hochgeladen um 14:48 UTC (Plan `plan-2026-12-16-v1611.json`, Overlay nur
+- **Dateien:** Client 10356649, Server-Pack 10356652. Beide wurden um 14:48 UTC hochgeladen und um 14:58 bzw. 15:03 UTC freigegeben (Plan `plan-2026-12-16-v1611.json`, Overlay nur
   `config/nerb-server.json5`). Modpack-Repo `26.3` = `707420a`. Beach Craft `26.3` ist auf `release/3.4.13` =
   `b148eb93` vorgespult.
 - **Upload-Skript:** Der Probelauf nimmt jetzt für schon hochgeladene Mods die echten Datei-IDs. Mods also zuerst

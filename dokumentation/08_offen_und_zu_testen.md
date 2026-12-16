@@ -138,7 +138,7 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [ ] **Spell-Hotbar-Tasten (V1.6.12):** Zauber 1–4 auf freie Tasten legen (Vorschlag: X, Z, Feststelltaste,
   Maustaste 4), ohne eigene Belegungen der Spieler zu überschreiben. „Default Options“ setzt nur neue Standards; wer
   das Pack schon gespielt hat, behält „unbelegt“. Für diese Spieler braucht es eine einmalige Umstellung.
-- [x] **V1.6.11 hochgeladen** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
+- [x] **V1.6.11 hochgeladen und freigegeben** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
 - [ ] Server-Pack 10356652 als Server Pack markieren (Nutzer, von Hand).
 - [ ] **Spieler mit dem Crafting-Problem:** Rückfrage, welches Holz es war (verbrannter Graveyard-Baum?), ob
   Einzelspieler oder Server und welche Pack-Version. Auf Servern muss `limited_crafting` aus sein.

@@ -1532,6 +1532,35 @@ Prio 1 vom Nutzer: Ein Spieler legte Holz ins Crafting-Feld im Inventar, und die
   hochladen, dann sind die geprüften Zips die, die hochgehen. Bei V1.6.11 waren alle Einträge und CRCs gleich. Ein
   Probelauf lädt nie einen Mod hoch; vorher hätte er einen Mod hochgeladen, der in keinem Pack steht.
 
+## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert)
+
+Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.
+Mir ist wichtig, craften, Chunk-Generierung, Server, Singleplayer, neue Welt erstellen, Questbuch und Kontinuität
+zwischen Versionen, dass nichts verloren geht.“
+
+`tools/dctest/release_check.py` im Modpack-Repo prüft genau die zwei Zips, die hochgehen (Client und Server-Pack).
+Ein einziges FAIL heißt: kein Upload. Ein voller Lauf dauert etwa eine Stunde unter dem Build-Lock.
+
+| Bereich | Was geprüft wird |
+| --- | --- |
+| Dateien | Client- und Server-Pack haben dieselbe Version, dasselbe Questbuch, dieselben Configs und dieselbe Version jeder gemeinsamen Mod. Im Client-Pack liegen keine Spielerdateien (Tasten, Serverliste, Welten, Karten, Questbuch-Einstellungen, Tasten-Journal). Im Server-Pack liegen keine Welt- und Spielerdaten. |
+| Kontinuität (Dateien) | Gegen die letzte Version: kein Kapitel, keine Quest, keine Aufgabe, keine Belohnung und keine Mod ist weg. Ausnahmen nur mit Begründung in `tools/dctest/continuity_allow.json`. Geänderte Configs und Mod-Versionen stehen als Info im Bericht. |
+| Neue Welt (Einzelspieler) | Die Welt wird erstellt und gezeichnet. Die Oberwelt hat die Terralith-Biome, der Nether BetterNether, das End BetterEnd, und die Raft-Dimension existiert. In allen vier Dimensionen werden neue Chunks erzeugt und gezeichnet (je 7×7 Chunks an einem neuen Ort, mit Bild). |
+| Questbuch (Einzelspieler) | J öffnet das Questbuch, es hat alle Kapitel und Quests der Pack-Dateien, und eine Quest lässt sich abschließen. |
+| Kontinuität (Spiel) | Gegen die letzte Version fehlt kein Item, Block, Mob, Blockentity-Typ, Effekt, Trank, Beruf, keine Verzauberung, kein Biom, keine Struktur und keine Dimension. Jede ID, die das Questbuch nennt, existiert. |
+| Crafting | Inventar (2×2) und Werkbank mit echten Mausklicks: Stamm zu Brettern, Stöcke, Werkbank, Werkzeug, Shift-Klick. Dazu ein Durchlauf über alle Crafting-Rezepte (über 10.000), alle Stämme und alle Bretter. |
+| Weitere Szenen | Kochtisch (Cooking for Blockheads), Loot-Kisten (keine Öffnung bleibt leer). |
+| Server | Erster Start mit neuer Welt und Neustart. Die Datenpakete des Packs sind aktiv, und das Questbuch ist mit allen Kapiteln und Quests geladen. Chunky erzeugt in allen vier Dimensionen Chunks ohne Fehler. Der Testclient tritt bei, bekommt das ganze Questbuch, öffnet es mit J und craftet auf dem Server. |
+| Kontinuität (Welt) | Auf dem Server wird eine Vergleichswelt gebaut: jeder Block des Spiels einmal und ein Item jeder Art in Truhen, dazu die erste Quest jedes Kapitels als erledigt. Sie wird als Vergleichsbasis dieser Version gespeichert. Die nächste Version startet die Welt der letzten mit dem neuen Server-Pack: Kein Block und kein Item darf fehlen, der Client tritt bei, und die erledigten Quests sind noch erledigt. |
+| Logs | Kein unbekannter ERROR in Client- und Server-Logs. Bekannte, harmlose Meldungen stehen mit Grund in `tools/dctest/known_errors.json`. |
+
+- **Nach dem Upload:** `release_check.py --promote OUT` legt die Version als Vergleichsbasis ins Archiv
+  (`research/dreamcraft-releases/<Version>/`: Fakten der Zips, Registry, Vergleichswelt, Bericht).
+- **Nicht automatisch:** Shader und Bildrate, zwei echte Spieler gleichzeitig, macOS und Windows. Das bleibt Handarbeit
+  bei größeren Änderungen.
+- **Einzelne Szenen** laufen auch allein (`--only static,world,crafting,cooking,crates,server`); Details in
+  `tools/dctest/README.md`.
+
 ## Community-Server bei BisectHosting (16.12.2026)
 
 Der Nutzer will wieder einen Community-Server. Sein Bisect-Server („Dreamcraft Community Server“, 22 GB RAM) lief

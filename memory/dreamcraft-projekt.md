@@ -1126,3 +1126,48 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     - `server.properties` zurück auf 8/6 und die MOTD;
     - das Datenpaket `beachcraft-3413-recipes` löschen, sobald die Jar 3.4.13 oder neuer ist.
   - Claims und Homes kommen mit V1.6.12 (Open Parties and Claims, Essential Commands).
+
+## Stand 16.12.2026 (Abend) – Testliste erweitert, Spell-Tasten (Quest Icons 1.3.8), V1.6.12 vorbereitet
+
+- **Testliste (Entscheidung beim Agenten, Nutzer 16.12.):** Ihm wichtig: Crafting, Chunk-Generierung, Server,
+  Einzelspieler, neue Welt, Questbuch, Kontinuität zwischen Versionen („dass nichts verloren geht“). Umgesetzt im
+  Release-Check (Modpack-Repo `26.3` = `5a3b768`, `7e17c41`), Liste in `dokumentation/01_dreamcraft.md`, Abschnitt
+  „Testliste vor jedem Release“.
+  - Neu: `tools/dctest/continuity.py` (Fakten der Zips, statische Vergleiche, Registry-Vergleich, Vergleichswelt),
+    `nbt.py` (NBT lesen/schreiben), `WorldCheck.java` (`-Pscene=world`), `known_errors.json`,
+    `continuity_allow.json` (leer).
+  - Vergleichsbasis je Version: `research/dreamcraft-releases/<Version>/` (release.json, registry.json.gz,
+    canary.tar.gz, report.md), angelegt mit `release_check.py --promote OUT` nach dem Upload. `--baseline DIR` nimmt
+    eine bestimmte, `--no-baseline` keine.
+  - Welt-Szene auf V1.6.11: 13/13 PASS. Danach CraftPresence-Meldungen („Unable to get … pack data“) als bekannt
+    eingetragen.
+  - Dungeons and Taverns 6.1.0: zwei Vorlagen laden nicht (Jigsaw-`final_state` mit `axys` bzw.
+    `chisled_polished_blackstone`). Kein Fix im Pack, weil die Dateien „All Rights Reserved“ sind. Dem Nutzer einen
+    Text für den Discord der Autoren gegeben.
+- **Spell-Tasten (Auftrag 16.12., Tasten vom Nutzer bestätigt):** Quest Icons 1.3.8 (`26.3` = `efb9cbb`, Changelog
+  `56787b9`, noch nicht veröffentlicht) hat `key_migrations` in `config/questsicons/pack_options.json`.
+  - Eine Migration läuft einmal je Spielordner beim Start (`CLIENT_STARTED`). Eine Belegung zieht nur um, wenn sie noch
+    auf `from` steht und `to` danach frei ist. F3-Kombinationen und Belegungen, die dieselbe Migration wegzieht, zählen
+    nicht. Die Journal-Datei `config/questsicons/applied_key_migrations.txt` ist eine Spielerdatei (steht in
+    `continuity.py` USER_FILES).
+  - Dreamcraft (`dreamcraft-spell-keys`): Spell Hotbar 1–4 auf X, Z, Feststelltaste, Maus 4. Toolbar-Activator
+    X → Punkt, EB-Undo Z → Minus, Traveler's-Backpack-Werkzeugwechsel Z → `grave.accent`, Xaero „Enlarge Minimap“
+    Z → `left.bracket`.
+  - Unit-Tests 7/7. Spieltest: `$SP/p1/sk/run.sh` (SpellKeys `-Pchecks=migrated`, Fälle Update, eigene Belegung,
+    zweiter Start, Neuinstallation).
+  - Hinweis an den Nutzer: Auf macOS wirkt die Feststelltaste in Spielen wie ein Schalter.
+- **V1.6.12 (Wochenrunde 18.12.):**
+  - Overlay `$SP/ovl1612`: `config/questsicons/pack_options.json` (mit `key_migrations`), `config/bhmenu/bhmenu.properties`
+    (`pack_id` 19732 → 27187, Bisect-Liste: 27187 = „Dreamcraft 26.3 Fabric“, 19732 = 1.20.1; `partner_id` 4395
+    bleibt), `config/EssentialCommands.properties`.
+  - Neue Mods: Open Parties and Claims 636608 / Datei 9927864 (`fabric-26.3-0.34.1`, Client und Server, braucht Forge
+    Config API Port, ist im Pack). Essential Commands 475964 / Datei 8944078 (`0.42.0-mc26.3`), nur im Server-Pack wie
+    Ledger (`extra_server_jars`, in `pack/mods.json` mit `env: server`). Jars in `$SP/p1/new1612`.
+  - Essential Commands gibt ohne Config jedem Spieler `/workbench`, `/stonecutter`, `/grindstone`, `/enderchest`,
+    `/wastebin`, `/suicide` (Stufe 0). Die Config schaltet alles aus außer back, home (3), spawn, tpa, warp, afk,
+    gametime. Teleport 3 s Verzögerung, Abbruch bei Bewegung und Schaden, Abklingzeit 5 s. Format von `home_limit`
+    (`[3]`) im Server-Test prüfen.
+  - OPAC-Standardwerte (Claims, Forceloads) im Server-Test ansehen, bevor sie auf den Bisect-Server gehen.
+- **Lehren:** Gradle in den Mod-Repos immer mit `--no-daemon` (sonst bleibt je Lauf ein Daemon mit bis zu 0,9 GB).
+  Ein `git worktree` des Archivs checkt 6,7 GB aus. Für Doku-Commits neben dem TikTok-Agenten deshalb den
+  Sparse-Klon `$SP/arc` nehmen (`dokumentation/`, `memory/`, `research/dreamcraft-releases/`).

@@ -135,9 +135,12 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [ ] **Release-Testliste ergänzen (deine Wahl, 16.12.):** Vorschläge sind Marktplatz, Quest-Check bei jedem Release,
   Update-Test mit einer Welt der Vorversion, Zauber-Tasten, alle Dimensionen, Beach-Craft-Checkliste, Shader und
   Leistung. Die Liste selbst steht in `tools/dctest/README.md` (Modpack-Repo).
-- [ ] **Spell-Hotbar-Tasten (V1.6.12):** Zauber 1–4 auf freie Tasten legen (Vorschlag: X, Z, Feststelltaste,
-  Maustaste 4), ohne eigene Belegungen der Spieler zu überschreiben. „Default Options“ setzt nur neue Standards; wer
-  das Pack schon gespielt hat, behält „unbelegt“. Für diese Spieler braucht es eine einmalige Umstellung.
+- [x] **Spell-Hotbar-Tasten (V1.6.12):** Zauber 1–4 auf X, Z, Feststelltaste und Maustaste 4, eigene Belegungen
+  bleiben (Quest Icons 1.3.8, `key_migrations`). Spieltest am 16.12. grün: Update 26/26, eigene Tasten 18/18, zweiter
+  Start 12/12, Neuinstallation 20/20; Selbsttest Quest Icons 205/205. Veröffentlichung mit V1.6.12 am 18.12.
+- [ ] **Spawn-Claim auf dem Community-Server** (nach dem V1.6.12-Update): Ein Op tippt am Spawn
+  `/oclaims server claim ~-40 ~-40 ~40 ~40` (im Test-Client geprüft, 11/11). Danach in der Server-Claim-Config PvP
+  und feindliche Mobs aus.
 - [x] **V1.6.11 hochgeladen und freigegeben** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
 - [ ] Server-Pack 10356652 als Server Pack markieren (Nutzer, von Hand).
 - [ ] **Spieler mit dem Crafting-Problem:** Rückfrage, welches Holz es war (verbrannter Graveyard-Baum?), ob

@@ -1212,3 +1212,30 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     dem Maximum setzt sie herunter. Fehlende Schlüssel ergänzt ServerCore beim Start und schreibt die Datei neu.
   - Bei Gradle in QI muss JAVA_HOME auf `/opt/jdk25/jdk-25*` zeigen. Ohne das meldet der Build „release version 25
     not supported“, und ein Daemon auf Java 21 bleibt stehen.
+
+## Stand 16.12.2026 (19:00–20:00 UTC) – Spieltests grün, Zähler live, Spawn-Claim geprüft
+
+- **Spell-Tasten:** Alle vier Fälle grün: Update 26/26, eigene Tasten 18/18, zweiter Start 12/12, Neuinstallation
+  20/20.
+  - Fall A war zuerst 23/26: Im Überleben kostet jeder Feuerzauber des Buchs eine Rune (`runes:fire_stone`). Ohne Rune
+    zeigt das HUD „Missing Fire Rune“, obwohl die Taste stimmt.
+  - Der Test gibt jetzt 64 Feuer-Runen (Modpack `ef7fb3e`).
+- **Quest Icons 1.3.8:** Selbsttest 205/205, mit `default_servers` und Screenshot `qi_default_servers`.
+- **Chatnachricht:** Zähler `#sent` im Ziel `dreamcraft_ads` (Modpack `f6e6cd7`, Test 13/13), live seit 19:28 UTC
+  (`$SP/p1/deploy_counter.py`).
+- **Spawn-Claim:** Szene `spawnclaim` (Modpack `aa9337e`), 11/11. Befehle und Ergebnisse in
+  `dokumentation/01_dreamcraft.md` (Community-Server, Stand am Abend). Die Anleitung für den Nutzer:
+  `/oclaims server claim ~-40 ~-40 ~40 ~40` am Spawn.
+- **Freies Lock-Fenster:** Der TikTok-Agent filmt ab 20:00 UTC (B3 bis B6, Ende ca. 22:35) und meldet sich, wenn er den
+  Lock freigibt. Danach laufen die Vergleichsbasis V1.6.11 und der Release-Check V1.6.12.
+- **Lehren:**
+  - Ein leerer 26.3-Server pausiert nach `pause-when-empty-seconds`. Dann ruft `tickServer` nur `tickConnection`
+    auf: Konsolenbefehle gehen, aber weder Funktionen noch geplante Timer laufen. Nach `/reload` läuft der
+    `load`-Tag erst, wenn jemand beitritt. Zum Prüfen also neu starten (niemand online) oder die Funktion von Hand
+    aufrufen.
+  - `tellraw` an Spieler steht nicht im Server-Log. Konsolenantworten stehen dort als `System chat: …`.
+  - Der Test-Client (`tools/dctest/build/run/client`) hat bis zum Release die Mods der veröffentlichten Version. Neue
+    Mods für einen Test von Hand dazulegen und danach wieder entfernen.
+  - Ein Bash-Skript, das schon läuft, liest beim Austausch per `mv` weiter die alte Datei. Erst nach einem neuen
+    Start gilt die neue.
+

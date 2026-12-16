@@ -1679,6 +1679,14 @@ API-Schlüssel steht im Netzwerk-Geheimnis der Umgebung; der Proxy fügt ihn ein
   - „Found new data pack file/dreamcraft-server-ads“; 142 Datenpakete aktiv; keine Fehler im Log.
   - Die erste Nachricht kommt 45 Minuten Spielzeit nach dem Start.
 - Rabattcode: Der Nutzer diktierte „K6007“; gemeint ist sein Code KASAX007.
+- **Zähler (seit 16.12., 19:28 UTC):** `announce` zählt mit, `load` legt das Ziel `dreamcraft_ads` an (Modpack
+  `f6e6cd7`, Spieltest 13/13).
+  - In der Konsole zeigt `scoreboard players get #sent dreamcraft_ads`, wie viele Nachrichten rausgingen. Vor der ersten
+    Nachricht antwortet sie „none is set“.
+  - Eingespielt mit `$SP/p1/deploy_counter.py`: alte Dateien lokal gesichert, Neustart ohne Spieler (48 s), Ziel
+    vorhanden, keine Fehler.
+  - `/reload` hätte nicht gereicht: Der leere Server pausiert und führt dann keine Funktionen aus. Konsolenbefehle
+    gehen trotzdem (26.3: `tickServer` ruft im Pausenzustand nur `tickConnection`, das liest die Konsole).
 
 **Spawn-Schutz und Chunk-Loader** (aktiv seit dem Neustart am 16.12. um 19:09 UTC, Werkzeug `$SP/p1/deploy_ads.py`):
 - `spawn-protection` war 0, ist jetzt 16: Im Bereich von 33×33 Blöcken dürfen nur Ops bauen, abbauen und Eimer
@@ -1739,12 +1747,22 @@ noch dieselben Dateien auf dem Server wie bei der Sicherung vom 15.12.
   - Bei leerem Server stieg die Sichtweite von 6 (Testwert des Harness) über 7 auf 9.
   - Die Community-Config lädt per `/servercore reload` und bleibt erhalten.
   - Im Log stehen nur bekannte Meldungen (Client-Klassen, Taverne mit `axys`).
-- **OPAC-Server-Claim über den Spawn** (nach dem V1.6.12-Update):
-  - In `world/serverconfig/openpartiesandclaims-server-claim-config.toml` gehören `playersByPlayers = false` (kein PvP
-    im Claim) und `naturalSpawnHostile = false` (keine feindlichen Mobs).
-  - Explosionen, Feuer und fremde Blöcke sind dort ab Werk gesperrt.
-  - Die Claim-Befehle (`/oclaims …`) gibt es nur für Spieler, die Server-Konsole sieht sie nicht. Den Claim muss also
-    ein Op im Spiel setzen. Die genaue Befehlsfolge vorher im Test-Client prüfen.
+- **OPAC-Server-Claim über den Spawn** (nach dem V1.6.12-Update), im Test-Client geprüft: Szene `spawnclaim`
+  (`SpawnClaim.java`, Modpack `aa9337e`), 16.12., 19:48 UTC, **11/11 PASS**.
+  - Ein Op stellt sich auf den Spawn und tippt `/oclaims server claim ~-40 ~-40 ~40 ~40`. Damit gehören 6×6 Chunks
+    (rund 96×96 Blöcke) dem Server (Besitzer `00000000-…`). `/oclaims server unclaim ~-40 ~-40 ~40 ~40` gibt sie
+    wieder frei.
+  - Ohne „anyway“ oder Admin-Modus claimt OPAC nur in der Nähe des Spielers; 200 Blöcke weg kommt „too far away“.
+  - Ebenfalls geprüft: erst `/oclaims server-claim-mode`, dann `/oclaims claim ~-40 ~-40 ~40 ~40`, dann wieder
+    `/oclaims server-claim-mode`.
+  - TNT im Claim zerstört nichts (26 von 26 Steinen bleiben), außerhalb bleibt 1 von 26.
+  - Auch ein Op im normalen Modus darf im Server-Claim nicht abbauen („You are not allowed to interact with this
+    block“). Zum Bauen am Spawn `/oclaims server-claim-mode` an- und danach wieder ausschalten.
+  - Die Claim-Befehle gibt es nur für Spieler; die Konsole kennt `/oclaims` nicht.
+  - Nach dem Update gehören in `world/serverconfig/openpartiesandclaims-server-claim-config.toml`
+    `playersByPlayers = false` (kein PvP im Claim) und `naturalSpawnHostile = false` (keine feindlichen Mobs).
+  - Im Test-Client liegen bis zum V1.6.12-Release die Mods von V1.6.11. Für den Test kopiert `$SP/p1/spawnclaim.sh`
+    die OPAC-Jar aus `$SP/p1/jars1612` dazu und räumt danach wieder auf.
 
 **Mod-Updates:** Für 106 fremde Mods gibt es neuere 26.3-Dateien. Die Liste mit Auffälligkeiten (Betas, große Sprünge)
 steht in `research/dreamcraft-mod-updates-2026-12-16.md`. Vorschlag: eine eigene Version mit vollem Release-Check,

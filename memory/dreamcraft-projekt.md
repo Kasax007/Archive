@@ -1190,14 +1190,25 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     Selbsttest-Schritt mit Screenshot `qi_default_servers`). Dreamcraft V1.6.12 trägt den Community-Server ein
     (`3d5d18b`). Release-Check: `KeyDump` schreibt die Serverliste, die Phase `keys` prüft sie bei Neuinstallation
     und Update (`56238bc`).
-  - ServerCore 1.5.21 (CurseForge 550579/9702473, `env: server`) im V1.6.12-Serverpack. Die Config wird nach dem
-    ersten Start abgestimmt (Probestart `$SP/p1/sc_smoke.py`).
+  - ServerCore 1.5.21 (CurseForge 550579/9702473, `env: server`) im V1.6.12-Serverpack mit eigener
+    `config/servercore/config.yml` (`1a2ccf6`): Sicht 6–12, Simulation 4–8, Chunk-Tick 3–8, Mobcap 50–100 %, Ziel
+    35 ms. Der Community-Server bekommt `tools/community-server/servercore-config.yml` mit Sicht 6–16 und Simulation
+    4–10; jedes Server-Update überschreibt sie, also danach neu hochladen (README dort).
+  - Probestart `$SP/p1/sc_smoke.py`: lädt die Pack-Config, `/servercore status`, dann die Community-Config per
+    `/servercore reload`.
+- **Mod-Updates:** 106 fremde Mods haben neuere 26.3-Dateien (`research/dreamcraft-mod-updates-2026-12-16.md`). Das
+  ist nur ein Vorschlag an den Nutzer, als eigene Version mit vollem Release-Check, nicht in V1.6.12.
 - **Offene Fragen an den Nutzer:** PvP auf dem Server aus? Höchste Sichtweite (Vorschlag 16)? Bisects öffentliche
-  Serverliste im Partner-Panel freischalten? Warum fehlen die täglichen Backups seit 14.12.?
+  Serverliste im Partner-Panel freischalten? Warum fehlt das tägliche Backup vom 16.12.? (Letztes: 15.12., 02:01 UTC.)
 - **Lehren:**
   - Bisect: manuelle Backups sind gesperrt (Limit 0).
   - „Starcatcher“ ist Bisects Schlafmodus, nicht die öffentliche Serverliste.
   - `files/contents` liest nur per POST.
-  - Spawn-Schutz und Chunk-Loader-Config wirken erst nach einem Neustart.
+  - Spawn-Schutz und Chunk-Loader-Config wirken erst nach einem Neustart. Vanilla-Spawn-Schutz gilt nur, wenn es
+    mindestens einen Op gibt (`ops.json`: zwei), nur in der Spawn-Dimension und nicht für Ops. Er sperrt nur
+    Spieler-Aktionen, keine Explosionen: dafür kommt der OPAC-Server-Claim.
+  - ServerCore: `dynamic.enabled` ist ab Werk **aus**. Die Liste `dynamic-settings` senkt bei Last (über Ziel + 5 ms)
+    den ersten Eintrag, der noch kann, und hebt bei Luft (unter Ziel − 5 ms) in umgekehrter Reihenfolge. Werte über
+    dem Maximum setzt sie herunter. Fehlende Schlüssel ergänzt ServerCore beim Start und schreibt die Datei neu.
   - Bei Gradle in QI muss JAVA_HOME auf `/opt/jdk25/jdk-25*` zeigen. Ohne das meldet der Build „release version 25
     not supported“, und ein Daemon auf Java 21 bleibt stehen.

@@ -1685,8 +1685,10 @@ API-Schlüssel steht im Netzwerk-Geheimnis der Umgebung; der Proxy fügt ihn ein
 false, `mob_griefing` true, `respawn_radius` 10, `spawn_monsters` true. In 26.3 heißen die Regeln in snake_case
 (`keepInventory` gibt „Incorrect argument“). Vorschläge an den Nutzer: PvP aus, Schlafen ab 30 %.
 
-**Backups:** Die täglichen Sicherungen reichen bis 14.12.; für den 15. und 16. gibt es keine. Manuelle Backups sind
-gesperrt (`feature_limits.backups = 0`). Der Nutzer sollte im Panel nachsehen, warum die täglichen ausbleiben.
+**Backups:** Die letzte tägliche Sicherung ist vom 15.12., 02:01 UTC (sie enthält noch die alte Welt). Die vom 16.12.
+fehlt (Stand 18:40 UTC). Manuelle Backups sind gesperrt (`feature_limits.backups = 0`). Ob die nächste am 17.12. kommt,
+wird geprüft; sonst muss der Nutzer im Panel nachsehen. Der Grund ist unbekannt: Am 16.12. um 02:00 UTC lagen
+noch dieselben Dateien auf dem Server wie bei der Sicherung vom 15.12.
 
 **Community-Server in der Serverliste des Packs:**
 - Quest Icons 1.3.8 hat die Pack-Option `default_servers`. Dreamcraft V1.6.12 trägt damit „Dreamcraft Community
@@ -1705,10 +1707,28 @@ gesperrt (`feature_limits.backups = 0`). Der Nutzer sollte im Panel nachsehen, w
   4–10, Simulationsweite 2–10, Chunk-Tick 2–10, Mobcap 30–100 %. In `server.properties` standen 14 und 7. Das
   Maximum war also 10, nicht 32, wie der Nutzer sich erinnerte.
 - V1.6.12 bekommt ServerCore 1.5.21 (CurseForge 550579, Datei 9702473) nur im Serverpack.
-- Die Standardwerte von 1.5.21 sind spielfreundlich: Activation Range aus, Enderperlen und Zufalls-Ticks wie in
-  Vanilla. Die dynamische Leiter senkt der Reihe nach Chunk-Tick 10→6, Mobcap 100→50 %, Simulation 10→6, dann
-  weiter bis 2 und 30 % und zuletzt die Sichtweite.
-- Vorschlag an den Nutzer: Sichtweite 6–16, Simulationsweite 4–10. Bei Simulationsweite 32 ticken pro Spieler rund
-  4.200 Chunks, das hält der Server nicht.
-- Die Config entsteht beim ersten Start (`config/servercore/config.yml` und `optimizations.yml`). Sie wird danach
-  abgestimmt und ins Serverpack gelegt.
+- ServerCore 1.5.21 ist ab Werk spielfreundlich eingestellt:
+  - Activation Range ist aus.
+  - Enderperlen und Zufalls-Ticks verhalten sich wie in Vanilla.
+  - Die dynamische Anpassung ist aus (`dynamic.enabled: false`). Ohne eigene Config regelt ServerCore also nichts.
+- **Eigene Config:** `config/servercore/config.yml` (Modpack `1a2ccf6`). Sie liegt im Overlay und damit in beiden
+  Zips; der Client lädt ServerCore nicht. Ziel sind 35 ms:
+  - Bei Last (über 40 ms) senkt der Server eine Stufe nach der anderen, zuerst, was Spieler am wenigsten merken:
+    Chunk-Tick 8→5, Mobcap 100→70 %, Simulation 8→6, Sicht 12→8, dann Chunk-Tick bis 3, Mobcap bis 50 %, Simulation
+    bis 4 und Sicht bis 6.
+  - Bei Luft (unter 30 ms) hebt er in umgekehrter Reihenfolge wieder an.
+  - Sicht- und Simulationsweite starten mit den Werten aus `server.properties` (Pack: 10 und 8).
+  - Ein Wert über dem Maximum wird beim nächsten Schritt heruntergesetzt.
+- **Community-Server:** `tools/community-server/servercore-config.yml` (22 GB, 8 Kerne). Sicht 6–16, Simulation 4–10
+  und Chunk-Tick 3–10, sonst wie oben.
+  - Jedes Server-Update überschreibt die Datei mit der Fassung des Packs. Danach muss sie neu hochgeladen werden
+    (README in `tools/community-server/`).
+  - Gegen Simulationsweite 32: Dann ticken pro Spieler rund 4.200 Chunks, das hält der Server nicht.
+- Der Probestart des V1.6.12-Serverpacks (`$SP/p1/sc_smoke.py`, Testfenster ab 19:00 UTC) prüft:
+  - ob die Pack-Config ohne YAML-Fehler lädt und ServerCore die Leiter beim Zurückschreiben behält;
+  - ob `/servercore status` antwortet;
+  - ob die Community-Config per `/servercore reload` lädt.
+
+**Mod-Updates:** Für 106 fremde Mods gibt es neuere 26.3-Dateien. Die Liste mit Auffälligkeiten (Betas, große Sprünge)
+steht in `research/dreamcraft-mod-updates-2026-12-16.md`. Vorschlag: eine eigene Version mit vollem Release-Check,
+nicht zusammen mit V1.6.12.

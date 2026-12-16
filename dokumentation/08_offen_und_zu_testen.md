@@ -10,6 +10,10 @@ Shader-Aufnahmen. Die Seite ist halb so hoch. Die Bilder sind online (Modpack-Re
   guide you through magic, machines, new worlds, an endless sea and rare pets. Minecraft 26.3 Fabric.“
 - Die Modrinth-Beschreibung ist unverändert (Stand 12.11.). Eine passende Fassung gibt es auf Wunsch.
 
+Über dem Bisect-Banner steht jetzt fett der Rabatt („25% off your first month“, Code KASAX007; Modpack `af10706`).
+Erledigt: Die Antworten an die Melder sind gepostet, der Server-Pack von V1.6.10 ist markiert. V1.6.9 ist nicht
+markiert; das ist egal, weil V1.6.10 aktuell ist.
+
 **Stand 16.12.2026 (später).** Gleich nach V1.6.9 kam **Dreamcraft V1.6.10** mit allen fertigen Fixes (Wunsch des
 Nutzers, siehe 01, V1.6.10):
 - Quest Icons 1.3.7 (10350876) mit dem Loot-Kisten-Fix und dem Farbschema.

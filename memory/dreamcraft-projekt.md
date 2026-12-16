@@ -1011,7 +1011,10 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   - 26.3: Toasts schließt man mit `mc.gui.toastManager().clear()` (es gibt kein `getToastManager()`). Den offenen
     Screen liefert `mc.gui.screen()`. `PackTest` räumt die Toasts vor jedem Questbuch-Screenshot weg.
   - Nach Shader-Aufnahmen `config/iris.properties` zurücksetzen, damit die Shader wieder aus sind.
-- **Übergabeseite** https://claude.ai/artifact/8ueVVjUpMDcYKjFBUNtdKL, Version 26 (`1797413831-f44f`):
+- **Nachtrag (Wunsch des Nutzers):** Der Rabatt soll sichtbar sein. Das Bisect-Banner zeigt nur den Code, deshalb steht
+  direkt darüber jetzt fett „25% off your first month“ mit dem Code KASAX007, der Klick-Hinweis in eigener Zeile
+  (Modpack `26.3` = `af10706`). Auch der Server-Spoiler nennt beides fett.
+- **Übergabeseite** https://claude.ai/artifact/8ueVVjUpMDcYKjFBUNtdKL, Version 27 (`1797414273-7175`):
   - Die Dreamcraft-Karte steht zuerst: Chip „Neu: Featured-Fassung“, Kurzbeschreibung zum Kopieren, Vorschau.
   - Die anderen fünf sind als „unverändert seit 12.11.“ markiert, ohne die veralteten Versionsnummern.
   - So gebaut:
@@ -1026,5 +1029,8 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     - `test.js config.json SITE`: alle Prüfungen bestanden.
     - `test_meta.js [SITE] [SHOTS]` sucht die Karten mit Kurzbeschreibung jetzt selbst. Vorher war `#bc` fest
       eingetragen; seit 16.12. hat nur Dreamcraft eine Kurzbeschreibung.
+- **Server-Packs (geprüft 16.12. über `www.curseforge.com/api/v1/mods/545167/files`):** V1.6.10 ist markiert
+  (`hasServerPack` true). V1.6.9 ist es nicht; das ist egal, weil V1.6.10 aktuell ist. Die Antworten an die Melder hat
+  der Nutzer gepostet.
 - **Offen (Nutzer):** Beschreibung und Kurzbeschreibung auf CurseForge einfügen. Die Modrinth-Fassung ist unverändert
   (Stand 12.11.) und wird auf Wunsch nachgezogen.

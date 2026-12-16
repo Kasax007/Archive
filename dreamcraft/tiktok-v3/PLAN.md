@@ -80,6 +80,10 @@ MID · LATE · END und einem Stern, der wandert. Darunter beim Kapitelwechsel 1,
 echten Namen aus dem Questbuch („PROLOGUE: A STRANGE DREAM“, „2. INTO THE DEEP“ …). Untertitel wie gewohnt bei
 y ≈ 1400, Akzentwörter gold.
 
+Mock-up mit zwei Bildern aus v2: [`overlay_mockup.jpg`](overlay_mockup.jpg), links der Hook-Titel, rechts
+Fortschrittsbalken, Kapitel-Etikett und Untertitel (gebaut mit `tools/mockup.py`, Untertitel-Stil aus
+`dreamcraft/tiktok/tools/cut.py`).
+
 **Zeitplan (Ziel etwa 2:05–2:15; die genauen Schnittzeiten ergeben sich aus der Sprachaufnahme):**
 
 | Zeit | Teil | Stufe / Kapitel-Etikett | Inhalt |

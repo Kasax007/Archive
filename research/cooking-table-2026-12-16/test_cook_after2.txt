@@ -1,0 +1,14 @@
+03:43:16 [cooking] fridge: 3 minecraft:wheat
+03:43:16 [cooking] server recipe displays: 17131 recipes, 16168 with a display, minecraft:bread has 1
+03:43:19 [cooking] open: looking at BLOCK (3.5, 100.54792870185021, 1.96875)
+03:43:29 [cooking] client after opening: KitchenMenu craftables=1 [ minecraft:bread ] recipesForSelection=null selectionRecipesPending=false selectedCraftable=null | screen KitchenScreen
+03:43:29 [cooking] bread is in list slot 0
+03:43:35 [cooking] client after selecting bread: KitchenMenu craftables=1 [ minecraft:bread ] recipesForSelection=1 selectionRecipesPending=false selectedCraftable=minecraft:bread | screen KitchenScreen
+03:43:41 [cooking] server menu: KitchenMenu craftables=0 [ ] recipesForSelection=0 selectionRecipesPending=false selectedCraftable=minecraft:bread
+03:43:42 [cooking] after the shift click: 2 bread, 0 wheat in the inventory, 0 wheat in the fridge
+03:43:42 [cooking] RESULT PASS: recipes shown yes, 2 bread cooked from 3 wheat in the inventory and 3 in the fridge: true
+03:43:48 [cooking] inventory widgets: ImageButton@283,128 20x18; Plain@4,4 20x20; ChronicleButton@357,71 20x20; @299,235 11x11; @311,235 11x11; @323,235 11x11; @335,235 11x11; @287,235 11x11; 
+03:43:48 [cooking] recipe book button: ImageButton at 283,128 with the recipe book sprites: true; JEI overlay enabled: true
+03:43:52 [cooking] after a click on the button: JEI overlay enabled: true
+03:43:56 [cooking] after a second click: JEI overlay enabled: true
+03:44:00 [cooking] done

@@ -1,5 +1,12 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 16.12.2026.** Discord-DM eines Spielers: Der Kochtisch von Cooking for Blockheads geht nicht. Das stimmte
+(schuld war Not Enough Recipe Book 0.5). Behoben mit neueren Fremd-Mods und gleich als Dreamcraft V1.6.9 hochgeladen
+(Client 10348622, Server-Pack 10348623, beide freigegeben; siehe 01, V1.6.9). Den Server-Pack markiert der Nutzer von
+Hand. Die Wochenrunde am 18.12. bringt Dreamcraft deshalb als **V1.6.10** (unten in E). Offen, nur falls gewünscht: Der
+Rezeptbuch-Knopf im Inventar hat keine sichtbare Wirkung (war schon in V1.6.8 so); mit `buttonMode: "HIDDEN"` in
+`config/nerb-client.json5` wäre er weg.
+
 **Stand 15.12.2026 (Abend).** Discord-Frage von ehue im Spiel getestet: Werkzeuge werden kurz vor dem Bruch getauscht.
 Das ist Auto Refill von Inventory Profiles Next, kein Fehler. Jeder Spieler kann es selbst abschalten (Esc → Mods →
 Inventory Profiles Next → Auto Refill → „Replace Tools Before They Break“). Antwort an den Nutzer gegeben, keine
@@ -91,7 +98,8 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [ ] **Questbuch „Paths of Power“ (freigegeben 15.12.: „Ja korrigieren wenn wir den Wochen Update machen“):** In „The
   Spell Binding Table“ und „A Book of Spells“ den Satz „hold the book in your offhand“ durch den Platz „Spell Book“
   oben links im Inventar ersetzen und einen Satz zu den Tasten ergänzen („Spell Hotbar Slot“ in den Controls belegen).
-  Text in `tools/dc_quests.py`, Entwürfe im Gedächtnis (Stand 15.12.). Kommt mit der Wochenrunde 18.12. als V1.6.9.
+  Text in `tools/dc_quests.py`, Entwürfe im Gedächtnis (Stand 15.12.). Kommt mit der Wochenrunde 18.12. als V1.6.10
+  (V1.6.9 war am 16.12. der Kochtisch-Fix).
 
 ## B. Risiken und Aufräumen
 - [ ] **Die Build-Werkzeuge hängen am flüchtigen Scratchpad.** `mkpack.py` hat den Scratchpad-Pfad dieser Sitzung fest
@@ -197,10 +205,10 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   Changelog `docs/curseforge/changelog-1.3.7+26.3.md` steht. Nach dem Upload bekommt der Nutzer die Antwort an
   Darkfiend009 (Entwurf im Gedächtnis, Stand 15.12.).
 - [ ] **Loot-Kisten-Fix** (`c9b97ac`, ebenfalls in 1.3.7): Die letzte Kiste löschte die Beute, wenn man das Item
-  noch nicht hatte. Er ist im Selbsttest (198/198) und im Dreamcraft-Pack geprüft. Dreamcraft V1.6.9 muss die neue
+  noch nicht hatte. Er ist im Selbsttest (198/198) und im Dreamcraft-Pack geprüft. Dreamcraft V1.6.10 muss die neue
   Quest-Icons-Datei bekommen. Danach bekommt der Nutzer die Antwort an den Melder (Entwurf im Gedächtnis, Stand 15.12.).
 - [ ] **Beach Craft 3.4.12** von `release/3.4.12` (`c88ce1ec`) mit dem Flaschenpost-Fix hochladen, danach `26.3`
-  vorspulen und die neue Datei in Dreamcraft V1.6.9 nehmen.
+  vorspulen und die neue Datei in Dreamcraft V1.6.10 nehmen.
 - [x] Quest Icons 1.2.0 und 1.3.0 hochgeladen und freigegeben (1.3.0: 26.3 = 9501059, 26.2 = 9501060, dazu 6 Ports).
 - [ ] FTB-Import mit einem eigenen oder freien FTB-Buch ausprobieren: `/quests import ftbquests` (Vorschau), Bericht
   `config/questsicons/ftbquests-import-report.txt` lesen, dann `run`.

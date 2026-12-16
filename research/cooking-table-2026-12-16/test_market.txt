@@ -1,0 +1,10 @@
+# dctest market169 (-Pscene=market), 16.12.2026, Dreamcraft V1.6.9 jars (NERB 0.6.2, ShatterLib 0.7.0-beta.5, CfB 26.3.0.4)
+[03:56:33] [market] place: looking at BLOCK (3.5, 100.0, 2.564554454314006)
+[03:56:46] [market] open: looking at BLOCK (3.5, 101.30048698908917, 2.6875)
+[03:56:53] [market] client net.blay09.mods.farmingforblockheads.menu.MarketMenu recipes=31 filteredRecipes=31 categories=3 currentCategory=null | screen net.blay09.mods.farmingforblockheads.client.gui.screen.MarketScreen
+[03:56:53] [market] server: 109 market recipes, 109 displays; first: ResourceKey[minecraft:recipe / farmingforblockheads:market/betternether/agave] ResourceKey[minecraft:recipe / farmingforblockheads:market/betternether/anchor_tree_sapling] ResourceKey[minecraft:recipe / farmingforblockheads:market/betternether/black_apple_seed] ResourceKey[minecraft:recipe / farmingforblockheads:market/betterneth
+[03:56:53] [market] server menu of Player199: net.blay09.mods.farmingforblockheads.menu.MarketMenu recipes=31 filteredRecipes=31 categories=3 currentCategory=null
+[03:56:55] [market] buy: placed RecipeDisplayId[index=9578] -> payment 1 minecraft:emerald result 1 minecraft:wheat_seeds
+[03:56:58] [market] buy: after taking the result: 1 wheat seeds, 7 emeralds in the inventory (payment slot 0 minecraft:air)
+[03:57:04] [market] done
+# 'Farming for Blockheads compatibility' lines from Beach Craft's MarketDisplaysMixin: 0

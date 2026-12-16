@@ -1,0 +1,7 @@
+03:51:13 [button] ImageButton at 283,128 with the recipe book sprites: true; JEI overlay enabled: true
+03:51:14 [button] cursor 879.0,411.0 = GUI 293.0,137.0, child there: ImageButton
+03:51:15 [button] mouse held: JEI overlay enabled: true
+03:51:15 [button] mouse released: JEI overlay enabled: true
+03:51:22 [button] direct press: pressed; JEI overlay enabled: false
+03:51:29 [button] pressed again; JEI overlay enabled: true
+03:51:39 [button] done

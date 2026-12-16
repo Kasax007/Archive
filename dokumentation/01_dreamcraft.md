@@ -1437,3 +1437,27 @@ Wochen-Update ohne neue Inhalte: Quest Icons 1.3.6, Beach Craft 3.4.10 und Tamac
 - **Dateien:** Beach Craft 3.4.11 = 10222767, Client 10222901, Server-Pack 10222904 (hochgeladen ab 19:05 UTC mit
   `tools/weekly/weekly_upload.py` und `plan-2026-12-11-v168.json`, alle drei bis 19:22 UTC freigegeben).
   Modpack-Repo `26.3` = `0ff99f7`.
+
+
+## V1.6.9 (16.12.2026): Der Kochtisch geht wieder
+
+- **Meldung:** Ein Spieler per Discord-DM: Der Kochtisch von Cooking for Blockheads geht nicht. Der Nutzer ließ das
+  sofort beheben und hochladen; die Wochenrunde am 18.12. bringt dann V1.6.10.
+- **Ursache:** Not Enough Recipe Book 0.5 leert auf dem Server die Rezept-Displays. Der Kochtisch braucht sie, um
+  Rezepte zu zeigen und zu kochen. Die Liste der Speisen erschien, ein Klick zeigte aber kein Rezept, und nichts ließ
+  sich kochen.
+- **Fix (nur fremde Mods):**
+  - Not Enough Recipe Book 0.6.2 (vorher 0.5). Es behält die Displays.
+  - ShatterLib 0.7.0-beta.5 (vorher beta.1), von NERB 0.6.2 verlangt.
+  - Cooking for Blockheads 26.3.0.4 (vorher 26.3.0.2).
+  - Neue Pack-Datei `config/nerb-client.json5` mit `buttonMode: "TOGGLE"`, damit der Rezeptbuch-Knopf wie bisher da
+    ist (0.6.2 würde ihn sonst verstecken).
+- **Getestet:**
+  - dctest `-Pscene=cooking` (Theke, Kochtisch, Kühlschrank mit Weizen; Brot anklicken, dann Shift-Klick): V1.6.8 FAIL,
+    V1.6.9 PASS in zwei Läufen (2 Brot, aller Weizen aus Inventar und Kühlschrank verbraucht).
+  - Server-Pack: oben in 40 s, `/reload` ohne Fehler.
+  - Probelauf des Uploads: alle 253 Manifest-Dateien laden; im Server-Pack sind genau die drei Jars getauscht.
+- **Dateien:** Client 10348622, Server-Pack 10348623 (hochgeladen 03:48 UTC mit `tools/weekly/weekly_upload.py` und
+  `plan-2026-12-16-v169.json`, beide bis 03:58 UTC freigegeben). Das Werkzeug kann jetzt mit `extra_files` und
+  `extra_server_jars` fremde Mods tauschen. Modpack-Repo `26.3` = `00d4eae`.
+  Bericht mit Vorher-/Nachher-Bildern: `research/cooking-table-2026-12-16/` im Archiv.

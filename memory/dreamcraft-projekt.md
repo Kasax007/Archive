@@ -700,8 +700,9 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   sagen „hold it in your offhand“: „The Spell Binding Table“ (B19B75E1AAAF1E51) und „A Book of Spells“
   (3516415A254F4A2F), Text in `tools/dc_quests.py` Zeilen 382/386.
 - **Entscheidung des Nutzers (15.12.): „Ja korrigieren wenn wir den Wochen Update machen“.** In der nächsten
-  Wochenrunde (18.12.) mit Dreamcraft V1.6.9 erledigen, vorher nichts hochladen. Der Platz heißt im Spiel „Spell Book“
-  (`trinkets.slot.spell.book`). Textentwürfe (vor dem Einbau das leere Kästchen im Inventar ansehen):
+  Wochenrunde (18.12.) mit Dreamcraft V1.6.10 erledigen (V1.6.9 war am 16.12. der Kochtisch-Fix), vorher nichts
+  hochladen. Der Platz heißt im Spiel „Spell Book“ (`trinkets.slot.spell.book`). Textentwürfe (vor dem Einbau das
+  leere Kästchen im Inventar ansehen):
   - „The Spell Binding Table“: „&7At the &eSpell Binding Table&7 you bind &eSpell Scrolls&7 to a &eSpell Book&7 for
     levels and lapis. Put the book into the &eSpell Book&7 slot at the top left of your inventory and its spells join
     your weapon's spells.“
@@ -794,7 +795,7 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Für die Wochenrunde 18.12.:**
   - Quest Icons 1.3.7 von `26.3`.
   - Beach Craft 3.4.12 von `release/3.4.12`, danach `26.3` vorspulen.
-  - Dreamcraft V1.6.9 nimmt beide neuen Datei-IDs (über `tools/weekly`/`mkpack.py` wie immer). Damit erreicht der Fix
+  - Dreamcraft V1.6.10 nimmt beide neuen Datei-IDs (über `tools/weekly`/`mkpack.py` wie immer). Damit erreicht der Fix
     die Spieler.
 - **Antwort an den Melder (Entwurf; der Nutzer postet selbst):** „Thanks, you were right! If you opened your last
   crate (or a single one) and didn't have that item yet, the loot went into the crate's slot and the game cleared that
@@ -863,3 +864,57 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     `ModMenu.getConfigScreen(modid, parent)`.
   - IPN-Tasten sind SDL-Scancodes: R+C = [21, 6], Linke Alt = [226].
   - `-Pchecks=` wählt die Läufe (A, B, C, D, E, M). Bilder und Logs in `research/ipn-auto-refill-2026-12-15/`.
+
+## Stand 16.12.2026 – Discord-DM eines Spielers: Kochtisch geht nicht → Dreamcraft V1.6.9 (Kochtisch-Fix)
+
+- **Meldung (ein Spieler per Discord-DM, 16.12. 04:00; Name nur im Chat, weil privat):** „the cooking for blockheads
+  mod seem to be broken the kitchen table wont work“. Auftrag des Nutzers: „Fix das noch und lad dann selbstständig
+  die nächste Version hoch.“
+  - So umgesetzt: sofort beheben und Dreamcraft V1.6.9 gleich hochladen.
+  - Die Wochenrunde am 18.12. bleibt wie geplant, Dreamcraft dann als V1.6.10 (Quest Icons 1.3.7, Beach Craft 3.4.12,
+    Zauberbuch-Quests).
+- **Ursache:** Not Enough Recipe Book (NERB) 0.5 leert die Rezept-Displays des Servers (`unpackRecipeInfo` → leere
+  Liste). Der Kochtisch von Cooking for Blockheads (`KitchenMenu`) zeigt und kocht Rezepte über Displays.
+  - Folge: Die Liste der kochbaren Sachen ist da. Ein Klick bringt aber kein Rezept, und nichts lässt sich kochen.
+  - Details, Bilder und Logs: `research/cooking-table-2026-12-16/`.
+- **Fix in V1.6.9** (nur fremde Mods, eigene Mods unverändert):
+  - NERB 0.6.2 (9563287); es behält die Displays.
+  - ShatterLib 0.7.0-beta.5 (9573422). Projekt 916747 „shatterbyte-lib“; die Suche nach „ShatterLib“ findet ein anderes
+    Projekt (649993).
+  - Cooking for Blockheads 26.3.0.4 (10031261).
+  - Neue Pack-Datei `config/nerb-client.json5` mit `buttonMode: "TOGGLE"` (Standard von 0.5; 0.6.2 hätte den Knopf
+    sonst versteckt). Liegt im Modpack-Repo unter `pack/overrides/config/`.
+- **Tests:**
+  - dctest `-Pscene=cooking`: Theke, Kochtisch und Kühlschrank; 3 Weizen im Kühlschrank, 3 im Inventar. Klick auf Brot,
+    dann Shift-Klick.
+    - V1.6.8: FAIL (kein Rezept, 0 Brot).
+    - Neue Jars: PASS in zwei Läufen (Rezept, 2 Brot, aller Weizen verbraucht).
+  - Server-Pack V1.6.9: oben nach 40 s, `/reload` gut, keine Fehler.
+  - Dry-Run: alle 253 Manifest-Dateien laden.
+- **Upload (16.12., 03:48 UTC):** mit `tools/weekly/weekly_upload.py` und `plan-2026-12-16-v169.json`.
+  - Client **10348622** (freigegeben 03:53 UTC), Server-Pack **10348623** (freigegeben 03:58 UTC).
+  - Das Werkzeug kann jetzt fremde Mods tauschen: `extra_files` (Projekt → Datei-ID) und `extra_server_jars`. `mods`
+    darf leer sein.
+  - Modpack-Repo `26.3` = `e9edd9c` (vorbereitet), `00d4eae` (Upload-Ergebnis, Szene `recipebutton`). Den Server-Pack
+    markiert der Nutzer von Hand.
+  - **Für die Wochenrunde 18.12.:** Dreamcraft V1.6.10 baut auf V1.6.9 auf: `prev_client` 10348622, `prev_server`
+    10348623. `repack.py` übernimmt die drei neuen Jars und `nerb-client.json5` aus diesen Zips.
+- **Beach Craft `MarketDisplaysMixin`** (Market-Fix, Issue #121): Mit NERB 0.6.2 sind die Displays nicht mehr leer.
+  Der Mixin bricht dann sofort ab (`if (!allDisplays.isEmpty()) return;`). Er bleibt als Schutz drin, falls ein
+  anderes Pack NERB 0.5 nutzt.
+  - Gegenprobe `market169` (`-Pscene=market`, V1.6.9-Jars): 109 Market-Rezepte, 109 Displays, Kauf klappt (1 Smaragd →
+    Weizensamen). Die Zeile „Farming for Blockheads compatibility: kept …“ fehlt, der Mixin greift also nicht mehr.
+- **Nebenbefund Rezeptbuch-Knopf** (Szene `-Pscene=recipebutton`): Ein echter Klick kommt nicht bei NERBs Umschalter
+  an, ein anderer Handler fängt ihn ab. Direkt gedrückt schaltet NERB JEIs Overlay-Zustand um, JEIs Liste bleibt aber
+  sichtbar.
+  - Der Knopf hat also keine sichtbare Wirkung. So war es schon in V1.6.8 (gleicher NERB-Code).
+  - Möglich, falls gewünscht: `buttonMode: "HIDDEN"`.
+- **Antwort an den Spieler:** Entwurf in der Zusammenfassung an den Nutzer; der Nutzer schreibt selbst. Bild:
+  `research/cooking-table-2026-12-16/02_before_after_for_discord.png`.
+- **Lehren:**
+  - Fremde Mods im Pack zuerst auf neuere 26.3-Dateien prüfen (cfwidget, `tools/cfscan.py`). Hier war der Fehler
+    upstream schon behoben, ein eigener Mixin war nicht nötig.
+  - Kochtisch per Test: `mc.gameMode.handleContainerInput(containerId, slot, 0, ContainerInput.PICKUP/QUICK_MOVE,
+    player)` wie ein Klick im Screen. Menü-Felder per Reflection: `craftables`, `recipesForSelection`.
+  - Kühlschrank füllen: `FridgeBlockEntity.getContainer()`. `item replace` geht nicht, das ist kein Vanilla-Container.
+  - Block-IDs: `cookingforblockheads:cooking_table`, `counter`, `white_fridge` (es gibt kein „fridge“).

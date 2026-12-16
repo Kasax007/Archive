@@ -1,0 +1,10 @@
+03:33:19 [cooking] fridge: 3 minecraft:wheat
+03:33:19 [cooking] server recipe displays: 17131 recipes, 121 with a display, minecraft:bread has 0
+03:33:22 [cooking] open: looking at BLOCK (3.5, 100.54792870185021, 1.96875)
+03:33:34 [cooking] client after opening: KitchenMenu craftables=1 [ minecraft:bread ] recipesForSelection=null selectionRecipesPending=false selectedCraftable=null | screen KitchenScreen
+03:33:34 [cooking] bread is in list slot 0
+03:33:40 [cooking] client after selecting bread: KitchenMenu craftables=1 [ minecraft:bread ] recipesForSelection=null selectionRecipesPending=false selectedCraftable=minecraft:bread | screen KitchenScreen
+03:33:46 [cooking] server menu: KitchenMenu craftables=1 [ minecraft:bread ] recipesForSelection=0 selectionRecipesPending=false selectedCraftable=minecraft:bread
+03:33:48 [cooking] after the shift click: 0 bread, 3 wheat in the inventory, 3 wheat in the fridge
+03:33:48 [cooking] RESULT FAIL: recipes shown no, 2 bread cooked from 3 wheat in the inventory and 3 in the fridge: false
+03:33:52 [cooking] done

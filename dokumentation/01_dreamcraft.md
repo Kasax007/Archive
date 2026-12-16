@@ -1668,16 +1668,24 @@ API-Schlüssel steht im Netzwerk-Geheimnis der Umgebung; der Proxy fügt ihn ein
     kommt von der Seite, nicht vom Link.
 - `load` stellt einen Timer auf 54.000 Ticks, `announce` sendet und stellt ihn neu. Der leere Server pausiert
   (`pause-when-empty-seconds=60`), dann steht auch der Timer: Die Nachricht kommt nur, wenn jemand spielt.
-- Spieltest: Szene `chatad` im Test-Harness (`ChatAd.java`, `-Pdatapack=…`). Geprüft werden der Timer, der Text, der
-  Link in jedem Teil, der Hover, der Klick bis zum Bestätigungsdialog und die Wiederholung nach `tick sprint`.
+- Spieltest: Szene `chatad` im Test-Harness (`ChatAd.java`, `-Pdatapack=…`), am 16.12. um 19:07 UTC **12/12 PASS**.
+  - Geprüft werden der Timer, der Text, der Link in jedem Teil, der Hover und der Klick bis zum Bestätigungsdialog.
+  - Für die Wiederholung zieht der Test den Timer auf 40 Ticks vor. Danach muss die Nachricht von selbst wiederkommen
+    und der nächste 45-Minuten-Timer laufen (`/schedule … replace`).
+  - `/tick sprint` über 54.000 Ticks schaffte mit dem ganzen Pack nur rund 6 Ticks pro Sekunde, das hätte 2,5 Stunden
+    gedauert (Modpack `932dff5`).
+- **Auf dem Server seit 16.12., 19:09 UTC:**
+  - Neustart ohne Spieler mit `$SP/p1/deploy_ads.py`; der Server war nach 48 s wieder oben.
+  - „Found new data pack file/dreamcraft-server-ads“; 142 Datenpakete aktiv; keine Fehler im Log.
+  - Die erste Nachricht kommt 45 Minuten Spielzeit nach dem Start.
 - Rabattcode: Der Nutzer diktierte „K6007“; gemeint ist sein Code KASAX007.
 
-**Spawn-Schutz und Chunk-Loader** (kommen mit dem Neustart für die Chatnachricht, Werkzeug `$SP/p1/deploy_ads.py`):
-- `spawn-protection` war 0, wird 16: Im Bereich von 33×33 Blöcken dürfen dann nur Ops bauen, abbauen und Eimer
+**Spawn-Schutz und Chunk-Loader** (aktiv seit dem Neustart am 16.12. um 19:09 UTC, Werkzeug `$SP/p1/deploy_ads.py`):
+- `spawn-protection` war 0, ist jetzt 16: Im Bereich von 33×33 Blöcken dürfen nur Ops bauen, abbauen und Eimer
   ausschütten. Spieler ohne Bett respawnen im Radius 10 um den Spawn, also darin.
 - Gegen TNT, Lava von außerhalb, Mobs und PvP hilft das nicht. Dafür kommt mit V1.6.12 ein Server-Claim von OPAC über
   den Spawn. Ledger kann Griefing zurückrollen.
-- Chunk Loaders: `maxLoadedChunksPerPlayer` war -1 (unbegrenzt), wird 100 pro Spieler und Welt; ein Ultimate-Loader
+- Chunk Loaders: `maxLoadedChunksPerPlayer` war -1 (unbegrenzt), ist jetzt 100 pro Spieler und Welt; ein Ultimate-Loader
   (81 Chunks) läuft also noch voll. `inactivityTimeout` sinkt von 10080 auf 4320 Minuten (3 Tage offline).
 - Vor jeder Änderung liegt eine Kopie daneben (`server.properties.bak-…`, `config/chunkloaders-common.toml.bak-…`).
 
@@ -1724,10 +1732,19 @@ noch dieselben Dateien auf dem Server wie bei der Sicherung vom 15.12.
   - Jedes Server-Update überschreibt die Datei mit der Fassung des Packs. Danach muss sie neu hochgeladen werden
     (README in `tools/community-server/`).
   - Gegen Simulationsweite 32: Dann ticken pro Spieler rund 4.200 Chunks, das hält der Server nicht.
-- Der Probestart des V1.6.12-Serverpacks (`$SP/p1/sc_smoke.py`, Testfenster ab 19:00 UTC) prüft:
-  - ob die Pack-Config ohne YAML-Fehler lädt und ServerCore die Leiter beim Zurückschreiben behält;
-  - ob `/servercore status` antwortet;
-  - ob die Community-Config per `/servercore reload` lädt.
+- **Probestart des V1.6.12-Serverpacks** (`$SP/p1/sc_smoke.py`, 16.12., 19:00–19:04 UTC): **6/6 PASS**.
+  - Der Server startet in 76 s.
+  - Die Pack-Config lädt ohne YAML-Fehler; ServerCore behält die Leiter beim Zurückschreiben.
+  - `/servercore status` antwortet.
+  - Bei leerem Server stieg die Sichtweite von 6 (Testwert des Harness) über 7 auf 9.
+  - Die Community-Config lädt per `/servercore reload` und bleibt erhalten.
+  - Im Log stehen nur bekannte Meldungen (Client-Klassen, Taverne mit `axys`).
+- **OPAC-Server-Claim über den Spawn** (nach dem V1.6.12-Update):
+  - In `world/serverconfig/openpartiesandclaims-server-claim-config.toml` gehören `playersByPlayers = false` (kein PvP
+    im Claim) und `naturalSpawnHostile = false` (keine feindlichen Mobs).
+  - Explosionen, Feuer und fremde Blöcke sind dort ab Werk gesperrt.
+  - Die Claim-Befehle (`/oclaims …`) gibt es nur für Spieler, die Server-Konsole sieht sie nicht. Den Claim muss also
+    ein Op im Spiel setzen. Die genaue Befehlsfolge vorher im Test-Client prüfen.
 
 **Mod-Updates:** Für 106 fremde Mods gibt es neuere 26.3-Dateien. Die Liste mit Auffälligkeiten (Betas, große Sprünge)
 steht in `research/dreamcraft-mod-updates-2026-12-16.md`. Vorschlag: eine eigene Version mit vollem Release-Check,

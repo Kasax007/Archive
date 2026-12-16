@@ -138,9 +138,22 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [x] **Spell-Hotbar-Tasten (V1.6.12):** Zauber 1–4 auf X, Z, Feststelltaste und Maustaste 4, eigene Belegungen
   bleiben (Quest Icons 1.3.8, `key_migrations`). Spieltest am 16.12. grün: Update 26/26, eigene Tasten 18/18, zweiter
   Start 12/12, Neuinstallation 20/20; Selbsttest Quest Icons 205/205. Veröffentlichung mit V1.6.12 am 18.12.
-- [ ] **Spawn-Claim auf dem Community-Server** (nach dem V1.6.12-Update): Ein Op tippt am Spawn
-  `/oclaims server claim ~-40 ~-40 ~40 ~40` (im Test-Client geprüft, 11/11). Danach in der Server-Claim-Config PvP
-  und feindliche Mobs aus.
+- [ ] **Spawn-Claim auf dem Community-Server** (nach dem V1.6.12-Update): `tools/community-server/spawn_claim.py
+  cea4ac7f watch` wartet, bis iwaL online ist, und schickt dann über die Konsole
+  `execute as iwaL run oclaims server claim 416 208 511 303 anyway`. Danach prüft es den Schutz mit TNT hoch über dem
+  Spawn. Diese Befehle sind im Test-Client geprüft (`SpawnClaim -Pconsole`, 7/7 PASS). PvP und feindliche Mobs sind in
+  Server-Claims aus (Server-Claim-Config, schreibt `bisect1612.py align`). Das Datenpaket dafür ging nicht und ist
+  gelöscht (Gründe in `01_dreamcraft.md`, V1.6.12).
+- [ ] **`/spawn set` auf dem Community-Server** (Nutzer, nach dem V1.6.12-Update): Am Spawn stehen und `/spawn set`
+  tippen. Essential Commands braucht dafür OP-Stufe 4, und es nimmt die Position des Spielers. Bis dahin antwortet
+  `/spawn` „no spawn set“.
+- [x] **V1.6.12 hochgeladen** (16.12., 22:06 UTC; Client 10365462, um 22:11 freigegeben; Server-Pack 10365464).
+  Release-Check 111/115 im ersten Lauf, nach den Fixes 65/65 PASS (RUN3).
+- [ ] Server-Pack 10365464 als Server Pack markieren (Nutzer, von Hand). Erst danach zeigt der Bisect-Katalog
+  „Dreamcraft 26.3 Fabric“ V1.6.12 (etwa 45 Minuten), und der Community-Server kann umziehen (`bisect1612.py`).
+- [ ] **Bisect-Tagessicherung:** Die vom 16.12. fehlt. Die API zeigt 13 Sicherungen (3.12. bis 15.12., je etwa
+  02:00 UTC), bei jedem Aufruf eine andere Teilmenge. `bisect1612.py install` sichert die Welt deshalb vorher selbst
+  als Zip nach `/sicherung-vor-V1.6.12`.
 - [x] **V1.6.11 hochgeladen und freigegeben** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
 - [ ] Server-Pack 10356652 als Server Pack markieren (Nutzer, von Hand).
 - [ ] **Spieler mit dem Crafting-Problem:** Rückfrage, welches Holz es war (verbrannter Graveyard-Baum?), ob

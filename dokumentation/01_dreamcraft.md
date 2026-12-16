@@ -1533,7 +1533,77 @@ Prio 1 vom Nutzer: Ein Spieler legte Holz ins Crafting-Feld im Inventar, und die
   hochladen, dann sind die geprüften Zips die, die hochgehen. Bei V1.6.11 waren alle Einträge und CRCs gleich. Ein
   Probelauf lädt nie einen Mod hoch; vorher hätte er einen Mod hochgeladen, der in keinem Pack steht.
 
-## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert)
+## V1.6.12 (16.12.2026, abends): Claims, Homes, 105 Mod-Updates, Community-Server in der Serverliste
+
+Freigabe des Nutzers am 16.12. um 20:00 UTC: „PvP können wir anlassen. Schlafen machen wir 50 %, und wenn es noch Updates
+von Mods gibt, dann kannst du die noch in 1.6.12 mit aufnehmen, alles testen und dann hochladen.“ Damit kam V1.6.12
+zwei Tage vor der Wochenrunde (18.12.) heraus.
+
+**Inhalt:**
+- **Quest Icons 1.3.8** (10363563, hochgeladen 20:12, freigegeben 20:18 UTC):
+  - Option `default_servers`: Der Dreamcraft Community Server steht oben in der Serverliste. Eigene Server des
+    Spielers bleiben erhalten.
+  - Tasten-Migration: Spell Hotbar 1–4 liegen auf X, Z, Feststelltaste und Maustaste 4. Eigene Belegungen der Spieler
+    bleiben.
+- **Neu im Pack:**
+  - Open Parties and Claims 0.34.1: Claims, Partys und Schutz, mit Xaero-Karte. Die Party-Taste G ist frei.
+  - MezzConfig 0.7.4: Das neue JEI 31.25 braucht es, auch auf dem Server.
+  - Nur im Server-Pack: Essential Commands 0.42.0 (Homes, TPA, Spawn, Warps, /back) und ServerCore 1.5.21 (dynamische
+    Sicht- und Simulationsweite).
+- **105 Mod-Updates** (alle fremden Mods mit neuerer 26.3-Datei, Liste im Changelog):
+  - Darunter Fabric API 0.169.4, JEI 31.25, Iris 1.12.3, Sodium 0.9.4, FancyMenu 3.11.2, Drippy 3.2.1, Collective 9.1,
+    Moog's Structure Lib 4.1.1 und Visuality 0.8.0.
+  - Tectonic bleibt bei der stabilen Version: 3.1.0 ist eine Beta und ändert das Gelände, an der Grenze zu schon
+    erzeugten Chunks gäbe es Kanten.
+  - Prüfung der Abhängigkeiten aller Jars samt eingebetteter Jars (`$SP/p1/upd1612/tools/depcheck.py`, statisch aus
+    `fabric.mod.json`): 0 Probleme, nachdem MezzConfig dazukam.
+- **Meißel-Taste (Rechiseled 1.3.0):** Der Meißel öffnet sich jetzt auch per Taste aus dem Inventar oder einem
+  Trinket-Platz (Rechtsklick in der Hand geht weiter). Rechiseled legt die Taste auf N, wo schon Voice Chat (aus) und
+  die Nachtsicht von Tech Reborn liegen. Vanilla 26.3 löst bei doppelter Belegung alle Bindungen aus. Eine neue
+  Migration (`dreamcraft-rechiseled-chisel-key`) legt sie deshalb auf das freie Komma. Eigene Belegungen bleiben.
+- **Dateien:** Client 10365462 und Server-Pack 10365464, beide um 22:06 UTC hochgeladen, der Client um 22:11 UTC freigegeben (Plan `plan-2026-12-16-v1612.json`; Overlay: `EssentialCommands.properties`, `questsicons/pack_options.json`, `bhmenu/bhmenu.properties`, `servercore/config.yml`). Die hochgeladenen Zips sind Eintrag für Eintrag (CRC) gleich mit den geprüften. Modpack-Repo `26.3` = `966d73a` beim Upload, danach `06089e6` (Spawn-Claim, nur Werkzeuge).
+
+**Release-Check gegen V1.6.11:** Der erste volle Lauf (RUN2, 21:09–21:42 UTC) hatte 111 von 115 PASS. Die vier FAIL waren drei Fehler des Checks selbst und das echte Doppel auf N (siehe unten). Nach den Fixes wurden die Zips neu gepackt; nur `pack_options.json` war anders. Dann liefen die betroffenen Teile noch einmal (RUN3, `--only static,keys,server`, 21:51–22:04 UTC): **65/65 PASS**. Darunter: V1.6.11-Welt lädt in V1.6.12 ohne Fehler, 14.795 Blöcke und 17.395 Items des V1.6.11-Kanarienvogels sind da, Chunky in vier Dimensionen, Befehle, Questbuch 16/372 auf dem Server. Alles andere aus RUN2 (neue Welt, Questbuch, Registries, Crafting über alle Rezepte, Kochtisch, Kisten) gilt unverändert. Vergleichsbasis V1.6.12 mit dem Bericht beider Läufe: `research/dreamcraft-releases/V1.6.12/`.
+
+**Fünf Fehler im Release-Check selbst** (beim ersten Vergleich gegen eine Vorversion gefunden und behoben):
+- **Tasten-Phase (Modpack `f87359d`):** Fabrics Client-Gametest schreibt `options.txt` schon beim Spielstart. Die Prüfung
+  „`options.txt` gab es vorher nicht“ war deshalb immer falsch. Ein Pack ohne Standard-Server meldete außerdem ein
+  leeres Ergebnis als Fehler.
+- **Kanarienvogel, unbekannte IDs (Modpack `aa8c580`):**
+  - Die Registry-Liste kommt vom Test-Client, und der läuft in Fabrics Entwicklungsumgebung. Dort registriert die
+    RPG-Serie (Spell Engine) 14 Aether-Waffen ohne den Aether-Mod, und Formations registriert seinen Template-Editor.
+    Spieler und Server haben diese 15 Items nicht.
+  - Schon eine unbekannte ID verhindert, dass eine Funktion lädt. Die Bau-Funktion des Kanarienvogels fehlte deshalb
+    ganz.
+  - Jetzt prüft Start 1 jede ID in einer eigenen Funktion (Probe-Datenpaket, über 32.000 Funktionen, dazu eine
+    Kontroll-ID, die scheitern muss). Was der Server nicht kennt, bleibt aus dem Kanarienvogel. Es muss mit Begründung
+    in `continuity_allow.json` unter `client_only` stehen, sonst gibt es FAIL. So fällt auch ein Server-Pack auf, dem
+    ein Inhalts-Mod fehlt.
+- **Doppelte Tasten durch JEI (Modpack `160c681`):** JEI 31.25 trägt seine Tasten jetzt mit Zusatztaste in die
+  Steuerung ein (Strg+F, Umschalt+Bild auf, Strg+Linksklick …). Der Tasten-Dump sieht nur die Grundtaste und meldete
+  63 neue Doppel (F, O, Bild auf/ab, linke und rechte Maustaste). JEI reagiert auf sie nur mit der Zusatztaste und nur
+  in seinen eigenen Fenstern. `continuity_allow.json` nimmt unter `keys` jetzt auch Bindungsnamen; die 14
+  JEI-Bindungen stehen dort mit Begründung. Echt war nur das Doppel auf N (Meißel, siehe oben).
+- **Kanarienvogel, Blöcke ohne Halt (Modpack `afdadd3`):** Start 3 meldete 255 der 15.050 Blöcke aus V1.6.11 als
+  „weg“: Pflanzen und Saaten ohne Boden, Laub, Sand und Kies, Laternen, Ambosse, halbe Betten und Särge. Direkt aus
+  den Region-Dateien der gespeicherten V1.6.11-Welt gelesen, waren genau diese 255 schon dort Luft. Sie brachen,
+  während der V1.6.11-Server nach dem Bau weiterlief (ein Client trat bei und craftete), nicht im Update. Start 3 liest
+  diese Blöcke jetzt vor dem Start aus den Region-Dateien der Vorversion (`continuity.canary_saved_air`, auch das neue
+  Palettenformat von 26.x) und zählt sie nicht. Dass keine Block-ID fehlt, zeigt ohnehin der Registry-Vergleich.
+- **Befehle (Modpack `966d73a`):** `help back` gibt für Befehle ohne Argumente gar nichts aus. /back, /afk und
+  /gametime galten deshalb als stumm, obwohl Essential Commands sie hat. Die Prüfung liest jetzt einmal die ganze
+  `help`-Liste der Konsole. /extinguish steht nicht mehr auf der Aus-Liste: Das ist der gleichnamige Befehl von
+  WorldEdit (nur für OPs). Der eigene von Essential Commands ist aus (`enable_extinguish=false`).
+
+**Sichtprüfung** (`vis.sh`, Szene `film`): Das FancyMenu-Titelbild mit „Rent a Server“ erscheint, Iris 1.12 mit
+Complementary r5.10.1 rendert Schatten, Wolken und Wald.
+
+**Vergleichsbasis V1.6.11** (`research/dreamcraft-releases/V1.6.11/`, Archiv `5d9a0aa`): zwei Läufe auf den
+veröffentlichten Zips, der zweite 37/37 PASS. Der Kanarienvogel hat 15.050 Blöcke und 17.395 Items in 645 Truhen.
+
+**Community-Server:** Spawn-Claim: Das Datenpaket `dreamcraft-spawn-claim` (Claim beim ersten Spieler) ging nicht und ist gelöscht. Minecraft parst Funktionen auf einem Worker-Thread, und dort lädt das `server`-Literal von OPAC nicht („Failed to load function … Incorrect argument“). Außerdem verlangt OPAC, dass der ausführende Spieler selbst OP ist (Stufe 2) oder die Berechtigung hat. Fertige Claim-Dateien hochladen geht auch nicht: Die Datei-Schnittstelle von Bisect schreibt nur Text (UTF-8), die Claim-Dateien von OPAC sind binäres NBT. Neuer Weg: `tools/community-server/spawn_claim.py` schickt `execute as iwaL run oclaims server claim 416 208 511 303 anyway` über die Konsole (`watch` wartet, bis iwaL online ist) und prüft den Schutz selbst mit TNT in einem Steinwürfel hoch über dem Spawn. Test genau dieser Befehle (`SpawnClaim -Pconsole`): 7/7 PASS. `/spawn set` (Essential Commands) braucht einen OP der Stufe 4, der am Spawn steht: Das macht iwaL selbst.
+
+## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.
 Mir ist wichtig, craften, Chunk-Generierung, Server, Singleplayer, neue Welt erstellen, Questbuch und Kontinuität
@@ -1551,9 +1621,9 @@ Ein einziges FAIL heißt: kein Upload. Ein voller Lauf dauert etwa eine Stunde u
 | Kontinuität (Spiel) | Gegen die letzte Version fehlt kein Item, Block, Mob, Blockentity-Typ, Effekt, Trank, Beruf, keine Verzauberung, kein Biom, keine Struktur und keine Dimension. Jede ID, die das Questbuch nennt, existiert. |
 | Crafting | Inventar (2×2) und Werkbank mit echten Mausklicks: Stamm zu Brettern, Stöcke, Werkbank, Werkzeug, Shift-Klick. Dazu ein Durchlauf über alle Crafting-Rezepte (über 10.000), alle Stämme und alle Bretter. |
 | Weitere Szenen | Kochtisch (Cooking for Blockheads), Loot-Kisten (keine Öffnung bleibt leer). |
-| Tasten | Neue Installation ohne `options.txt`: Jede Tasten-Migration des Packs (Quest Icons, `key_migrations` in `pack_options.json`) läuft genau einmal, die verlegten Tasten liegen im Spiel und in `options.txt` dort, wo das Pack sie haben will, und keine Taste ist doppelt belegt, die es in der letzten Version nicht war. Update: Mit der `options.txt` und dem Tasten-Journal der letzten Version bleiben alle anderen Belegungen des Spielers erhalten, eine verlegte Taste landet nur dann am neuen Platz, wenn der Spieler sie nie geändert hat, und das Update erzeugt keine neue Doppelbelegung. Die Tasten jeder Version liegen mit in der Vergleichsbasis (`keys.json`, `options.txt`). |
-| Server | Erster Start mit neuer Welt und Neustart. Die Datenpakete des Packs sind aktiv, und das Questbuch ist mit allen Kapiteln und Quests geladen. Chunky erzeugt in allen vier Dimensionen Chunks ohne Fehler. Der Testclient tritt bei, bekommt das ganze Questbuch, öffnet es mit J und craftet auf dem Server. Die Befehle, die Spieler brauchen (Essential Commands: `/home`, `/tpa`, `/back`, `/spawn`, `/warp`; Open Parties and Claims: `/opac`), gibt es, die abgeschalteten (zum Beispiel `/fly`, `/heal`, `/workbench`) nicht; Liste in `tools/dctest/server_commands.json`. |
-| Kontinuität (Welt) | Auf dem Server wird eine Vergleichswelt gebaut: jeder Block des Spiels einmal und ein Item jeder Art in Truhen, dazu die erste Quest jedes Kapitels als erledigt. Sie wird als Vergleichsbasis dieser Version gespeichert. Die nächste Version startet die Welt der letzten mit dem neuen Server-Pack: Kein Block und kein Item darf fehlen, der Client tritt bei, und die erledigten Quests sind noch erledigt. |
+| Tasten | Neue Installation ohne `options.txt`: Jede Tasten-Migration des Packs (Quest Icons, `key_migrations` in `pack_options.json`) läuft genau einmal, die verlegten Tasten liegen im Spiel und in `options.txt` dort, wo das Pack sie haben will, und keine Taste ist doppelt belegt, die es in der letzten Version nicht war. Update: Mit der `options.txt` und dem Tasten-Journal der letzten Version bleiben alle anderen Belegungen des Spielers erhalten, eine verlegte Taste landet nur dann am neuen Platz, wenn der Spieler sie nie geändert hat, und das Update erzeugt keine neue Doppelbelegung. Erlaubte Doppel stehen mit Grund nach Bindungsnamen in `continuity_allow.json` unter `keys` (zum Beispiel JEI-Tasten, die nur mit Zusatztaste in JEI-Fenstern wirken). Die Tasten jeder Version liegen mit in der Vergleichsbasis (`keys.json`, `options.txt`). |
+| Server | Erster Start mit neuer Welt und Neustart. Die Datenpakete des Packs sind aktiv, und das Questbuch ist mit allen Kapiteln und Quests geladen. Chunky erzeugt in allen vier Dimensionen Chunks ohne Fehler. Der Testclient tritt bei, bekommt das ganze Questbuch, öffnet es mit J und craftet auf dem Server. Die Befehle, die Spieler brauchen (Essential Commands: `/home`, `/tpa`, `/back`, `/spawn`, `/warp`; Open Parties and Claims: `/opac`), gibt es, die abgeschalteten (zum Beispiel `/fly`, `/heal`, `/workbench`) nicht; Liste in `tools/dctest/server_commands.json`, gelesen aus einer einzigen `help`-Liste der Konsole. |
+| Kontinuität (Welt) | Auf dem Server wird eine Vergleichswelt gebaut: jeder Block des Spiels einmal und ein Item jeder Art in Truhen, dazu die erste Quest jedes Kapitels als erledigt. Sie wird als Vergleichsbasis dieser Version gespeichert. Die nächste Version startet die Welt der letzten mit dem neuen Server-Pack: Kein Block und kein Item darf fehlen (Blöcke, die schon in der gespeicherten Welt der letzten Version Luft sind, zählen nicht: Pflanzen, Sand und Ähnliches fallen oder brechen nach dem Bau), der Client tritt bei, und die erledigten Quests sind noch erledigt. |
 | Logs | Kein unbekannter ERROR in Client- und Server-Logs. Bekannte, harmlose Meldungen stehen mit Grund in `tools/dctest/known_errors.json`. |
 
 - **Nach dem Upload:** `release_check.py --promote OUT` legt die Version als Vergleichsbasis ins Archiv
@@ -1758,12 +1828,19 @@ noch dieselben Dateien auf dem Server wie bei der Sicherung vom 15.12.
   - TNT im Claim zerstört nichts (26 von 26 Steinen bleiben), außerhalb bleibt 1 von 26.
   - Auch ein Op im normalen Modus darf im Server-Claim nicht abbauen („You are not allowed to interact with this
     block“). Zum Bauen am Spawn `/oclaims server-claim-mode` an- und danach wieder ausschalten.
-  - Die Claim-Befehle gibt es nur für Spieler; die Konsole kennt `/oclaims` nicht.
+  - Die Konsole kannte `/oclaims` nur deshalb nicht, weil OPAC auf dem Live-Server (V1.6.11) noch fehlte. Die
+    Server-Claim-Befehle verlangen Rechte-Stufe 2 und beim Ausführen einen Spieler (`getPlayerOrException`). Aus der
+    Konsole geht es also mit `execute as <Spieler> run oclaims server claim 416 208 511 303 anyway`, sobald jemand
+    online ist (korrigiert am 16.12. abends, aus dem Bytecode von OPAC 0.34.1).
+  - Das Datenpaket `dreamcraft-spawn-claim` (Modpack `d3e2a71`, `tools/community-server/`) macht genau das beim
+    ersten Spieler nach dem Update: Es claimt 416..511 × 208..303 (6 × 6 Chunks um den Welt-Spawn 464 / 256) für den
+    Server und merkt sich das im Scoreboard (`#claimed dreamcraft_spawn`).
   - Nach dem Update gehören in `world/serverconfig/openpartiesandclaims-server-claim-config.toml`
     `playersByPlayers = false` (kein PvP im Claim) und `naturalSpawnHostile = false` (keine feindlichen Mobs).
   - Im Test-Client liegen bis zum V1.6.12-Release die Mods von V1.6.11. Für den Test kopiert `$SP/p1/spawnclaim.sh`
     die OPAC-Jar aus `$SP/p1/jars1612` dazu und räumt danach wieder auf.
 
 **Mod-Updates:** Für 106 fremde Mods gibt es neuere 26.3-Dateien. Die Liste mit Auffälligkeiten (Betas, große Sprünge)
-steht in `research/dreamcraft-mod-updates-2026-12-16.md`. Vorschlag: eine eigene Version mit vollem Release-Check,
-nicht zusammen mit V1.6.12.
+steht in `research/dreamcraft-mod-updates-2026-12-16.md`. Mein Vorschlag war eine eigene Version. Der Nutzer entschied
+um 20:00 UTC anders: Die Updates kommen in V1.6.12, 105 davon (Tectonic 3.1.0 bleibt als Beta draußen), mit vollem
+Release-Check (Abschnitt V1.6.12).

@@ -1239,3 +1239,34 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   - Ein Bash-Skript, das schon läuft, liest beim Austausch per `mv` weiter die alte Datei. Erst nach einem neuen
     Start gilt die neue.
 
+## Stand 16.12.2026 (22:15 UTC) – Dreamcraft V1.6.12 hochgeladen, Spawn-Claim über die Konsole
+
+- **V1.6.12** (Freigabe des Nutzers 20:00 UTC: „alles testen und dann hochladen … Server auf den aktuellen Stand“):
+  - Inhalt: Quest Icons 1.3.8, OPAC 0.34.1, MezzConfig, nur im Server-Pack Essential Commands und ServerCore,
+    105 Mod-Updates (ohne Tectonic 3.1.0 Beta), Meißel-Taste von Rechiseled 1.3 auf Komma (Migration).
+  - Dateien: Client 10365462 (freigegeben 22:11), Server-Pack 10365464. Die hochgeladenen Zips sind laut CRC gleich
+    mit den geprüften.
+  - Release-Check gegen V1.6.11: erster Lauf 111/115, die 4 FAIL behoben (Modpack 160c681, afdadd3, 966d73a), dann
+    RUN3 65/65 PASS. Vergleichsbasis: `research/dreamcraft-releases/V1.6.12/`. Ausführlich:
+    `dokumentation/01_dreamcraft.md`, Abschnitt V1.6.12.
+- **Spawn-Claim:**
+  - Das Datenpaket ging nicht: Minecraft parst Funktionen auf einem Worker-Thread, dort lädt OPACs `server`-Literal
+    nicht. Außerdem muss der ausführende Spieler selbst OP sein.
+  - Hochladen fertiger Dateien geht auch nicht: Die Datei-API von Bisect schreibt nur UTF-8-Text (Test: 5 Zeichen
+    wurden 7 Bytes).
+  - Neu: `tools/community-server/spawn_claim.py SERVER claim|check|watch [OP]` (Modpack 06089e6). Test
+    `SpawnClaim -Pconsole` 7/7.
+  - OPAC antwortet in der Konsole („Finished claiming the chunks from (26, 13) to (31, 18) as Server Claim …“),
+    nicht im Chat des Spielers.
+- **Essential Commands:** `/spawn set` braucht OP-Stufe 4 und nimmt die Position des Spielers (`MinecraftLocation(player)`).
+  Ohne gesetzten Spawn antwortet `/spawn` „no spawn set“. Die Daten liegen in `world/essentialcommands/world_data.dat`
+  (gzip-NBT: `spawn`, `warps`, `_sv`). iwaL hat in `ops.json` Stufe 4.
+- **Offen:**
+  - Server-Pack markieren (Nutzer), dann `bisect1612.py check/install/align/start` und `spawn_claim.py watch`.
+  - iwaL macht `/spawn set` am Spawn.
+  - Sichtweite bis 16 bestätigen lassen.
+- **Lehren:**
+  - Die Bisect-API für Tagessicherungen liefert bei jedem Aufruf eine andere Teilmenge. Mehrmals abfragen und
+    vereinigen.
+  - Beim Neupacken nach einem Fix die Zips gegen eine CRC-Liste der geprüften vergleichen (`zips1612_tested.json`):
+    Bei V1.6.12 waren sie gleich.

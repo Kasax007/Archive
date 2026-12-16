@@ -1,13 +1,22 @@
 # 08 – Offen und zu testen (Checkliste)
 
-**Stand 16.12.2026 (Beschreibung).** Dreamcraft ist auf CurseForge gefeatured. Dafür gibt es eine neue, kürzere
+**Stand 16.12.2026 (22:45 UTC, Beschreibung korrigiert).** Auf der Dreamcraft-Seite standen das Bisect-Kopfbild als
+`![Dreamcraft](…)` und die Überschrift mit `**`, dazu fehlten 7 Zeilenumbrüche: Diese Stellen waren im gespeicherten
+Text Markdown mitten im HTML, das CurseForge dort nicht umsetzt (Details in 06). Neue Fassung: reines HTML, Bisect-Links
+mit Modpack 27187, 255 Mods (Modpack `58c3e6b`, Übergabeseite Version 28).
+**Für dich offen:**
+- Beschreibung einfügen: Übergabeseite → Karte Dreamcraft → „HTML kopieren“ → CurseForge → Description bearbeiten →
+  Source → alles ersetzen → speichern. Spätere kleine Änderungen auch in der Source-Ansicht.
+- Kurzbeschreibung ersetzen: „255 mods, one story: 372 quests guide you through magic, machines, new worlds, an endless
+  sea and rare pets. Minecraft 26.3 Fabric.“ (live steht noch die alte mit 251 Mods und 348 Quests).
+
+**Stand 16.12.2026 (Beschreibung, ersetzt durch den Absatz oben).** Dreamcraft ist auf CurseForge gefeatured. Dafür gibt es eine neue, kürzere
 Projektbeschreibung V16 („Less is more“, siehe 06): 14 statt 56 Bilder, davon 9 neue eigene, die meisten aus neuen
 Shader-Aufnahmen. Die Seite ist halb so hoch. Die Bilder sind online (Modpack-Repo `26.3` = `7021b57`).
 **Für dich offen:**
 - Beschreibung einfügen: Übergabeseite → Karte Dreamcraft → „HTML kopieren“ → CurseForge → Description
   bearbeiten → Source → alles ersetzen → speichern.
-- Kurzbeschreibung ersetzen (Karte Dreamcraft → „Kurzbeschreibung kopieren“): „251 mods, one story: 372 quests
-  guide you through magic, machines, new worlds, an endless sea and rare pets. Minecraft 26.3 Fabric.“
+- Kurzbeschreibung ersetzen: jetzt mit 255 Mods, siehe oben.
 - Die Modrinth-Beschreibung ist unverändert (Stand 12.11.). Eine passende Fassung gibt es auf Wunsch.
 
 Über dem Bisect-Banner steht jetzt fett der Rabatt („25% off your first month“, Code KASAX007; Modpack `af10706`).

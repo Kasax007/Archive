@@ -1262,11 +1262,25 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Ohne gesetzten Spawn antwortet `/spawn` „no spawn set“. Die Daten liegen in `world/essentialcommands/world_data.dat`
   (gzip-NBT: `spawn`, `warps`, `_sv`). iwaL hat in `ops.json` Stufe 4.
 - **Offen:**
-  - Server-Pack markieren (Nutzer), dann `bisect1612.py check/install/align/start` und `spawn_claim.py watch`.
+  - Server-Pack markieren (Nutzer): erledigt (gemeldet 22:30 UTC). Danach läuft `serverupdate1612.sh` (wartet auf
+    den Bisect-Katalog, dann Sicherung, install, align, start), dann `spawn_claim.py watch`.
   - iwaL macht `/spawn set` am Spawn.
-  - Sichtweite bis 16 bestätigen lassen.
+  - Sichtweite bis 16: vom Nutzer bestätigt.
 - **Lehren:**
   - Die Bisect-API für Tagessicherungen liefert bei jedem Aufruf eine andere Teilmenge. Mehrmals abfragen und
     vereinigen.
   - Beim Neupacken nach einem Fix die Zips gegen eine CRC-Liste der geprüften vergleichen (`zips1612_tested.json`):
     Bei V1.6.12 waren sie gleich.
+
+## Stand 16.12.2026 (22:45 UTC) – Dreamcraft-Beschreibung korrigiert
+
+- Der Nutzer meldete per Screenshot: Die Beschreibung beginnt mit `![Dreamcraft](…bh_header.png)` und
+  `**A story-driven adventure on Minecraft 26.3**` als Text. Das Bild selbst lädt (HTTP 200).
+- Ursache: Im gespeicherten Text waren diese Stellen Markdown in einem HTML-Block (`<p style>`, `<h3 style>`).
+  CurseForge setzt das dort nicht um. Dazu 7 Zeilenumbrüche als zwei Leerzeichen statt `<br>`. Der Rest war gleich
+  dem Repo, außer dem vom Nutzer eingetragenen Bisect-Modpack 27187.
+- Neu gebaut mit `make_images_v16.py … facts html` (Modpack `58c3e6b`): reines HTML, `BISECT`-Link mit 27187,
+  255 Mods im Zahlenbild und in der Liste. Übergabeseite Version 28 (Konfiguration `$SP/hand/mkconfig1612.py`).
+- Offen (Nutzer): einfügen in der Source-Ansicht, Kurzbeschreibung mit 255 Mods.
+- **Lehre:** Live-Beschreibung lesen mit `curl https://api.cfwidget.com/545167` (Feld `description`, gerendert) und
+  gegen `docs/curseforge/description.html` vergleichen. Dem Nutzer immer raten, nur in der Source-Ansicht zu ändern.

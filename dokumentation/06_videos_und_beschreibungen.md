@@ -105,7 +105,7 @@ BisectHosting-Banner mit Code KASAX007. Jede Seite hat eine eigene Optik und ein
 
 | Projekt | Datei (Repo, Branch) | Bilder und Banner | Spoiler | Wann einfügen |
 | --- | --- | --- | --- | --- |
-| **Dreamcraft** (545167) | `Modpack-Development/docs/curseforge/description.html` (`26.3`, Commit `af10706`) | **V16 für die Featured-Phase (16.12.), „Less is more“:** 9 neue eigene Bilder `*_v16`: Trailer-Bild `hero_v16.jpg` (Link zu YouTube), Zahlen `facts_v16.png` (251 Mods, 372 Quests, 157 neue Biome, 10 Pets), sechs Bildkarten `card_quests/magic/worlds/tech/sea/pets_v16.jpg`, Start in vier Schritten `start_v16.png`. Die meisten stammen aus neuen Shader-Standbildern (`docs/curseforge/src_v16/`), erzeugt mit `make_images_v16.py`. Dazu 5 BisectHosting-Grafiken (`bh_header`, `bh_promo`, `bh_1`, `bh_4`, `bh_5`); über dem Banner fett der Rabatt „25% off your first month“ mit Code KASAX007. 14 statt 56 Bilder, 226 statt 340 Wörter außerhalb der Spoiler, Seite halb so hoch. Vorher V14 (Commit `21bf9e6`, `make_images_v14.py`) | Server-Pack starten, Mods, die zurückkommen sollen, Mod-Liste | **jetzt** (Featured). Kurzbeschreibung siehe unten. Kein eingebetteter Video-Block mehr, das Trailer-Bild verlinkt auf YouTube |
+| **Dreamcraft** (545167) | `Modpack-Development/docs/curseforge/description.html` (`26.3`, Commit `58c3e6b`) | **V16 für die Featured-Phase (16.12.), „Less is more“:** 9 neue eigene Bilder `*_v16`: Trailer-Bild `hero_v16.jpg` (Link zu YouTube), Zahlen `facts_v16.png` (seit V1.6.12: 255 Mods, 372 Quests, 157 neue Biome, 10 Pets), sechs Bildkarten `card_quests/magic/worlds/tech/sea/pets_v16.jpg`, Start in vier Schritten `start_v16.png`. Die meisten stammen aus neuen Shader-Standbildern (`docs/curseforge/src_v16/`), erzeugt mit `make_images_v16.py`. Dazu 5 BisectHosting-Grafiken (`bh_header`, `bh_promo`, `bh_1`, `bh_4`, `bh_5`); über dem Banner fett der Rabatt „25% off your first month“ mit Code KASAX007. 14 statt 56 Bilder, 226 statt 340 Wörter außerhalb der Spoiler, Seite halb so hoch. Vorher V14 (Commit `21bf9e6`, `make_images_v14.py`) | Server-Pack starten, Mods, die zurückkommen sollen, Mod-Liste | **jetzt** (Featured). Kurzbeschreibung siehe unten. Kein eingebetteter Video-Block mehr, das Trailer-Bild verlinkt auf YouTube |
 | **Quest Icons** (690531) | `Kasax_Quests_Items_Mod-1.19.2/docs/curseforge/description.html` (`26.3`, Commit `c0087b6`) | **Farben des Quest-Buchs** (dunkles Lila, Gold, Pixelschrift): 17 neue Bilder `*_v2` (32 Icons, Quest-Buch mit Erklärungen, 11 Aufgaben und 8 Belohnungen, Loot-Kisten, Teams, Dream Star, für Pack-Ersteller), erzeugt mit `make_images_v2.py`; 359 statt 1.552 Wörter; Bisect-Banner (imgur) bleibt | 1 (Befehle, Teams, Dateien) | **jetzt**. Kein Video |
 | **Beach Craft** (1010922) | `Kasax_Raft_Mod/docs/curseforge/description.html` (`26.3`, Commit `2fa8947`) | **neu für 3.1, kurz und grafisch** (733 statt 8.256 Wörter, 25 Bilder): `img/header_31.png`, Bisect-Banner `img/bisect.png`, Video-Karte `video.jpg`, Zahlen `glance.png`, Ablaufgrafiken `flow_start.png` (Weg ins Endlose Meer) und `flow_raft.png` (eigenes Floß), Shader-Collagen `world_31`, `places_31`, `people_31`, `creatures_31`, `raft_31`, `diving_31`, `story_31` (`.jpg`), Blockpaletten, Streifen; erzeugt mit `make_images31.py` | 1 (Details und Musik-Credits) | **jetzt** (3.1.0 ist veröffentlicht). Video-Block: siehe unten |
 | **Tamagotchi** (1758309) | `tamagotchi/docs/curseforge/description.html` (`26.3`, Commit `9a3e063`) | **Rosa mit dem grünen Pet-Bildschirm**: 19 neue Bilder `*_v2` (alle 10 Haustiere mit Zuhause, Chance, Talent, Leckerli; Bedürfnisse und Stimmungen, Spielzeug, Rucksack/Ei, 25 Möbel, Neu in 1.2), erzeugt mit `make_images_v2.py`; 370 statt 1.658 Wörter; Bisect-Banner `bisect.png` bleibt; neu: „Made with love …“ und Link zu den anderen Projekten | 1 (Anforderungen, Mehrspieler, FAQ) | **jetzt**. Video-Block: Showcase (siehe unten) |
@@ -117,6 +117,11 @@ BisectHosting-Banner mit Code KASAX007. Jede Seite hat eine eigene Optik und ein
 3. Den ganzen Inhalt der jeweiligen `description.html` einfügen (vorhandenen Text ersetzen) und speichern.
 4. Kurz prüfen: Bilder laden, Spoiler klappen auf. Spoiler sind `<div class="spoiler">`-Blöcke, die CurseForge als
    aufklappbare Boxen zeigt.
+5. Später nur in der Quellcode-Ansicht ändern. Am 16.12. abends standen auf der Dreamcraft-Seite das Bisect-Kopfbild
+   als `![Dreamcraft](…)` und die Überschrift mit `**`. Im gespeicherten Text waren diese Stellen Markdown mitten im
+   HTML, und CurseForge setzt Markdown in HTML-Blöcken nicht um. Dazu fehlten 7 Zeilenumbrüche (zwei Leerzeichen statt
+   `<br>`). Wie das Markdown hineinkam, ist unklar; vermutlich beim Bearbeiten im normalen Editor. Den Live-Stand liest
+   `curl https://api.cfwidget.com/545167` (JSON, Feld `description`, schon gerendert).
 
 **Übergabeseite (6.11.):** private Artifact-Seite „CurseForge Beschreibungen“
 (https://claude.ai/artifact/8ueVVjUpMDcYKjFBUNtdKL) mit allen vier Texten, je einem Kopier-Knopf, einer Vorschau
@@ -124,6 +129,11 @@ jeder Seite und einem YouTube-Feld für Beach Craft, Dreamcraft und Tamagotchi (
 zum Kopieren). Erzeugt mit `curseforge/delivery/build.py config.json <ordner>` (Konfiguration
 `curseforge/delivery/config.json`), geprüft mit `curseforge/delivery/test.js` in Chromium (Kopieren mit und ohne
 YouTube-Link für jedes Projekt, gespeicherte Links, beide Farbschemata, Handybreite).
+
+**Übergabeseite, Version 28 (16.12. abends):** Dreamcraft korrigiert: reines HTML aus `make_images_v16.py facts html`
+(Modpack `58c3e6b`), Bisect-Links mit Modpack 27187, 255 Mods im Zahlenbild und in der Liste (neu: Essential
+Commands, MezzConfig, Open Parties and Claims, ServerCore), neue Vorschau, Kurzbeschreibung „255 mods, one story: …“.
+Konfiguration `$SP/hand/mkconfig1612.py`, Prüfung `test.js` und `test_meta.js` grün.
 
 **Übergabeseite, Stand 16.12.:** Dreamcraft steht zuerst (neue Featured-Fassung V16 mit Vorschau und neuer Kurzbeschreibung zum Kopieren). Die anderen fünf Projekte sind als „unverändert seit 12.11.“ markiert und nur zum Nachschlagen da. `build.py` kennt dafür `"preview": "keep"`: Die schon veröffentlichte `<key>-preview.jpg` bleibt, beim Veröffentlichen gehen nur geänderte Dateien mit. `test_meta.js [SITE] [SHOTS]` prüft alle Karten mit Kurzbeschreibung.
 

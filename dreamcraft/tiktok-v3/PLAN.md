@@ -21,9 +21,9 @@ Creative Director.
 | Spieler | „Dreamer“, Standard-Skin Alex | **iwaL** mit eigenem Skin und Umhang (`-Puser=iwaL -Pskin -Pcape`, Skin-Mixin im Harness; Kontaktbogen geprüft). Der Account „Ival“ ist jemand anderes |
 | Musik | „Five Armies“, „Heroic Age“ oder „Achilles“ | **„Five Armies“** (2:36), CC BY 4.0. „Heroic Age“ ist nur 1:37 lang und reicht nicht für 2:06 |
 | Sprechertext | 11 Absätze, 280 Wörter | 13 Absätze, 301 Wörter (Abschnitt 4 unten ist der alte Stand; der gültige steht in `tools/script.py`): P03 „… you open the *quest book*, and it shows you the way, chapter by chapter.“; P07 „… with strange jungles, and even a *friend* in the flames.“; neu P11 „And there is *so much more*.“ (Montage), P12 Zahlenkarte, P13 Schluss |
-| Vielfalt | 33 Shots, ein Highlight pro Shot | Zusätzlich eine Montage „…so much more“ mit sieben 1-s-Clips (Rucksack, Wegstein, Schnecke reiten, wilde Tiere, Moobloom, Friedhof, Bau-Zauberstab) und eine Zahlenkarte **251 MODS · 372 QUESTS · 16 CHAPTERS · 1 DREAM** (Zahlen geprüft) |
+| Vielfalt | 33 Shots, ein Highlight pro Shot | Zusätzlich eine Montage „…so much more“ mit sieben 1-s-Clips (Rucksack, Wegstein, Schnecke reiten, wilde Tiere, Moobloom, Friedhof, Bau-Zauberstab) und eine Zahlenkarte **250+ MODS · 372 QUESTS · 16 CHAPTERS · 1 DREAM** (Zahlen geprüft; „250+“ siehe Zeile Mod-Zahl) |
 | Questbuch | Buch als schwebendes Feld über dem Spieler | Spieler liest (von vorn), danach die echte Questbuch-GUI in voller Auflösung (`questbook_gui`; GUI-Maßstab höchstens 3 bei 1080 Breite, gut lesbar) |
-| Einblendungen | Titel, Kapitel-Etiketten, Fortschrittsbalken | dazu: Hook-Zeile „*251 MODS.* ONE DREAM.“, Logo mit Glühen, Shader-Hinweis „FILMED WITH SHADERS · INCLUDED, JUST SWITCH THEM ON“, „THE LEVIATHAN“, Mod-Etiketten, Montage-Etiketten, Zahlenkarte, Endkarte mit vier Kacheln aus dem echten Footage |
+| Einblendungen | Titel, Kapitel-Etiketten, Fortschrittsbalken | dazu: Hook-Zeile „*250+ MODS.* ONE DREAM.“, Logo mit Glühen, Shader-Hinweis „FILMED WITH SHADERS · INCLUDED, JUST SWITCH THEM ON“, „THE LEVIATHAN“, Mod-Etiketten, Montage-Etiketten, Zahlenkarte, Endkarte mit vier Kacheln aus dem echten Footage |
 | Klassen-Shots | ein Schnitt pro Klassenname | Kamera schräg hinter dem Spieler (Spieler und Ziele im Bild); Ziele sind Husks (brennen in der Sonne nicht); Paladin und Bogenschütze kommen bei „Every class fights in its own way“ noch einmal mit ihrer Aktion |
 | Sets | feste Abstände von einer Blumenwiese | `place()`: jedes Set sucht sein eigenes flaches Stück Land (mindestens 32 Blöcke von den anderen), Bäume ringsum werden entfernt |
 | Gebirge (wake_vista, glide, outro) | `alpine_highlands` → `peak` → `vantage` | Gipfelsuche über Generatorhöhen: Ringe alle 64 Blöcke, Bergsteigen zum lokalen Gipfel, Abhang in 16 Richtungen; gefunden: Gipfel auf Höhe 276 mit 101 Blöcken Abhang |
@@ -38,6 +38,7 @@ Creative Director.
 | Taverne | `locate structure`, Tür-Suche | Tavernen offener Biome, zuerst Schnee; findet die Tür-Suche nichts, steht der Spieler südlich vor dem Bauwerk; im Schnitt ab 1,1 s (vorher ist er nur am Bildrand) |
 | Zeitpunkte im Shot | – | Aktionen laufen in Spiel-Ticks (20 pro s), die Bilder in 30 pro s. Axt (Baum), Spitzhacke (Diamant) und der zweite Zauber (Mutant) waren in Bildern gerechnet und kamen zu spät; neu gesetzt (Baum fällt bei „comes down“, Diamant bricht bei „diamonds“) |
 | Schnittanker | – | Dorf ab 0,8 s (eine Laterne vor der Linse), Lavendel 1,4 s und Inseln 2,5 s (vorher 0,6 / 2,1 s), Drache 1,5 s |
+| Mod-Zahl | 251 Mods | **„250+“** (Stimme „over two hundred and fifty mods“, Karten „250+ MODS“), Entscheidung des Koordinators am 16.12.: die CurseForge-Beschreibung zählt Client-Mods ohne die zwei Shader-Packs (251 in V1.6.11, 253 in V1.6.12, die am selben Abend erscheint); `pack/mods.json` enthält auch reine Server-Mods (V1.6.12: 255 Einträge) und taugt nicht als Zahl für Spieler. 372 Quests in 16 Kapiteln gelten weiter |
 | Moobloom (Montage) | Herde vor dem Spieler, Kamera 8 Blöcke vorn | Scout E: vor dem Settle gerufen, war die Herde beim ersten Bild weggelaufen. Jetzt erst nach dem Settle gerufen, ohne KI (`NoAI`), dicht neben dem Spieler; Kamera 5 Blöcke vorn |
 
 ## 1. Was v3 besser macht als v2
@@ -342,9 +343,9 @@ Skript `$SP/tt3/film.sh` (sichert `iris.properties` und die Gleiter-Konfiguratio
 | Scout E | nach Scout D geänderte Shots: biome_bryce, biome_sky, m_moobloom, cave_diamonds, dragon, raft_sail, sharks, dive_city, leviathan | 10 | 19:58–20:07 |
 | B3 Kampf und Technik | class_wizard, class_paladin, class_archer, class_rogue, mutant, tech_workshop, quarry | 10–16 | 20:07–20:34 |
 | Pause | Lock für den Koordinator: Baseline V1.6.11, Release-Check V1.6.12 (Veröffentlichung für den Community-Server), zwei kurze Client-Läufe | – | 20:34–~22:20 |
-| B4 Höhle, Nether und End | cave_diamonds, nether_portal, nether_jungle, ember_pup, end_islands, dragon (neu: 24 vor, 15 hoch), elytra | 8–16 | |
-| B5 Biome und Meer | biome_lavender (neu), biome_sky und m_moobloom (nach Scout E geändert), raft_sail, sharks, lighthouse, dive_city, leviathan (Sichtfeld 38) | 10–20 | |
-| B6 Finale | dream_star, sechs Montage-Clips, tree_fall (neu, Axt früher), Nachdrehs aus B4/B5 | 8–12 | |
+| B4 Höhle, Nether und End | cave_diamonds, nether_portal, nether_jungle, ember_pup, end_islands, dragon (neu: 24 vor, 15 hoch; jetzt gut groß, Spieler bleibt im Bild), elytra | 8–16 | 22:11–22:38 (Lock ab 22:11 zurück) |
+| B5 Biome und Meer | biome_lavender, biome_sky, m_moobloom, raft_sail, sharks, lighthouse, dive_city, leviathan (Sichtfeld 38: Boss groß links, iwaL rechts). Gut: Meer und Leviathan. Neu zu drehen: Lavendel (`vantage` stellte den Spieler auf einen Stamm in der Krone), Himmelsinsel (der Kran sah auf den Hang hinter dem Spieler), Moobloom (Kuh am Bildrand abgeschnitten) | 10–20 | 22:38–23:13 |
+| B6 Finale | biome_lavender (Lichtung neben dem Fund, Blick über offenen Vordergrund zu den Kronen), biome_sky (Drohne vor dem Spieler über der Tiefe), m_moobloom (beide Kühe nah an der Mittellinie), dream_star, sechs Montage-Clips, tree_fall (Axt früher) | 8–20 | ab 23:14 |
 
 **Wichtig:** `film.sh` kompiliert vor jedem Lauf den aktuellen Quelltext. Änderungen für spätere Stapel deshalb erst
 mit `compileJava` prüfen, wenn kein eigenes Spiel läuft (sonst lädt das laufende Spiel neue Klassen nach).

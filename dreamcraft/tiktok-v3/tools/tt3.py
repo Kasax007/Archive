@@ -378,8 +378,8 @@ def make_overlay(cfg, wbp, pstart, total, table, spans):
     st = lambda i: table[i]['start']
     en = lambda i: table[i]['end']
     items = []
-    # hook line
-    items.append((0.0, min(2.9, en(0)), cut._caption_image('*251 MODS.* ONE DREAM.', 'hook', GOLD, 96), 330, 'title'))
+    # hook line (a no-break space keeps ONE DREAM together on the second line)
+    items.append((0.0, min(2.9, en(0)), cut._caption_image('*250+ MODS.* ONE\u00a0DREAM.', 'hook', GOLD, 96), 330, 'title'))
     # the logo on "This is Dreamcraft"
     logo = Image.open(f'{ASSETS}/loading_logo.png').convert('RGBA')
     logo = logo.crop(logo.getbbox())
@@ -422,7 +422,7 @@ def make_overlay(cfg, wbp, pstart, total, table, spans):
     i12 = pid['P12']
     wp = wbp[i12]
     rows = []
-    for (phrase, num, label), cy in zip([('Two hundred', '251', 'MODS'), ('Three hundred', '372', 'QUESTS'),
+    for (phrase, num, label), cy in zip([('Over two', '250+', 'MODS'), ('Three hundred', '372', 'QUESTS'),
                                          ('Sixteen', '16', 'CHAPTERS'), ('One dream', '1', 'DREAM')], [560, 800, 1040, 1280]):
         k = _find(wp, phrase, 'P12')
         rows.append((wp[k][2] - 0.05, stat_row(num, label), cy))

@@ -18,7 +18,7 @@ VIOLET, DEEP, WHITE = (176, 84, 255), (52, 18, 96), (255, 255, 255)
 CF_ORANGE = (241, 100, 54)
 N = 180
 # (shot, where in the take 0..1, vertical centre of the 16:9 crop 0..1)
-TILES = [('leviathan', 0.62, 0.42), ('castle_reveal', 0.8, 0.40), ('raft_sail', 0.5, 0.48), ('dragon', 0.5, 0.40)]
+TILES = [('leviathan', 0.335, 0.5), ('castle_reveal', 0.8, 0.40), ('raft_sail', 0.5, 0.48), ('dragon', 0.5, 0.40)]
 
 
 def background():

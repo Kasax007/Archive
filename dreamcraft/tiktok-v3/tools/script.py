@@ -9,14 +9,15 @@ Pro Absatz ein Eintrag:
   stage  Stufe im Fortschrittsbalken (EARLY, MID, LATE, END) ab diesem Absatz
   ch     Kapitel-Etikett (echter Kapitelname aus dem Questbuch), 1,6 s lang ab diesem Absatz
   pause  Sekunden Musik nach dem Absatz (Raum fuer Bild und Spielgeraeusche)
-Zahlen stimmen mit V1.6.11 ueberein: 251 Eintraege in pack/mods.json, 16 Kapiteldateien und 372 Quests in
-pack/overrides/config/questsicons/quests/chapters (geprueft am 16.12.2026).
+Mods: "250+" (Entscheidung 16.12.2026: CurseForge zaehlt Client-Mods ohne die 2 Shader-Packs, 251 in V1.6.11 und 253 in
+V1.6.12; pack/mods.json enthaelt auch reine Server-Mods). 16 Kapiteldateien und 372 Quests in
+pack/overrides/config/questsicons/quests/chapters (geprueft am 16.12.2026, gilt auch fuer V1.6.12).
 """
 
 V3 = [
     dict(id='P01', hook=True,
-         text="You fall asleep in Minecraft, and you wake up in a *dream* with *two hundred and fifty one* mods.",
-         shots=[('leviathan', None), ('mutant@2.0', 'and you wake up'), ('glide', 'in a dream'), ('elytra', 'with two hundred')], pause=0.35),
+         text="You fall asleep in Minecraft, and you wake up in a *dream* with *over two hundred and fifty* mods.",
+         shots=[('leviathan@1.7', None), ('mutant@2.0', 'and you wake up'), ('glide', 'in a dream'), ('elytra', 'with over two')], pause=0.35),
     dict(id='P02', stage='EARLY',
          text="This is *Dreamcraft*. *One hundred and fifty seven* new biomes are out there, and every one of them is waiting for you.",
          shots=[('wake_vista', None), ('biome_lavender', 'one hundred'), ('biome_sky', 'biomes are'), ('glide', 'is waiting')]),
@@ -40,7 +41,7 @@ V3 = [
     dict(id='P08', ch='6. THE ENDLESS SEA',
          text="And then there is the *endless sea*: a whole ocean dimension where you build your *own raft*, sail past sharks and lonely lighthouses, and dive down to cities beneath the waves. But deep down, something *huge* is waking up.",
          shots=[('raft_sail', None), ('sharks', 'sail past sharks'), ('lighthouse', 'and lonely'), ('dive_city', 'and dive down'),
-                ('leviathan', 'But deep down')], pause=1.2),
+                ('leviathan@0.5', 'But deep down')], pause=1.2),
     dict(id='P09', stage='END', ch='7. THE END OF THE DREAM',
          text="At the end of the dream waits a new *End*, with a *dragon* to beat and *wings* to fly over everything you have conquered.",
          shots=[('end_islands', None), ('dragon', 'with a dragon'), ('elytra', 'wings to fly')]),
@@ -52,7 +53,7 @@ V3 = [
          shots=[('m_backpack', None), ('m_waystone', None), ('m_snail', None), ('m_animals', None), ('m_moobloom', None),
                 ('m_graveyard', None), ('m_wand', None)], pause=5.4),
     dict(id='P12',
-         text="*Two hundred and fifty one* mods. *Three hundred and seventy two* quests. *Sixteen* chapters. *One* dream.",
+         text="*Over two hundred and fifty* mods. *Three hundred and seventy two* quests. *Sixteen* chapters. *One* dream.",
          shots=[('stats', None)]),
     dict(id='P13', end=True,
          text="Play alone or with your friends, because the *server pack* is included. Two shader packs come with it too, just switch them on. *Dreamcraft*, free on *CurseForge*.",
@@ -78,13 +79,13 @@ HEARD = {'dreamcraft': ['dreamcraft', 'dreamcrafts', 'dreamcraftt'],
          'mutated': ['mutated', 'mutate'],
          'rogue': ['rogue', 'rouge', 'rogues']}
 # Zahlen, die Whisper als Ziffern schreibt (laengste zuerst ersetzen)
-NUMS = {'372': 'three hundred and seventy two', '251': 'two hundred and fifty one', '157': 'one hundred and fifty seven',
+NUMS = {'372': 'three hundred and seventy two', '250': 'two hundred and fifty', '157': 'one hundred and fifty seven',
         '16': 'sixteen', '10': 'ten'}
 
 POST = dict(
     v3=dict(
-        title="You fall asleep in Minecraft... and wake up in a dream with 251 mods",
-        body="""Dreamcraft is a free Minecraft modpack for 26.3 (Fabric): 251 mods, 372 quests in 16 chapters that guide
+        title="You fall asleep in Minecraft... and wake up in a dream with 250+ mods",
+        body="""Dreamcraft is a free Minecraft modpack for 26.3 (Fabric): 250+ mods, 372 quests in 16 chapters that guide
 you from the first tree to the Dream Star, 157 new biomes, castles and villages, a new Nether and a new End, the
 wizard, paladin, archer and rogue classes, mutant monsters, machines and quarries, real cooking - and a whole
 endless ocean dimension where you build your own raft (Beach Craft, made for Dreamcraft), with sharks,

@@ -1,0 +1,24 @@
+# dctest crates1610 (-Pscene=crates), 16.12.2026: Dreamcraft V1.6.10 jars, Quest Icons 1.3.7+26.3 release jar
+[07:42:54] [crates] Quest Icons 1.3.7+26.3
+[07:42:56] [crates] common #1, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:arrow=24} | ground {} | client = server | server {minecraft:arrow=24}
+[07:42:59] [crates] common #2, empty inventory: GOT LOOT | crates left 0 | gained {farmersdelight:rope=12} | ground {} | client = server | server {farmersdelight:rope=12}
+[07:43:01] [crates] common #3, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:torch=32} | ground {} | client = server | server {minecraft:torch=32}
+[07:43:04] [crates] rare #1, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:experience_bottle=16} | ground {} | client = server | server {minecraft:experience_bottle=16}
+[07:43:05] [crates] rare #2, empty inventory: GOT LOOT | crates left 0 | gained {raft:titanium_ingot=3} | ground {} | client = server | server {raft:titanium_ingot=3}
+[07:43:07] [crates] rare #3, empty inventory: GOT LOOT | crates left 0 | gained {raft:titanium_ingot=3} | ground {} | client = server | server {raft:titanium_ingot=3}
+[07:43:08] [crates] epic #1, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:netherite_scrap=1} | ground {} | client = server | server {minecraft:netherite_scrap=1}
+[07:43:09] [crates] epic #2, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:ancient_debris=2} | ground {} | client = server | server {minecraft:ancient_debris=2}
+[07:43:11] [crates] epic #3, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:netherite_upgrade_smithing_template=1} | ground {} | client = server | server {minecraft:netherite_upgrade_smithing_template=1}
+[07:43:12] [crates] legendary #1, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:nether_star=1} | ground {} | client = server | server {minecraft:nether_star=1}
+[07:43:13] [crates] legendary #2, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:music_disc_pigstep=1} | ground {} | client = server | server {minecraft:music_disc_pigstep=1}
+[07:43:15] [crates] legendary #3, empty inventory: GOT LOOT | crates left 0 | gained {minecraft:music_disc_pigstep=1} | ground {} | client = server | server {minecraft:music_disc_pigstep=1}
+[07:43:16] [crates] common, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:cooked_beef=6} | ground {} | client = server | server {minecraft:bread=12, minecraft:cooked_beef=6, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+[07:43:18] [crates] rare, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:iron_block=2} | ground {} | client = server | server {minecraft:bread=12, minecraft:iron_axe=1, minecraft:iron_block=2, minecraft:iron_pickaxe=1, minecraft:torch=20}
+[07:43:19] [crates] epic, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:diamond_block=1} | ground {} | client = server | server {minecraft:bread=12, minecraft:diamond_block=1, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+[07:43:20] [crates] legendary, crate behind tools in slot 5: GOT LOOT | crates left 0 | gained {minecraft:diamond_block=4} | ground {} | client = server | server {minecraft:bread=12, minecraft:diamond_block=4, minecraft:iron_axe=1, minecraft:iron_pickaxe=1, minecraft:torch=20}
+[07:43:22] [crates] common, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:iron_ingot=4} | ground {} | client = server | server {minecraft:iron_ingot=4}
+[07:43:23] [crates] rare, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:lapis_block=2} | ground {} | client = server | server {minecraft:lapis_block=2}
+[07:43:24] [crates] epic, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:diamond=5} | ground {} | client = server | server {minecraft:diamond=5}
+[07:43:26] [crates] legendary, stack of 3, first crate: GOT LOOT | crates left 2 | gained {minecraft:enchanted_golden_apple=2} | ground {} | client = server | server {minecraft:enchanted_golden_apple=2}
+[07:43:26] [crates] RESULT empty inventory, one crate: 0 of 12 openings gave nothing
+[07:43:26] [crates] RESULT other cases: 0 of 8 openings gave nothing

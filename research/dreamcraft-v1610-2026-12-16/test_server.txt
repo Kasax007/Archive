@@ -1,0 +1,10 @@
+# Server pack V1.6.10 on the V1.6.9 test world (srvtest.py, commands: reload, list), 16.12.2026
+[07:38:19] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+	- questsicons 1.3.7+26.3
+	- raft 3.4.12+26.3
+[07:39:18] [Server thread/INFO]: Done (1.363s)! For help, type "help"
+[07:39:18] [Server thread/INFO]: Loaded quest book '&dDreamcraft &7- Quest Book': 16 chapters, 372 quests
+[07:39:20] [Server thread/INFO]: System chat: Reloading!
+[07:39:27] [Server thread/INFO]: System chat: There are 0 of a max of 20 players online:
+[07:39:27] [Server thread/INFO]: Stopping server
+# ERROR lines in the whole log: 0

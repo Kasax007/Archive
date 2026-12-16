@@ -918,3 +918,47 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     player)` wie ein Klick im Screen. Menü-Felder per Reflection: `craftables`, `recipesForSelection`.
   - Kühlschrank füllen: `FridgeBlockEntity.getContainer()`. `item replace` geht nicht, das ist kein Vanilla-Container.
   - Block-IDs: `cookingforblockheads:cooking_table`, `counter`, `white_fridge` (es gibt kein „fridge“).
+
+## Stand 16.12.2026 (später) – Dreamcraft V1.6.10: alle fertigen Fixes sofort (Quest Icons 1.3.7, Beach Craft 3.4.12)
+
+- **Auslöser:** Nach V1.6.9 schrieb der Nutzer: „Ja ausblenden. Aber warum hast du nicht direkt alles geupdated damit
+  auch die quest rewardes und alles fixed sind??? Das ist ja dumm...“
+  - „Ja ausblenden“ war die Antwort auf die Frage nach dem Rezeptbuch-Knopf.
+  - **Lehre (wichtig):** Geht ein Update raus, kommt alles Fertige und Getestete mit. Fixes nicht für einen späteren
+    Termin (Wochenrunde) zurückhalten, auch wenn ein Termin vereinbart war. Steht auch in 07 („Arbeitsweise und
+    Veröffentlichen“).
+- **Inhalt:**
+  - **Quest Icons 1.3.7** (CurseForge **10350876**, `26.3` = `46c82f0`): Kisten-Fix, Theme mit Sperre, „X or 1 other
+    item“. 35/35 Unit-Tests.
+  - **Beach Craft 3.4.12** (CurseForge **10350877**, `release/3.4.12` = `cd5177f4`): Flaschenpost-Fix.
+  - **Dreamcraft V1.6.10:** die beiden Mods, dazu drei Quests in „4. Paths of Power“.
+    - „The Spell Binding Table“ und „A Book of Spells“: Spell-Book-Platz oben links statt Nebenhand, dazu der Tasten-Hinweis.
+    - Einstieg „Paths of Power“: Schild oder Essen in der Nebenhand schiebt den Zauber der Waffe auf Taste 1. Die
+      Zauberleiste steht links neben der Hotbar (vorher hieß es „above“).
+    - `config/nerb-client.json5`: `buttonMode: "HIDDEN"`.
+    - Modpack-Repo `26.3` = `eb24cf8`. Plan `tools/weekly/plan-2026-12-16-v1610.json`, Overlay `$SP/ovl1610` mit
+      `config/nerb-client.json5` und `config/questsicons/quests/chapters/power.snbt`.
+- **Tests (Bilder und Logs in `research/dreamcraft-v1610-2026-12-16/`):**
+  - Quests im Spiel geprüft (Screenshots der drei Quests). `qcheck.py --game`: 372 Quests, 0 Probleme.
+  - Kisten mit der Release-Jar: 0 von 12 ohne Beute, andere Fälle 0 von 8.
+  - Knopf weg (nichts an seiner Stelle, Drücken wirkungslos).
+  - Kochtisch PASS.
+  - Server-Pack auf V1.6.9-Welt: oben, 372 Quests, 0 ERROR.
+  - Dry-Run: 253 Dateien laden. Unterschied zu V1.6.9 nur Manifest, Knopf-Config und `power.snbt`; im Server-Pack
+    dazu die beiden Jars und README.
+  - `qcheck.py` liest `SP` jetzt aus der Umgebung (vorher fest ein alter Scratchpad-Pfad; `mkpack.py`, `qrun_plan.py`,
+    `qsource.py` u. a. haben ihn noch fest). Den Registry-Dump schreibt dctest `-Pscene=quests -Pdump=FILE`.
+- **Upload (`weekly_upload.py`, State `tools/weekly/state-2026-12-16-v1610.json`):**
+  - Quest Icons 10350876 und Beach Craft 10350877 hochgeladen 07:52 UTC, freigegeben 08:02 UTC.
+  - Dreamcraft V1.6.10: Client **10350978** (hochgeladen 08:03, freigegeben 08:10 UTC), Server-Pack **10350999**
+    (08:05, freigegeben 08:15 UTC). Den Server-Pack markiert der Nutzer von Hand. Modpack-Repo `26.3` = `09535d5`.
+  - Der erste Versuch mit dem Server-Pack (448 MB) brach mit `ConnectionResetError` ab. CurseForge hatte keine Datei
+    angelegt (`/files/<client>/additional-files` leer).
+  - Fix in `weekly_upload.py`: Ein Abbruch zählt als Fehlversuch. Vor jedem Versuch prüft `additional_named()`, ob es
+    die Datei schon gibt. Der zweite Lauf setzte dank State-Datei beim Server-Pack fort.
+  - Beach Craft `26.3` auf `release/3.4.12` = `cd5177f4` vorgespult.
+- **Antworten an die Melder (Entwürfe; der Nutzer postet selbst):** Darkfiend009 (Theme, Entwurf oben im Abschnitt vom
+  15.12.) und der Kisten-Melder (aktualisiert: „fixed in Quest Icons 1.3.7, in Dreamcraft V1.6.10, out now“).
+- **Wochenrunde 18.12.:** Quest Icons, Beach Craft und Dreamcraft hatten ihr Update diese Woche schon. Am 18.12. kommen
+  nur Tamacraft, Challenge Craft und das Challenge-Craft-Pack, außer es gibt bis dahin wieder echte Fixes für die
+  anderen.

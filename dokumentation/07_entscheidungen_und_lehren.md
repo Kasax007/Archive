@@ -40,6 +40,7 @@
 | **Höchstens 4 Agenten gleichzeitig** (dein Wunsch), Arbeit vorher in WIP-Commits sichern | Nutzungslimit; mehrere Pausen durch das Limit verloren so keine Arbeit (die WIP-Commits sieht man in jedem Repo). In der ersten Dreamcraft-Runde war es höchstens ein Subagent. |
 | **CurseForge-Beschreibungen von Hand einfügen** | Für Projektbeschreibungen gibt es keine API. Deshalb liegt jede als fertiges HTML für die Quellcode-Ansicht im Repo. |
 | **Server-Pack von Hand markieren** | `isServerPack` wird beim API-Upload ignoriert. |
+| **Geht ein Update raus, kommt alles Fertige mit** (seit 16.12.2026) | V1.6.9 brachte nur den Kochtisch-Fix. Der Kisten-Fix für die Quest-Belohnungen, der Flaschenpost-Fix und die Zauberbuch-Texte waren fertig, aber für die Wochenrunde am 18.12. zurückgehalten. Deine Antwort: „warum hast du nicht direkt alles geupdated … Das ist ja dumm“. Deshalb kam am selben Tag V1.6.10. Fertige und getestete Fixes warten nicht auf einen Termin. |
 | **Challenge Craft: Fixes nur auf einem Branch, keine Versionsänderung** | Jede Änderung von `mod_version` auf `26.3`/`26.3-lockout-bot` veröffentlicht automatisch – das braucht dein Go. |
 | **Tamagotchi 1.2.0 nicht selbst veröffentlicht** | Release läuft über Tag/Workflow; eine Sitzung darf keine Tags pushen und ein Release ist nach außen sichtbar. |
 | **Beach Craft 3.0.0 nicht hochgeladen** | Das Berechtigungssystem hat den Upload blockiert – du entscheidest. |

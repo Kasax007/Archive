@@ -1461,3 +1461,30 @@ Wochen-Update ohne neue Inhalte: Quest Icons 1.3.6, Beach Craft 3.4.10 und Tamac
   `plan-2026-12-16-v169.json`, beide bis 03:58 UTC freigegeben). Das Werkzeug kann jetzt mit `extra_files` und
   `extra_server_jars` fremde Mods tauschen. Modpack-Repo `26.3` = `00d4eae`.
   Bericht mit Vorher-/Nachher-Bildern: `research/cooking-table-2026-12-16/` im Archiv.
+
+
+## V1.6.10 (16.12.2026): Loot-Kisten behalten die Beute, Farbschemas im Questbuch
+
+Am selben Tag wie V1.6.9 nachgeschoben. Der Nutzer wollte nicht bis zur Wochenrunde am 18.12. warten, sondern alle
+fertigen Fixes sofort draußen haben („warum hast du nicht direkt alles geupdated … Das ist ja dumm“).
+- **Quest Icons 1.3.7** (10350876): Loot-Kisten behalten die Beute. Neu sind außerdem das Farbschema (Theme-Knopf im
+  Questbuch) und „X or 1 other item“.
+- **Beach Craft 3.4.12** (10350877): Die letzte Flaschenpost behält die leere Glasflasche.
+- **Quests in „4. Paths of Power“:**
+  - „The Spell Binding Table“ und „A Book of Spells“: Das Zauberbuch gehört in den Spell-Book-Platz oben links im
+    Inventar, nicht in die Nebenhand. Dazu ein Hinweis auf die Tasten „Spell Hotbar Slot“.
+  - Der Einstieg erklärt, dass Schild oder Essen in der Nebenhand den Zauber der Waffe auf Taste 1 schiebt.
+  - Die Zauberleiste steht links neben der Hotbar.
+- **Rezeptbuch-Knopf im Inventar ausgeblendet** (`config/nerb-client.json5`: `buttonMode: "HIDDEN"`). Er hatte keine
+  sichtbare Wirkung.
+- **Getestet im Pack:**
+  - Quest-Texte im Spiel geprüft; `qcheck.py --game` meldet 372 Quests, 0 Probleme.
+  - Loot-Kisten: 0 von 12 Öffnungen ohne Beute (mit 1.3.6: 12 von 12).
+  - Knopf weg, Kochtisch PASS.
+  - Server-Pack auf der V1.6.9-Testwelt: oben, 372 Quests, 0 Fehler.
+  - Probelauf: 253 Dateien laden.
+  - Bilder und Logs: `research/dreamcraft-v1610-2026-12-16/`.
+- **Dateien:** Client 10350978, Server-Pack 10350999 (hochgeladen 08:03 und 08:05 UTC mit
+  `plan-2026-12-16-v1610.json`, freigegeben bis 08:15 UTC; Modpack-Repo `26.3` = `09535d5`). Der erste Upload des Server-Packs brach mit „Connection reset“ ab; CurseForge hatte
+  keine Datei angelegt. `weekly_upload.py` wertet so einen Abbruch jetzt als Fehlversuch und prüft vor jedem neuen
+  Versuch, ob die Datei schon da ist. Beach Craft `26.3` ist auf `release/3.4.12` vorgespult.

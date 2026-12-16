@@ -1,0 +1,9 @@
+# dctest button1610 (-Pscene=recipebutton), 16.12.2026: config/nerb-client.json5 buttonMode HIDDEN
+# The widget still exists but is not visible: getChildAt at its position finds nothing, and a press changes nothing.
+[07:46:47] [button] ImageButton at 283,128 with the recipe book sprites: true; JEI overlay enabled: true
+[07:46:48] [button] cursor 879.0,411.0 = GUI 293.0,137.0, child there: none
+[07:46:48] [button] mouse held: JEI overlay enabled: true
+[07:46:49] [button] mouse released: JEI overlay enabled: true
+[07:46:56] [button] direct press: pressed; JEI overlay enabled: true
+[07:47:02] [button] pressed again; JEI overlay enabled: true
+[07:47:14] [button] done

@@ -510,14 +510,14 @@ Kleines Update zum Wochenende (Auftrag: jedes Projekt einmal für 26.3 aktualisi
   = `1d9e683`, `26.3` nachgezogen.
 - **Nicht dabei:** Modrinth, NeoForge und die anderen Minecraft-Versionen stehen weiter auf 1.3.0.
 
-## 17. Farbschemas (Themes), kommt mit 1.3.7 (Wunsch vom 15.12.2026)
+## 17. Farbschemas (Themes), seit 1.3.7 (Wunsch vom 15.12.2026)
 
 **Anlass:** Darkfiend009 fragte auf CurseForge nach dem Import seines FTB-Buchs: „Is there a customization option i may
 have missed to change the purple overall theme?“ Kasax007 antwortete „Not yet will add it to the to do list :)“.
 Auftrag des Nutzers am 15.12.: „Nehme das noch mit auf“, dann „Also für meinen mod quest icons als feature für
 Entwickler“. Seine Wahl auf Nachfrage: Entwickler können den Theme-Knopf der Spieler sperren (Standard: erlaubt),
-einzelne Farben exakt festlegen braucht es nicht. Das Theme kommt mit der Wochenrunde am 18.12. als 1.3.7 (nur
-Fabric 26.3).
+einzelne Farben exakt festlegen braucht es nicht. Das Theme kam am 16.12. mit 1.3.7 heraus (nur Fabric 26.3,
+siehe Abschnitt 18).
 
 **Für Spieler:**
 - Knopf **Theme** in der oberen Leiste des Buchs. Das Menü zeigt vor jedem Namen ein Farbkästchen und einen Haken
@@ -560,5 +560,22 @@ Fabric 26.3).
     eines Formularfelds (Ja/Nein, Auswahl) über seine Beschriftung.
   - Der Selbsttest braucht im Container einen Bildschirm: `Xvfb :97 …` und `DISPLAY=:97 SDL_VIDEO_FORCE_EGL=1`. Sonst
     bricht er mit „Unable to initialize SDL: No available video device“ ab.
-- **Changelog:** `docs/curseforge/changelog-1.3.7+26.3.md`. Die Versionsnummer wird erst in der Wochenrunde
-  hochgezählt.
+- **Changelog:** `docs/curseforge/changelog-1.3.7+26.3.md`. Release-Commit `46c82f0` (siehe Abschnitt 18).
+
+
+## 18. Quest Icons 1.3.7 (16.12.2026, nur Fabric 26.3)
+
+- **Inhalt:**
+  - Farbschemas mit Sperre für Pack-Entwickler (Abschnitt 17).
+  - Loot-Kisten behalten die Beute (Abschnitt 4).
+  - Bei zwei erlaubten Items heißt es „X or 1 other item“.
+- **Warum schon am 16.12.:** Geplant war die Wochenrunde am 18.12. Nach Dreamcraft V1.6.9 (Kochtisch-Fix) wollte der
+  Nutzer alle fertigen Fixes sofort draußen haben, vor allem den Kisten-Fix für die Quest-Belohnungen. Deshalb kam 1.3.7
+  zusammen mit Dreamcraft V1.6.10.
+- **Hochgeladen:** CurseForge **10350876** „Quest Icons 1.3.7 (Minecraft 26.3)“ (07:52 UTC, freigegeben 08:02 UTC).
+  Branch `26.3` = `46c82f0`.
+- **Geprüft:**
+  - 35/35 Unit-Tests beim Release-Build.
+  - Selbsttest 198/198 auf demselben Code (15.12.).
+  - Im Dreamcraft-Pack mit der Release-Jar: Loot-Kisten 0 von 12 ohne Beute (1.3.6: 12 von 12)
+    (`research/dreamcraft-v1610-2026-12-16/`).

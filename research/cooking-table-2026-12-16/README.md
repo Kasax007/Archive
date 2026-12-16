@@ -73,5 +73,6 @@ Szene `-Pscene=recipebutton`, Log `test_recipebutton.txt`.
   bleibt im Bild trotzdem sichtbar.
 - **Bewertung:** Das war in V1.6.8 genauso, NERBs Knopf-Code ist in 0.5 und 0.6.2 gleich. Die Änderung in V1.6.9 ist
   also neutral.
-- **Offen, falls gewünscht:** `buttonMode: "HIDDEN"` würde den wirkungslosen Knopf ausblenden. JEI blendet man mit
-  Strg+O aus.
+- **Erledigt in V1.6.10 (Wunsch des Nutzers):** `buttonMode: "HIDDEN"`, der wirkungslose Knopf ist weg. JEIs Liste
+  blendet man mit JEIs eigener Taste aus: Standard ist Strg+O (Strg oder Cmd plus Scancode 18, laut
+  `InternalKeyMappings` in JEI 31.14; im Pack nicht per Test geprüft).

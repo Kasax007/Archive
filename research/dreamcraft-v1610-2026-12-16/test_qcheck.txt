@@ -1,0 +1,2 @@
+# tools/qcheck.py --game regdump1610.json (registry dump of the running V1.6.10 client)
+checked 372 quests in 16 chapters against registry dump /tmp/claude-0/s/227496826151/scratchpad/regdump1610.json; 0 problems

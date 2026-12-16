@@ -1,0 +1,14 @@
+# dctest cook1610 (-Pscene=cooking), 16.12.2026: Dreamcraft V1.6.10 jars
+[07:50:46] [cooking] fridge: 3 minecraft:wheat
+[07:50:46] [cooking] server recipe displays: 17131 recipes, 16168 with a display, minecraft:bread has 1
+[07:50:49] [cooking] open: looking at BLOCK (3.5, 100.54792870185021, 1.96875)
+[07:51:02] [cooking] client after opening: KitchenMenu craftables=1 [ minecraft:bread ] recipesForSelection=null selectionRecipesPending=false selectedCraftable=null | screen KitchenScreen
+[07:51:02] [cooking] bread is in list slot 0
+[07:51:09] [cooking] client after selecting bread: KitchenMenu craftables=1 [ minecraft:bread ] recipesForSelection=1 selectionRecipesPending=false selectedCraftable=minecraft:bread | screen KitchenScreen
+[07:51:16] [cooking] server menu: KitchenMenu craftables=0 [ ] recipesForSelection=0 selectionRecipesPending=false selectedCraftable=minecraft:bread
+[07:51:17] [cooking] after the shift click: 2 bread, 0 wheat in the inventory, 0 wheat in the fridge
+[07:51:17] [cooking] RESULT PASS: recipes shown yes, 2 bread cooked from 3 wheat in the inventory and 3 in the fridge: true
+[07:51:24] [cooking] recipe book button: ImageButton at 283,128 with the recipe book sprites: true; JEI overlay enabled: true
+[07:51:29] [cooking] after a click on the button: JEI overlay enabled: true
+[07:51:34] [cooking] after a second click: JEI overlay enabled: true
+[07:51:38] [cooking] done

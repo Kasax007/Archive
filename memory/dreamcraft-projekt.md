@@ -1244,7 +1244,7 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **V1.6.12** (Freigabe des Nutzers 20:00 UTC: „alles testen und dann hochladen … Server auf den aktuellen Stand“):
   - Inhalt: Quest Icons 1.3.8, OPAC 0.34.1, MezzConfig, nur im Server-Pack Essential Commands und ServerCore,
     105 Mod-Updates (ohne Tectonic 3.1.0 Beta), Meißel-Taste von Rechiseled 1.3 auf Komma (Migration).
-  - Dateien: Client 10365462 (freigegeben 22:11), Server-Pack 10365464. Die hochgeladenen Zips sind laut CRC gleich
+  - Dateien: Client 10365462 (freigegeben 22:11), Server-Pack 10365464 (freigegeben 22:16 UTC). Die hochgeladenen Zips sind laut CRC gleich
     mit den geprüften.
   - Release-Check gegen V1.6.11: erster Lauf 111/115, die 4 FAIL behoben (Modpack 160c681, afdadd3, 966d73a), dann
     RUN3 65/65 PASS. Vergleichsbasis: `research/dreamcraft-releases/V1.6.12/`. Ausführlich:

@@ -147,7 +147,7 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [ ] **`/spawn set` auf dem Community-Server** (Nutzer, nach dem V1.6.12-Update): Am Spawn stehen und `/spawn set`
   tippen. Essential Commands braucht dafür OP-Stufe 4, und es nimmt die Position des Spielers. Bis dahin antwortet
   `/spawn` „no spawn set“.
-- [x] **V1.6.12 hochgeladen** (16.12., 22:06 UTC; Client 10365462, um 22:11 freigegeben; Server-Pack 10365464).
+- [x] **V1.6.12 hochgeladen und freigegeben** (16.12., 22:06 UTC; Client 10365462 um 22:11, Server-Pack 10365464 um 22:16).
   Release-Check 111/115 im ersten Lauf, nach den Fixes 65/65 PASS (RUN3).
 - [ ] Server-Pack 10365464 als Server Pack markieren (Nutzer, von Hand). Erst danach zeigt der Bisect-Katalog
   „Dreamcraft 26.3 Fabric“ V1.6.12 (etwa 45 Minuten), und der Community-Server kann umziehen (`bisect1612.py`).

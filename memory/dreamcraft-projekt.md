@@ -1318,3 +1318,27 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   (leer) und `/sicherung-vor-V1.6.12/` (Welt-Zip, 1,39 GB). Nichts löschen ohne Zustimmung.
 - Modpack `26.3` = `59837cf`. Davor kam der Film-Harness des TikTok-Agenten (`5b205c6`, geprüft: alle Film-Mixins
   sind ohne Film-Schalter wirkungslos, `require = 0` für Iris und Sodium).
+
+## Stand 17.12.2026 (00:45 UTC) – TikTok v3 „The Dream“ fertig
+
+- **Ergebnis:** 2:05,9, 1080×1920, 30 fps, 49 Clips aus 41 Shots, Spieler iwaL in jeder Szene. Das Konto „Ival“
+  gehört jemand anderem. Whisper findet 100 % der 301 Wörter. Musik „Five Armies“ (Kevin MacLeod, CC BY 4.0).
+  Dem Nutzer als volle Dateien geschickt.
+- **Ablage:**
+  - Archiv `dreamcraft/tiktok-v3/` (Teile je unter 72 MB) und `footage/dc3/` (41 Shots, CRF 16, mit Ton-Protokoll),
+    Commits `372dc68`, `92f4a78`.
+  - Film-Harness im Modpack `5b205c6` (von mir geprüft: Mixins nur mit Film-Schaltern aktiv, `require = 0` für Iris und
+    Sodium).
+- **Neu bauen:**
+  1. Frames aus `footage/dc3/<shot>.mp4` nach `$SP/tt3/film/<shot>/f%05d.jpg` zurückholen, `.sounds.jsonl` und
+     `.shot.json` dazulegen.
+  2. Stimme mit `tools/tts_kokoro.py v3`.
+  3. `tt3.py --endcard --deliver` (etwa 8 min auf 4 CPUs).
+- **„250+ Mods“:** CurseForge zählt die Client-Mods ohne die 2 Shader-Packs, also 251 in V1.6.11 und 253 in V1.6.12.
+  `mods.json` in V1.6.12 hat 255 Einträge, darunter Server-Mods.
+- **Harness-Lehren** (Einzelheiten in `tools/dctest/README.md` und `PLAN.md`):
+  - Direkt nach einem Teleport sind die Chunks nicht geladen. `getHeight` liest dann den Weltboden; erst nach `ready()`
+    suchen.
+  - Im Hochformat bei FOV 80 ist der halbe Bildwinkel nur etwa 25°: seitlicher Versatz unter 0,35 × Abstand.
+  - Mit Shadern 1,15–2,1 s pro Bild, VmHWM bis 11,7 GB bei 6 GB Heap.
+- **Optional (Nutzer):** Limiter auf −1 dBTP, Untertitel über dem Leviathan (siehe 08).

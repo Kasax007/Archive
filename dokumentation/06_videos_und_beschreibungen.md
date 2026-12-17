@@ -7,6 +7,35 @@ Absatz mit Whisper geprüft. Musik von Kevin MacLeod (incompetech.com, CC BY 4.0
 
 ## 1. Neu in diesem Projekt
 
+### Dreamcraft-TikTok v3 „The Dream“ (`dreamcraft/tiktok-v3/`, 17.12.2026)
+Showcase-Short für Dreamcraft 26.3, **2:05,9**, gefilmt mit Shadern (Complementary Reimagined). In jeder Szene spielt
+der Nutzer mit Skin und Namen **iwaL**.
+- **Ablauf:**
+  - Hook: „You fall asleep … and wake up in a dream“ mit „250+ MODS. ONE DREAM.“
+  - Dann der Weg durch das echte Quest-Buch, mit Kapitel-Etiketten und dem Fortschrittsbalken EARLY – MID – LATE – END:
+    erster Baum, Tavernen, Kochen, seltene Haustiere (Tamacraft), Diamanten, Maschinen und Steinbruch, die Klassen
+    (Zauberer, Paladin, Bogenschütze, Schurke), Burgen und Monster, der neue Nether, das endlose Meer (Beach Craft)
+    mit Floß, Leuchtturm, versunkener Stadt und dem Leviathan, das End mit Drache und Flügeln, der Traumstern.
+  - Montage „so much more“, Zahlenkarte „250+ MODS · 372 QUESTS · 16 CHAPTERS · 1 DREAM“, Hinweis auf den Server-Pack
+    und die zwei Shader-Packs, Endkarte „Free on CurseForge“.
+- **Prüfung:**
+  - Whisper erkennt 100 % der 301 Wörter in beiden Mischungen.
+  - Die Musik liegt −14 dB unter der Stimme, Lautheit −13,6 LUFS.
+  - Der Flacker-Check meldet nur 91,1 s (der Traumstern leuchtet auf, gewollt).
+  - Kontaktbogen und jede Schnittstelle angesehen.
+- Musik „Five Armies“ von Kevin MacLeod (CC BY 4.0). Gesamtlänge 49 Clips aus 41 Shots.
+- Neu bauen: siehe `PLAN.md` dort, Abschnitt 11. Der Film-Harness liegt im Modpack-Repo (`tools/dctest`, `DcShots.java`,
+  Modpack `5b205c6`).
+
+| Datei | Inhalt |
+| --- | --- |
+| `dreamcraft_tiktok_v3_captions_music_part1/2.mp4`, `…_captions_nomusic_…` | mit Untertiteln, mit / ohne Musik (ganz je ~122 MB, deshalb in zwei Teilen) |
+| `dreamcraft_tiktok_v3_clean_music_part1/2.mp4`, `…_clean_nomusic_…` | ohne Untertitel |
+| `dreamcraft_tiktok_v3.srt`, `dreamcraft_tiktok_v3_voice.m4a` | Untertitel, Sprachspur |
+| `dreamcraft_tiktok_v3_post.txt` | Titel „You fall asleep in Minecraft... and wake up in a dream with 250+ mods“, Beschreibung, Link, Musik-Credit, Hashtags |
+| `dreamcraft_tiktok_v3_contact_sheet.png`, `stills/endcard.png` | Kontaktbogen, Endkarte |
+| `PLAN.md`, `tools/` | Plan mit Ergebnis und Neubau, Schnitt `tt3.py` (`name@a-b` spielt nur a bis b Sekunden eines Takes, verlangsamt) |
+
 ### Dreamcraft-TikTok (`dreamcraft/tiktok/`)
 Schneller Promo-Short für Dreamcraft 26.3, **44,2 s**.
 - **Ablauf:** Hook mit Luftaufnahme einer Burg und dem Titel „MINECRAFT 26.3 MODPACK“, dann Hauptmenü, Quest-Buch,
@@ -77,6 +106,7 @@ Rohmaterial als eine MP4 pro Shot (CRF 15–18). Zurück zu Einzelbildern: `ffmp
 
 | Ordner | Shots | Größe | Inhalt |
 | --- | --- | --- | --- |
+| `footage/dc3` | 41 | 331 MB | **Dreamcraft-TikTok v3** mit Shadern und Spieler iwaL, je Shot mit `.sounds.jsonl` und `.shot.json` |
 | `footage/dc` | 13 | 39 MB | **Dreamcraft-TikTok v2** mit Shadern: castle, end, kitchen, magic, menu, menu_land (Hochformat-Ausschnitt aus dem Menü-Standbild), mutant, nether, questbook, raft, shark, tech, village; teils mit `.sounds.jsonl` / `.shot.json` |
 | `footage/bc` | 43 | 147 MB | **Beach-Craft-Review:** z. B. bc_beach, bc_craft_portal, bc_portal_light, bc_portal_trip, bc_portal_arrive, bc_island, bc_debris, bc_hook, bc_catcher, bc_purifier, bc_grill, bc_crops, bc_scarecrow, bc_shark, bc_shark_attack, bc_receiver, bc_paddle, bc_armor, bc_detector, bc_disc, bc_power, bc_quarry, bc_furnaces, bc_deco, bc_raft_tour; jeweils mit Ton-Protokoll `<shot>.sounds.jsonl` |
 | `footage/tama`, `footage/tama2` | 28 / 44 | 163 / 269 MB | Tamagotchi (Oktober): Short/Showcase bzw. Review-Schnitt 1.1 mit Ton-Protokollen |

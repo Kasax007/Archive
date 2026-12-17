@@ -7,6 +7,10 @@ ServerCore. Der erste Versuch scheiterte an meinem Angleich-Skript; der Server w
 **Für dich offen:**
 - Einmal online kommen: Der Spawn-Claim läuft dann von selbst (Wächter seit 00:30 UTC). Danach am Spawn `/spawn set`.
 - Die Dreamcraft-Beschreibung und die Kurzbeschreibung einfügen (Absatz unten).
+- **TikTok v3 „The Dream“** ist fertig (`dreamcraft/tiktok-v3/`, siehe 06). Optional:
+  - Spitzenpegel −1 dBTP: Die Ausgabe liegt bei +0,3 bis +0,6 dBFS, wie bei allen Videos mit +2 dB nach loudnorm.
+  - In der Fassung mit Untertiteln verdeckt „Something huge is waking up.“ etwa 1,5 s lang einen Teil des Leviathans.
+  - Die Inhaltstabelle in der `CLAUDE.md` des Archivs kennt `footage/dc3` und `dreamcraft/tiktok-v3/` noch nicht.
 
 **Stand 16.12.2026 (22:45 UTC, Beschreibung korrigiert).** Auf der Dreamcraft-Seite standen das Bisect-Kopfbild als
 `![Dreamcraft](…)` und die Überschrift mit `**`, dazu fehlten 7 Zeilenumbrüche: Diese Stellen waren im gespeicherten

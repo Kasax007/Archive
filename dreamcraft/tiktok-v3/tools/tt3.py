@@ -10,7 +10,8 @@ Pillen, Shader-Hinweis, Logo-Titel, Hook-Zeile, Leviathan-Titel, Montage-Etikett
   --audio    Stimme, SRT, Mixe und Pruefung, aber kein Video
   --film     Ordner mit den Shot-Ordnern (Vorgabe $SP/tt3/film; zum Probeschnitt $SP/tt3/scout)
   --deliver  fertige Dateien nach Archive/dreamcraft/tiktok-v3 kopieren (zu grosse Dateien geteilt)
-Shots im Skript: 'name' oder 'name@2.5' (die Aufnahme ab 2,5 s), 'name?' (darf fehlen)."""
+Shots im Skript: 'name' oder 'name@2.5' (die Aufnahme ab 2,5 s), 'name@0.8-4.2' (nur 0,8–4,2 s, langsamer bis 0,7),
+'name?' (darf fehlen)."""
 import os, sys, re, json, math, subprocess, shutil
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -136,7 +137,7 @@ def parse_shot(spec):
     off = None
     if '@' in spec:
         spec, o = spec.split('@')
-        off = float(o)
+        off = tuple(float(x) for x in o.split('-')) if '-' in o else float(o)   # 'name@0.8-4.2': only 0.8-4.2 s
     return spec, off, opt
 
 
@@ -192,6 +193,8 @@ def plan(cfg, wbp, pstart, total, root):
                 print(f'  warning: {p["id"]} {shot} only {(fe - fa) / FPS:.2f} s')
             l = (fe - fa) / FPS
             S = len(cut._files(d)) / FPS
+            if isinstance(off, tuple):                   # an end inside the take: the clip slows down (>= 0.7) to fit
+                off, S = off[0], min(S, off[1])
             k = use.get(shot, 0)
             use[shot] = k + 1
             speed, hold, start = 1.0, 0.0, 0.0

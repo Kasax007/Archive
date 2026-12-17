@@ -1,7 +1,8 @@
 # Dreamcraft 26.3 – TikTok v3 („The Dream“): Plan
 
-Stand: 16.12.2026, Phase 2 (Dreh und Schnitt, freigegeben). Phase 1 (Vorproduktion, Kalibrierung) ist abgeschlossen;
-was sich seitdem geändert hat, steht in Abschnitt 0. Die Abschnitte 1–6 sind der Plan aus Phase 1.
+Stand: 17.12.2026, **fertig**: gedreht (16.12., Stapel S1–B7b), geschnitten und gerendert; Ergebnis, Dateien und
+Prüfungen in Abschnitt 11. Was sich gegenüber Phase 1 (Vorproduktion, Kalibrierung) geändert hat, steht in Abschnitt 0;
+die Abschnitte 1–6 sind der Plan aus Phase 1.
 
 **Auftrag:** Neuer Trailer für das Modpack Dreamcraft (CurseForge 545167, Minecraft 26.3, Fabric, V1.6.11), etwa
 2–3 Minuten, hochkant 1080×1920, 30 fps, Englisch, mit Shadern und hoher Sichtweite. Er soll zeigen, worauf wir am
@@ -34,12 +35,13 @@ Creative Director.
 | Floß | Begleitfahrt knapp über dem Wasser | 6 s: Drohne kommt aus 16 m Höhe über dem endlosen Meer herunter bis neben das Floß |
 | Drache | Drache kreist um die Säulen, Kamera folgt ihm | In den Scouts B–D war der kreisende Drache nur ein Fleck hinter einer Säule (70–110 Blöcke weit). Jetzt **schwebt** ein Drache (Phase 10, schlagende Flügel) vor dem Spieler und schaut ihn an; der Drache des Kampfes wird weit weg eingefroren, damit nur einer im Bild ist. Scout E (34 Blöcke vor, 20 hoch): sichtbar, aber nur ein Fünftel der Bildbreite, und iwaL rutschte links aus dem Bild (die Kamera stand 1,1 rechts, die halbe Bildbreite sind nur 25°). Jetzt 24 vor und 15 hoch, Kamera 0,6 rechts und 3 hinter dem Spieler |
 | Leviathan | tief vor dem Spieler, Boss steigt dahinter auf | 210 Bilder: Altar, Blasen, Aufstieg, Brüllen (um Bild 65), Abtauchen; Blick fest auf die Beckenmitte (11,5 Blöcke vor dem Spieler). Scout C: aus 4 m Abstand nur ein kleiner Kopf. Scout E (Sichtfeld 56, 2,4 hinter und 2,4 über dem Spieler): der Hinterkopf füllte die Bildmitte unten und verdeckte den Boss, der ein Viertel der Breite hatte. Jetzt Teleobjektiv (Sichtfeld 38) tief hinter der linken Schulter mit langsamer Fahrt nach vorn: der Boss (etwa 2 Blöcke breit) links der Mitte, iwaL ab den Oberschenkeln rechts, beide auf einer Höhe |
-| Biom-Shots (P02) | Bryce Canyon im Orbit, Himmelsinseln in der Seitfahrt | Scouts C–E: Bryce Canyon zeigte nie einen Canyon (erst Fichten auf dem Plateau, dann ein Fluss an der Kante, dazu Laubreste der Schneise). Ersetzt durch **Lavender Valley** (Terralith: lila Laub, Alium und Flieder; Shot `biome_lavender`): flaches trockenes Land im Biom, offenste Richtung, Kran von der Schulter nach oben, Vormittag. Himmelsinseln: Spieler 2 Blöcke vor der Inselkante (Scout E: die Drohne 9 Blöcke hinter ihm stand im Hügel der Insel); jetzt ein Kran dicht hinter ihm, Blick hinaus und über die Kante nach unten |
+| Biom-Shots (P02) | Bryce Canyon im Orbit, Himmelsinseln in der Seitfahrt | Scouts C–E: Bryce Canyon zeigte nie einen Canyon (erst Fichten auf dem Plateau, dann ein Fluss an der Kante, dazu Laubreste der Schneise). Ersetzt durch **Lavender Valley** (Terralith: lila Laub, Alium und Flieder; Shot `biome_lavender`). B5: `vantage()` stellte den Spieler auf einen Stamm in der Krone (nur Laub im Bild); B6 mit `clearing()` (nächste trockene, flache Lichtung ohne Laub darüber, Blick über offenen Vordergrund zu den meisten Kronen): gut, Kran von der Schulter nach oben, Vormittag. Himmelsinseln: Scout E (Drohne im Hügel der Insel), B5 (Kran sah auf den Hang hinter dem Spieler) und B6 (Drohne vor ihm zeigte nur einen Terrassenhang) scheiterten. B7: die neue Kantensuche `skyRim()` lief direkt nach dem Teleport, als die Chunks ringsum noch nicht geladen waren (Höhen lasen sich als Weltboden), fand nichts, die Kamera sah in einen Grasblock. **B7b:** Suche erst nach dem Settle, Chunks vorher geladen: Kante auf Höhe 195 mit einer zweiten Insel voraus; iwaL steht am Rand über einem Wolkenmeer, der Kran steigt auf – gut |
 | Taverne | `locate structure`, Tür-Suche | Tavernen offener Biome, zuerst Schnee; findet die Tür-Suche nichts, steht der Spieler südlich vor dem Bauwerk; im Schnitt ab 1,1 s (vorher ist er nur am Bildrand) |
 | Zeitpunkte im Shot | – | Aktionen laufen in Spiel-Ticks (20 pro s), die Bilder in 30 pro s. Axt (Baum), Spitzhacke (Diamant) und der zweite Zauber (Mutant) waren in Bildern gerechnet und kamen zu spät; neu gesetzt (Baum fällt bei „comes down“, Diamant bricht bei „diamonds“) |
-| Schnittanker | – | Dorf ab 0,8 s (eine Laterne vor der Linse), Lavendel 1,4 s und Inseln 2,5 s (vorher 0,6 / 2,1 s), Drache 1,5 s |
+| Schnittanker | – | Dorf ab 0,8 s (eine Laterne vor der Linse), Lavendel 1,4 s und Inseln 2,5 s (vorher 0,6 / 2,1 s), Drache 1,5 s. Endfassung: Lavendel ab 1,0 s (vorher der unscharfe Kopf dicht vor der Linse), Wegstein ab 0,5 s (vorher blitzt die Wegstein-GUI auf), Leviathan in P08 nur 0,8–4,2 s der Aufnahme, auf 0,73 verlangsamt (Aufstieg bei „something“, Brüllen bei „waking up“, Ende beim Abtauchen statt auf dem leeren Becken), End-Inseln nur 0–2 s auf 0,71 (danach ist iwaL nur noch ein Punkt). Dafür neu im Planer: `name@a-b` spielt nur a bis b s und verlangsamt bis 0,7 |
 | Mod-Zahl | 251 Mods | **„250+“** (Stimme „over two hundred and fifty mods“, Karten „250+ MODS“), Entscheidung des Koordinators am 16.12.: die CurseForge-Beschreibung zählt Client-Mods ohne die zwei Shader-Packs (251 in V1.6.11, 253 in V1.6.12, die am selben Abend erscheint); `pack/mods.json` enthält auch reine Server-Mods (V1.6.12: 255 Einträge) und taugt nicht als Zahl für Spieler. 372 Quests in 16 Kapiteln gelten weiter |
-| Moobloom (Montage) | Herde vor dem Spieler, Kamera 8 Blöcke vorn | Scout E: vor dem Settle gerufen, war die Herde beim ersten Bild weggelaufen. Jetzt erst nach dem Settle gerufen, ohne KI (`NoAI`), dicht neben dem Spieler; Kamera 5 Blöcke vorn |
+| Moobloom (Montage) | Herde vor dem Spieler, Kamera 8 Blöcke vorn | Scout E: vor dem Settle gerufen, war die Herde beim ersten Bild weggelaufen. Jetzt erst nach dem Settle gerufen, ohne KI (`NoAI`), dicht neben dem Spieler; Kamera 5 Blöcke vorn. B5: die Kuh am Bildrand abgeschnitten (1,7 Blöcke seitlich); B6: Kuh und Kalb nah an der Mittellinie – gut |
+| Harness | Änderungen bleiben während des Drehs uncommittet | Nach dem Dreh als ein Commit **`5b205c6`** auf 26.3 (auf origin/26.3 rebased, also gegen Fabric API 0.169.4 kompiliert; vom Koordinator geprüft). Die Iris- und Sodium-Injektoren haben `require = 0`, damit ein Mod-Update nur das Film-Feature abschaltet und den Client des Release-Checks nicht beim Start abstürzen lässt |
 
 ## 1. Was v3 besser macht als v2
 
@@ -320,7 +322,8 @@ Setzen pro Shot und ~1 min Welt pro Lauf: gut 2,5 h in sieben Läufen.
 | Klassen, mutant (B3) | 16 | 0–44 s | 1 499–1 683 ms |
 | tech_workshop, quarry (B3) | 10 / 12 | 0 s | 1 407 / 1 343 ms |
 
-S1: 550 Bilder in 25 min, S2: 790 Bilder in 34 min, B3: 595 Bilder in 27 min (je ~3–4 min Spielstart und ~50 s Welt). Höchster Speicher:
+S1: 550 Bilder in 25 min, S2: 790 Bilder in 34 min, B3: 595 Bilder in 27 min, B4: 620 in 27 min, B5: 835 in 35 min,
+B6: 775 in 33 min, B7/B7b: je 75 in 6–8 min (je ~3–4 min Spielstart und ~45–60 s Welt; 1,15–2,1 s pro Bild). Höchster Speicher:
 VmHWM 11,7 GB (castle_reveal, RD 20), Heap bis 6,1 von 6 GB. Mit Shadern also 1,35–1,9 s pro Bild, etwas
 schneller als in der Kalibrierung (~1,8 s bei RD 16 und 24).
 
@@ -345,7 +348,9 @@ Skript `$SP/tt3/film.sh` (sichert `iris.properties` und die Gleiter-Konfiguratio
 | Pause | Lock für den Koordinator: Baseline V1.6.11, Release-Check V1.6.12 (Veröffentlichung für den Community-Server), zwei kurze Client-Läufe | – | 20:34–~22:20 |
 | B4 Höhle, Nether und End | cave_diamonds, nether_portal, nether_jungle, ember_pup, end_islands, dragon (neu: 24 vor, 15 hoch; jetzt gut groß, Spieler bleibt im Bild), elytra | 8–16 | 22:11–22:38 (Lock ab 22:11 zurück) |
 | B5 Biome und Meer | biome_lavender, biome_sky, m_moobloom, raft_sail, sharks, lighthouse, dive_city, leviathan (Sichtfeld 38: Boss groß links, iwaL rechts). Gut: Meer und Leviathan. Neu zu drehen: Lavendel (`vantage` stellte den Spieler auf einen Stamm in der Krone), Himmelsinsel (der Kran sah auf den Hang hinter dem Spieler), Moobloom (Kuh am Bildrand abgeschnitten) | 10–20 | 22:38–23:13 |
-| B6 Finale | biome_lavender (Lichtung neben dem Fund, Blick über offenen Vordergrund zu den Kronen), biome_sky (Drohne vor dem Spieler über der Tiefe), m_moobloom (beide Kühe nah an der Mittellinie), dream_star, sechs Montage-Clips, tree_fall (Axt früher) | 8–20 | ab 23:14 |
+| B6 Finale | biome_lavender (Lichtung neben dem Fund, Blick über offenen Vordergrund zu den Kronen), biome_sky (Drohne vor dem Spieler über der Tiefe), m_moobloom (beide Kühe nah an der Mittellinie), dream_star, sechs Montage-Clips, tree_fall (Axt früher). Gut bis auf biome_sky (nur ein Terrassenhang); der Baum fällt bei Bild 100 („comes down“) | 8–20 | 23:13–23:47 (775 Bilder) |
+| B7 Himmelsinsel | biome_sky mit der Kantensuche `skyRim()`: fand nichts (Chunks nach dem Teleport noch nicht geladen), unbrauchbar | 20 | 23:49–23:57 |
+| B7b Himmelsinsel | biome_sky, Suche nach dem Settle: Kante auf Höhe 195, gut. Danach Ende des Drehs | 20 | 23:59–00:05 |
 
 **Wichtig:** `film.sh` kompiliert vor jedem Lauf den aktuellen Quelltext. Änderungen für spätere Stapel deshalb erst
 mit `compileJava` prüfen, wenn kein eigenes Spiel läuft (sonst lädt das laufende Spiel neue Klassen nach).
@@ -376,3 +381,26 @@ Musik), SRT, Sprachspur, Post-Text mit Hashtags und Musik-Credit. Abgabe in `dre
 ## 10. Offene Fragen an den Nutzer
 
 Alle beantwortet (siehe Abschnitt 0).
+
+## 11. Ergebnis (17.12.2026)
+
+- **Video:** 2:05,9 (125,9 s), 1080×1920, 30 fps, H.264 (CRF 20) mit AAC 48 kHz; 49 Clips (im Schnitt 2,57 s),
+  13 Absätze, 301 Wörter, 80 Untertitel. Vier Fassungen (mit/ohne Untertitel × mit/ohne Musik), je etwa 122 MB, im
+  Archiv in zwei abspielbare Hälften geteilt (`…_part1.mp4` bis etwa 65,5 s am nächsten Keyframe nach der Mitte, `…_part2.mp4`); zusammenfügen wie in
+  `longform/README.md` (concat, `-c copy`).
+- **Prüfungen:** Whisper auf beiden Mixen 100,0 % der 301 Wörter, nichts verfehlt. Musik −14,0 dB unter der Stimme,
+  Lautheit −13,6 LUFS integriert (True Peak +0,3 bis +0,6 dBFS). Flacker-Prüfung: nur noch der Lichtwechsel bei
+  91,1 s, wenn der Dream Star aufleuchtet (gewollt). Ein Helligkeitssprung bei 65,9 s (die Drohne verlässt im
+  `raft_sail`-Take bei Bild 15 die Wolkenschicht) ist mit `raft_sail@0.55` weggeschnitten. Kontaktbogen angesehen,
+  Stichproben an den Schnittstellen (Lavendel, Himmelsinsel, Leviathan in P08: Aufstieg bei „something“, Brüllen bei
+  „waking up“, Abtauchen am Ende).
+- **Dateien hier:** `dreamcraft_tiktok_v3_{captions,clean}_{music,nomusic}_part{1,2}.mp4`, `dreamcraft_tiktok_v3.srt`,
+  `dreamcraft_tiktok_v3_voice.m4a` (reine Sprachspur), `dreamcraft_tiktok_v3_post.txt` (Titel, Beschreibung,
+  Hashtags, Musik-Credit), `dreamcraft_tiktok_v3_contact_sheet.png`, `stills/endcard.png`. Footage: 41 Shots in
+  `footage/dc3/` (CRF 16, je mit `.sounds.jsonl` und `.shot.json`).
+- **Neu bauen:** Footage zurück in Bilder (`ffmpeg -i footage/dc3/<shot>.mp4 -q:v 2 $SP/tt3/film/<shot>/f%05d.jpg`,
+  dazu `.sounds.jsonl` → `sounds.jsonl` und `.shot.json` → `shot.json` in denselben Ordner), Stimme mit
+  `tools/tts_kokoro.py v3`, dann `SP=$SP HF_HOME=$SP/hf $SP/tts/bin/python tools/tt3.py --endcard --deliver`
+  (etwa 8 min auf 4 CPUs). Schnittpunkte und Zeitlupen stehen in `tools/script.py` (`name@a` oder `name@a-b`).
+- **Harness:** `tools/dctest` im Repo Modpack-Development, Branch 26.3, Commit `5b205c6` (nach dem Dreh auf
+  origin/26.3 rebased, vom Koordinator geprüft).

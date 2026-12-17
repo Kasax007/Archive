@@ -1,5 +1,13 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 17.12.2026 (00:35 UTC, Community-Server auf V1.6.12).** Bisects Katalog zog um 00:13 UTC nach. Seit 00:28 UTC
+läuft der Server mit V1.6.12: 215 Mods, Quest-Buch mit 372 Quests, Open Parties and Claims, Essential Commands,
+ServerCore. Der erste Versuch scheiterte an meinem Angleich-Skript; der Server war rund 10 Minuten offline (Details in
+01, Lehren in 07). Für das nächste Update gibt es `tools/community-server/server_update.py` (Modpack `59837cf`).
+**Für dich offen:**
+- Einmal online kommen: Der Spawn-Claim läuft dann von selbst (Wächter seit 00:30 UTC). Danach am Spawn `/spawn set`.
+- Die Dreamcraft-Beschreibung und die Kurzbeschreibung einfügen (Absatz unten).
+
 **Stand 16.12.2026 (22:45 UTC, Beschreibung korrigiert).** Auf der Dreamcraft-Seite standen das Bisect-Kopfbild als
 `![Dreamcraft](…)` und die Überschrift mit `**`, dazu fehlten 7 Zeilenumbrüche: Diese Stellen waren im gespeicherten
 Text Markdown mitten im HTML, das CurseForge dort nicht umsetzt (Details in 06). Neue Fassung: reines HTML, Bisect-Links
@@ -153,8 +161,8 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [x] **Spell-Hotbar-Tasten (V1.6.12):** Zauber 1–4 auf X, Z, Feststelltaste und Maustaste 4, eigene Belegungen
   bleiben (Quest Icons 1.3.8, `key_migrations`). Spieltest am 16.12. grün: Update 26/26, eigene Tasten 18/18, zweiter
   Start 12/12, Neuinstallation 20/20; Selbsttest Quest Icons 205/205. Veröffentlichung mit V1.6.12 am 18.12.
-- [ ] **Spawn-Claim auf dem Community-Server** (nach dem V1.6.12-Update): `tools/community-server/spawn_claim.py
-  cea4ac7f watch` wartet, bis iwaL online ist, und schickt dann über die Konsole
+- [ ] **Spawn-Claim auf dem Community-Server** (der Wächter läuft seit 17.12., 00:30 UTC, höchstens 12 Stunden):
+  `tools/community-server/spawn_claim.py cea4ac7f watch` wartet, bis iwaL online ist, und schickt dann über die Konsole
   `execute as iwaL run oclaims server claim 416 208 511 303 anyway`. Danach prüft es den Schutz mit TNT hoch über dem
   Spawn. Diese Befehle sind im Test-Client geprüft (`SpawnClaim -Pconsole`, 7/7 PASS). PvP und feindliche Mobs sind in
   Server-Claims aus (Server-Claim-Config, schreibt `bisect1612.py align`). Das Datenpaket dafür ging nicht und ist
@@ -166,10 +174,8 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   Release-Check 111/115 im ersten Lauf, nach den Fixes 65/65 PASS (RUN3).
 - [x] Server-Pack 10365464 ist markiert (16.12., 22:26:50 UTC). Danach zieht der Bisect-Katalog „Dreamcraft 26.3
   Fabric“ nach: bei V1.6.10 nach 29 Minuten (markiert 08:28, Katalog 08:56), bei V1.6.11 nach 24 Minuten (15:27 →
-  15:50). Bei V1.6.12 stand er um 23:45 UTC noch auf 1.6.11 (`updated_at` zeigt seltsamerweise 17.12., 03:45:29Z,
-  also eine Zeit in der Zukunft). `serverupdate1612.sh` fragt bis etwa 08:15 UTC alle 5 Minuten und zieht den
-  Community-Server dann selbst um (`bisect1612.py`). Steht der Katalog am 17.12. morgens noch auf 1.6.11: Bisect
-  bitten, den Katalog-Eintrag (Jar 3770, Modpack 27187) neu einzulesen.
+  15:50). Bei V1.6.12 kam er erst um 00:13 UTC (nach 1 Stunde 46 Minuten). Der Community-Server läuft seit 00:28 UTC mit
+  V1.6.12; die Panne beim ersten Versuch und die Behebung stehen in 01 („Update auf V1.6.12“).
 - [ ] **Bisect-Tagessicherung:** Die vom 16.12. fehlt. Die API zeigt 13 Sicherungen (3.12. bis 15.12., je etwa
   02:00 UTC), bei jedem Aufruf eine andere Teilmenge. `bisect1612.py install` sichert die Welt deshalb vorher selbst
   als Zip nach `/sicherung-vor-V1.6.12`.

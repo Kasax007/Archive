@@ -1298,3 +1298,23 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   mit User-Agent `Kasax007-release/1.0` liefert beim Hauptfile `hasServerPack`. Die Liste aller Versionen gibt
   `…/files?pageSize=50&sort=dateCreated&sortDescending=true`. Ergebnis vom 16.12. steht in 08: Bei Dreamcraft fehlen
   V1.1, V1.2.1, V1.4.2, V1.6.1, V1.6.2, V1.6.7 und V1.6.9 (optional). Im Challenge-Craft-Pack ist alles markiert.
+
+## Stand 17.12.2026 (00:35 UTC) – Community-Server läuft mit V1.6.12
+
+- Bisects Katalog zog um 00:13 UTC nach, also 1 h 46 min nach der Markierung. Ein Container-Neustart um 00:11 hatte
+  `serverupdate1612.sh` beendet; es wurde um 00:12 neu gestartet.
+- **Erster Versuch gescheitert (meine Schuld):** `install()` wartete auf `status` statt auf `is_installing`.
+  `align()` lief mitten in Bisects Install, verglich undekodierte Namen (`%2b`) und verschob 142 Jars sowie die neue
+  Start-Jar. Der Server startete nicht. Das Skript meldete trotzdem „UPDATED“, weil es den alten Log las.
+  Offline war er 00:18:44–00:28:14.
+- **Behebung:** `$SP/p1/fix1612.py`: zweiter Install mit Warten auf `is_installing` (24 s), Angleichung dekodiert
+  (215/215), dann Start. Danach Chunk-Loader-Grenzen (vom Install auf Pack-Standard gesetzt) zurück auf 100 / 4320
+  und ein Neustart um 00:31.
+- **Werkzeug für die nächsten Versionen:** `tools/community-server/server_update.py` (Modpack `59837cf`), Aufruf
+  `server_update.py cea4ac7f VERSION ZIP check|snapshot|install|align [--dry]|start|all`. Lehren in 07.
+- Spawn-Claim-Wächter läuft seit 00:30 UTC (PID 7122, Log `$SP/p1/spawnclaim_watch.log`, höchstens 12 h). Offen
+  (Nutzer): online kommen, danach `/spawn set` am Spawn.
+- Auf dem Server liegen `/alte-mods-V1.6.11` (alte Jars, alte Start-Jar, Rezept-Datenpaket), `/alte-mods-V1.6.12-extra`
+  (leer) und `/sicherung-vor-V1.6.12/` (Welt-Zip, 1,39 GB). Nichts löschen ohne Zustimmung.
+- Modpack `26.3` = `59837cf`. Davor kam der Film-Harness des TikTok-Agenten (`5b205c6`, geprüft: alle Film-Mixins
+  sind ohne Film-Schalter wirkungslos, `require = 0` für Iris und Sodium).

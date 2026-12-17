@@ -177,3 +177,22 @@
   - **Lehre:** Vor einem Tipp an Spieler die Belegung der Taste im Pack loggen (alle `KeyMapping`s mit derselben Taste),
     und Quest-Texte zu Mod-Mechaniken gegen die aktuelle Mod-Version prüfen. Das Zauberbuch in der Nebenhand stammte
     aus älteren Versionen von Spell Engine.
+
+### Community-Server bei Bisect (Update auf V1.6.12, 17.12.2026)
+
+- **Auf `is_installing` warten, nicht auf `status`:** Bisects Modpack-Install (`minecraft/jars/3770/install` mit
+  `{"type": "update"}`) läuft im Hintergrund, etwa 30 s. In der Zeit antwortet die Dateiliste mit 409.
+  `attributes.status` bleibt dabei `None`.
+- **Fertig heißt dreierlei:** `is_installing` ist falsch, die Start-Jar aus `SERVER_JARFILE` (`CF_Dreamcraft263_<Version>.jar`)
+  ist da, und der Mods-Ordner ändert sich eine Minute lang nicht. Die Start-Jar nie verschieben.
+- **Jar-Namen URL-dekodiert vergleichen:** Bisect hat schon `+` als `%2b` und Leerzeichen als `%20` geschrieben.
+- **Der Install überschreibt Configs:** Danach alles, was nur auf dem Server gilt, neu schreiben:
+  - `server.properties` aus einem Schnappschuss;
+  - Chunk Loaders 100 / 4320;
+  - Sprachchat-Port 25566;
+  - OPAC-Server-Claims;
+  - ServerCore.
+- **Ein Start zählt nur mit neuem `latest.log`:** Der alte Log enthält noch das letzte „Done“.
+- **Nach einem Fehler nie offline lassen:** Das Werkzeug startet den Server auch dann, wenn die Angleichung scheitert.
+- Alles das macht `tools/community-server/server_update.py`.
+

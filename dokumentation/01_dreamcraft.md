@@ -1703,12 +1703,10 @@ API-Schlüssel steht im Netzwerk-Geheimnis der Umgebung; der Proxy fügt ihn ein
   während der Vorgenerierung aus und ist wieder an. Mit Bisects öffentlicher Serverliste hat er nichts zu tun.
 
 **Offen:**
-- Claims, Homes und Schutz:
-  - Geplant sind Open Parties and Claims (Client und Server, mit Xaero-Karte) und Essential Commands (nur Server),
-    beide in V1.6.12.
-  - Ledger (Block- und Kisten-Protokoll mit Rollback) und Neruina (Absturz-Entities) sind schon im Pack.
-- Sobald Bisect eine neue Version übernimmt: im Panel `update` installieren. Danach die Angleichung wiederholen
-  (deaktivierte Mods, `server.properties`) und das Beach-Craft-Datenpaket löschen, wenn die Jar 3.4.13 oder neuer ist.
+- Claims, Homes und Schutz: Open Parties and Claims und Essential Commands laufen seit dem V1.6.12-Update
+  (17.12.). Ledger (Block- und Kisten-Protokoll mit Rollback) und Neruina (Absturz-Entities) sind schon im Pack.
+- Neue Pack-Versionen kommen mit `tools/community-server/server_update.py` auf den Server (siehe „Update auf
+  V1.6.12“ unten und die README dort).
 - Zwei alte Zeitpläne „Server Restart 1“ sind noch aktiv, liefen aber seit 2024 nicht mehr. Sie bleiben unverändert.
 
 **Was über die API geht und was nicht (Starbase/Pterodactyl):**
@@ -1846,3 +1844,57 @@ noch dieselben Dateien auf dem Server wie bei der Sicherung vom 15.12.
 steht in `research/dreamcraft-mod-updates-2026-12-16.md`. Mein Vorschlag war eine eigene Version. Der Nutzer entschied
 um 20:00 UTC anders: Die Updates kommen in V1.6.12, 105 davon (Tectonic 3.1.0 bleibt als Beta draußen), mit vollem
 Release-Check (Abschnitt V1.6.12).
+
+### Update auf V1.6.12 (17.12.2026, 00:13–00:32 UTC)
+
+**Ablauf:**
+- Der Nutzer markierte den Server-Pack 10365464 um 22:26 UTC. Bisects Katalog zog erst um 00:13 UTC nach (sonst
+  nach 24 bis 29 Minuten).
+- `serverupdate1612.sh` fragte alle 5 Minuten nach. Ein Container-Neustart um 00:11 hatte es beendet; es wurde um
+  00:12 neu gestartet.
+- Um 00:17 erkannte es 1.6.12. Es stoppte den Server (0 Spieler) und sicherte die Welt als Zip (1,39 GB) in
+  `/sicherung-vor-V1.6.12/`. Dann installierte es mit `{"type": "update"}`.
+
+**Panne beim ersten Versuch:**
+- `install()` wartete auf `attributes.status`. Bisect meldet eine laufende Installation aber in `is_installing`.
+  Die Angleichung begann deshalb 23 s nach dem Aufruf, mitten in Bisects Installation.
+- Sie verglich die Jar-Namen nicht URL-dekodiert (`%2b` statt `+`, `%20` statt Leerzeichen) und verschob 142 Jars
+  nach `/alte-mods-V1.6.11`.
+- Sie verschob auch die neue Start-Jar: `SERVER_JARFILE` zeigt nach dem Install auf
+  `CF_Dreamcraft263_<Version>.jar` (617 Bytes), und diese Datei fehlte danach.
+- Der Start schlug fehl. Das Skript meldete trotzdem „UPDATED“, weil es den alten `latest.log` las.
+- Ab 00:18:44 war der Server offline.
+
+**Behebung (00:25–00:32, `$SP/p1/fix1612.py`):**
+- Zweite Installation mit Warten auf `is_installing`: nach 24 s lagen 215 Mods und die Start-Jar da. Diesmal hatten
+  die Namen keine Kodierung.
+- Angleichung mit dekodierten Namen: 215 von 215 Mods, die 8 von Bisect deaktivierten wieder an.
+- Außerdem:
+  - `server.properties` aus dem Schnappschuss.
+  - ServerCore-Community-Config.
+  - OPAC-Server-Claim-Config (`playersByPlayers = false`, `naturalSpawnHostile = false`).
+  - Das Datenpaket `beachcraft-3413-recipes` liegt jetzt in `/alte-mods-V1.6.11`, weil Beach Craft 3.4.13 im Pack ist.
+- Start 00:28:14 (`Done (0.777s)`). Geladen sind 374 Mods (mit eingebetteten), das Quest-Buch mit 16 Kapiteln und
+  372 Quests, OPAC, Essential Commands 0.42.0, ServerCore 1.5.21 und MezzConfig.
+- Der Sprachchat läuft auf Port 25566. Kein ERROR im Log, nur die bekannten Client-Klassen-Warnungen.
+- **Die Installation überschreibt Configs:** Die Chunk-Loader-Grenzen standen danach wieder auf `-1` / `10080`. Sie
+  sind zurück auf 100 / 4320, die Pack-Fassung liegt als `.bak-20261217-pack-default` daneben. Dann folgte ein Neustart
+  um 00:31 (0 Spieler).
+- Die ServerCore-Config schreibt ServerCore beim Start mit Kommentaren neu. Die Werte bleiben: Sicht 10–16,
+  Simulation 6–10, MSPT-Ziel 35.
+- Offline war der Server rund 10 Minuten (00:18:44–00:28:14).
+
+**Für die nächsten Versionen:** `tools/community-server/server_update.py` (Modpack `59837cf`) macht alles richtig:
+- `check`, `snapshot`, `all` (Sicherung, Install, Angleichung, Start) und `align --dry`.
+- Es wartet auf `is_installing`, die Start-Jar und einen ruhigen Mods-Ordner.
+- Es vergleicht dekodierte Namen und verschiebt nie die aktuelle Start-Jar.
+- Es schreibt die Community-Einstellungen neu: Chunk Loaders, Sprachchat-Port, OPAC-Server-Claims, ServerCore.
+- Ein Start zählt nur mit neuem `latest.log`.
+- Am Live-Server getestet: `check`, `snapshot`, `align --dry` (215 von 215, keine Änderung).
+
+**Danach:**
+- Der Spawn-Claim-Wächter (`spawn_claim.py cea4ac7f watch`) läuft seit 00:30 UTC. Er claimt, sobald iwaL online ist,
+  und prüft dann mit TNT.
+- `/spawn set` am Spawn macht der Nutzer.
+- Abgelegt auf dem Server: `/alte-mods-V1.6.11` (alte Jars, die alte Start-Jar und das Rezept-Datenpaket),
+  `/alte-mods-V1.6.12-extra` (leer) und `/sicherung-vor-V1.6.12/` (Welt-Zip). Gelöscht wird nichts ohne Zustimmung.

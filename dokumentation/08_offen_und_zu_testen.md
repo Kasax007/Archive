@@ -1,5 +1,15 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 17.12.2026 (03:00 UTC, die erste Nacht mit V1.6.12).** In gut zwei Stunden kamen 14 Spieler auf den
+Community-Server, ohne Lag-Warnung. Nachts starben vor allem neue Spieler, meist durch den Gelid (Schnee-Zombie aus
+Variants & Ventures). Der Spawn-Claim wartet weiter auf iwaL. Seit dem 16.12. kommt keine Tagessicherung von Bisect
+mehr; der Server belegt 34,9 GB, davon 30,7 GB der alte 1.20.1-Server (Details in 01, „Die erste Nacht mit V1.6.12“).
+**Für dich offen:**
+- Den Bisect-Support fragen, warum seit dem 16.12. keine Tagessicherung mehr kommt (die neueste ist vom 15.12.,
+  02:01 UTC) und ob die Größe der Grund ist.
+- Entscheiden, ob der alte 1.20.1-Server (`/alte-welt-1.20.1`, 30,7 GB) heruntergeladen und dann vom Server gelöscht
+  wird. Ohne deine Zustimmung bleibt er liegen.
+
 **Stand 17.12.2026 (00:35 UTC, Community-Server auf V1.6.12).** Bisects Katalog zog um 00:13 UTC nach. Seit 00:28 UTC
 läuft der Server mit V1.6.12: 215 Mods, Quest-Buch mit 372 Quests, Open Parties and Claims, Essential Commands,
 ServerCore. Der erste Versuch scheiterte an meinem Angleich-Skript; der Server war rund 10 Minuten offline (Details in
@@ -180,9 +190,12 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   Fabric“ nach: bei V1.6.10 nach 29 Minuten (markiert 08:28, Katalog 08:56), bei V1.6.11 nach 24 Minuten (15:27 →
   15:50). Bei V1.6.12 kam er erst um 00:13 UTC (nach 1 Stunde 46 Minuten). Der Community-Server läuft seit 00:28 UTC mit
   V1.6.12; die Panne beim ersten Versuch und die Behebung stehen in 01 („Update auf V1.6.12“).
-- [ ] **Bisect-Tagessicherung:** Die vom 16.12. fehlt. Die API zeigt 13 Sicherungen (3.12. bis 15.12., je etwa
-  02:00 UTC), bei jedem Aufruf eine andere Teilmenge. `bisect1612.py install` sichert die Welt deshalb vorher selbst
-  als Zip nach `/sicherung-vor-V1.6.12`.
+- [ ] **Bisect-Tagessicherung:** Seit dem 16.12. kommt keine mehr; auch die vom 17.12. fehlt (geprüft um 02:58 UTC).
+  Die API zeigt 13 Sicherungen (3.12. bis 15.12., je etwa 02:00 UTC), bei jedem Aufruf eine andere Teilmenge.
+  Belegt sind 34,9 GB, davon 30,7 GB in `/alte-welt-1.20.1` (Tabelle in 01). Die Welt vor dem Update liegt als Zip in
+  `/sicherung-vor-V1.6.12`, aber auf demselben Server. Nächster Blick: 18.12. nach 02:00 UTC.
+- [ ] **Walkers 8.4.0:** 39-mal „PlayerAbilityLibIntegration couldn't succeed“ im Server-Log (NullPointerException in
+  Player Ability Lib beim Login und Respawn, abgefangen). In der nächsten Update-Runde eine neuere Version prüfen.
 - [x] **V1.6.11 hochgeladen und freigegeben** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
 - [x] Server-Pack 10356652 ist markiert (16.12., 15:27 UTC).
 - [ ] **Spieler mit dem Crafting-Problem:** Rückfrage, welches Holz es war (verbrannter Graveyard-Baum?), ob

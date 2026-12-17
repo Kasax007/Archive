@@ -1342,3 +1342,21 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   - Im Hochformat bei FOV 80 ist der halbe Bildwinkel nur etwa 25°: seitlicher Versatz unter 0,35 × Abstand.
   - Mit Shadern 1,15–2,1 s pro Bild, VmHWM bis 11,7 GB bei 6 GB Heap.
 - **Optional (Nutzer):** Limiter auf −1 dBTP, Untertitel über dem Leviathan (siehe 08).
+
+## Stand 17.12.2026 (03:00 UTC) – erste Nacht mit V1.6.12, Tagessicherungen fehlen
+
+- **Spieler:** Von 00:31 bis 02:40 UTC kamen 14 Spieler (16 Logins), ohne Lag-Warnung. Es gab 15 Tode, 8 davon durch
+  den Gelid (Schnee-Zombie aus Variants & Ventures). Ein neuer Spieler starb zweimal innerhalb einer Minute. Der Log
+  zeigt Serverzeit (UTC+1). Spielernamen nicht ins Archiv, es ist öffentlich.
+- **Spawn-Claim:** Der Wächter (PID 7122) läuft bis etwa 12:30 UTC und wartet weiter auf iwaL. Ohne Op online geht es
+  nicht: OPACs Server-Claim braucht einen Op-Spieler als Quelle. Keinen anderen Spieler oppen.
+- **Tagessicherungen:** die neueste vom 15.12., 02:01 UTC; die vom 16. und 17.12. fehlen. Der Server belegt 34,9 GB,
+  davon 30,7 GB `/alte-welt-1.20.1`. Die Ursache ist offen; der Nutzer soll den Bisect-Support fragen. Den alten
+  Server nur mit seiner Zustimmung löschen (vorher herunterladen).
+- **Walkers 8.4.0:** NullPointerException in Player Ability Lib beim Login und Respawn, abgefangen (Lärm im Log).
+- **Lehren:**
+  - Ordnergrößen auf dem Server: rekursiv über `files/list` summieren (nur lesend; für alles etwa 1200 Aufrufe, 10 min).
+  - Das Ausgabeformat von `execute if entity` ist „Test passed. Count: N“ (Punkt, nicht Komma).
+  - `time query daytime` gibt es in 26.3 nicht mehr (Zeitleisten).
+  - Bisects Hilfeseiten (`help.bisecthosting.com`) lehnen automatische Abrufe ab (403); die alten Wissensdatenbank-Links
+    leiten dorthin um.

@@ -1898,3 +1898,51 @@ Release-Check (Abschnitt V1.6.12).
 - `/spawn set` am Spawn macht der Nutzer.
 - Abgelegt auf dem Server: `/alte-mods-V1.6.11` (alte Jars, die alte Start-Jar und das Rezept-Datenpaket),
   `/alte-mods-V1.6.12-extra` (leer) und `/sicherung-vor-V1.6.12/` (Welt-Zip). Gelöscht wird nichts ohne Zustimmung.
+
+### Die erste Nacht mit V1.6.12 (17.12.2026, 00:31–03:00 UTC)
+
+**Spieler** (aus `logs/latest.log`; der Log zeigt Serverzeit, also UTC+1):
+- 14 verschiedene Spieler mit 16 Logins. Alle Abmeldungen waren normal („Disconnected“, einmal „logged in from another
+  location“). Es gab keine Warnung „Can't keep up“.
+- 15 Tode, fast alle nachts:
+  - 8 durch den Gelid, den Schnee-Zombie aus Variants & Ventures;
+  - 3 durch Spinnen und 1 durch einen Zombie;
+  - 2 durch Stürze und 1 durch Ertrinken.
+- Ein neuer Spieler starb 27 s nach dem Login und 19 s später noch einmal. Wo die Tode passierten, steht nicht im Log.
+  Um 02:42 UTC war in 64 Blöcken um den Spawn kein Spieler und nur ein Wesen.
+- Der Server-Claim am Spawn (`naturalSpawnHostile = false`) wartet weiter darauf, dass iwaL online kommt.
+
+**Fehler im Log:**
+- Walkers 8.4.0 meldet 39-mal „PlayerAbilityLibIntegration couldn't succeed“.
+  - Ursache: eine NullPointerException in Player Ability Lib beim Entzug des Flugs (`PlayerAbility.getTracker` gibt
+    `null`), offenbar beim Login und nach dem Respawn.
+  - Walkers fängt sie ab, es ist nur Lärm im Log. In der nächsten Update-Runde prüfen, ob eine neuere Walkers-Version
+    sie behebt.
+- Better Combat meldet 2-mal „No current attack hand!“ bei leeren Händen. Das ist harmlos.
+
+**Tagessicherungen von Bisect:**
+- Die neueste ist vom 15.12., 02:01 UTC. Die vom 16.12. und vom 17.12. fehlen (abgefragt um 02:30 und 02:58 UTC).
+  Sonst kamen sie zwischen 01:27 und 02:02 UTC.
+- Vom 3. bis 15.12. gab es jeden Tag eine. Die scheinbaren Lücken am 6. und 12.12. lagen nur an der API-Antwort, die
+  bei jedem Aufruf eine andere Teilmenge liefert.
+- Manuelle Sicherungen sind gesperrt (`feature_limits.backups = 0`).
+- Belegt sind 34,9 GB:
+
+| Ordner | Größe |
+| --- | --- |
+| `/alte-welt-1.20.1` (der alte 1.20.1-Server; seine Welt `worldNew` hat 29,8 GB, davon 22,7 GB Regionen) | 30,7 GB |
+| `/world` (die neue Welt) | 1,5 GB |
+| `/sicherung-vor-V1.6.12` (Welt-Zip vor dem Update) | 1,5 GB |
+| `/mods` | 0,55 GB |
+| `/alte-mods-V1.6.11` | 0,40 GB |
+| alles andere | 0,2 GB |
+
+- **Ob die Größe der Grund ist, ist offen:**
+  - Für die einstellbaren Backup-Plätze nennt Bisect 20 GB pro Backup (40 GB mit BisectBoost). Für die
+    Tagessicherungen fand ich keine Angabe.
+  - Die Hilfeseiten von Bisect lehnen automatische Abrufe ab (403).
+  - Die Datei `/.pxarexclude` nimmt nur `plugins/NMinimap/cache*` aus. Sie wird beim Start neu geschrieben
+    (Zeitstempel 00:31). Der Name deutet auf Proxmox Backup (pxar) hin.
+- **Vorschlag an den Nutzer:**
+  1. Den Bisect-Support fragen, warum seit dem 16.12. keine Tagessicherung mehr kommt und ob die 35 GB der Grund sind.
+  2. Den alten 1.20.1-Server (30,7 GB) herunterladen und danach vom Server löschen. Das geht nur mit seiner Zustimmung.

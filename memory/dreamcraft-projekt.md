@@ -1360,3 +1360,21 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   - `time query daytime` gibt es in 26.3 nicht mehr (Zeitleisten).
   - Bisects Hilfeseiten (`help.bisecthosting.com`) lehnen automatische Abrufe ab (403); die alten Wissensdatenbank-Links
     leiten dorthin um.
+
+## Stand 17.12.2026 (17:45 UTC) – Spawn-Claim gesetzt
+
+- **Spawn-Claim:** gesetzt um 17:41 UTC, als iwaL online kam (zweite Wächter-Runde ab 12:31 UTC; die erste endete um
+  12:30 ohne iwaL). TNT-Prüfung 26/26 PASS. `/spawn set` hat der Nutzer um 17:42 UTC gemacht: 476,1 / 110 / 253,0, im
+  Claim. Damit ist der Spawn fertig.
+- **Erster Tag:** 32 Spieler bis 17:43 UTC, keine Lag-Warnung.
+- **Tod und Items:** Kein Grab-Mod für 26.3 Fabric auf CurseForge (Universal Graves nur 26.3-Snapshot, Corpse und
+  GraveStone nur NeoForge). Death Backup (Serilum) ist im Pack: `/deathbackup list`, `/deathbackup load <Nummer>`,
+  `/deathbackup view <Nummer>`, nur für OPs, laut Beschreibung auch für andere Spieler und von der Konsole.
+- **Walkers:** Außer der PAL-Meldung bei 10 Logins „CurrentShape: Failed to decode value "minecraft:empty"“ (harmlos).
+- **Lehren:**
+  - Der Login steht im Log als „System chat: <Name> joined the game“ (26.3 schreibt Systemnachrichten mit „System
+    chat:“). Muster für Namen also nicht an „]: “ binden.
+  - Binärdateien (NBT) vom Server: `POST /servers/<id>/files/contents` wie `bh.read`, aber die Bytes nicht als UTF-8
+    dekodieren (GET gibt 405). Essential Commands speichert Spawn und Warps in `world/essentialcommands/world_data.dat`.
+  - Im Hintergrund wartende Befehle enden nach 2 Stunden; für lange Wächter neu starten und den Wächter selbst länger
+    laufen lassen (`spawn_claim.py watch` höchstens 12 h, dann neu starten).

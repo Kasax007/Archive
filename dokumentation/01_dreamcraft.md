@@ -1946,3 +1946,35 @@ Release-Check (Abschnitt V1.6.12).
 - **Vorschlag an den Nutzer:**
   1. Den Bisect-Support fragen, warum seit dem 16.12. keine Tagessicherung mehr kommt und ob die 35 GB der Grund sind.
   2. Den alten 1.20.1-Server (30,7 GB) herunterladen und danach vom Server löschen. Das geht nur mit seiner Zustimmung.
+
+### Der erste Tag mit V1.6.12 und der Spawn-Claim (17.12.2026, bis 17:45 UTC)
+
+**Spawn-Claim gesetzt (17:41 UTC):**
+- Die erste 12-Stunden-Runde des Wächters endete um 12:30 UTC ohne iwaL. Die zweite lief ab 12:31 UTC.
+- iwaL kam um 17:39 UTC online. Der Wächter sah das um 17:41:15 und schickte 20 s später
+  `execute as iwaL run oclaims server claim 416 208 511 303 anyway`.
+- Antwort von OPAC: „Finished claiming the chunks from (26, 13) to (31, 18) as Server Claim … 1) Successfully claimed
+  the chunk(s)!“
+- TNT-Prüfung: Steinwürfel bei x 469–471, y 299–301, z 261–263; Chunk [29, 16] nur dafür geladen. Ergebnis 26 von 26
+  Steinen stehen, PASS. Danach ist der Chunk wieder freigegeben und der Würfel entfernt.
+- `/spawn set` (Essential Commands) hat der Nutzer gemacht, gespeichert um 17:42:15 UTC.
+  - Ort: x 476,1 / y 110 / z 253,0 in der Oberwelt, gelesen aus `world/essentialcommands/world_data.dat`.
+  - Das liegt im Claim (x 416–511, z 208–303), 12 Blöcke östlich vom Weltspawn (464 / 110 / 256).
+- 3 s nach dem Claim steht im Log „Nothing changed. The player is already an operator“. Den `op`-Befehl hat jemand
+  anderes geschickt; das Skript schickt keinen.
+
+**Der Tag im Log (00:31–17:43 UTC):**
+- 32 verschiedene Spieler, keine Warnung „Can't keep up“. Der Server lief ohne Unterbrechung (um 12:30 UTC 12 h).
+- Bei 10 Logins meldet Minecraft „Serialization errors … CurrentShape: Failed to decode value "minecraft:empty"“.
+  - `CurrentShape` ist die Tiergestalt von Walkers. Ist sie leer gespeichert, lässt sie sich nicht lesen.
+  - Der Spieler lädt trotzdem normal, nur dieses eine Feld fehlt.
+  - Mit dem Walkers-Update in der nächsten Runde prüfen.
+- Ein Spieler schrieb nachts im Chat, seine Items seien verschwunden. Nach dem Tod liegen sie 5 Minuten.
+  - Death Backup (Serilum) ist im Pack. Es sichert das Inventar vor jedem Tod.
+  - Ein OP holt es mit `/deathbackup list` und `/deathbackup load <Nummer>` zurück. Laut Beschreibung geht das auch
+    für andere Spieler, die online sind, und von der Konsole.
+  - Einzelne Items gibt `/deathbackup view <Nummer>` heraus.
+- Einen Grab-Mod für 26.3 Fabric gibt es auf CurseForge nicht (Stand 17.12.):
+  - Universal Graves hat nur eine Datei für einen 26.3-Snapshot (3.13.0 vom September).
+  - Corpse und GraveStone gibt es nur für NeoForge.
+  - You're in Grave Danger reicht nur bis 1.21.1.

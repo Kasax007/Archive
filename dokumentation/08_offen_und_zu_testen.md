@@ -1,5 +1,13 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 17.12.2026 (17:45 UTC, Spawn-Claim gesetzt).** Der Spawn ist ein Server-Claim (Chunks 26–31 × 13–18): Dort
+spawnen keine feindlichen Mobs, es gibt kein PvP, und Spieler können nichts abbauen oder bauen. Die TNT-Prüfung ergab
+26 von 26 Steinen, PASS. `/spawn set` steht bei 476 / 110 / 253, im Claim. Am ersten Tag kamen 32 Spieler, ohne
+Lag-Warnung (Details in 01, „Der erste Tag mit V1.6.12“). Für Spieler, die nach dem Tod ihre Items verlieren: Death
+Backup ist im Pack (`/deathbackup list`, `/deathbackup load <Nummer>`, nur für OPs). Einen Grab-Mod für 26.3 Fabric
+gibt es noch nicht.
+**Für dich offen:** wie unter 03:00 UTC (Bisect-Support zu den Tagessicherungen, alter 1.20.1-Server).
+
 **Stand 17.12.2026 (03:00 UTC, die erste Nacht mit V1.6.12).** In gut zwei Stunden kamen 14 Spieler auf den
 Community-Server, ohne Lag-Warnung. Nachts starben vor allem neue Spieler, meist durch den Gelid (Schnee-Zombie aus
 Variants & Ventures). Der Spawn-Claim wartet weiter auf iwaL. Seit dem 16.12. kommt keine Tagessicherung von Bisect
@@ -175,15 +183,13 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
 - [x] **Spell-Hotbar-Tasten (V1.6.12):** Zauber 1–4 auf X, Z, Feststelltaste und Maustaste 4, eigene Belegungen
   bleiben (Quest Icons 1.3.8, `key_migrations`). Spieltest am 16.12. grün: Update 26/26, eigene Tasten 18/18, zweiter
   Start 12/12, Neuinstallation 20/20; Selbsttest Quest Icons 205/205. Veröffentlichung mit V1.6.12 am 18.12.
-- [ ] **Spawn-Claim auf dem Community-Server** (der Wächter läuft seit 17.12., 00:30 UTC, höchstens 12 Stunden):
-  `tools/community-server/spawn_claim.py cea4ac7f watch` wartet, bis iwaL online ist, und schickt dann über die Konsole
-  `execute as iwaL run oclaims server claim 416 208 511 303 anyway`. Danach prüft es den Schutz mit TNT hoch über dem
-  Spawn. Diese Befehle sind im Test-Client geprüft (`SpawnClaim -Pconsole`, 7/7 PASS). PvP und feindliche Mobs sind in
-  Server-Claims aus (Server-Claim-Config, schreibt `bisect1612.py align`). Das Datenpaket dafür ging nicht und ist
-  gelöscht (Gründe in `01_dreamcraft.md`, V1.6.12).
-- [ ] **`/spawn set` auf dem Community-Server** (Nutzer, nach dem V1.6.12-Update): Am Spawn stehen und `/spawn set`
-  tippen. Essential Commands braucht dafür OP-Stufe 4, und es nimmt die Position des Spielers. Bis dahin antwortet
-  `/spawn` „no spawn set“.
+- [x] **Spawn-Claim auf dem Community-Server** (17.12., 17:41 UTC): `tools/community-server/spawn_claim.py cea4ac7f
+  watch` schickte über die Konsole `execute as iwaL run oclaims server claim 416 208 511 303 anyway`, als iwaL online
+  war (zweite 12-Stunden-Runde; die erste endete um 12:30 UTC ohne iwaL). OPAC: „Successfully claimed the chunk(s)!“
+  TNT-Prüfung hoch über dem Spawn: 26 von 26 Steinen stehen, PASS. Zuvor im Test-Client geprüft (`SpawnClaim
+  -Pconsole`, 7/7 PASS). PvP und feindliche Mobs sind in Server-Claims aus (Server-Claim-Config).
+- [x] **`/spawn set` auf dem Community-Server** (Nutzer, 17.12., 17:42 UTC): steht bei x 476,1 / y 110 / z 253,0
+  (aus `world/essentialcommands/world_data.dat`), im Claim und 12 Blöcke östlich vom Weltspawn.
 - [x] **V1.6.12 hochgeladen und freigegeben** (16.12., 22:06 UTC; Client 10365462 um 22:11, Server-Pack 10365464 um 22:16).
   Release-Check 111/115 im ersten Lauf, nach den Fixes 65/65 PASS (RUN3).
 - [x] Server-Pack 10365464 ist markiert (16.12., 22:26:50 UTC). Danach zieht der Bisect-Katalog „Dreamcraft 26.3
@@ -195,7 +201,12 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   Belegt sind 34,9 GB, davon 30,7 GB in `/alte-welt-1.20.1` (Tabelle in 01). Die Welt vor dem Update liegt als Zip in
   `/sicherung-vor-V1.6.12`, aber auf demselben Server. Nächster Blick: 18.12. nach 02:00 UTC.
 - [ ] **Walkers 8.4.0:** 39-mal „PlayerAbilityLibIntegration couldn't succeed“ im Server-Log (NullPointerException in
-  Player Ability Lib beim Login und Respawn, abgefangen). In der nächsten Update-Runde eine neuere Version prüfen.
+  Player Ability Lib beim Login und Respawn, abgefangen). Dazu bei 10 Logins „Serialization errors … CurrentShape:
+  Failed to decode value "minecraft:empty"“ (leere Tiergestalt, der Spieler lädt normal). In der nächsten Update-Runde
+  eine neuere Version prüfen.
+- [ ] **Grab-Mod für den Server:** Für 26.3 Fabric gibt es keinen (Stand 17.12.; Universal Graves nur für einen
+  26.3-Snapshot, Corpse und GraveStone nur NeoForge). In der nächsten Update-Runde wieder nachsehen. Bis dahin kann
+  ein OP verlorene Inventare mit Death Backup zurückholen.
 - [x] **V1.6.11 hochgeladen und freigegeben** (16.12., Client 10356649, Server-Pack 10356652; Release-Check 46/46 PASS).
 - [x] Server-Pack 10356652 ist markiert (16.12., 15:27 UTC).
 - [ ] **Spieler mit dem Crafting-Problem:** Rückfrage, welches Holz es war (verbrannter Graveyard-Baum?), ob

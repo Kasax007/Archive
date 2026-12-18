@@ -1492,4 +1492,9 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   gebaut (rc17g, 18.490 Blöcke) und in der Vergleichsbasis ersetzt. V1.7.1 mit 1.0.0 gegen die neue Basis: 58/58
   (static, server). V1.7.1 jetzt mit 1.1.0 neu gebaut (Modpack 8f805bf), voller Release-Check rc171c läuft.
 - Upload von V1.7.1 wartet weiter auf die Freigabe des Nutzers.
+- **13:00 UTC, mit Freigabe des Nutzers (genau dieser Befehl):** Die 2 benannten Axolotl auf dem Community-Server per
+  `forceload` geladen (beide wurden dabei wie erwartet `lucy`), mit `data merge entity <UUID> {variant:"…"}` auf ihre
+  Farbe aus der Sicherung gesetzt (türkis, braun), Chunks wieder freigegeben. Gegengeprüft in den gespeicherten
+  Entity-Dateien: neues Feld `variant` mit der richtigen Farbe, altes Zahlenfeld weg. Damit sind sie unter V1.7.0 und
+  V1.7.1 sicher.
 

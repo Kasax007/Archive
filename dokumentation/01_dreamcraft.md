@@ -1827,7 +1827,7 @@ getestet. Server-Update, wenn niemand online ist, sonst mit 30-Minuten-Ankündig
   `all --announce 30`. Um 08:30 UTC waren 5 Spieler online. `server_update.py` (Modpack ea195b6): Antwortet `/list`
   bei laufendem Server nicht, zählt es trotzdem herunter; vorher hätte das als „niemand online“ gegolten.
 
-## V1.7.1 (18.12.2026, hochgeladen: Client 10412979, Server-Pack 10412981): Axolotl behalten ihre Farbe, Decocraft-Spülen stürzen nicht mehr ab
+## V1.7.1 (18.12.2026, hochgeladen: Client 10414512, Server-Pack 10414515): Axolotl behalten ihre Farbe, Decocraft-Spülen stürzen nicht mehr ab
 
 **Community-Server mit V1.7.0:** seit 10:40 UTC (Countdown ab 10:07 für 6 Spieler, Weltsicherung 1,76 GB in
 `/sicherung-vor-1.7.0`, 261/261 Mods, 461 Quests, 0 ERROR, BCC „V1.7.0“). Bisects Update ersetzt `mods/` und `config/`
@@ -1871,6 +1871,18 @@ V1.7.1: Einzelspieler 6/6 und Server 6/6 (auch nach einer Reise in neues Land). 
 Spieler hatte eigene Mods dazugenommen.
 
 **Prüfung der hochgeladenen Zips:** voller Release-Check 122/122 (rc171c), dazu `rejoin` 6/6 + 6/6 (rc171r4, rc171r5).
+
+**Neu gebaut ohne eigene Jar (18.12., 16 Uhr, Wunsch des Nutzers):** Eine Jar, die nicht auf CurseForge liegt, darf
+nicht ins Modpack. Die beiden Korrekturen von „Dreamcraft Fixes“ stecken jetzt in **Quest Icons 1.3.9** (CurseForge
+10414350), zusammen mit den zwei Korrekturen, die bisher in Beach Craft waren (BetterEnd-Baum, Farming-for-Blockheads-
+Markt; **Beach Craft 3.4.14**, 10414351, ohne sie). Jede Korrektur hat einen eigenen Schalter in
+`config/questsicons/pack_options.json` unter `"pack_fixes"`, alle sind von Haus aus aus; Dreamcraft schaltet alle vier
+ein. Die Schalter werden beim Start gelesen.
+- Schalter-Test: an = alle vier aktiv, alte Axolotl behalten 4/4 die Farbe, Decocraft-Spülen ohne Absturz; aus = keine
+  Korrektur angewendet, Axolotl werden rosa, Decocraft stürzt mit StackOverflowError ab. Client-Start mit dem neuen Pack
+  ebenfalls ohne Fehler, Korrekturen aktiv.
+- Das neue V1.7.1 ist V1.7.0 plus Quest Icons 1.3.9, Beach Craft 3.4.14 und die Schalter; sonst gleich dem ersten Bau.
+  Der erste Upload (10412979 / 10412981) wird gelöscht.
 
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 

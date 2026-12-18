@@ -1518,3 +1518,33 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - Server-Update auf V1.7.1 (`$SP/maj/tools/serverupdate171.sh`, gleicher Ablauf wie V1.7.0) wurde vom Auto-Modus
   blockiert; liegt beim Nutzer.
 
+
+## Stand 18.12.2026 (16:05 UTC) – Pack-Korrekturen zentral in Quest Icons, V1.7.1 neu hochgeladen
+
+- **Regel des Nutzers (18.12.):** Keine eigene Jar, die nicht auf CurseForge liegt, in ein CurseForge-Modpack (wird
+  normalerweise abgelehnt; eine neue Mod braucht lange zur Freigabe). Korrekturen für andere Mods gehören **zentral in
+  Quest Icons**, jede einzeln per Schalter aktivierbar, nur aktiv, wenn ein Pack sie einschaltet. Beach Craft trägt keine
+  Pack-Korrekturen mehr. Nach so einem Umbau nur „Schalter an / aus“ prüfen, nicht die ganze Test-Suite.
+- **Quest Icons 1.3.9** (26.3 = a2efd20, CurseForge **10414350**, freigegeben 15:57 UTC): `"pack_fixes"` in
+  `config/questsicons/pack_options.json`, Standard aus, Mixin-Konfig `questsicons.packfixes.mixins.json` mit Plugin
+  (`net.kasax.questsicons.packfix`), liest die Schalter einmal beim Start (Änderung braucht Neustart), wendet einen Mixin
+  nur an, wenn sein Schalter an ist und alle Mods da sind. Log: „Pack fixes switched on in …“ und je Mixin „Pack fix X is
+  active (Klasse)“. Die vier Schalter: `axolotl_legacy_variant` (mavapi), `decocraft_sink_loop` (decocraft),
+  `betterend_tree_fur` (betterend, aus Beach Craft), `farming_market_displays` (farmingforblockheads + nerb, aus Beach
+  Craft). Neue Korrektur = Eintrag in `PackFix` + Mixin + Zeile in der Mixin-Konfig; Unit-Test prüft, dass beides passt.
+- **Beach Craft 3.4.14** (release/3.4.14 = 26.3 = 8212015e, CurseForge **10414351**, freigegeben 15:57 UTC): ohne
+  `compat/betterend` und `compat/market`.
+- **Schalter-Test** (`tools/dctest/switch_check.py` + `deco_test.py`, Server mit allen V1.7.1-Mods): an = alle vier
+  aktiv, alte Axolotl 4/4 richtig, Decocraft kein Absturz; aus = nichts angewendet, Axolotl lucy, Decocraft
+  StackOverflowError. Client-Start mit dem neuen Pack (rc171s): Korrekturen auch dort aktiv, erster Beitritt PASS.
+  `farming_market_displays` hat mit NERB 0.6.2 nichts zu tun (NERB behält die Rezeptanzeigen selbst; auch Beach Craft
+  3.4.13 griff seitdem nie ein) – kein „kept N Market offers“ erwartet.
+- **V1.7.1 neu gebaut** (`tools/mk171.py`, Modpack 8e7e4b4): V1.7.0 + QI 1.3.9 + BC 3.4.14 + Schalter an; Vergleich
+  mit dem ersten Bau (`$SP/maj/tools/check171.py`): sonst nichts anders, Server-Pack 261 Mods, 496,7 MiB.
+  Hochgeladen: Client **10414512** (16:02 UTC), Server-Pack **10414515** (16:03 UTC). Der erste Upload 10412979 /
+  10412981 (mit der Fremd-Jar „Dreamcraft Fixes“) soll der Nutzer auf CurseForge löschen; das neue Server-Pack markiert
+  der Nutzer nach der Freigabe.
+- Die Server-Update-Kette (`serverupdate171.sh`) wartet weiter auf „1.7.1“ im Bisect-Katalog und nimmt das neu gebaute
+  `$SP/maj/out171/…Server Pack.zip` (gleich dem hochgeladenen).
+- Vergleichsbasis V1.7.1 noch nicht erstellt (kein voller Lauf gewünscht); der nächste Release-Check vergleicht sonst
+  mit V1.7.0.

@@ -1,0 +1,2080 @@
+{
+  "options_existed": true,
+  "journal": [
+    "dreamcraft-spell-keys",
+    "dreamcraft-opac-party-key",
+    "dreamcraft-rechiseled-chisel-key"
+  ],
+  "servers": [
+    {
+      "name": "Dreamcraft Community Server",
+      "ip": "209.102.254.137"
+    }
+  ],
+  "bindings": [
+    {
+      "name": "key.attack",
+      "category": "minecraft:gameplay",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.use",
+      "category": "minecraft:gameplay",
+      "debug": false,
+      "default": "key.mouse.right",
+      "key": "key.mouse.right",
+      "saved": "key.mouse.right"
+    },
+    {
+      "name": "key.forward",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.w",
+      "key": "key.keyboard.w",
+      "saved": "key.keyboard.w"
+    },
+    {
+      "name": "key.left",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.a",
+      "key": "key.keyboard.a",
+      "saved": "key.keyboard.a"
+    },
+    {
+      "name": "key.back",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.s",
+      "key": "key.keyboard.s",
+      "saved": "key.keyboard.s"
+    },
+    {
+      "name": "key.right",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.d",
+      "key": "key.keyboard.d",
+      "saved": "key.keyboard.d"
+    },
+    {
+      "name": "key.jump",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.space",
+      "key": "key.keyboard.space",
+      "saved": "key.keyboard.space"
+    },
+    {
+      "name": "key.sneak",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.left.shift",
+      "key": "key.keyboard.left.shift",
+      "saved": "key.keyboard.left.shift"
+    },
+    {
+      "name": "key.sprint",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.left.control",
+      "key": "key.keyboard.left.control",
+      "saved": "key.keyboard.left.control"
+    },
+    {
+      "name": "key.drop",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.q",
+      "key": "key.keyboard.q",
+      "saved": "key.keyboard.q"
+    },
+    {
+      "name": "key.inventory",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.e",
+      "key": "key.keyboard.e",
+      "saved": "key.keyboard.e"
+    },
+    {
+      "name": "key.chat",
+      "category": "minecraft:multiplayer",
+      "debug": false,
+      "default": "key.keyboard.t",
+      "key": "key.keyboard.t",
+      "saved": "key.keyboard.t"
+    },
+    {
+      "name": "key.playerlist",
+      "category": "minecraft:multiplayer",
+      "debug": false,
+      "default": "key.keyboard.tab",
+      "key": "key.keyboard.tab",
+      "saved": "key.keyboard.tab"
+    },
+    {
+      "name": "key.pickItem",
+      "category": "minecraft:gameplay",
+      "debug": false,
+      "default": "key.mouse.middle",
+      "key": "key.mouse.middle",
+      "saved": "key.mouse.middle"
+    },
+    {
+      "name": "key.command",
+      "category": "minecraft:multiplayer",
+      "debug": false,
+      "default": "key.keyboard.slash",
+      "key": "key.keyboard.slash",
+      "saved": "key.keyboard.slash"
+    },
+    {
+      "name": "key.friends",
+      "category": "minecraft:multiplayer",
+      "debug": false,
+      "default": "key.keyboard.o",
+      "key": "key.keyboard.o",
+      "saved": "key.keyboard.o"
+    },
+    {
+      "name": "key.socialInteractions",
+      "category": "minecraft:multiplayer",
+      "debug": false,
+      "default": "key.keyboard.p",
+      "key": "key.keyboard.p",
+      "saved": "key.keyboard.p"
+    },
+    {
+      "name": "key.toggleGui",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.f1",
+      "key": "key.keyboard.f1",
+      "saved": "key.keyboard.f1"
+    },
+    {
+      "name": "key.toggleSpectatorShaderEffects",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.f4",
+      "key": "key.keyboard.f4",
+      "saved": "key.keyboard.f4"
+    },
+    {
+      "name": "key.screenshot",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.f2",
+      "key": "key.keyboard.f2",
+      "saved": "key.keyboard.f2"
+    },
+    {
+      "name": "key.togglePerspective",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.f5",
+      "key": "key.keyboard.f5",
+      "saved": "key.keyboard.f5"
+    },
+    {
+      "name": "key.smoothCamera",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.fullscreen",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.f11",
+      "key": "key.keyboard.f11",
+      "saved": "key.keyboard.f11"
+    },
+    {
+      "name": "key.spectatorOutlines",
+      "category": "minecraft:spectator",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.spectatorHotbar",
+      "category": "minecraft:spectator",
+      "debug": false,
+      "default": "key.mouse.middle",
+      "key": "key.mouse.middle",
+      "saved": "key.mouse.middle"
+    },
+    {
+      "name": "key.swapOffhand",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.f",
+      "key": "key.keyboard.f",
+      "saved": "key.keyboard.f"
+    },
+    {
+      "name": "key.saveToolbarActivator",
+      "category": "minecraft:creative",
+      "debug": false,
+      "default": "key.keyboard.c",
+      "key": "key.keyboard.c",
+      "saved": "key.keyboard.c"
+    },
+    {
+      "name": "key.loadToolbarActivator",
+      "category": "minecraft:creative",
+      "debug": false,
+      "default": "key.keyboard.period",
+      "key": "key.keyboard.period",
+      "saved": "key.keyboard.period"
+    },
+    {
+      "name": "key.advancements",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.l",
+      "key": "key.keyboard.l",
+      "saved": "key.keyboard.l"
+    },
+    {
+      "name": "key.quickActions",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.g",
+      "key": "key.keyboard.g",
+      "saved": "key.keyboard.g"
+    },
+    {
+      "name": "key.debug.overlay",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.f3",
+      "key": "key.keyboard.f3",
+      "saved": "key.keyboard.f3"
+    },
+    {
+      "name": "key.debug.modifier",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.f3",
+      "key": "key.keyboard.f3",
+      "saved": "key.keyboard.f3"
+    },
+    {
+      "name": "key.hotbar.1",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.1",
+      "key": "key.keyboard.1",
+      "saved": "key.keyboard.1"
+    },
+    {
+      "name": "key.hotbar.2",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.2",
+      "key": "key.keyboard.2",
+      "saved": "key.keyboard.2"
+    },
+    {
+      "name": "key.hotbar.3",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.3",
+      "key": "key.keyboard.3",
+      "saved": "key.keyboard.3"
+    },
+    {
+      "name": "key.hotbar.4",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.4",
+      "key": "key.keyboard.4",
+      "saved": "key.keyboard.4"
+    },
+    {
+      "name": "key.hotbar.5",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.5",
+      "key": "key.keyboard.5",
+      "saved": "key.keyboard.5"
+    },
+    {
+      "name": "key.hotbar.6",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.6",
+      "key": "key.keyboard.6",
+      "saved": "key.keyboard.6"
+    },
+    {
+      "name": "key.hotbar.7",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.7",
+      "key": "key.keyboard.7",
+      "saved": "key.keyboard.7"
+    },
+    {
+      "name": "key.hotbar.8",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.8",
+      "key": "key.keyboard.8",
+      "saved": "key.keyboard.8"
+    },
+    {
+      "name": "key.hotbar.9",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.9",
+      "key": "key.keyboard.9",
+      "saved": "key.keyboard.9"
+    },
+    {
+      "name": "key.debug.reloadChunk",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.a",
+      "key": "key.keyboard.a",
+      "saved": "key.keyboard.a"
+    },
+    {
+      "name": "key.debug.showHitboxes",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.b",
+      "key": "key.keyboard.b",
+      "saved": "key.keyboard.b"
+    },
+    {
+      "name": "key.debug.clearChat",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.d",
+      "key": "key.keyboard.d",
+      "saved": "key.keyboard.d"
+    },
+    {
+      "name": "key.debug.crash",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.c",
+      "key": "key.keyboard.c",
+      "saved": "key.keyboard.c"
+    },
+    {
+      "name": "key.debug.showChunkBorders",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.g",
+      "key": "key.keyboard.g",
+      "saved": "key.keyboard.g"
+    },
+    {
+      "name": "key.debug.showAdvancedTooltips",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.h",
+      "key": "key.keyboard.h",
+      "saved": "key.keyboard.h"
+    },
+    {
+      "name": "key.debug.copyRecreateCommand",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.i",
+      "key": "key.keyboard.i",
+      "saved": "key.keyboard.i"
+    },
+    {
+      "name": "key.debug.spectate",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.n",
+      "key": "key.keyboard.n",
+      "saved": "key.keyboard.n"
+    },
+    {
+      "name": "key.debug.switchGameMode",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.f4",
+      "key": "key.keyboard.f4",
+      "saved": "key.keyboard.f4"
+    },
+    {
+      "name": "key.debug.debugOptions",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.f6",
+      "key": "key.keyboard.f6",
+      "saved": "key.keyboard.f6"
+    },
+    {
+      "name": "key.debug.focusPause",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.p",
+      "key": "key.keyboard.p",
+      "saved": "key.keyboard.p"
+    },
+    {
+      "name": "key.debug.dumpDynamicTextures",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.s",
+      "key": "key.keyboard.s",
+      "saved": "key.keyboard.s"
+    },
+    {
+      "name": "key.debug.reloadResourcePacks",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.t",
+      "key": "key.keyboard.t",
+      "saved": "key.keyboard.t"
+    },
+    {
+      "name": "key.debug.profiling",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.l",
+      "key": "key.keyboard.l",
+      "saved": "key.keyboard.l"
+    },
+    {
+      "name": "key.debug.copyLocation",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.c",
+      "key": "key.keyboard.c",
+      "saved": "key.keyboard.c"
+    },
+    {
+      "name": "key.debug.dumpVersion",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.v",
+      "key": "key.keyboard.v",
+      "saved": "key.keyboard.v"
+    },
+    {
+      "name": "key.debug.profilingChart",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.1",
+      "key": "key.keyboard.1",
+      "saved": "key.keyboard.1"
+    },
+    {
+      "name": "key.debug.fpsCharts",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.2",
+      "key": "key.keyboard.2",
+      "saved": "key.keyboard.2"
+    },
+    {
+      "name": "key.debug.networkCharts",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.3",
+      "key": "key.keyboard.3",
+      "saved": "key.keyboard.3"
+    },
+    {
+      "name": "key.debug.lightmapTexture",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.4",
+      "key": "key.keyboard.4",
+      "saved": "key.keyboard.4"
+    },
+    {
+      "name": "key.debug.improvedTransparency",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.x",
+      "key": "key.keyboard.x",
+      "saved": "key.keyboard.x"
+    },
+    {
+      "name": "key.dungeonconfig.open",
+      "category": "dungeonconfig:dungeonconfig",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "lambdynlights.key.toggle_fps_dynamic_lighting",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.modmenu.open_menu",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_open_map",
+      "category": "xaeroworldmap:controls",
+      "debug": false,
+      "default": "key.keyboard.m",
+      "key": "key.keyboard.m",
+      "saved": "key.keyboard.m"
+    },
+    {
+      "name": "gui.xaero_open_settings",
+      "category": "xaeroworldmap:controls",
+      "debug": false,
+      "default": "key.keyboard.right.bracket",
+      "key": "key.keyboard.right.bracket",
+      "saved": "key.keyboard.right.bracket"
+    },
+    {
+      "name": "gui.xaero_world_map_server_settings",
+      "category": "xaeroworldmap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_map_zoom_in",
+      "category": "xaeroworldmap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_map_zoom_out",
+      "category": "xaeroworldmap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_quick_confirm",
+      "category": "xaeroworldmap:controls",
+      "debug": false,
+      "default": "key.keyboard.right.shift",
+      "key": "key.keyboard.right.shift",
+      "saved": "key.keyboard.right.shift"
+    },
+    {
+      "name": "gui.xaero_toggle_dimension",
+      "category": "xaeroworldmap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "crafting_on_a_stick.key.open_curios",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.techreborn.suitNightVision",
+      "category": "techreborn:main",
+      "debug": false,
+      "default": "key.keyboard.n",
+      "key": "key.keyboard.n",
+      "saved": "key.keyboard.n"
+    },
+    {
+      "name": "key.techreborn.quantumSuitSprint",
+      "category": "techreborn:main",
+      "debug": false,
+      "default": "key.keyboard.r",
+      "key": "key.keyboard.r",
+      "saved": "key.keyboard.r"
+    },
+    {
+      "name": "key.effortlessbuilding.open_radial_menu",
+      "category": "effortlessbuilding:keybindings",
+      "debug": false,
+      "default": "key.keyboard.left.alt",
+      "key": "key.keyboard.left.alt",
+      "saved": "key.keyboard.left.alt"
+    },
+    {
+      "name": "key.effortlessbuilding.open_modifiers_screen",
+      "category": "effortlessbuilding:keybindings",
+      "debug": false,
+      "default": "key.keyboard.keypad.add",
+      "key": "key.keyboard.keypad.add",
+      "saved": "key.keyboard.keypad.add"
+    },
+    {
+      "name": "key.effortlessbuilding.undo.desc",
+      "category": "effortlessbuilding:keybindings",
+      "debug": false,
+      "default": "key.keyboard.minus",
+      "key": "key.keyboard.minus",
+      "saved": "key.keyboard.minus"
+    },
+    {
+      "name": "key.effortlessbuilding.redo.desc",
+      "category": "effortlessbuilding:keybindings",
+      "debug": false,
+      "default": "key.keyboard.y",
+      "key": "key.keyboard.y",
+      "saved": "key.keyboard.y"
+    },
+    {
+      "name": "key.walkers_ability",
+      "category": "walkers:category",
+      "debug": false,
+      "default": "key.keyboard.r",
+      "key": "key.keyboard.r",
+      "saved": "key.keyboard.r"
+    },
+    {
+      "name": "key.walkers",
+      "category": "walkers:category",
+      "debug": false,
+      "default": "key.keyboard.g",
+      "key": "key.keyboard.g",
+      "saved": "key.keyboard.g"
+    },
+    {
+      "name": "key.walkers_unlock",
+      "category": "walkers:category",
+      "debug": false,
+      "default": "key.keyboard.u",
+      "key": "key.keyboard.u",
+      "saved": "key.keyboard.u"
+    },
+    {
+      "name": "key.walkers_variants",
+      "category": "walkers:category",
+      "debug": false,
+      "default": "key.keyboard.v",
+      "key": "key.keyboard.v",
+      "saved": "key.keyboard.v"
+    },
+    {
+      "name": "keybinds.bettercombat.feint",
+      "category": "bettercombat:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "keybinds.bettercombat.toggle_mine_with_weapons",
+      "category": "bettercombat:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.push_to_talk",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.whisper",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.mute_microphone",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.m",
+      "key": "key.keyboard.m",
+      "saved": "key.keyboard.m"
+    },
+    {
+      "name": "key.disable_voice_chat",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.n",
+      "key": "key.keyboard.n",
+      "saved": "key.keyboard.n"
+    },
+    {
+      "name": "key.hide_icons",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.h",
+      "key": "key.keyboard.h",
+      "saved": "key.keyboard.h"
+    },
+    {
+      "name": "key.voice_chat",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.v",
+      "key": "key.keyboard.v",
+      "saved": "key.keyboard.v"
+    },
+    {
+      "name": "key.voice_chat_settings",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.voice_chat_group",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.voice_chat_toggle_recording",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.voice_chat_adjust_volumes",
+      "category": "voicechat:voicechat",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.toggleOverlay",
+      "category": "jei:overlays",
+      "debug": false,
+      "default": "key.keyboard.o",
+      "key": "key.keyboard.o",
+      "saved": "key.keyboard.o"
+    },
+    {
+      "name": "key.jei.focusSearch",
+      "category": "jei:overlays",
+      "debug": false,
+      "default": "key.keyboard.f",
+      "key": "key.keyboard.f",
+      "saved": "key.keyboard.f"
+    },
+    {
+      "name": "key.jei.previousPage",
+      "category": "jei:overlays",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.nextPage",
+      "category": "jei:overlays",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.toggleBookmarkOverlay",
+      "category": "jei:overlays",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.bookmark",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.keyboard.a",
+      "key": "key.keyboard.a",
+      "saved": "key.keyboard.a"
+    },
+    {
+      "name": "key.jei.showRecipe",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.keyboard.r",
+      "key": "key.keyboard.r",
+      "saved": "key.keyboard.r"
+    },
+    {
+      "name": "key.jei.showRecipe2",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.showUses",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.keyboard.u",
+      "key": "key.keyboard.u",
+      "saved": "key.keyboard.u"
+    },
+    {
+      "name": "key.jei.showUses2",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.mouse.right",
+      "key": "key.mouse.right",
+      "saved": "key.mouse.right"
+    },
+    {
+      "name": "key.jei.transferRecipeBookmark",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.maxTransferRecipeBookmark",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.transferRecipeGui",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.maxTransferRecipeGui",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.quickMove",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.shareToChat",
+      "category": "jei:mouse.hover",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.clearSearchBar",
+      "category": "jei:search",
+      "debug": false,
+      "default": "key.mouse.right",
+      "key": "key.mouse.right",
+      "saved": "key.mouse.right"
+    },
+    {
+      "name": "key.jei.previousSearch",
+      "category": "jei:search",
+      "debug": false,
+      "default": "key.keyboard.up",
+      "key": "key.keyboard.up",
+      "saved": "key.keyboard.up"
+    },
+    {
+      "name": "key.jei.nextSearch",
+      "category": "jei:search",
+      "debug": false,
+      "default": "key.keyboard.down",
+      "key": "key.keyboard.down",
+      "saved": "key.keyboard.down"
+    },
+    {
+      "name": "key.jei.toggleCheatMode",
+      "category": "jei:cheat.mode",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.cheatOneItem",
+      "category": "jei:cheat.mode",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.cheatOneItem2",
+      "category": "jei:cheat.mode",
+      "debug": false,
+      "default": "key.mouse.right",
+      "key": "key.mouse.right",
+      "saved": "key.mouse.right"
+    },
+    {
+      "name": "key.jei.cheatItemStack",
+      "category": "jei:cheat.mode",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.cheatItemStack2",
+      "category": "jei:cheat.mode",
+      "debug": false,
+      "default": "key.mouse.middle",
+      "key": "key.mouse.middle",
+      "saved": "key.mouse.middle"
+    },
+    {
+      "name": "key.jei.cheatOneItemToInventory",
+      "category": "jei:cheat.mode",
+      "debug": false,
+      "default": "key.mouse.right",
+      "key": "key.mouse.right",
+      "saved": "key.mouse.right"
+    },
+    {
+      "name": "key.jei.cheatItemStackToInventory",
+      "category": "jei:cheat.mode",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.toggleCheatModeConfigButton",
+      "category": "jei:hover.config.button",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.toggleHideIngredientsWhenNotSearching",
+      "category": "jei:hover.config.button",
+      "debug": false,
+      "default": "key.mouse.right",
+      "key": "key.mouse.right",
+      "saved": "key.mouse.right"
+    },
+    {
+      "name": "key.jei.toggleEditMode",
+      "category": "jei:edit.mode",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.toggleHideIngredient",
+      "category": "jei:edit.mode",
+      "debug": false,
+      "default": "key.mouse.left",
+      "key": "key.mouse.left",
+      "saved": "key.mouse.left"
+    },
+    {
+      "name": "key.jei.toggleWildcardHideIngredient",
+      "category": "jei:edit.mode",
+      "debug": false,
+      "default": "key.mouse.right",
+      "key": "key.mouse.right",
+      "saved": "key.mouse.right"
+    },
+    {
+      "name": "key.jei.recipeBack",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.backspace",
+      "key": "key.keyboard.backspace",
+      "saved": "key.keyboard.backspace"
+    },
+    {
+      "name": "key.jei.recipeForward",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jei.previousRecipePage",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.page.up",
+      "key": "key.keyboard.page.up",
+      "saved": "key.keyboard.page.up"
+    },
+    {
+      "name": "key.jei.nextRecipePage",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.page.down",
+      "key": "key.keyboard.page.down",
+      "saved": "key.keyboard.page.down"
+    },
+    {
+      "name": "key.jei.pauseRecipeCycling",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.left.shift",
+      "key": "key.keyboard.left.shift",
+      "saved": "key.keyboard.left.shift"
+    },
+    {
+      "name": "key.jei.previousCategory",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.page.up",
+      "key": "key.keyboard.page.up",
+      "saved": "key.keyboard.page.up"
+    },
+    {
+      "name": "key.jei.nextCategory",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.page.down",
+      "key": "key.keyboard.page.down",
+      "saved": "key.keyboard.page.down"
+    },
+    {
+      "name": "key.jei.closeRecipeGui",
+      "category": "jei:recipe.gui",
+      "debug": false,
+      "default": "key.keyboard.escape",
+      "key": "key.keyboard.escape",
+      "saved": "key.keyboard.escape"
+    },
+    {
+      "name": "key.jei.copy.recipe.id",
+      "category": "jei:dev.tools",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.pingwheel.ping_location",
+      "category": "pingwheel:name",
+      "debug": false,
+      "default": "key.mouse.5",
+      "key": "key.mouse.5",
+      "saved": "key.mouse.5"
+    },
+    {
+      "name": "key.pingwheel.open_settings",
+      "category": "pingwheel:name",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.questsicons.open_book",
+      "category": "questsicons:main",
+      "debug": false,
+      "default": "key.keyboard.j",
+      "key": "key.keyboard.j",
+      "saved": "key.keyboard.j"
+    },
+    {
+      "name": "key.iteminteractions.toggle_item_contents_tooltip",
+      "category": "iteminteractions:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.iteminteractions.toggle_item_held_by_cursor_tooltip",
+      "category": "iteminteractions:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "chunkloaders.keys.open_screen",
+      "category": "chunkloaders:keys",
+      "debug": false,
+      "default": "key.keyboard.f10",
+      "key": "key.keyboard.f10",
+      "saved": "key.keyboard.f10"
+    },
+    {
+      "name": "key.adventurez.dragonflydown",
+      "category": "adventurez:keybind",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.adventurez.dragonfirebreath",
+      "category": "adventurez:keybind",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "rechiseled.keys.open_chisel",
+      "category": "rechiseled:keys",
+      "debug": false,
+      "default": "key.keyboard.comma",
+      "key": "key.keyboard.comma",
+      "saved": "key.keyboard.comma"
+    },
+    {
+      "name": "key.craftingtweaks.rotate",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.rotate_counter_clockwise",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.balance",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.spread",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.clear",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.force_clear",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.compress_one",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.k",
+      "key": "key.keyboard.k",
+      "saved": "key.keyboard.k"
+    },
+    {
+      "name": "key.craftingtweaks.compress_stack",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.k",
+      "key": "key.keyboard.k",
+      "saved": "key.keyboard.k"
+    },
+    {
+      "name": "key.craftingtweaks.compress_all",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.k",
+      "key": "key.keyboard.k",
+      "saved": "key.keyboard.k"
+    },
+    {
+      "name": "key.craftingtweaks.decompress_one",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.decompress_stack",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.decompress_all",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftingtweaks.refill_last",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.tab",
+      "key": "key.keyboard.tab",
+      "saved": "key.keyboard.tab"
+    },
+    {
+      "name": "key.craftingtweaks.refill_last_stack",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.tab",
+      "key": "key.keyboard.tab",
+      "saved": "key.keyboard.tab"
+    },
+    {
+      "name": "key.craftingtweaks.transfer_stack",
+      "category": "craftingtweaks:default",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.open_muffler_gui",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.toms_storage.open_terminal",
+      "category": "minecraft:gameplay",
+      "debug": false,
+      "default": "key.keyboard.b",
+      "key": "key.keyboard.b",
+      "saved": "key.keyboard.b"
+    },
+    {
+      "name": "key.entityculling.toggle",
+      "category": "minecraft:text.entityculling.title",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.entityculling.toggleBoxes",
+      "category": "minecraft:text.entityculling.title",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jade.config",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.keypad.0",
+      "key": "key.keyboard.keypad.0",
+      "saved": "key.keyboard.keypad.0"
+    },
+    {
+      "name": "key.jade.show_overlay",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.keypad.1",
+      "key": "key.keyboard.keypad.1",
+      "saved": "key.keyboard.keypad.1"
+    },
+    {
+      "name": "key.jade.toggle_liquid",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.keypad.2",
+      "key": "key.keyboard.keypad.2",
+      "saved": "key.keyboard.keypad.2"
+    },
+    {
+      "name": "key.jade.show_recipes",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.keypad.3",
+      "key": "key.keyboard.keypad.3",
+      "saved": "key.keyboard.keypad.3"
+    },
+    {
+      "name": "key.jade.show_uses",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.keypad.4",
+      "key": "key.keyboard.keypad.4",
+      "saved": "key.keyboard.keypad.4"
+    },
+    {
+      "name": "key.jade.narrate",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.keypad.5",
+      "key": "key.keyboard.keypad.5",
+      "saved": "key.keyboard.keypad.5"
+    },
+    {
+      "name": "key.jade.show_details",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.left.shift",
+      "key": "key.keyboard.left.shift",
+      "saved": "key.keyboard.left.shift"
+    },
+    {
+      "name": "key.jade.profile.0",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jade.profile.1",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jade.profile.2",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.jade.profile.3",
+      "category": "jade:main",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.adjust_camera_left",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.left",
+      "key": "key.keyboard.left",
+      "saved": "key.keyboard.left"
+    },
+    {
+      "name": "key.shouldersurfing.adjust_camera_right",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.right",
+      "key": "key.keyboard.right",
+      "saved": "key.keyboard.right"
+    },
+    {
+      "name": "key.shouldersurfing.adjust_camera_in",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.up",
+      "key": "key.keyboard.up",
+      "saved": "key.keyboard.up"
+    },
+    {
+      "name": "key.shouldersurfing.adjust_camera_out",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.down",
+      "key": "key.keyboard.down",
+      "saved": "key.keyboard.down"
+    },
+    {
+      "name": "key.shouldersurfing.adjust_camera_up",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.page.up",
+      "key": "key.keyboard.page.up",
+      "saved": "key.keyboard.page.up"
+    },
+    {
+      "name": "key.shouldersurfing.adjust_camera_down",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.page.down",
+      "key": "key.keyboard.page.down",
+      "saved": "key.keyboard.page.down"
+    },
+    {
+      "name": "key.shouldersurfing.swap_shoulder",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.u",
+      "key": "key.keyboard.u",
+      "saved": "key.keyboard.u"
+    },
+    {
+      "name": "key.shouldersurfing.toggle_first_person",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.toggle_third_person_front",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.toggle_third_person_back",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.free_look",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.left.alt",
+      "key": "key.keyboard.left.alt",
+      "saved": "key.keyboard.left.alt"
+    },
+    {
+      "name": "key.shouldersurfing.toggle_camera_coupling",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.toggle_x_offset_presets",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.toggle_y_offset_presets",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.toggle_z_offset_presets",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.enter_first_person",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.enter_third_person_front",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.enter_third_person_back",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.shouldersurfing.enter_shoulder_surfing",
+      "category": "shouldersurfing:general",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.trade_cycling.cycle_trades",
+      "category": "minecraft:inventory",
+      "debug": false,
+      "default": "key.keyboard.c",
+      "key": "key.keyboard.c",
+      "saved": "key.keyboard.c"
+    },
+    {
+      "name": "key.presencefootsteps.settings",
+      "category": "presencefootsteps:category",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.presencefootsteps.toggle",
+      "category": "presencefootsteps:category",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.presencefootsteps.debug_toggle",
+      "category": "presencefootsteps:category",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_pac_key_open_menu",
+      "category": "openpartiesandclaims:controls",
+      "debug": false,
+      "default": "key.keyboard.apostrophe",
+      "key": "key.keyboard.apostrophe",
+      "saved": "key.keyboard.apostrophe"
+    },
+    {
+      "name": "gui.xaero_pac_key_open_party_screen",
+      "category": "openpartiesandclaims:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.debug.reloadLanguages",
+      "category": "minecraft:debug",
+      "debug": true,
+      "default": "key.keyboard.j",
+      "key": "key.keyboard.j",
+      "saved": "key.keyboard.j"
+    },
+    {
+      "name": "key.constructionwand.opt_key",
+      "category": "constructionwand:all",
+      "debug": false,
+      "default": "key.keyboard.left.control",
+      "key": "key.keyboard.left.control",
+      "saved": "key.keyboard.left.control"
+    },
+    {
+      "name": "key.constructionwand.menu_key",
+      "category": "constructionwand:all",
+      "debug": false,
+      "default": "key.keyboard.v",
+      "key": "key.keyboard.v",
+      "saved": "key.keyboard.v"
+    },
+    {
+      "name": "key.travelersbackpack.inventory",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.b",
+      "key": "key.keyboard.b",
+      "saved": "key.keyboard.b"
+    },
+    {
+      "name": "key.travelersbackpack.sort",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.travelersbackpack.ability",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.travelersbackpack.cycle_tool",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.grave.accent",
+      "key": "key.keyboard.grave.accent",
+      "saved": "key.keyboard.grave.accent"
+    },
+    {
+      "name": "key.travelersbackpack.toggle_upgrade_0",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.travelersbackpack.toggle_upgrade_1",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.travelersbackpack.toggle_upgrade_2",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.travelersbackpack.toggle_upgrade_3",
+      "category": "travelersbackpack:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "simplemagnets.keys.toggle",
+      "category": "simplemagnets:keys",
+      "debug": false,
+      "default": "key.keyboard.pause",
+      "key": "key.keyboard.pause",
+      "saved": "key.keyboard.pause"
+    },
+    {
+      "name": "key.carry.desc",
+      "category": "carryon:key.carry.category",
+      "debug": false,
+      "default": "key.keyboard.left.shift",
+      "key": "key.keyboard.left.shift",
+      "saved": "key.keyboard.left.shift"
+    },
+    {
+      "name": "keybindings.spell_engine.tooltip_details",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "keybindings.spell_engine.bypass_spell_hotbar",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.left.alt",
+      "key": "key.keyboard.left.alt",
+      "saved": "key.keyboard.left.alt"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_1",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.x",
+      "key": "key.keyboard.x",
+      "saved": "key.keyboard.x"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_2",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.z",
+      "key": "key.keyboard.z",
+      "saved": "key.keyboard.z"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_3",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.caps.lock",
+      "key": "key.keyboard.caps.lock",
+      "saved": "key.keyboard.caps.lock"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_4",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.mouse.4",
+      "key": "key.mouse.4",
+      "saved": "key.mouse.4"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_5",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_6",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_7",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_8",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "keybindings.spell_engine.spell_hotbar_9",
+      "category": "spell_engine:spell_engine",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.energizedpower.teleporter.use",
+      "category": "energizedpower:main",
+      "debug": false,
+      "default": "key.keyboard.right.control",
+      "key": "key.keyboard.right.control",
+      "saved": "key.keyboard.right.control"
+    },
+    {
+      "name": "keybinds.combat_roll.roll",
+      "category": "minecraft:movement",
+      "debug": false,
+      "default": "key.keyboard.r",
+      "key": "key.keyboard.r",
+      "saved": "key.keyboard.r"
+    },
+    {
+      "name": "key.wover.story_journal",
+      "category": "wover:story",
+      "debug": false,
+      "default": "key.keyboard.j",
+      "key": "key.keyboard.j",
+      "saved": "key.keyboard.j"
+    },
+    {
+      "name": "gui.xaero_zoom_in",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_zoom_out",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_new_waypoint",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.b",
+      "key": "key.keyboard.b",
+      "saved": "key.keyboard.b"
+    },
+    {
+      "name": "gui.xaero_waypoints_key",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.u",
+      "key": "key.keyboard.u",
+      "saved": "key.keyboard.u"
+    },
+    {
+      "name": "gui.xaero_enlarge_map",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.left.bracket",
+      "key": "key.keyboard.left.bracket",
+      "saved": "key.keyboard.left.bracket"
+    },
+    {
+      "name": "gui.xaero_toggle_map",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_waypoints",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_map_waypoints",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_slime",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_grid",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_instant_waypoint",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.keypad.add",
+      "key": "key.keyboard.keypad.add",
+      "saved": "key.keyboard.keypad.add"
+    },
+    {
+      "name": "gui.xaero_switch_waypoint_set",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_display_all_sets",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_light_overlay",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_entity_radar",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_reverse_entity_radar",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_manual_cave_mode",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_alternative_list_players",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_tracked_players_on_map",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_tracked_players_in_world",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_toggle_pac_chunk_claims",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "gui.xaero_minimap_settings",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.y",
+      "key": "key.keyboard.y",
+      "saved": "key.keyboard.y"
+    },
+    {
+      "name": "gui.xaero_minimap_server_profiles",
+      "category": "xaerominimap:controls",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "zoomify.key.zoom",
+      "category": "zoomify:category",
+      "debug": false,
+      "default": "key.keyboard.c",
+      "key": "key.keyboard.c",
+      "saved": "key.keyboard.c"
+    },
+    {
+      "name": "zoomify.key.zoom.secondary",
+      "category": "zoomify:category",
+      "debug": false,
+      "default": "key.keyboard.f6",
+      "key": "key.keyboard.f6",
+      "saved": "key.keyboard.f6"
+    },
+    {
+      "name": "iris.keybind.reload",
+      "category": "iris:keybinds",
+      "debug": false,
+      "default": "key.keyboard.r",
+      "key": "key.keyboard.r",
+      "saved": "key.keyboard.r"
+    },
+    {
+      "name": "iris.keybind.toggleShaders",
+      "category": "iris:keybinds",
+      "debug": false,
+      "default": "key.keyboard.k",
+      "key": "key.keyboard.k",
+      "saved": "key.keyboard.k"
+    },
+    {
+      "name": "iris.keybind.shaderPackSelection",
+      "category": "iris:keybinds",
+      "debug": false,
+      "default": "key.keyboard.i",
+      "key": "key.keyboard.i",
+      "saved": "key.keyboard.i"
+    },
+    {
+      "name": "iris.keybind.wireframe",
+      "category": "iris:keybinds",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.dynamic_fps.toggle_forced",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.dynamic_fps.toggle_disabled",
+      "category": "minecraft:misc",
+      "debug": false,
+      "default": "key.keyboard.unknown",
+      "key": "key.keyboard.unknown",
+      "saved": "key.keyboard.unknown"
+    },
+    {
+      "name": "key.craftpresence.config_keycode.name",
+      "category": "craftpresence:controls",
+      "debug": false,
+      "default": "key.keyboard.keypad.8",
+      "key": "key.keyboard.keypad.8",
+      "saved": "key.keyboard.keypad.8"
+    }
+  ]
+}

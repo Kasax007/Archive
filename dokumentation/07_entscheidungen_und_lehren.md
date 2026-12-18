@@ -215,4 +215,12 @@
 - **Neue Quests an alten Quests:** `hide_dependency_lines`, sonst ziehen sich lange Linien quer durch das Kapitel.
 - **Update-Werkzeug:** Kann der Server nicht sagen, wie viele Spieler online sind, gilt das als „vielleicht jemand
   da“. Dann läuft der Countdown im Chat.
+- **Ein neuer Mod kann alte Entity-Daten umdeuten.** More Axolotl Variants machte alle alten Axolotl rosa. Der
+  Release-Check verglich nur Blöcke, Items und ERROR-Zeilen; der Fehler stand als WARN („Failed to decode value '3'
+  from field 'Variant'“) im Log. **Lehre:** Nach jedem Update die WARN-Zeilen „Serialization errors“ der Welt-Ladung
+  lesen und Mods, die Vanilla-Tiere ändern, mit alten Tieren testen (`/summon` mit dem alten Feld nimmt denselben
+  Ladeweg wie ein gespeicherter Chunk). Der Release-Check prüft Axolotl jetzt fest.
+- **Bisects Modpack-Update ersetzt `mods/` und `config/`.** Configs, die nur auf dem Community-Server gelten und nicht
+  im Pack sind, verschwinden; die Mods schreiben beim Start ihre Standardwerte. Deshalb die Einstellungen nach dem
+  Start erneut setzen (`server_update.py`).
 

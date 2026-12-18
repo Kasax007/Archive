@@ -1446,3 +1446,32 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Danach prüfen:** 261 Mods, 461 Quests, BCC zeigt V1.7.0, FastRTP (Mitte = Weltgrenzen-Mitte; Spawn 476/253),
   Community-Einstellungen, Log. Dann Vergleichsbasis V1.7.0 (`release_check.py --promote`) und die Übergabeseite.
 
+## Stand 18.12.2026 (11:30 UTC) – Community-Server auf V1.7.0, Axolotl-Fehler, V1.7.1 vorbereitet
+
+- **Server-Update:** Markierung durch den Nutzer 09:15 UTC, Bisect-Katalog 1.7.0 um 10:06 (51 min), Countdown ab 10:07
+  (6 Spieler), Stopp 10:37, Weltsicherung `/sicherung-vor-1.7.0/world-archive-2026-12-18T103755Z.zip` (1,76 GB),
+  Install 24 s, 261/261 Mods, Start 10:40. Geprüft: 0 ERROR, 461 Quests, BCC „V1.7.0“, server.properties gleich,
+  /rtp im vorgenerierten Gebiet. Bisects Update ersetzt `mods/` und `config/` ganz: alte Jars sind weg (nicht
+  verschoben), Configs ohne Gegenstück im Pack auch. Die Chunk-Loader-Grenzen standen danach auf den Standardwerten;
+  live zurückgesetzt (SuperMartijn642s Config Lib liest geänderte Dateien neu). `server_update.py` (f52796a) setzt die
+  Einstellungen jetzt auch nach dem Start und hat den Schritt `settings`.
+- **Container-Neustart 09:45 UTC:** Die losgelöste Kette (setsid) war nur beim Katalog-Abfragen; neu gestartet.
+- **Vergleichsbasis V1.7.0:** voller Release-Check rc17f 121/121 auf den hochgeladenen Zips, im Archiv (e9b3437).
+- **Axolotl-Fehler (gefunden im Server-Log nach dem Update):** More Axolotl Variants API 2.4.0 liest das alte Feld
+  `Variant` nur als Text (Vanilla 26.3 speichert eine Zahl 0–4) und ersetzt Vanillas eigenes Lesen; jedes alte Axolotl
+  lädt als `minecraft:lucy` und bleibt nach dem Speichern rosa. Eimer sind nicht betroffen. Keine neuere MAVAPI-Version.
+  - Korrektur: eigene Mod **Dreamcraft Fixes 1.0.0** (`tools/dcfixes`, MIT, Mixin am RETURN von
+    `Axolotl.readAdditionalSaveData`, Priorität 1500: fehlt `variant` und ist `Variant` eine Zahl, `setVariant` erneut).
+    Getestet: /summon 10/10, echter Ladeweg aus gespeichertem Chunk 5/5 (ohne Korrektur alle lucy), nach Neustart 5/5.
+  - Release-Check prüft das jetzt (`axolotl_checks`, Gruppe continuity).
+  - **V1.7.1** = V1.7.0 + Dreamcraft Fixes (Client: `overrides/mods`, Server: `--jar`), `tools/mk171.py`, Changelog
+    `docs/curseforge/changelog-26.3-V1.7.1.md`, Upload-Skript `$SP/maj/tools/upload171.py`. **Upload wartet auf die
+    Freigabe des Nutzers.**
+- **Jars können nicht direkt auf den Server** (Upload über Port 8080, Proxy nur 443): die Korrektur kommt nur über das
+  Pack und den Bisect-Katalog. Binärdateien LESEN geht (`files/contents` liefert die Bytes unverändert).
+  `files/decompress {root, file}` entpackt in `root` (mit einem Probe-Archiv in `/dc-entpack-test` geprüft); die
+  Sicherung ist dafür in `/sicherung-vor-1.7.0/world` entpackt (beides nicht gelöscht, Entscheidung beim Nutzer).
+- **Folgen auf dem Server:** 6 Axolotl umgefärbt (wild, inzwischen normal verschwunden). In der ganzen Sicherung 15
+  Axolotl, alle in der Oberwelt, 2 davon benannt (bleiben für immer), beide in der laufenden Welt noch unberührt.
+  Vorbeugendes Umfärben per `data merge entity` wurde vom Auto-Modus blockiert; liegt beim Nutzer.
+

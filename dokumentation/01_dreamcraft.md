@@ -1827,6 +1827,31 @@ getestet. Server-Update, wenn niemand online ist, sonst mit 30-Minuten-Ankündig
   `all --announce 30`. Um 08:30 UTC waren 5 Spieler online. `server_update.py` (Modpack ea195b6): Antwortet `/list`
   bei laufendem Server nicht, zählt es trotzdem herunter; vorher hätte das als „niemand online“ gegolten.
 
+## V1.7.1 (18.12.2026, vorbereitet): Axolotl behalten ihre Farbe
+
+**Community-Server mit V1.7.0:** seit 10:40 UTC (Countdown ab 10:07 für 6 Spieler, Weltsicherung 1,76 GB in
+`/sicherung-vor-1.7.0`, 261/261 Mods, 461 Quests, 0 ERROR, BCC „V1.7.0“). Bisects Update ersetzt `mods/` und `config/`
+ganz; die Chunk-Loader-Grenzen (nicht im Pack) standen danach auf „unbegrenzt“ und sind live zurückgesetzt.
+
+**Fehler:** More Axolotl Variants API 2.4.0 (neu in V1.7.0) liest das alte Feld `Variant` nur als Text. Vanilla 26.3
+speichert dort eine Zahl (0 lucy, 1 wild, 2 gold, 3 cyan, 4 blue), und die API ersetzt Vanillas eigenes Lesen: Jedes
+Axolotl einer älteren Welt lädt rosa und bleibt es nach dem Speichern. Im Server-Log als WARN „Failed to decode value
+'3' from field 'Variant': Not a string“ (zwei Zeilen je Tier). Eimer sind nicht betroffen (getestet mit einem Werfer:
+blau, cyan, gold, wild, lucy richtig). Es gibt keine neuere Version der API.
+
+**Korrektur:** eigene Mod **Dreamcraft Fixes 1.0.0** (`tools/dcfixes`, MIT): Mixin am RETURN von
+`Axolotl.readAdditionalSaveData` (Priorität 1500, nach der API). Fehlt das neue Feld `variant` und ist `Variant` eine
+Zahl, ruft sie `setVariant(Variant.byId(n))` auf; die API übersetzt das in ihre eigene Variante.
+- Getestet auf dem vollen Server: `/summon` mit alten Zahlen und Gegenproben 10/10; echter Ladeweg (Welt ohne die
+  API gespeichert, dann geladen): ohne Korrektur 4/4 rosa, mit Korrektur 5/5 richtig; nach Neustart 5/5, ohne Warnung.
+- Der Release-Check prüft das jetzt fest (`axolotl_checks`).
+- V1.7.1 = V1.7.0 + diese Mod (`tools/mk171.py`): im Client unter `overrides/mods`, im Server-Pack per `--jar`.
+
+**Folgen auf dem Community-Server:** 6 Axolotl umgefärbt, alle wild und inzwischen normal verschwunden (ihre Chunks
+haben keine Entities mehr). In der Sicherung gibt es 15 Axolotl, 2 davon mit Namen; die beiden sind in der laufenden
+Welt noch unberührt. Eine Jar lässt sich aus dem Container nicht auf den Server laden; die Korrektur kommt mit V1.7.1
+über den Bisect-Katalog.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.

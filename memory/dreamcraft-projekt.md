@@ -1541,7 +1541,7 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   3.4.13 griff seitdem nie ein) – kein „kept N Market offers“ erwartet.
 - **V1.7.1 neu gebaut** (`tools/mk171.py`, Modpack 8e7e4b4): V1.7.0 + QI 1.3.9 + BC 3.4.14 + Schalter an; Vergleich
   mit dem ersten Bau (`$SP/maj/tools/check171.py`): sonst nichts anders, Server-Pack 261 Mods, 496,7 MiB.
-  Hochgeladen: Client **10414512** (16:02 UTC), Server-Pack **10414515** (16:03 UTC). Der erste Upload 10412979 /
+  Hochgeladen: Client **10414512** (16:02 UTC, freigegeben 16:08), Server-Pack **10414515** (16:03 UTC, freigegeben 16:13). Der erste Upload 10412979 /
   10412981 (mit der Fremd-Jar „Dreamcraft Fixes“) soll der Nutzer auf CurseForge löschen; das neue Server-Pack markiert
   der Nutzer nach der Freigabe.
 - Die Server-Update-Kette (`serverupdate171.sh`) wartet weiter auf „1.7.1“ im Bisect-Katalog und nimmt das neu gebaute

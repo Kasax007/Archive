@@ -1426,3 +1426,23 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   UTC) auf demselben Server. `.pxarexclude` (nur `plugins/NMinimap/cache*`) ist nicht der Grund. Ursache offen,
   Nutzer fragt den Support; vor dem V1.7.0-Update sichert `server_update.py` die Welt selbst.
 - Spawn-Claim-Wächter: fertig am 17.12. 17:42 UTC (TNT 26/26), Prozess beendet.
+
+## Stand 18.12.2026 (08:45 UTC) – Dreamcraft V1.7.0 hochgeladen, Community-Server wartet auf den Katalog
+
+- **Freigabe des Nutzers (06:15 UTC)** mit Bedingungen: Quests für QoL-, Schmuck- und Tech-Mods (Energized Power,
+  Crafting on a Stick, XP Tome), alle Koch-Mods im Kochkapitel, keine zu volle Welt („das überlasse ich deinem
+  Judgment“), alles getestet. Server-Update, wenn niemand online ist, sonst mit 30-Minuten-Ankündigung.
+- **Umgesetzt:** Quests 461 in 18 Kapiteln (eigenes Kapitel Energized Power mit 20 Quests), 29/29 neue Quests im Spiel
+  erfüllt; Strukturdichte gemessen und per Structurify angepasst (Meeresgrund 179 → 142, Nether 158 → 90); Muffler-
+  Knopf über dem Inventar. Quest Icons brauchte kein Update.
+- **Upload:** Client **10404392** (08:01 UTC, sofort frei), Server-Pack **10404794** (08:30 UTC, frei 08:40 UTC).
+  Markieren macht der Nutzer; prüfbar mit `hasServerPack` (siehe Stand 17.12. 00:00 UTC), um 08:45 noch `False`.
+- **Upload-Grenze 500 MiB** (Details in 07): Das Server-Pack ist mit `tools/slim_server.py` verschlankt (Client-Mods und
+  WorldEdit raus, 261 Mods, 496,7 MiB). Release-Check darauf: 55/55 PASS (`$SP/maj/rc17e`).
+- **Community-Server:** `serverupdate170.sh` läuft losgelöst (PID 15547, Log `$SP/maj/serverupdate170.log`): Katalog
+  alle 5 Minuten, bei „1.7.0“ Schnappschuss und `server_update.py … all --announce 30`. Um 08:30 UTC 5 Spieler online.
+  Die Welt geht vorher nach `/sicherung-vor-1.7.0`, alte Jars nach `/alte-mods-vor-1.7.0` (darunter WorldEdit; zurück,
+  falls der Nutzer es auf dem Server nutzt).
+- **Danach prüfen:** 261 Mods, 461 Quests, BCC zeigt V1.7.0, FastRTP (Mitte = Weltgrenzen-Mitte; Spawn 476/253),
+  Community-Einstellungen, Log. Dann Vergleichsbasis V1.7.0 (`release_check.py --promote`) und die Übergabeseite.
+

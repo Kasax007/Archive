@@ -196,3 +196,23 @@
 - **Nach einem Fehler nie offline lassen:** Das Werkzeug startet den Server auch dann, wenn die Angleichung scheitert.
 - Alles das macht `tools/community-server/server_update.py`.
 
+### Großes Update V1.7.0 (17./18.12.2026)
+
+- **CurseForge nimmt per Upload nur Dateien bis 500 MiB an.** Darüber bricht der Upload nach Sekunden mit
+  „Connection reset“ ab, ohne Fehlermeldung. Gemessen mit unvollständigen Anfragen (Metadaten und 1 MiB senden, dann
+  die Antwort lesen; so entsteht keine Datei): „413 Payload Too Large“ ab 505,4 MiB, angenommen bis 500,0 MiB.
+  - **Lehre:** Die Größe des Server-Packs vor dem Upload prüfen. `tools/slim_server.py` (läuft im Bau) lässt die Mods
+    weg, die nur auf dem Client wirken, und stoppt über 499 MiB. Der Release-Check muss danach auf genau diesem Zip
+    laufen, mit Beitritt des vollen Clients.
+- **Globale Datenpakete von WorldWeaver (`wover-packs/`) greifen im Einzelspieler erst ab der zweiten Sitzung einer
+  neuen Welt.** WorldWeaver findet das Paket erst, wenn die Weltgen-Registries schon geladen sind. Auf einem Server
+  gilt es sofort. Ein eigener Struktur-Tag dort taugt deshalb nicht für eine Quest.
+- **Struktur-Dichte messen statt schätzen:** gleicher Seed, Chunky über eine feste Fläche, Structure Starts aus den
+  Region-Dateien zählen (`count_structures.py`). Erst dann mit Structurify Abstände ändern.
+- **Mod-Updates nie ohne Registry-Vergleich:** Stoneworks 26.3.5 hätte 16 Blöcke aus bestehenden Welten gelöscht.
+- **Quests folgen den echten Rezepten im Jar**, nicht der Erinnerung. Bei Energized Power braucht die Metallpresse
+  Stahl aus dem Legierungsofen, und der Energizer kommt nach dem Advanced Machine Frame.
+- **Neue Quests an alten Quests:** `hide_dependency_lines`, sonst ziehen sich lange Linien quer durch das Kapitel.
+- **Update-Werkzeug:** Kann der Server nicht sagen, wie viele Spieler online sind, gilt das als „vielleicht jemand
+  da“. Dann läuft der Countdown im Chat.
+

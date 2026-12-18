@@ -1,5 +1,16 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 18.12.2026 (02:40 UTC, Backup-Nachprüfung).** Seit dem 15.12. kommt weiter keine Tagessicherung. Sechs
+Abfragen (12, 9, 12, 12, 8 und 13 Einträge) ergeben zusammen 13 Sicherungen vom 3.12. bis 15.12.; die neueste ist vom
+15.12., 02:01 UTC. Für den 16., 17. und 18.12. gibt es keine. Von der 26.3-Welt hat Bisect damit noch gar keine
+Sicherung. Die einzige Kopie ist das Welt-Zip, das das Update-Werkzeug vor V1.6.12 angelegt hat
+(`/sicherung-vor-V1.6.12/`, 1,49 GB, 17.12. 00:19 UTC), und das liegt auf demselben Server. Der Server läuft (26,1 h,
+7,0 GB RAM, 32,6 GB Platte). Die Datei `.pxarexclude` im Server-Ordner schließt nur `plugins/NMinimap/cache*` aus;
+daran liegt es nicht. Der Spawn-Claim-Wächter ist fertig (17.12., 17:42 UTC, TNT-Prüfung 26/26) und läuft nicht mehr.
+**Für dich offen:** den Bisect-Support zu den fehlenden Tagessicherungen fragen; vor dem Update auf V1.7.0 ist das
+besonders wichtig (das Update-Werkzeug legt vorher selbst ein Welt-Zip an). Vermutung, nicht geprüft: Seit dem Umzug am
+16.12. liegen alte und neue Welt auf dem Server (zusammen über 30 GB), und das überschreitet eine Grenze der Sicherung.
+
 **Stand 18.12.2026 (00:40 UTC, Dreamcraft V1.7.0 gebaut und getestet).** Das große Update V1.7.0 ist fertig: 67 neue
 Mods, 5 Updates, Quests 372 → 438, keine RPG-Rüstung mehr in Kisten, /rtp für alle (FastRTP), Admin-Werkzeuge im
 Server-Pack (InvView, Vanish). Release-Check gegen V1.6.12: 119 von 121 PASS; die beiden offenen Punkte (Zimt-Stämme

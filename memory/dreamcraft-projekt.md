@@ -1418,3 +1418,11 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     als Treffer (sie wiederholt den getippten Befehl). Admin-Test (`mkplan_admin.py`): 40/40 am 18.12. um 00:31 UTC.
 - **Offen beim Nutzer:** Freigabe zum Hochladen und für den Community-Server; Entscheidungen (End-Augen, Klassen-
   Rüstung in Klassen-Gebäuden, JEI-Screenshot, SDRP, Krypton/FastBoot).
+
+## Stand 18.12.2026 (02:40 UTC) – Backup-Nachprüfung
+
+- Bisect-Tagessicherungen: weiter keine seit 15.12. 02:01 UTC (6 Abfragen, zusammen 13 Einträge 3.12.–15.12.). Von der
+  26.3-Welt gibt es keine Bisect-Sicherung; nur das eigene Welt-Zip `/sicherung-vor-V1.6.12/` (1,49 GB, 17.12. 00:19
+  UTC) auf demselben Server. `.pxarexclude` (nur `plugins/NMinimap/cache*`) ist nicht der Grund. Ursache offen,
+  Nutzer fragt den Support; vor dem V1.7.0-Update sichert `server_update.py` die Welt selbst.
+- Spawn-Claim-Wächter: fertig am 17.12. 17:42 UTC (TNT 26/26), Prozess beendet.

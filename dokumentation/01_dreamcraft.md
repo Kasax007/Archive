@@ -1884,6 +1884,13 @@ ein. Die Schalter werden beim Start gelesen.
 - Das neue V1.7.1 ist V1.7.0 plus Quest Icons 1.3.9, Beach Craft 3.4.14 und die Schalter; sonst gleich dem ersten Bau.
   Der erste Upload (10412979 / 10412981) wird gelöscht.
 
+**Community-Server auf V1.7.1 (18.12., 19:15–19:56 UTC):** Bisects Katalog zeigte 1.7.1, bevor das Server-Pack markiert
+war, und installierte das Client-Pack. Weil CurseForge „+“ in Dateinamen zu „-“ macht, sortierte der Abgleich Quest
+Icons und Beach Craft aus; der Server lief eine Minute ohne sie und ohne 7 reine Server-Mods (niemand war online). Sofort
+ohne Speichern gestoppt (mit Freigabe des Nutzers), Jars zurück, Server-Mods vom Server selbst geladen (`files/pull`),
+neu gestartet: 261/261 Mods, 461 Quests. Kein Verlust (Log und Entity-Dateien gegen die Sicherung geprüft). Das
+Update-Skript gleicht Namen jetzt tolerant ab, lädt fehlende Jars nach und startet nie ohne eine Mod des Packs.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.

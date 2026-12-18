@@ -1548,3 +1548,27 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   `$SP/maj/out171/…Server Pack.zip` (gleich dem hochgeladenen).
 - Vergleichsbasis V1.7.1 noch nicht erstellt (kein voller Lauf gewünscht); der nächste Release-Check vergleicht sonst
   mit V1.7.0.
+
+## Stand 18.12.2026 (20:05 UTC) – Community-Server auf V1.7.1, mit Panne beim Update
+
+- Katalog zeigte 1.7.1 um 19:15 UTC; Kette: Sicherung 19:16, 30-Minuten-Countdown (2 Spieler online), Stopp 19:46,
+  Welt-Zip `/sicherung-vor-1.7.1/world-archive-2026-12-18T194648Z.zip` (1,81 GB), Installation.
+- **Panne:** Bisect hatte den Katalog aus dem **Client-Pack** gebaut (Server-Pack noch nicht markiert): 283 Jars statt
+  261, Client-Mods drin, reine Server-Mods fehlten. CurseForge speichert `QuestIcons-1.3.9+26.3.jar` als
+  `QuestIcons-1.3.9-26.3.jar` (ebenso Beach Craft): der Namensabgleich schob Quest Icons und Beach Craft nach
+  `alte-mods-vor-1.7.1/`, und `all` startete trotzdem (19:50 UTC, ohne QI, BC, ServerCore, Essential Commands, Vanish,
+  Death Backup, InvView, FastRTP, GPU-Fix).
+- **Behebung:** Sofort-Stopp ohne Speichern (der Nutzer gab ihn frei, 19:54), die zwei Jars zurück, die fehlenden
+  Server-Mods lädt der Server selbst (`files/pull`, Modrinth per SHA-1, GPU-Fix von CurseForge), Start 19:56: 261/261
+  (GPU-Fix ab dem nächsten Neustart), 461 Quests, Korrekturen aktiv, keine fehlenden Datenpakete, Fehler wie unter
+  V1.7.0. `server.properties` nur der Zeitstempel anders.
+- **Kein Verlust:** Niemand war im fehlerhaften Lauf online; dessen Log hat keine „Recoverable errors“, „Skipping
+  Entity/BlockEntity“ oder ungültigen Gegenstände (also kein Chunk mit BC/QI-Inhalt geladen). Die gespeicherten
+  Entity-Dateien um 0/0 haben vorher und nachher gleich viele Beach-Craft-Einträge (1419/788/497/696). Spielregel-Datei
+  nicht neu geschrieben. Die Sicherung ist zum Vergleich in `/sicherung-vor-1.7.1/world` entpackt (Löschen nur mit
+  Zustimmung des Nutzers).
+- **Skript repariert** (Modpack ef8e0eb): Namen mit `+`/`-` gleich, fehlende Jars per `files/pull` (genau die Datei,
+  Größe geprüft), fehlt danach noch eine Mod, bleibt der Server AUS; Hinweis bei Client-Pack-Installation. Probelauf am
+  laufenden Server: 261/261, keine Verschiebung.
+- **Lehre:** `files/pull` geht (Wings lädt selbst, kein Port 8080 nötig) – damit kommen Jars doch auf den Server.
+  Server-Pack sofort nach der Freigabe markieren, bevor Bisect den Katalog baut. Nie ohne eine Mod des Packs starten.

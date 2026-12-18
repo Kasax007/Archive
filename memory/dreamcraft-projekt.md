@@ -1378,3 +1378,43 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     dekodieren (GET gibt 405). Essential Commands speichert Spawn und Warps in `world/essentialcommands/world_data.dat`.
   - Im Hintergrund wartende Befehle enden nach 2 Stunden; für lange Wächter neu starten und den Wächter selbst länger
     laufen lassen (`spawn_claim.py watch` höchstens 12 h, dann neu starten).
+
+
+
+## Stand 18.12.2026 (00:40 UTC) – Dreamcraft V1.7.0 gebaut und getestet, wartet auf Freigabe
+
+- **Auftrag (19:40 UTC):** großes Update statt V1.6.13, Mod-Liste des Nutzers, jede Mod testen, Welten spielbar
+  halten, Quests, Admin-Werkzeuge, /rtp für alle; Hochladen erst nach seiner Freigabe. Zusammenfassung als
+  Übergabeseite (Artifact „Dreamcraft V1.7.0“).
+- **Modpack-Repo:** Branch `dreamcraft-1.7` (von `26.3` = 59837cf abgezweigt). Bau: `$SP/maj/tools/mk17.py VERSION OUT`
+  ruft `tools/repack.py` mit den V1.6.12-Zips, `--file` aus `pack/mods.json`, `--jar` für die Server-Jars
+  (`$SP/maj/srvjars17`, echte Dateinamen), `--overlay pack/overrides`, `--modlist`, `--readme-add`.
+- **Inhalt:** 67 neue Mods (Client 319, Server-Pack 274 Jars, 580 MB), 5 Updates, Quests 438. Nicht aufgenommen: JAMD +
+  Trenzalore (Client hängt), Nameless/Fancy Trinkets (Trinkets Updated nur auf Modrinth), JEBr (Server startet
+  nicht), C2ME, Amplified Nether, Geophilic, Sparse Structures, Cull Leaves, Loot Integrations, DeathLogPlus, Carpet,
+  SDRP (braucht Discord-App des Nutzers).
+- **Wichtige Erkenntnisse:**
+  - End Remastered nimmt ein Auge nur in einem vollständigen Ring aus 12 Rahmen (`AncientPortalFrame.isFrameAbsent`).
+  - Essential Commands: /rtp nur für OPs (Stufe 2); mit Permissions-API fällt jeder Befehl auf mindestens Stufe 2.
+    Lösung FastRTP (Server, frei für alle, auch /rtpback). FastRTP wählt je Achse, nicht im Kreis: eine Achse
+    `minRadius`–`radius` (in Chunks), die andere ±`radius`; diagonal also bis √2 × radius. Mitte = Weltgrenzen-Mitte.
+  - Stoneworks 26.3.5 löscht 16 Blöcke von 26.3.4: Mod-Updates nie ohne Registry-Vergleich (Release-Check) übernehmen.
+  - Neue Mods bringen neue Doppelbelegungen; `defaultoptions/keybindings.txt` setzt sie auf `key.keyboard.unknown` oder
+    eine freie Taste. Die Berichtszeile des Release-Checks kürzt: alle Paare selbst gegen `keys.json` der Basis rechnen.
+  - Walkers 8.4.0 loggt bei jedem Beitritt „PlayerAbilityLibIntegration couldn't succeed“ (PAL aus Essential Commands,
+    abgefangen, schon in V1.6.12): harmlos, in `known_errors.json`.
+  - Spell Engine (RPG Series): Gewicht gilt pro Item eines Tags; neben den Injektoren gibt es einen Fallback für alle
+    übrigen Kisten. Ein Injektor ohne Einträge hält den Fallback fern.
+  - Speicher: Test-Client (5G) + Test-Server (6G) sprengen die Speichergrenze der Sitzung (Client bei 7,8 GB
+    beendet). Zusammen jetzt 4G + 4G (`DC_XMX`, `release_check.py`).
+  - CTOV ersetzt Vanilla-Dörfer an denselben Stellen; Epic Villages wollte 70/30 (zurück auf 34/8 per Structurify).
+  - Incendium ersetzt das Nether-Gelände (`dimension/the_nether.json`, `noise_settings/nether.json`).
+  - JEI hat keine eigene Item-Größe; Item-Größe = Inventargröße × GUI-Größe.
+  - `/spark health` lädt einen Bericht ins Netz hoch: im Test nicht mehr benutzen.
+  - Befehle, die ein Text nennt, immer im Spiel prüfen, als OP und als normaler Spieler. Essential Commands 0.42.0 hat
+    kein `/sethome` (Homes: `/home set <Name>`, `/home <Name>`); OPAC heißt `/oclaims`, `/oparties` (`/opac` sind die
+    Einstellungen); Death Backup lädt mit `/deathbackup load <Nummer> <Spieler> confirm`. Positive Erwartungen im Test
+    beginnen mit einem Ausschluss von „Unknown or incomplete command“ und `<--[HERE]`, sonst zählt die Fehlermeldung
+    als Treffer (sie wiederholt den getippten Befehl). Admin-Test (`mkplan_admin.py`): 40/40 am 18.12. um 00:31 UTC.
+- **Offen beim Nutzer:** Freigabe zum Hochladen und für den Community-Server; Entscheidungen (End-Augen, Klassen-
+  Rüstung in Klassen-Gebäuden, JEI-Screenshot, SDRP, Krypton/FastBoot).

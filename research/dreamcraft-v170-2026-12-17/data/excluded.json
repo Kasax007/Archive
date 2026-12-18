@@ -1,0 +1,12 @@
+[
+ {
+  "pid": 852663,
+  "title": "Stoneworks",
+  "old_fid": 9627935,
+  "old_file": "stoneworks-v26.3.4-mc26.3.x-fabric.jar",
+  "new_fid": 10383667,
+  "new_file": "stoneworks-v26.3.5-mc26.3.x-fabric.jar",
+  "modid": "stoneworks",
+  "excluded": "26.3.5 removes 16 blocks and items of 26.3.4 (cut sandstone stairs and walls, quartz brick slab/stairs/wall, prismarine/purpur/quartz/smooth stone/smooth basalt walls ...): they would vanish from existing worlds"
+ }
+]

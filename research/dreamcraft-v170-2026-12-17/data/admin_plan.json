@@ -1,0 +1,365 @@
+{
+ "setup": [
+  "gamemode creative",
+  "spawn set",
+  "warp set w1"
+ ],
+ "tests": [
+  {
+   "mod": "spark (server ticks)",
+   "steps": [
+    {
+     "p": "spark tps",
+     "t": 40,
+     "expect": "(?i)TPS from last",
+     "name": "/spark tps shows the server ticks per second"
+    }
+   ]
+  },
+  {
+   "mod": "InvView",
+   "steps": [
+    {
+     "p": "give DcTester minecraft:diamond 3",
+     "t": 10
+    },
+    {
+     "p": "view inv DcTester",
+     "t": 30
+    },
+    {
+     "screen": "(?i)ContainerScreen",
+     "name": "/view inv opens the inventory of a player"
+    },
+    {
+     "shot": "inv"
+    },
+    {
+     "esc": 1
+    },
+    {
+     "p": "view echest DcTester",
+     "t": 30
+    },
+    {
+     "screen": "(?i)ContainerScreen",
+     "name": "/view echest opens the ender chest of a player"
+    },
+    {
+     "shot": "echest"
+    },
+    {
+     "esc": 1
+    }
+   ]
+  },
+  {
+   "mod": "Vanish",
+   "steps": [
+    {
+     "p": "vanish",
+     "t": 20,
+     "expect": "(?i)now vanished",
+     "name": "/vanish hides the admin"
+    },
+    {
+     "shot": "vanished"
+    },
+    {
+     "p": "vanish",
+     "t": 20,
+     "expect": "no longer vanished",
+     "name": "/vanish again shows the admin again"
+    }
+   ]
+  },
+  {
+   "mod": "Ledger",
+   "steps": [
+    {
+     "p": "ledger status",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*(ledger|database|version)",
+     "name": "/ledger status answers"
+    }
+   ]
+  },
+  {
+   "mod": "Death Log (server)",
+   "steps": [
+    {
+     "p": "gamemode survival",
+     "t": 10
+    },
+    {
+     "p": "kill DcTester",
+     "t": 40
+    },
+    {
+     "respawn": 1,
+     "t": 40
+    },
+    {
+     "p": "gamemode creative",
+     "t": 10
+    },
+    {
+     "p": "kill @e[type=item]",
+     "t": 10
+    },
+    {
+     "p": "clear DcTester",
+     "t": 10
+    },
+    {
+     "p": "clear DcTester minecraft:diamond 0",
+     "t": 20,
+     "expect": "No items were found",
+     "name": "the 3 diamonds are gone after the death"
+    },
+    {
+     "p": "deathlog",
+     "t": 20,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*#1",
+     "name": "/deathlog lists the death on the server"
+    },
+    {
+     "p": "deathbackup list DcTester",
+     "t": 20,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*Last Death Backups.*0: ",
+     "name": "/deathbackup list shows the backup on the server"
+    },
+    {
+     "p": "deathbackup load 0 DcTester",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*replaces the current inventory.*confirm",
+     "name": "/deathbackup load 0 <player> asks to confirm first"
+    },
+    {
+     "p": "deathbackup load 0 DcTester confirm",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).",
+     "name": "/deathbackup load 0 <player> confirm loads the backup"
+    },
+    {
+     "p": "clear DcTester minecraft:diamond 0",
+     "t": 20,
+     "expect": "Found 3 matching",
+     "name": "/deathbackup load gives the 3 diamonds back"
+    }
+   ]
+  },
+  {
+   "mod": "Normal player",
+   "steps": [
+    {
+     "p": "deop DcTester",
+     "t": 40,
+     "expect": "(?i)no longer",
+     "name": "the test player is a normal player now"
+    },
+    {
+     "w": 40
+    },
+    {
+     "p": "home set h1",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*Home 'h1' set",
+     "name": "a normal player can set a home (/home set h1)"
+    },
+    {
+     "p": "home list",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*h1",
+     "name": "/home list shows it"
+    },
+    {
+     "p": "warp list",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*w1",
+     "name": "a normal player sees the warps (/warp list)"
+    },
+    {
+     "p": "tpa DcTester",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*requested to teleport",
+     "name": "a normal player can send /tpa (here to themselves)"
+    },
+    {
+     "p": "tpaccept DcTester",
+     "t": 80,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*Teleport request accepted",
+     "name": "a normal player can answer with /tpaccept"
+    },
+    {
+     "p": "vanish",
+     "t": 20,
+     "expect": "(?i)unknown|incorrect|permission|not allowed",
+     "name": "a normal player cannot use /vanish"
+    },
+    {
+     "p": "view inv DcTester",
+     "t": 20,
+     "expect": "(?i)unknown|incorrect|permission|not allowed",
+     "name": "a normal player cannot open inventories"
+    },
+    {
+     "p": "deathlog",
+     "t": 20,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*#1",
+     "name": "a normal player sees their own death log"
+    },
+    {
+     "p": "deathbackup list DcTester",
+     "t": 20,
+     "expect": "(?i)unknown|incorrect|permission|not allowed",
+     "name": "a normal player cannot use /deathbackup"
+    },
+    {
+     "p": "ledger status",
+     "t": 20,
+     "expect": "(?i)unknown|incorrect|permission|not allowed",
+     "name": "a normal player cannot use /ledger"
+    },
+    {
+     "p": "rtp",
+     "t": 400,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*Teleported to",
+     "name": "a normal player can use /rtp (FastRTP)"
+    },
+    {
+     "dist": [
+      0,
+      0,
+      270,
+      2020
+     ],
+     "metric": "square",
+     "name": "/rtp lands 300 to 2000 blocks from 0/0 along x or z"
+    },
+    {
+     "p": "rtp",
+     "t": 60,
+     "expect": "Please wait",
+     "name": "a second /rtp right after waits for the cooldown (action bar)"
+    },
+    {
+     "p": "oclaims claim",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*Successfully claimed",
+     "name": "a normal player can claim a chunk (/oclaims claim)"
+    },
+    {
+     "p": "oparties create",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*successfully created a new party",
+     "name": "a normal player can create a party (/oparties create)"
+    },
+    {
+     "p": "home h1",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*home: h1",
+     "name": "/home h1 teleports home"
+    },
+    {
+     "w": 120
+    },
+    {
+     "dist": [
+      0,
+      0,
+      0,
+      260
+     ],
+     "metric": "square",
+     "name": "/home brings the player back near the spawn"
+    },
+    {
+     "p": "rtpback",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*random teleport",
+     "name": "a normal player can use /rtpback (FastRTP)"
+    },
+    {
+     "w": 120
+    },
+    {
+     "dist": [
+      0,
+      0,
+      270,
+      2020
+     ],
+     "metric": "square",
+     "name": "/rtpback brings the player back to the random place"
+    },
+    {
+     "p": "warp tp w1",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*warp: w1",
+     "name": "/warp tp w1 teleports to the warp"
+    },
+    {
+     "w": 120
+    },
+    {
+     "dist": [
+      0,
+      0,
+      0,
+      260
+     ],
+     "metric": "square",
+     "name": "/warp tp brings the player to the warp near the spawn"
+    },
+    {
+     "p": "back",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*previous location",
+     "name": "/back teleports back"
+    },
+    {
+     "w": 120
+    },
+    {
+     "dist": [
+      0,
+      0,
+      270,
+      2020
+     ],
+     "metric": "square",
+     "name": "/back brings the player back to the random place"
+    },
+    {
+     "p": "spawn",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*Teleporting to spawn",
+     "name": "/spawn teleports to the spawn"
+    },
+    {
+     "w": 120
+    },
+    {
+     "dist": [
+      0,
+      0,
+      0,
+      260
+     ],
+     "metric": "square",
+     "name": "/spawn brings the player to the spawn"
+    },
+    {
+     "p": "home delete h1",
+     "t": 40,
+     "expect": "^(?!.*(?:Unknown or incomplete command|Unknown command|Incorrect argument|<--\\[HERE\\])).*Home 'h1' has been deleted",
+     "name": "/home delete h1 deletes the home"
+    },
+    {
+     "shot": "after_teleports"
+    }
+   ]
+  }
+ ]
+}

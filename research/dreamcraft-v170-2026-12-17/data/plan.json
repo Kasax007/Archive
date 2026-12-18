@@ -1,0 +1,692 @@
+{
+ "add": [
+  {
+   "pid": 1673679,
+   "fid": 9976449,
+   "name": "Totem Slot",
+   "title": "Totem Slot",
+   "file": "Totem-Slot-1.2.0.jar",
+   "jar": "1673679-9976449.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 551894,
+   "fid": 8919803,
+   "name": "Better Compatibility Checker",
+   "title": "Better Compatibility Checker",
+   "file": "better-compatability-checker-fabric-26.3.0.1.jar",
+   "jar": "551894-8919803.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 250832,
+   "fid": 9118239,
+   "name": "OpenBlocks Elevator",
+   "title": "OpenBlocks Elevator",
+   "file": "elevatorid-fabric-26.3-1.16.6.jar",
+   "jar": "250832-9118239.jar",
+   "type": "beta",
+   "side": "both"
+  },
+  {
+   "pid": 831663,
+   "fid": 9155632,
+   "name": "Chunk Sending",
+   "title": "Chunk Sending",
+   "file": "chunksending-fabric-26.3-4.1.1.jar",
+   "jar": "831663-9155632.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 663477,
+   "fid": 9416027,
+   "name": "Let Me Despawn",
+   "title": "Let Me Despawn",
+   "file": "letmedespawn-fabric-26.3-1.26.11.1.jar",
+   "jar": "663477-9416027.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1115285,
+   "fid": 9416013,
+   "name": "Almanac Lib",
+   "title": "Almanac Lib",
+   "file": "almanac-fabric-26.3-1.26.11.1.jar",
+   "jar": "1115285-9416013.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1745540,
+   "fid": 9848967,
+   "name": "Dungeon Config",
+   "title": "Dungeon Config",
+   "file": "DungeonConfig-26.3-fabric-1.26.11.2.jar",
+   "jar": "1745540-9848967.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 623908,
+   "fid": 9504469,
+   "name": "CTOV",
+   "title": "ChoiceTheorem's Overhauled Village",
+   "file": "fabric-ctov-26-3-4.2.2a.jar",
+   "jar": "623908-9504469.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1219053,
+   "fid": 10023249,
+   "name": "Particular Reforged",
+   "title": "Particular \u2728 Reforged",
+   "file": "particular-26.3-Fabric-1.6.2.jar",
+   "jar": "1219053-10023249.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1264423,
+   "fid": 9134476,
+   "name": "BaguetteLib",
+   "title": "BaguetteLib",
+   "file": "baguettelib-26.3-Fabric-2.0.8.jar",
+   "jar": "1264423-9134476.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 383129,
+   "fid": 9082341,
+   "name": "Connected Glass",
+   "title": "Connected Glass",
+   "file": "connectedglass-1.1.14a-fabric-mc26.3.jar",
+   "jar": "383129-9082341.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 344787,
+   "fid": 8925143,
+   "name": "XP Tome",
+   "title": "XP Tome",
+   "file": "xptome-fabric-26.3-2.5.1.jar",
+   "jar": "344787-8925143.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 918840,
+   "fid": 8858626,
+   "name": "Formations Nether",
+   "title": "Formations Nether",
+   "file": "formationsnether-1.0.5b-mc1.21+.jar",
+   "jar": "918840-8858626.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 915324,
+   "fid": 8897484,
+   "name": "Formations Overworld",
+   "title": "Formations Overworld",
+   "file": "formationsoverworld-1.0.5c-mc1.21+.jar",
+   "jar": "915324-8897484.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 915531,
+   "fid": 9028188,
+   "name": "Villages&Pillages",
+   "title": "Villages&Pillages",
+   "file": "villagesandpillages-fabric-2.0.0+mc26.3.jar",
+   "jar": "915531-9028188.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 577850,
+   "fid": 9026957,
+   "name": "Crafting on a Stick",
+   "title": "Crafting on a stick",
+   "file": "crafting_on_a_stick-fabric-26.3-1.0.jar",
+   "jar": "577850-9026957.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 353942,
+   "fid": 10108056,
+   "name": "Snow Under Trees",
+   "title": "Snow Under Trees",
+   "file": "snowundertrees-fabric-26.3-1.7.1.jar",
+   "jar": "353942-10108056.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 930232,
+   "fid": 9068700,
+   "name": "Macaw's Holidays",
+   "title": "Macaw's Holidays",
+   "file": "mcw-holidays-1.1.3-mc26.3fabric.jar",
+   "jar": "930232-9068700.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 840873,
+   "fid": 8906107,
+   "name": "Biome Music",
+   "title": "Biome Music",
+   "file": "biomemusic-fabric-26.3-4.3.jar",
+   "jar": "840873-8906107.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 904471,
+   "fid": 10061490,
+   "name": "Immersive Melodies",
+   "title": "Immersive Melodies",
+   "file": "immersive_melodies-fabric-0.8.6-26.3.jar",
+   "jar": "904471-10061490.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 404183,
+   "fid": 9064530,
+   "name": "End Remastered",
+   "title": "End Remastered [NeoForge/Fabric]",
+   "file": "endrem-fabric-26.3-6.2.2.jar",
+   "jar": "404183-9064530.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 551763,
+   "fid": 8925889,
+   "name": "Chisel Reborn",
+   "title": "Chisel Reborn [Forge/Fabric/NeoForge]",
+   "file": "chisel-fabric-2.2.1+mc26.3.jar",
+   "jar": "551763-8925889.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1208896,
+   "fid": 8925868,
+   "name": "Cryonic Config",
+   "title": "Cryonic Config",
+   "file": "cryonicconfig-fabric-1.0.0+mc26.3.jar",
+   "jar": "1208896-8925868.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 895919,
+   "fid": 8982799,
+   "name": "Time in a Bottle",
+   "title": "Time in a Bottle",
+   "file": "tiab-fabric-8.0.0.jar",
+   "jar": "895919-8982799.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 666940,
+   "fid": 8962791,
+   "name": "Bartering Station",
+   "title": "Bartering Station",
+   "file": "barteringstation-v26.3.0-mc26.3.x+fabric.jar",
+   "jar": "666940-8962791.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 377281,
+   "fid": 8969130,
+   "name": "Dark Paintings",
+   "title": "Dark Paintings",
+   "file": "DarkPaintings-fabric-MC26.3-26.3.0.1.jar",
+   "jar": "377281-8969130.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 415438,
+   "fid": 9413830,
+   "name": "Croptopia",
+   "title": "Croptopia",
+   "file": "croptopia-fabric-26.3-4.3.2.jar",
+   "jar": "415438-9413830.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 591388,
+   "fid": 9147441,
+   "name": "Incendium",
+   "title": "Incendium",
+   "file": "Incendium_26.3_v5.5.4+26.3.jar",
+   "jar": "591388-9147441.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 428912,
+   "fid": 9015661,
+   "name": "Krypton",
+   "title": "Krypton",
+   "file": "krypton-0.3.2.jar",
+   "jar": "428912-9015661.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 350464,
+   "fid": 9744206,
+   "name": "Chimes",
+   "title": "Chimes",
+   "file": "Chimes-v2.2.0-26.3-Fabric.jar",
+   "jar": "350464-9744206.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1228716,
+   "fid": 8907181,
+   "name": "Underwater Village",
+   "title": "Underwater Village - Oceanic Structures",
+   "file": "underwater_village-1.0.0 Fabric 26.3.jar",
+   "jar": "1228716-8907181.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 640001,
+   "fid": 8925900,
+   "name": "Factory Blocks",
+   "title": "Factory Blocks [Forge/Fabric/NeoForge]",
+   "file": "factory_blocks-fabric-1.4.2+mc26.3.jar",
+   "jar": "640001-8925900.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 515698,
+   "fid": 10230497,
+   "name": "Squat Grow",
+   "title": "Squat Grow (Shift / Twerk to grow plants)",
+   "file": "squatgrow-fabric-26.3.0.1.jar",
+   "jar": "515698-10230497.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 384991,
+   "fid": 8920215,
+   "name": "Additional Lights",
+   "title": "Additional Lights",
+   "file": "additional_lights-fabric-26.3-3.1.3.jar",
+   "jar": "384991-8920215.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 423421,
+   "fid": 9534111,
+   "name": "Jump Over Fences",
+   "title": "Jump Over Fences",
+   "file": "Jump-Over-Fences-1.14.1-MC26.3-Fabric.jar",
+   "jar": "423421-9534111.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 736986,
+   "fid": 9521682,
+   "name": "Chef's Delight",
+   "title": "Chef's Delight [Fabric] - Farmer's Delight Villagers",
+   "file": "chefsdelight-1.0.61-fa-26.3.jar",
+   "jar": "736986-9521682.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1188698,
+   "fid": 9732776,
+   "name": "CobbleFurnies",
+   "title": "CobbleFurnies",
+   "file": "CobbleFurnies-Fabric-26.3-1.2.1.jar",
+   "jar": "1188698-9732776.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 498797,
+   "fid": 9202367,
+   "name": "More Axolotl Variants Mod",
+   "title": "More Axolotl Variants Mod",
+   "file": "mavm-fabric-2.2.0+26.3.jar",
+   "jar": "498797-9202367.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 709964,
+   "fid": 9202221,
+   "name": "MAV API",
+   "title": "More Axolotl Variants API",
+   "file": "mavapi-fabric-2.4.0+26.3.jar",
+   "jar": "709964-9202221.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 782147,
+   "fid": 10118768,
+   "name": "Energized Power",
+   "title": "Energized Power",
+   "file": "energizedpower-3.0.13-26.3.x-fabric.jar",
+   "jar": "782147-10118768.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 390991,
+   "fid": 10244095,
+   "name": "AdventureZ",
+   "title": "AdventureZ",
+   "file": "adventurez-fabric-1.6.2-26.3.jar",
+   "jar": "390991-10244095.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 252042,
+   "fid": 10214053,
+   "name": "Paintings++",
+   "title": "Paintings ++",
+   "file": "paintings-fabric-26.3-20.1.0.jar",
+   "jar": "252042-10214053.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 399648,
+   "fid": 9201272,
+   "name": "Promenade",
+   "title": "Promenade",
+   "file": "promenade-fabric-6.0.2.jar",
+   "jar": "399648-9201272.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1501318,
+   "fid": 10147367,
+   "name": "Epic Structures Dungeons",
+   "title": "Epic Structures: Dungeons",
+   "file": "epic-structures-dungeons-1.2.9-26.3.jar",
+   "jar": "1501318-10147367.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1308486,
+   "fid": 10017371,
+   "name": "Epic Structures Villages",
+   "title": "Epic Structures: Villages ",
+   "file": "Epic-Villages-2.0.1.jar",
+   "jar": "1308486-10017371.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1335768,
+   "fid": 8984107,
+   "name": "Epic Structures Witch Huts",
+   "title": "Epic Structures: Witch Huts",
+   "file": "Epic Witch Huts v1.3.2 (26.3).jar",
+   "jar": "1335768-8984107.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1600197,
+   "fid": 8984105,
+   "name": "Epic Structures Jungle Temples",
+   "title": "Epic Structures: Jungle Temples",
+   "file": "Epic Jungle Temples v1.0.3 (26.3).jar",
+   "jar": "1600197-8984105.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1511498,
+   "fid": 8528158,
+   "name": "Epic Structures Igloo",
+   "title": "Epic Structures: Igloo",
+   "file": "epic-structures-igloo-1.0.5 1.21+ 26+.jar",
+   "jar": "1511498-8528158.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 563464,
+   "fid": 10264782,
+   "name": "Easy Mob Farm",
+   "title": "Easy Mob Farm",
+   "file": "easy_mob_farm-fabric-26.3-11.2.0.jar",
+   "jar": "563464-10264782.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 957811,
+   "fid": 8888244,
+   "name": "Crate Delight",
+   "title": "Crate Delight (Fabric)",
+   "file": "cratedelight-26.09.15-26.3-fabric.jar",
+   "jar": "957811-8888244.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 79616,
+   "fid": 10341445,
+   "name": "Decocraft",
+   "title": "Decocraft",
+   "file": "decocraft-4.0.3-26.3-fabric.jar",
+   "jar": "79616-10341445.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 698309,
+   "fid": 9509145,
+   "name": "Explorify",
+   "title": "Explorify \u2013 Dungeons & Structures",
+   "file": "Explorify-v1.6.6.mod.jar",
+   "jar": "698309-9509145.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 1700987,
+   "fid": 9575356,
+   "name": "MezzConfigGUI",
+   "title": "MezzConfigGUI",
+   "file": "mezz_config_gui-26.3-fabric-mc26.3-0.6.6.jar",
+   "jar": "1700987-9575356.jar",
+   "type": "beta",
+   "side": "both"
+  },
+  {
+   "pid": 1720644,
+   "fid": 9143593,
+   "name": "Hullspark Death Log",
+   "title": "Hullspark Death Log",
+   "file": "death-log-0.1.3+mc26.3.jar",
+   "jar": "1720644-9143593.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 656346,
+   "fid": 10202767,
+   "name": "Load My F***ing Tags",
+   "title": "Load My F***ing Tags",
+   "file": "lmft-1.1.2-26.1.2.jar",
+   "jar": "656346-10202767.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 551520,
+   "fid": 9843970,
+   "name": "Better FPS Render Distance",
+   "title": "Better Fps - Render Distance",
+   "file": "betterfpsdist-fabric-26.2-6.3.jar",
+   "jar": "551520-9843970.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 320163,
+   "fid": 8900484,
+   "name": "Ambient Environment",
+   "title": "Ambient Environment",
+   "file": "AmbientEnvironment-fabric-26.3-26.3.2.jar",
+   "jar": "320163-8900484.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 1030285,
+   "fid": 10090718,
+   "name": "FastBoot",
+   "title": "FastBoot",
+   "file": "fastboot-fabric-2.0.0-mc26.2-26.3.jar",
+   "jar": "1030285-10090718.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 1452982,
+   "fid": 10302868,
+   "name": "Fancy World Animations",
+   "title": "Fancy World Animations [FWA]",
+   "file": "fwa-26.3-1.3.15.jar",
+   "jar": "1452982-10302868.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 566140,
+   "fid": 9740780,
+   "name": "Extreme Sound Muffler",
+   "title": "Extreme sound muffler - Fabric",
+   "file": "ExtremeSoundMuffler-4.06_Fabric-26.3.jar",
+   "jar": "566140-9740780.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 401648,
+   "fid": 9062690,
+   "name": "BetterF3",
+   "title": "BetterF3",
+   "file": "BetterF3-20.0.0-Fabric-26.3.jar",
+   "jar": "401648-9062690.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 232131,
+   "fid": 8893535,
+   "name": "Default Options",
+   "title": "Default Options",
+   "file": "defaultoptions-fabric-26.3-26.3.0.1.jar",
+   "jar": "232131-8893535.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 915902,
+   "fid": 10204699,
+   "name": "Euphoria Patches",
+   "title": "Euphoria Patches",
+   "file": "EuphoriaPatcher-1.11.7-r5.10.1-fabric.jar",
+   "jar": "915902-10204699.jar",
+   "type": "release",
+   "side": "client"
+  },
+  {
+   "pid": 405159,
+   "fid": 8984318,
+   "name": "InvView",
+   "title": "Inv View",
+   "file": "InvView-1.4.22-26.3+.jar",
+   "jar": "405159-8984318.jar",
+   "type": "release",
+   "side": "server"
+  },
+  {
+   "pid": 676275,
+   "fid": 9975289,
+   "name": "Melius Vanish",
+   "title": "Melius Vanish",
+   "file": "vanish-1.6.17-26.3.jar",
+   "jar": "676275-9975289.jar",
+   "type": "release",
+   "side": "server"
+  },
+  {
+   "pid": 1769299,
+   "fid": 9369397,
+   "name": "Minion's Mining Dimension",
+   "title": "Minion's Mining Dimension",
+   "file": "minionade_mining_dimension-fabric-26.3-1.1.2.jar",
+   "jar": "1769299-9369397.jar",
+   "type": "release",
+   "side": "both"
+  },
+  {
+   "pid": 890961,
+   "fid": 9702641,
+   "name": "FastRTP",
+   "title": "FastRTP | Random Teleport",
+   "file": "FastRTP-1.6-26.3.jar",
+   "jar": "890961-9702641.jar",
+   "type": "release",
+   "side": "server"
+  }
+ ],
+ "skip": {
+  "533097": "C2ME: nur Alpha, Risiko fuer Weltdaten",
+  "423254": "Cull Leaves: MoreCulling macht das schon",
+  "711216": "Geophilic: ueberschreibt Vanilla-Biome, kollidiert mit Terralith",
+  "911437": "Sparse Structures: Structurify kann das schon",
+  "580689": "Loot Integrations: mehr fremde Mod-Beute in Kisten",
+  "1420613": "Loot Integrations ATi: Addon dazu",
+  "552176": "Amplified Nether: laut Stardust Labs nicht mit Incendium",
+  "1473450": "DeathLogPlus: nur Client, kein Admin-Werkzeug",
+  "349239": "Carpet: zu gross fuer den Zweck, spark/TabTPS reichen",
+  "334853": "SDRP: braucht eigene Discord-App (Nutzer)",
+  "541466": "Nameless Trinkets: alle 26.3-Versionen brauchen Trinkets Updated 4.2.1, das es nur auf Modrinth gibt",
+  "725568": "Fancy Trinkets: braucht Trinkets Updated 4.2.1 (nur Modrinth)",
+  "233105": "McJtyLib: nur fuer Fancy Trinkets",
+  "899386": "Just Enough Breeding 3.4.1 (neueste): 51 Datendateien im alten Format, Registry-Fehler -> Server startet nicht (Naturalist, Ecologics, Friends&Foes)",
+  "422981": "JAMD: braucht Trenzalore; dessen einzige 26.3-Datei ist kaputt (Client-Mixin-Klasse fehlt, Spiel haengt beim Start)",
+  "870210": "Trenzalore 26.3.0.0: Client-Mixin ClientLevelMixin fehlt im Jar"
+ }
+}

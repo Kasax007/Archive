@@ -1605,6 +1605,158 @@ veröffentlichten Zips, der zweite 37/37 PASS. Der Kanarienvogel hat 15.050 Blö
 
 **Community-Server:** Spawn-Claim: Das Datenpaket `dreamcraft-spawn-claim` (Claim beim ersten Spieler) ging nicht und ist gelöscht. Minecraft parst Funktionen auf einem Worker-Thread, und dort lädt das `server`-Literal von OPAC nicht („Failed to load function … Incorrect argument“). Außerdem verlangt OPAC, dass der ausführende Spieler selbst OP ist (Stufe 2) oder die Berechtigung hat. Fertige Claim-Dateien hochladen geht auch nicht: Die Datei-Schnittstelle von Bisect schreibt nur Text (UTF-8), die Claim-Dateien von OPAC sind binäres NBT. Neuer Weg: `tools/community-server/spawn_claim.py` schickt `execute as iwaL run oclaims server claim 416 208 511 303 anyway` über die Konsole (`watch` wartet, bis iwaL online ist) und prüft den Schutz selbst mit TNT in einem Steinwürfel hoch über dem Spawn. Test genau dieser Befehle (`SpawnClaim -Pconsole`): 7/7 PASS. `/spawn set` (Essential Commands) braucht einen OP der Stufe 4, der am Spawn steht: Das macht iwaL selbst.
 
+## V1.7.0 (vorbereitet 17.12.2026): das große Update
+
+Auftrag des Nutzers am 17.12. (gegen 19:40 UTC): keine V1.6.13, sondern eine neue Major-Version mit seiner Mod-Liste,
+jeder Mod einzeln getestet, das ganze Pack funktionsfähig, bestehende Welten spielbar, Quests wo sinnvoll, Admin-
+Werkzeuge für den Community-Server, /rtp für alle. „Qualität 100 %, make no mistakes.“ Hochladen und Server-Update
+erst nach seiner Freigabe. Arbeitszweig im Modpack-Repo: `dreamcraft-1.7`.
+
+**Inhalt (Client 319 CurseForge-Mods statt 255, Server-Pack 274 Jars statt 215, 580 MB):**
+- **67 neue Mods** (Liste und Testergebnis je Mod auf der Übergabeseite und in `$SP/maj/plan.json`):
+  - Welt: CTOV, Villages&Pillages, Epic Structures (Villages, Dungeons, Jungle Temples, Igloo, Witch Huts),
+    Formations Overworld und Nether, Explorify, Underwater Village, Incendium, Promenade, Minion's Mining Dimension,
+    End Remastered 6.2.2, AdventureZ, More Axolotl Variants (+ API), Snow Under Trees, Let Me Despawn (+ Almanac Lib,
+    Dungeon Config).
+  - Bauen: Decocraft, CobbleFurnies, Additional Lights, Factory Blocks, Chimes, Macaw's Holidays, Connected Glass,
+    Chisel Reborn (+ Cryonic Config), Dark Paintings, Paintings++, Crate Delight.
+  - Essen: Croptopia, Chef's Delight, Squat Grow, Easy Mob Farm.
+  - Helfer: Energized Power, Time in a Bottle, XP Tome, Crafting on a Stick, OpenBlocks Elevator, Totem Slot,
+    Bartering Station, Immersive Melodies, Jump Over Fences, Hullspark Death Log, MezzConfig GUI.
+  - Grafik und Leistung: Euphoria Patches, BetterF3, Better FPS Render Distance, Fancy World Animations, Ambient
+    Environment, Extreme Sound Muffler, Default Options, FastBoot (nur Client); Particular Reforged (+ BaguetteLib),
+    Biome Music, Krypton, Chunk Sending, Load My F***ing Tags, Better Compatibility Checker.
+  - Nur Server-Pack: InvView, Melius Vanish, FastRTP.
+- **5 Updates:** Collective 9.2, Farmer's Delight Refabricated 3.6.32, Fusion 1.3.17.1, SuperMartijn642's Core Lib
+  1.1.28.1, Trash Cans 1.1.3. Neu-Scan aller 321 Mods um 21:20 UTC: sonst nur die Tectonic-Beta 3.1.0 (bleibt draußen,
+  siehe V1.6.12).
+- **Stoneworks bleibt auf 26.3.4:** 26.3.5 löscht 16 Blöcke und Items (Treppen und Mauern aus geschnittenem
+  Sandstein und rotem Sandstein; Quarzziegel-Stufe, -Treppe und -Mauer; Mauern aus dunklem Prismarin,
+  Prismarinziegeln, Purpur, Quarz, Glattstein und glattem Basalt; Stufe und Treppe aus glattem Basalt; Glattstein-
+  Treppe) und damit 9 Blöcke von Diagonal Walls. In bestehenden Welten wären sie verschwunden. Gefunden hat es der
+  Registry-Vergleich des Release-Checks gegen V1.6.12 (`$SP/maj/upd/excluded.json`).
+- **Nicht aufgenommen (mit Grund):**
+  - JAMD + Trenzalore: Dem Client-Teil von Trenzalore 26.3.0.0 fehlt eine Mixin-Klasse, der Client hängt beim Start.
+    Ersatz: Minion's Mining Dimension (flache Graswelt über Stein und Tiefenschiefer mit allen Erzen).
+  - Nameless Trinkets, Fancy Trinkets (+ McJtyLib): brauchen Trinkets Updated 4.2.1, das es nur auf Modrinth gibt.
+  - Just Enough Breeding 3.4.1: 51 kaputte Datendateien, der Server startet nicht.
+  - C2ME (nur Alpha), Amplified Nether (laut Stardust Labs unverträglich mit Incendium), Geophilic (überschreibt
+    Vanilla-Biome, Streit mit Terralith), Sparse Structures (Structurify reicht), Cull Leaves (MoreCulling reicht),
+    Loot Integrations + ATi-Zusatz (noch mehr fremde Beute), DeathLogPlus (nur Client), Carpet (zu groß für den
+    Zweck), Simple Discord Rich Presence (braucht eine eigene Discord-App des Nutzers; CraftPresence läuft).
+  - Nicht für 26.3 auf CurseForge: Fastload, TabTPS (nur Modrinth). Vom Nutzer gestrichen: Litematica, Simple Heads,
+    Easy Bundles.
+
+**Einstellungen (pack/overrides):**
+- **RPG-Rüstung aus den Kisten** (`config/rpg_series/loot_equipment_v2.json`):
+  - Spell Engine (RPG Series) streut Beute auf zwei Wegen ein: feste Injektoren für 248 Tabellen und einen
+    „Fallback“ für alle übrigen Kisten-Tabellen (152 davon bekamen Rüstung, z. B. Dungeons and Taverns, Epic
+    Structures, ATi Structures). Beide sind jetzt ohne Rüstungs-Einträge.
+  - Spell Engine gibt **jedem Item eines Tags** das Gewicht des Eintrags (`LootHelper.buildPool`). Die Rüstungs-Tags
+    haben 24 bis 32 Items, Waffen 13 bis 21, Schmuck 3 bis 12. Rüstung war also gut die Hälfte jedes Pools. Ohne
+    Ausgleich kamen Waffen und Schmuck doppelt so oft (Test: 599 statt 300). Die Würfe jedes Injektors sind deshalb
+    mit dem Rest-Anteil (Gewicht × Tag-Größe) skaliert, Wüstentempel z. B. 1,0 → 0,467. Spell Engine würfelt
+    Bruchzahlen als Binomialverteilung (`applyRolls`), der Erwartungswert bleibt genau.
+  - Die 6 Tabellen, die nur Rüstung hatten, behalten einen Injektor ohne Einträge. Der spritzt nichts ein, hält aber
+    den Fallback fern (`configure` kehrt bei vorhandenem Injektor zurück).
+  - In den eigenen Gebäuden der Klassen-Mods (Bogenschießplatz, Kaserne, Mönchsklause, Magierturm, Juwelier) bleibt
+    die Klassenrüstung; sie steht dort in den Tabellen der Mods selbst.
+- **/rtp für alle:** Essential Commands registriert sein /rtp mit Stufe 2 (`ECPerms.require(randomteleport, 2)`); mit
+  `use_permissions_api=true` fiele jeder Befehl ohne Rechte-Mod auf Stufe 2 zurück (`max(2, level)`). Deshalb FastRTP
+  (Server, `requirePermission=false`): `config/fast-rtp.json` mit bis zu 2.000 Blöcken je Achse um die
+  Weltgrenzen-Mitte 0/0, auf einer der beiden Achsen mindestens 300. FastRTP sucht in einem Quadrat
+  (`PositionLocator`: eine Achse 300–2.000 in Chunks, die andere ±2.000), diagonal also bis etwa 2.830 Blöcke weit.
+  180 s Pause, Ozeane, Flüsse und Strände gesperrt. Das eigene /rtp von Essential Commands ist wieder aus.
+- **Dörfer:** Epic Villages setzt `minecraft:villages` auf 70/30. `config/structurify.json` stellt Vanilla 34/8
+  (Salt 10387312) wieder her.
+- **Ladebildschirme:** FancyMenu-Layouts für `level_loading_screen`, `connect_screen`, `progress_screen`,
+  `generic_dirt_message_screen`, `generic_waiting_screen` und `disconnected_screen` mit `loading_dark.jpg` (das
+  Drippy-Motiv, weichgezeichnet und abgedunkelt; Werkzeug `tools/loading_layouts.py`).
+- **Tasten:** Default Options mit `config/defaultoptions/keybindings.txt` für neue Installationen: die 10 Pack-Tasten
+  und 5 neue Tasten, die sonst doppelt lägen. Ohne Taste starten: AdventureZ Feueratem (sonst ^, mit dem
+  Werkzeugwechsel des Rucksacks) und Sinkflug (sonst linke Alt, mit Effortless Building und Shoulder Surfing), das
+  Fenster von Dungeon Config (sonst K, mit Iris und Crafting Tweaks) und „Crafting on a Stick: Curios öffnen“ (sonst V;
+  der Stick geht weiter per Rechtsklick). Der Teleporter von Energized Power liegt auf der freien rechten Strg-Taste
+  (sonst V). Bestehende Spieler bekommen die Pack-Tasten weiter über die Quest-Icons-Migration; eigene Belegungen
+  bleiben.
+- **Sonst:** Better Compatibility Checker „Dreamcraft 26.3“ / Version (setzt `repack.py`), Time in a Bottle höchstens
+  ×32, Particular ohne Effekte, die andere Mods schon zeigen (Blätter, Regen, Wasserfälle, Glühwürmchen), Dungeon
+  Config ohne Titel-Knopf, End Remastered mit fertigen Configs. Die Server-README listet die Befehle
+  (`pack/server_readme_commands.txt`, `repack.py --readme-add`) und nennt die echte Mod-Zahl.
+- **Quests:** 372 → 438. Neues Seitenkapitel Croptopia (16 Quests); End-Kapitel: erste Quest „Eyes of the End“
+  (Schlüssel bleibt), 16 optionale Augen-Quests mit Fundort; dazu Energized Power, AdventureZ, Bergbau-Dimension,
+  neue Helfer, Deko, Chef's Delight, Crate Delight, neue Strukturen, Incendium (`tools/dc_quests_v17.py`). Keine alte
+  Quest verschoben oder umbenannt. Die Start-Quests von AdventureZ und Energized Power sagen, wo die Drachen-Tasten
+  zu binden sind und dass der Teleporter auf rechter Strg liegt.
+
+**Tests:**
+- Funktionstest jeder Mod im Einzelspieler (`tools/dctest`, Szene `newmods`, Plan aus `$SP/maj/tools/mkplan_newmods.py`):
+  Läufe nm1 bis nm6. Fehlschläge unterwegs waren Fehler des Tests (End-Remastered-Augen gehen nur in einen
+  vollständigen Ring aus 12 Rahmen, Blickwinkel beim Stuhl, Axolotl-Varianten sind eine Daten-Registry, kein Item)
+  und wurden korrigiert.
+- Neue Schritte im Harness: `modcfg`, `dist`, `locatetp`, `fwdjump`, `call`, und `-Pserver=HOST:PORT` (der Test-Client
+  tritt einem Server bei).
+- Server mit Test-Client (`$SP/maj/tools/server_session.sh`, `server_e.sh`, Plan `mkplan_admin.py`, Kopien unter
+  `research/dreamcraft-v170-2026-12-17/tools/`): jeder Befehl der Server-README einmal im Spiel. Als OP: spark,
+  `/ledger status`, InvView, Vanish, Death Log, Death Backup (Tod mit 3 Diamanten, Items weg, `load … confirm`, wieder
+  3 Diamanten), `/spawn set`, `/warp set`. Als normaler Spieler: `/home set|list|delete`, `/home <Name>`, `/tpa` und
+  `/tpaccept`, `/warp list` und `/warp tp`, `/back`, `/spawn`, `/oclaims claim`, `/oparties create`, `/rtp` (mit
+  180 s Pause in der Aktionsleiste), `/rtpback`; jeder Teleport mit gemessener Zielposition. Nicht erlaubt: `/vanish`,
+  `/view`, `/deathbackup`, `/ledger`. Endstand **40/40 PASS** (adm9, 18.12., 00:31 UTC); Server-Log nur mit den zwei
+  bekannten Meldungen (Taverne, Walkers).
+- Was die Läufe davor fanden: Die erste Befehlsliste der README nannte `/sethome`, das es in Essential Commands
+  0.42.0 nicht gibt (Homes: `/home set <Name>`, `/home <Name>`), `/opac` statt `/oclaims` und `/oparties`, und
+  `/deathbackup load <Spieler>` statt `/deathbackup load <Nummer> <Spieler> confirm` (Death Backup fragt nach, weil es
+  das aktuelle Inventar ersetzt; das wird vorher selbst gesichert). Die README ist korrigiert (Modpack 317f361). Der
+  Test selbst hatte zwei Fehler: Er zählte eine Fehlermeldung als Treffer, weil sie den getippten Befehl wiederholt
+  (jetzt beginnt jede positive Erwartung mit einem Ausschluss von „Unknown or incomplete command“ und `<--[HERE]`),
+  und er maß den /rtp-Abstand im Kreis (2.227 Blöcke bei 1122/1925), FastRTP wählt aber je Achse; der `dist`-Schritt
+  kann jetzt `"metric": "square"`.
+- Kisten (`loottest.py`, Konsole des Test-Servers): V1.6.12-Config 381 Rüstungen und 300 Waffen/Schmuck in 68 × 15
+  Würfen; ohne Rüstung und ohne Ausgleich 599; Endstand siehe Übergabeseite. 152 Fallback-Tabellen × 15: 0 Rüstungen.
+- Dörfer (`villages.py`, gleicher Seed, 25 Punkte): 17 an derselben Stelle wie in V1.6.12 (CTOV tauscht dort nur das
+  Aussehen), 8 finden ein näheres neues CTOV-Dorf in Biomen ohne Vanilla-Dorf.
+- Questbuch: `qcheck.py --game` gegen den Registry-Dump von 1.7: 438 Quests, 0 Probleme (vorher ein falsches Icon,
+  `adventurez:spawn_mammoth`). Alle 17 Kapitel im Spiel angesehen.
+- Shader: Complementary r5.10.1 mit Euphoria Patches 1.11.7 lädt und rendert.
+- Update-Scan, Größe (CurseForge erlaubt laut Hilfe-Center Dateien unter 2 GB).
+
+**Release-Check gegen V1.6.12** (`tools/dctest/release_check.py`, Bericht im Archiv unter
+`research/dreamcraft-v170-2026-12-17/`):
+- Erster Lauf (22:06 UTC) abgebrochen, nachdem der Registry-Vergleich Stoneworks 26.3.5 erwischt hatte (16 Items und
+  25 Blöcke fehlten). Außerdem: Nether 41/49 Chunks, als das Bild stand (Prüfung zu früh), und zwei unbekannte, harmlose
+  Logzeilen (Promenade, End Remastered über Repurposed Structures).
+- Zweiter Lauf (22:52–23:26 UTC) mit Stoneworks 26.3.4: **119/121 PASS**. Darunter: kein Block, Item, Mob, keine
+  Struktur, Biom oder Dimension von V1.6.12 fehlt (Items 17.874 → 22.464, Blöcke 15.586 → 19.712); Questfortschritt
+  und abgeholte Belohnungen bleiben (372 → 438 Quests, 434 Belohnungen); jedes Crafting-Rezept wird gefunden;
+  Kochtisch und Loot-Kisten gehen; Chunky in vier Dimensionen; alle Befehle; die Welt von V1.6.12 lädt ohne ERROR,
+  alle 15.576 Blöcke und 17.858 Items der Testwelt sind da; der Test-Client tritt bei, bekommt das ganze Questbuch,
+  und die 16 erledigten Quests bleiben erledigt. Neuer Kanarienvogel: 19.708 Blöcke, 22.448 Items in 832 Truhen.
+- Die zwei FAIL: Croptopias Zimt-Stämme haben kein Bretter-Rezept (so gewollt; jetzt in `Crafting.BY_DESIGN`) und
+  neue Doppelbelegungen (^ und K). Teillauf rc17b (`--only static,crafting,keys`, 23:30–23:41 UTC): Crafting PASS, aber
+  zwei weitere neue Doppel (linke Alt, V); die Zeile im Bericht kürzt, deshalb alle 12 neuen Paare selbst gegen
+  `keys.json` von V1.6.12 gerechnet. Alle 5 Tasten über Default Options gelöst (siehe Einstellungen). Teillauf rc17c
+  (`--only static,keys`, 23:43–23:53 UTC): **24/24 PASS**, auch beim Update einer V1.6.12-Installation (252 eigene
+  Belegungen bleiben, keine neue Doppelbelegung, eigene Server bleiben in der Liste).
+- Danach nur noch der /rtp-Satz der Server-README geändert und neu gepackt: Vergleich der Zip-Einträge (CRC) gegen den
+  geprüften Stand: Client gleich, im Server-Pack nur `README.txt` anders.
+- Speicher: Der Server-Teil (Server und Client gleichzeitig) lief erst mit 4G + 4G durch.
+
+**Folgen für bestehende Welten:** Blöcke, Items, Quests und Tasten bleiben (Release-Check). Neue Strukturen und
+Biome nur in neuen Chunks. Incendium ersetzt das Nether-Gelände (`data/minecraft/dimension/the_nether.json`,
+`noise_settings/nether.json`): an der Grenze zu erkundetem Nether gibt es Kanten, und neue Nether-Chunks brauchen
+etwa doppelt so lange (Release-Check: 49 Chunks in 25 statt 12 s; `WorldCheck` wartet dafür jetzt bis zu 60 s). End Remastered: Enderaugen lassen
+sich weder werfen noch einsetzen (`USE_EYE_OF_ENDER`, `THROW_EYE_OF_ENDER` = false), 12 verschiedene Spezial-Augen
+öffnen das Portal; die Augen gehen auch in Vanilla-Rahmen (sie werden dabei zu Ancient Portal Frames); offene Portale
+bleiben offen.
+
+**Bekannte Meldungen:** Repurposed Structures findet `endrem:minecraft/chests/simple_dungeon` nicht (End Remastered
+verweist auf eine Tabelle, die es nicht mitliefert; nur in der Entwicklungsumgebung gesehen, der Server-Test hatte es
+nicht). Iris warnt über Block-IDs von Mods, die nicht im Pack sind. Auf dem Server loggt Walkers 8.4.0 bei jedem
+Beitritt und Respawn „PlayerAbilityLibIntegration couldn't succeed“: Es nimmt das Fliegen über PlayerAbilityLib (in
+Essential Commands 0.42.0 enthalten) zurück, bevor der Spieler fertig gebaut ist, und fängt die NullPointerException
+selbst ab. Die Jars sind byte-gleich mit V1.6.12, die Meldung gab es dort also auch; harmlos, in `known_errors.json`.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.

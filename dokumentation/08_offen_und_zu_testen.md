@@ -1,5 +1,19 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 18.12.2026 (00:40 UTC, Dreamcraft V1.7.0 gebaut und getestet).** Das große Update V1.7.0 ist fertig: 67 neue
+Mods, 5 Updates, Quests 372 → 438, keine RPG-Rüstung mehr in Kisten, /rtp für alle (FastRTP), Admin-Werkzeuge im
+Server-Pack (InvView, Vanish). Release-Check gegen V1.6.12: 119 von 121 PASS; die beiden offenen Punkte (Zimt-Stämme
+ohne Bretter-Rezept, neue doppelt belegte Tasten) sind behoben, die Nachläufe sind grün (Tasten 24/24). Der
+Admin-Test auf dem Test-Server prüft jeden Befehl der Server-README: 40/40. Er fand vorher falsche Befehle in der
+README (`/sethome`, `/opac`, Death Backup ohne `confirm`); die sind korrigiert (Details in 01, „V1.7.0“). Die
+Übergabeseite „Dreamcraft V1.7.0“ fasst alles zusammen. Noch nichts hochgeladen.
+**Für dich offen:**
+- Freigabe zum Hochladen (Client und Server-Pack) und zum Update des Community-Servers.
+- Die Entscheidungen auf der Übergabeseite (End-Augen, Klassen-Rüstung in den Klassen-Gebäuden, Krypton/FastBoot).
+- Den JEI-Screenshot noch einmal schicken (JEI hat keine eigene Item-Größe).
+- Für Simple Discord Rich Presence eine eigene Discord-App anlegen; bis dahin bleibt CraftPresence.
+- Weiter offen: Bisect-Tagessicherungen, alter 1.20.1-Server (siehe unten).
+
 **Stand 17.12.2026 (17:45 UTC, Spawn-Claim gesetzt).** Der Spawn ist ein Server-Claim (Chunks 26–31 × 13–18): Dort
 spawnen keine feindlichen Mobs, es gibt kein PvP, und Spieler können nichts abbauen oder bauen. Die TNT-Prüfung ergab
 26 von 26 Steinen, PASS. `/spawn set` steht bei 476 / 110 / 253, im Claim. Am ersten Tag kamen 32 Spieler, ohne

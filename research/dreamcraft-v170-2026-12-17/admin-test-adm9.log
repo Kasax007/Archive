@@ -1,0 +1,90 @@
+[00:26:42] [Test thread/INFO] (dctest) [newmods] joining 127.0.0.1:25598
+[00:27:02] [Test thread/INFO] (dctest) [newmods] CHECK server: join 127.0.0.1:25598 PASS: in the world
+[00:27:49] [Test thread/INFO] (dctest) [newmods] player> /gamemode creative -> [Set own game mode to Creative Mode]
+[00:27:50] [Test thread/INFO] (dctest) [newmods] player> /spawn set -> [Spawn set at (118.5, 122.0, 89.5)]
+[00:27:51] [Test thread/INFO] (dctest) [newmods] player> /warp set w1 -> [Warp 'w1' set.]
+[00:27:51] [Test thread/INFO] (dctest) [newmods] MOD spark (server ticks)
+[00:27:56] [Test thread/INFO] (dctest) [newmods] player> /spark tps -> [[⚡] TPS from last 5s, 10s, 1m, 5m, 15m:, [⚡]  20.0, 20.0, *20.0, 19.86, 19.95, [⚡] , [⚡] Tick durations (min/med/95%ile/max ms) from last 10s, 1m:, [⚡]  9.7/17.2/31.8/82.2;  6.5/27.3/62.9/301.9, [⚡] , [⚡] CPU usage from last 10s, 1m, 15m:, [⚡]  84%, 96%, 75%  (system), [⚡]  19%, 47%, 27%  (process)]
+[00:27:56] [Test thread/INFO] (dctest) [newmods] CHECK spark (server ticks): /spark tps shows the server ticks per second PASS: [⚡] TPS from last 5s, 10s, 1m, 5m, 15m: | [⚡]  20.0, 20.0, *20.0, 19.86, 19.95 | [⚡]  | [⚡] Tick durations (min/med/95%ile/max ms) from last 10s, 1m: | [⚡]  9.7/17.2/31.8/82.2;  6.5/27.3/62.9/301.9 | [⚡]  | [⚡] CPU usage from last 10s, 1m, 15m: | [⚡]  84%,
+[00:27:57] [Test thread/INFO] (dctest) [newmods] MOD InvView
+[00:27:58] [Test thread/INFO] (dctest) [newmods] player> /give DcTester minecraft:diamond 3 -> [DcTester has made the advancement [Diamonds!], Gave 3 [Diamond] to DcTester]
+[00:28:05] [Test thread/INFO] (dctest) [newmods] player> /view inv DcTester -> []
+[00:28:05] [Test thread/INFO] (dctest) [newmods] CHECK InvView: /view inv opens the inventory of a player PASS: net.minecraft.client.gui.screens.inventory.ContainerScreen
+[00:28:14] [Test thread/INFO] (dctest) [newmods] player> /view echest DcTester -> []
+[00:28:14] [Test thread/INFO] (dctest) [newmods] CHECK InvView: /view echest opens the ender chest of a player PASS: net.minecraft.client.gui.screens.inventory.ContainerScreen
+[00:28:17] [Test thread/INFO] (dctest) [newmods] MOD Vanish
+[00:28:19] [Test thread/INFO] (dctest) [newmods] player> /vanish -> [DcTester left the game, DcTester is now vanished]
+[00:28:19] [Test thread/INFO] (dctest) [newmods] CHECK Vanish: /vanish hides the admin PASS: DcTester left the game | DcTester is now vanished
+[00:28:23] [Test thread/INFO] (dctest) [newmods] player> /vanish -> [DcTester joined the game, DcTester is no longer vanished]
+[00:28:23] [Test thread/INFO] (dctest) [newmods] CHECK Vanish: /vanish again shows the admin again PASS: DcTester joined the game | DcTester is no longer vanished
+[00:28:23] [Test thread/INFO] (dctest) [newmods] MOD Ledger
+[00:28:28] [Test thread/INFO] (dctest) [newmods] player> /ledger status -> [------ Ledger ------, Database Queue: 9, Version: 1.3.25, Database type: SQLite, Discord: Click to Join, Wiki: Click to View]
+[00:28:28] [Test thread/INFO] (dctest) [newmods] CHECK Ledger: /ledger status answers PASS: ------ Ledger ------ | Database Queue: 9 | Version: 1.3.25 | Database type: SQLite | Discord: Click to Join | Wiki: Click to View
+[00:28:28] [Test thread/INFO] (dctest) [newmods] MOD Death Log (server)
+[00:28:29] [Test thread/INFO] (dctest) [newmods] player> /gamemode survival -> [Set own game mode to Survival Mode]
+[00:28:35] [Test thread/INFO] (dctest) [newmods] player> /kill DcTester -> [A backup of your inventory before your death has been created and can be loaded with '/deathbackup load 0'., DcTester was killed, Killed DcTester]
+[00:28:44] [Test thread/INFO] (dctest) [newmods] player> /gamemode creative -> [Set own game mode to Creative Mode]
+[00:28:45] [Test thread/INFO] (dctest) [newmods] player> /kill @e[type=item] -> [Killed 111 entities]
+[00:28:47] [Test thread/INFO] (dctest) [newmods] player> /clear DcTester -> [No items were found on player DcTester]
+[00:28:49] [Test thread/INFO] (dctest) [newmods] player> /clear DcTester minecraft:diamond 0 -> [No items were found on player DcTester]
+[00:28:49] [Test thread/INFO] (dctest) [newmods] CHECK Death Log (server): the 3 diamonds are gone after the death PASS: No items were found on player DcTester
+[00:28:51] [Test thread/INFO] (dctest) [newmods] player> /deathlog -> [#1  2026-12-18 00:28 UTC  overworld (118, 122, 89)  — DcTester was killed]
+[00:28:51] [Test thread/INFO] (dctest) [newmods] CHECK Death Log (server): /deathlog lists the death on the server PASS: #1  2026-12-18 00:28 UTC  overworld (118, 122, 89)  — DcTester was killed
+[00:28:54] [Test thread/INFO] (dctest) [newmods] player> /deathbackup list DcTester -> [, Last Death Backups: (<index>: <date>),  0: 2026/12/18, 00:28:29, Load the backup with '/deathbackup load <index>'.]
+[00:28:54] [Test thread/INFO] (dctest) [newmods] CHECK Death Log (server): /deathbackup list shows the backup on the server PASS:  | Last Death Backups: (<index>: <date>) |  0: 2026/12/18, 00:28:29 | Load the backup with '/deathbackup load <index>'.
+[00:28:58] [Test thread/INFO] (dctest) [newmods] player> /deathbackup load 0 DcTester -> [, Loading the backup from 2026/12/18, 00:28:29 replaces the current inventory of DcTester. That inventory is saved as a new backup first., Click [Confirm] within 30 seconds to continue,,  or run /deathbackup load 0 DcTester confirm]
+[00:28:58] [Test thread/INFO] (dctest) [newmods] CHECK Death Log (server): /deathbackup load 0 <player> asks to confirm first PASS:  | Loading the backup from 2026/12/18, 00:28:29 replaces the current inventory of DcTester. That inventory is saved as a new backup first. | Click [Confirm] within 30 seconds to continue, |  or run /deathbackup load 0 DcTester confirm
+[00:29:03] [Test thread/INFO] (dctest) [newmods] player> /deathbackup load 0 DcTester confirm -> [Successfully loaded the death backup from 2026/12/18, 00:28:29 into your inventory.]
+[00:29:03] [Test thread/INFO] (dctest) [newmods] CHECK Death Log (server): /deathbackup load 0 <player> confirm loads the backup PASS: Successfully loaded the death backup from 2026/12/18, 00:28:29 into your inventory.
+[00:29:06] [Test thread/INFO] (dctest) [newmods] player> /clear DcTester minecraft:diamond 0 -> [Found 3 matching item(s) on player DcTester]
+[00:29:06] [Test thread/INFO] (dctest) [newmods] CHECK Death Log (server): /deathbackup load gives the 3 diamonds back PASS: Found 3 matching item(s) on player DcTester
+[00:29:06] [Test thread/INFO] (dctest) [newmods] MOD Normal player
+[00:29:11] [Test thread/INFO] (dctest) [newmods] player> /deop DcTester -> [Made DcTester no longer a server operator]
+[00:29:11] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: the test player is a normal player now PASS: Made DcTester no longer a server operator
+[00:29:22] [Test thread/INFO] (dctest) [newmods] player> /home set h1 -> [Home 'h1' set.]
+[00:29:22] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player can set a home (/home set h1) PASS: Home 'h1' set.
+[00:29:27] [Test thread/INFO] (dctest) [newmods] player> /home list -> [Your current homes are: h1]
+[00:29:27] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /home list shows it PASS: Your current homes are: h1
+[00:29:32] [Test thread/INFO] (dctest) [newmods] player> /warp list -> [The available server Warps are: w1]
+[00:29:32] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player sees the warps (/warp list) PASS: The available server Warps are: w1
+[00:29:37] [Test thread/INFO] (dctest) [newmods] player> /tpa DcTester -> [DcTester has requested to teleport to you.
+[00:29:37] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player can send /tpa (here to themselves) PASS: DcTester has requested to teleport to you.
+[00:29:47] [Test thread/INFO] (dctest) [newmods] player> /tpaccept DcTester -> [Teleport request accepted., Teleporting to DcTester in 3.0 seconds..., Teleport request accepted., Teleported to DcTester (120.5, 119.0, 102.5).]
+[00:29:47] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player can answer with /tpaccept PASS: Teleport request accepted. | Teleporting to DcTester in 3.0 seconds... | Teleport request accepted. | Teleported to DcTester (120.5, 119.0, 102.5).
+[00:29:49] [Test thread/INFO] (dctest) [newmods] player> /vanish -> [Unknown or incomplete command. See below for error, vanish<--[HERE]]
+[00:29:49] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player cannot use /vanish PASS: Unknown or incomplete command. See below for error | vanish<--[HERE]
+[00:29:52] [Test thread/INFO] (dctest) [newmods] player> /view inv DcTester -> [Unknown or incomplete command. See below for error, view inv DcTester<--[HERE]]
+[00:29:52] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player cannot open inventories PASS: Unknown or incomplete command. See below for error | view inv DcTester<--[HERE]
+[00:29:55] [Test thread/INFO] (dctest) [newmods] player> /deathlog -> [#1  2026-12-18 00:28 UTC  overworld (118, 122, 89)  — DcTester was killed]
+[00:29:55] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player sees their own death log PASS: #1  2026-12-18 00:28 UTC  overworld (118, 122, 89)  — DcTester was killed
+[00:29:57] [Test thread/INFO] (dctest) [newmods] player> /deathbackup list DcTester -> [Unknown or incomplete command. See below for error, deathbackup list DcTester<--[HERE]]
+[00:29:57] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player cannot use /deathbackup PASS: Unknown or incomplete command. See below for error | deathbackup list DcTester<--[HERE]
+[00:30:00] [Test thread/INFO] (dctest) [newmods] player> /ledger status -> [Unknown or incomplete command. See below for error, ledger status<--[HERE]]
+[00:30:00] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player cannot use /ledger PASS: Unknown or incomplete command. See below for error | ledger status<--[HERE]
+[00:30:35] [Test thread/INFO] (dctest) [newmods] player> /rtp -> [[action bar] Searching for a safe location..., [action bar] Found a safe location in 2.7 seconds, Teleported to 1474 118 899 in overworld]
+[00:30:35] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player can use /rtp (FastRTP) PASS: [action bar] Searching for a safe location... | [action bar] Found a safe location in 2.7 seconds | Teleported to 1474 118 899 in overworld
+[00:30:35] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /rtp lands 300 to 2000 blocks from 0/0 along x or z PASS: at 1473.5 118.0 898.5, 1474 blocks from 0 0 (the larger of x and z)
+[00:30:40] [Test thread/INFO] (dctest) [newmods] player> /rtp -> [[✖] Please wait 144 seconds before using the RTP again!]
+[00:30:40] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a second /rtp right after waits for the cooldown (action bar) PASS: [✖] Please wait 144 seconds before using the RTP again!
+[00:30:43] [Test thread/INFO] (dctest) [newmods] player> /oclaims claim -> [Successfully claimed the chunk at (92, 56) in minecraft:overworld!]
+[00:30:43] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player can claim a chunk (/oclaims claim) PASS: Successfully claimed the chunk at (92, 56) in minecraft:overworld!
+[00:30:45] [Test thread/INFO] (dctest) [newmods] player> /oparties create -> [You have successfully created a new party!]
+[00:30:45] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player can create a party (/oparties create) PASS: You have successfully created a new party!
+[00:30:47] [Test thread/INFO] (dctest) [newmods] player> /home h1 -> [Teleporting to home: h1 in 3.0 seconds...]
+[00:30:47] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /home h1 teleports home PASS: Teleporting to home: h1 in 3.0 seconds...
+[00:31:00] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /home brings the player back near the spawn PASS: at 120.5 119.0 102.5, 121 blocks from 0 0 (the larger of x and z)
+[00:31:04] [Test thread/INFO] (dctest) [newmods] player> /rtpback -> [[action bar] Teleporting to your last random teleport in 3 seconds..., [action bar] Teleporting to your last random teleport in 2 seconds..., [action bar] Teleporting to your last random teleport in 1 second..., [action bar] Teleported to your last random teleport]
+[00:31:04] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: a normal player can use /rtpback (FastRTP) PASS: [action bar] Teleporting to your last random teleport in 3 seconds... | [action bar] Teleporting to your last random teleport in 2 seconds... | [action bar] Teleporting to your last random teleport in 1 second... | [action bar] Teleported to your last random teleport
+[00:31:11] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /rtpback brings the player back to the random place PASS: at 1473.5 118.0 898.5, 1474 blocks from 0 0 (the larger of x and z)
+[00:31:13] [Test thread/INFO] (dctest) [newmods] player> /warp tp w1 -> [Teleporting to warp: w1 in 3.0 seconds...]
+[00:31:13] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /warp tp w1 teleports to the warp PASS: Teleporting to warp: w1 in 3.0 seconds...
+[00:31:25] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /warp tp brings the player to the warp near the spawn PASS: at 118.5 122.0 89.5, 119 blocks from 0 0 (the larger of x and z)
+[00:31:29] [Test thread/INFO] (dctest) [newmods] player> /back -> [Teleporting to previous location in 3.0 seconds..., Teleported to previous location (1473.5, 118.0, 898.5).]
+[00:31:29] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /back teleports back PASS: Teleporting to previous location in 3.0 seconds... | Teleported to previous location (1473.5, 118.0, 898.5).
+[00:31:37] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /back brings the player back to the random place PASS: at 1473.5 118.0 898.5, 1474 blocks from 0 0 (the larger of x and z)
+[00:31:39] [Test thread/INFO] (dctest) [newmods] player> /spawn -> [Teleporting to spawn in 3.0 seconds...]
+[00:31:39] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /spawn teleports to the spawn PASS: Teleporting to spawn in 3.0 seconds...
+[00:31:50] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /spawn brings the player to the spawn PASS: at 118.5 122.0 89.5, 119 blocks from 0 0 (the larger of x and z)
+[00:31:54] [Test thread/INFO] (dctest) [newmods] player> /home delete h1 -> [Home 'h1' has been deleted.]
+[00:31:54] [Test thread/INFO] (dctest) [newmods] CHECK Normal player: /home delete h1 deletes the home PASS: Home 'h1' has been deleted.
+[00:31:56] [Test thread/INFO] (dctest) [newmods] RESULT PASS 40/40 failed: []

@@ -1498,3 +1498,23 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Entity-Dateien: neues Feld `variant` mit der richtigen Farbe, altes Zahlenfeld weg. Damit sind sie unter V1.7.0 und
   V1.7.1 sicher.
 
+## Stand 18.12.2026 (15:00 UTC) – Rejoin-Meldung geprüft, V1.7.1 hochgeladen
+
+- **Spielermeldung (über den Nutzer):** nach „Hauptmenü und wieder beitreten“ durch die Welt gefallen (Blöcke sichtbar).
+  Der Nutzer: Der Spieler hatte eigene Mods dazugenommen; trotzdem gegenprüfen und als feste Prüfung aufnehmen.
+- **Neuer Test `RejoinCheck`** (Gruppe `rejoin` im Release-Check, Modpack 20bcf49): Einzelspieler (neue Welt, zweimal
+  Speichern und zum Titel und dieselbe Welt im selben Spiel wieder öffnen, Reise in neues Land, dort verlassen und
+  wieder beitreten) und Server (beitreten, trennen, wieder beitreten, zweimal, Reise, wieder beitreten, auf der Welt der
+  letzten Version). Prüft je 10 s nach dem Zeichnen: auf dem Boden, nicht tiefer, echter Client-Chunk (kein Bobby-
+  Ersatz), im Einzelspieler auch Server-Chunk geladen und entity-ticking.
+- **Ergebnis V1.7.1:** Einzelspieler 6/6, Server 6/6 (rc171r4, rc171r5 = 62/62). Unser Pack hat den Fehler nicht; Bobby
+  war aktiv (Client-Chunks wuchsen mit jedem Beitritt), der Chunk unter dem Spieler war trotzdem immer echt.
+- Fallen im Test: `/spreadplayers` findet in diesem Pack keinen „sicheren“ Platz (10.000 Versuche, Meldung „spread of at
+  most 0.00“); die Reise teleportiert jetzt zum ersten trockenen Platz nahe einem von sechs Zielen (1500/−900 ist Ozean,
+  −1400/1100 Land). Ein abgestürztes Prüfskript ließ seinen Test-Server laufen (Port belegt beim nächsten Lauf); der
+  Server wird jetzt per `atexit` gestoppt.
+- **Upload V1.7.1** (Freigabe des Nutzers „Ja“, nach grünem Doppel-Check): Client **10412979** (14:55 UTC), Server-Pack
+  **10412981** (14:56 UTC). Markieren macht der Nutzer. Volle Prüfung der hochgeladenen Zips: rc171c 122/122.
+- Server-Update auf V1.7.1 (`$SP/maj/tools/serverupdate171.sh`, gleicher Ablauf wie V1.7.0) wurde vom Auto-Modus
+  blockiert; liegt beim Nutzer.
+

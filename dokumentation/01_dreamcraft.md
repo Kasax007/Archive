@@ -1827,7 +1827,7 @@ getestet. Server-Update, wenn niemand online ist, sonst mit 30-Minuten-Ankündig
   `all --announce 30`. Um 08:30 UTC waren 5 Spieler online. `server_update.py` (Modpack ea195b6): Antwortet `/list`
   bei laufendem Server nicht, zählt es trotzdem herunter; vorher hätte das als „niemand online“ gegolten.
 
-## V1.7.1 (18.12.2026, vorbereitet): Axolotl behalten ihre Farbe, Decocraft-Spülen stürzen nicht mehr ab
+## V1.7.1 (18.12.2026, hochgeladen: Client 10412979, Server-Pack 10412981): Axolotl behalten ihre Farbe, Decocraft-Spülen stürzen nicht mehr ab
 
 **Community-Server mit V1.7.0:** seit 10:40 UTC (Countdown ab 10:07 für 6 Spieler, Weltsicherung 1,76 GB in
 `/sicherung-vor-1.7.0`, 261/261 Mods, 461 Quests, 0 ERROR, BCC „V1.7.0“). Bisects Update ersetzt `mods/` und `config/`
@@ -1866,7 +1866,13 @@ V1.7.0 ist neu gebaut.
   (mit dem Füllblock unter der Spüle) lädt.
 - Community-Server: Ledger findet seit dem Update keine platzierte Spüle.
 
-## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft)
+**Spielermeldung „durch die Welt gefallen nach dem Wiederbeitritt“:** Neuer fester Test (`RejoinCheck`, siehe Testliste).
+V1.7.1: Einzelspieler 6/6 und Server 6/6 (auch nach einer Reise in neues Land). Der Fehler kommt nicht aus dem Pack; der
+Spieler hatte eigene Mods dazugenommen.
+
+**Prüfung der hochgeladenen Zips:** voller Release-Check 122/122 (rc171c), dazu `rejoin` 6/6 + 6/6 (rc171r4, rc171r5).
+
+## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.
 Mir ist wichtig, craften, Chunk-Generierung, Server, Singleplayer, neue Welt erstellen, Questbuch und Kontinuität
@@ -1884,6 +1890,8 @@ Ein einziges FAIL heißt: kein Upload. Ein voller Lauf dauert etwa eine Stunde u
 | Kontinuität (Spiel) | Gegen die letzte Version fehlt kein Item, Block, Mob, Blockentity-Typ, Effekt, Trank, Beruf, keine Verzauberung, kein Biom, keine Struktur und keine Dimension. Jede ID, die das Questbuch nennt, existiert. |
 | Crafting | Inventar (2×2) und Werkbank mit echten Mausklicks: Stamm zu Brettern, Stöcke, Werkbank, Werkzeug, Shift-Klick. Dazu ein Durchlauf über alle Crafting-Rezepte (über 10.000), alle Stämme und alle Bretter. |
 | Weitere Szenen | Kochtisch (Cooking for Blockheads), Loot-Kisten (keine Öffnung bleibt leer). |
+| Wieder beitreten (seit 18.12.) | Wunsch des Nutzers nach einer Spielermeldung („zum Hauptmenü und wieder rein, dann fällt er durch die Welt“). Einzelspieler: neue Welt, zweimal „Speichern und zum Titel“ und dieselbe Welt im selben Spiel wieder öffnen, eine Reise in neues Land (geprüft, dass sie wirklich stattfindet), dort verlassen und wieder beitreten. Server: beitreten, trennen, wieder beitreten (zweimal), Reise, wieder beitreten, auf der Welt der letzten Version. Nach jedem Beitritt steht der Spieler 10 s nach dem Zeichnen noch auf dem Boden, ist nicht mehr als 2 Blöcke gefallen, und der Chunk unter ihm ist ein echter Chunk (kein Ersatz aus Bobbys Zwischenspeicher); im Einzelspieler ist er auch auf dem Server geladen und aktiv (`RejoinCheck`, Gruppe `rejoin`). |
+| Alte Tier-Daten (seit 18.12.) | Axolotl mit der alten Farbe (Zahl im Feld `Variant`) behalten ihre Farbe (`axolotl_checks`, More Axolotl Variants). |
 | Tasten | Neue Installation ohne `options.txt`: Jede Tasten-Migration des Packs (Quest Icons, `key_migrations` in `pack_options.json`) läuft genau einmal, die verlegten Tasten liegen im Spiel und in `options.txt` dort, wo das Pack sie haben will, und keine Taste ist doppelt belegt, die es in der letzten Version nicht war. Update: Mit der `options.txt` und dem Tasten-Journal der letzten Version bleiben alle anderen Belegungen des Spielers erhalten, eine verlegte Taste landet nur dann am neuen Platz, wenn der Spieler sie nie geändert hat, und das Update erzeugt keine neue Doppelbelegung. Erlaubte Doppel stehen mit Grund nach Bindungsnamen in `continuity_allow.json` unter `keys` (zum Beispiel JEI-Tasten, die nur mit Zusatztaste in JEI-Fenstern wirken). Die Tasten jeder Version liegen mit in der Vergleichsbasis (`keys.json`, `options.txt`). |
 | Server | Erster Start mit neuer Welt und Neustart. Die Datenpakete des Packs sind aktiv, und das Questbuch ist mit allen Kapiteln und Quests geladen. Chunky erzeugt in allen vier Dimensionen Chunks ohne Fehler. Der Testclient tritt bei, bekommt das ganze Questbuch, öffnet es mit J und craftet auf dem Server. Die Befehle, die Spieler brauchen (Essential Commands: `/home`, `/tpa`, `/back`, `/spawn`, `/warp`; Open Parties and Claims: `/opac`), gibt es, die abgeschalteten (zum Beispiel `/fly`, `/heal`, `/workbench`) nicht; Liste in `tools/dctest/server_commands.json`, gelesen aus einer einzigen `help`-Liste der Konsole. |
 | Kontinuität (Welt) | Auf dem Server wird eine Vergleichswelt gebaut: jeder Block des Spiels einmal und ein Item jeder Art in Truhen, dazu die erste Quest jedes Kapitels als erledigt. Sie wird als Vergleichsbasis dieser Version gespeichert. Die nächste Version startet die Welt der letzten mit dem neuen Server-Pack: Kein Block und kein Item darf fehlen (Blöcke, die schon in der gespeicherten Welt der letzten Version Luft sind, zählen nicht: Pflanzen, Sand und Ähnliches fallen oder brechen nach dem Bau), der Client tritt bei, und die erledigten Quests sind noch erledigt. |
@@ -1897,7 +1905,9 @@ Ein einziges FAIL heißt: kein Upload. Ein voller Lauf dauert etwa eine Stunde u
   Minecraft 26.3 nutzt SDL-Scancodes: In Bytecode heißt `bipush 8` die Taste E, `52` Apostroph, `10` G.
 - **Nicht automatisch:** Shader und Bildrate, zwei echte Spieler gleichzeitig, macOS und Windows. Das bleibt Handarbeit
   bei größeren Änderungen.
-- **Einzelne Szenen** laufen auch allein (`--only static,world,crafting,cooking,crates,keys,server`); Details in
+- **Kanarienvogel ohne Decocraft-Blöcke (seit 18.12.):** Decocrafts Fußabdruck-Reparatur baute aus den dicht gesetzten
+  Möbeln eine Endlosschleife; ihre Items bleiben in den Truhen, ihre Block-IDs im Registry-Vergleich.
+- **Einzelne Szenen** laufen auch allein (`--only static,world,crafting,cooking,crates,keys,rejoin,server`); Details in
   `tools/dctest/README.md`.
 
 ## Community-Server bei BisectHosting (16.12.2026)

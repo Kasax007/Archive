@@ -1827,7 +1827,7 @@ getestet. Server-Update, wenn niemand online ist, sonst mit 30-Minuten-Ankündig
   `all --announce 30`. Um 08:30 UTC waren 5 Spieler online. `server_update.py` (Modpack ea195b6): Antwortet `/list`
   bei laufendem Server nicht, zählt es trotzdem herunter; vorher hätte das als „niemand online“ gegolten.
 
-## V1.7.1 (18.12.2026, vorbereitet): Axolotl behalten ihre Farbe
+## V1.7.1 (18.12.2026, vorbereitet): Axolotl behalten ihre Farbe, Decocraft-Spülen stürzen nicht mehr ab
 
 **Community-Server mit V1.7.0:** seit 10:40 UTC (Countdown ab 10:07 für 6 Spieler, Weltsicherung 1,76 GB in
 `/sicherung-vor-1.7.0`, 261/261 Mods, 461 Quests, 0 ERROR, BCC „V1.7.0“). Bisects Update ersetzt `mods/` und `config/`
@@ -1851,6 +1851,20 @@ Zahl, ruft sie `setVariant(Variant.byId(n))` auf; die API übersetzt das in ihre
 haben keine Entities mehr). In der Sicherung gibt es 15 Axolotl, 2 davon mit Namen; die beiden sind in der laufenden
 Welt noch unberührt. Eine Jar lässt sich aus dem Container nicht auf den Server laden; die Korrektur kommt mit V1.7.1
 über den Bisect-Katalog.
+
+**Zweiter Fund (Release-Check von V1.7.1):** Decocraft 4.0.3 kann eine Welt beim Laden eines Chunks mit einem
+StackOverflowError abstürzen lassen. Eine Spüle (`rest_on_below`) fragt die Kollisionsform des Blocks darunter ab; ist
+das ein Füllblock, antwortet er mit der Form seines Hauptblocks, und ist das die Spüle selbst, endet es nie. Solche
+Füllblöcke legt Decocrafts Fußabdruck-Reparatur beim Laden jedes Chunks. Nachgestellt (`tools/dctest/deco_test.py`,
+Speichern und Neustart): Spüle auf Spüle, Spüle frei und Spüle neben einer Arbeitsplatte zusammen → Absturz; Spüle auf
+einer Arbeitsplatte allein → kein Absturz. Gefunden hat es der Release-Check, weil sein Kanarienvogel alle
+Decocraft-Blöcke ohne Füllblöcke nebeneinander setzte; der Kanarienvogel lässt Decocraft-Blöcke jetzt aus, der von
+V1.7.0 ist neu gebaut.
+- **Dreamcraft Fixes 1.1.0:** `@WrapMethod` an `DecoAnimatedBlock.restOffset`; wird die Auflage einer Position erneut
+  gefragt, während sie noch berechnet wird, gibt es 0 (die Spüle steht auf ihrem Block). Eigene optionale
+  Mixin-Konfiguration, nur mit Decocraft. Getestet: alle Anordnungen zusammen ohne Absturz, der alte Kanarienvogel
+  (mit dem Füllblock unter der Spüle) lädt.
+- Community-Server: Ledger findet seit dem Update keine platzierte Spüle.
 
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft)
 

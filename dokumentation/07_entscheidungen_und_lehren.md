@@ -223,4 +223,12 @@
 - **Bisects Modpack-Update ersetzt `mods/` und `config/`.** Configs, die nur auf dem Community-Server gelten und nicht
   im Pack sind, verschwinden; die Mods schreiben beim Start ihre Standardwerte. Deshalb die Einstellungen nach dem
   Start erneut setzen (`server_update.py`).
+- **Ein künstlicher Testaufbau kann Reparatur-Logik von Mods auslösen.** Der Kanarienvogel setzte alle Decocraft-
+  Möbel ohne ihre Füllblöcke dicht nebeneinander; Decocrafts Fußabdruck-Reparatur beim Chunk-Laden baute daraus eine
+  Endlosschleife. Der Fund war trotzdem echt: Dieselbe Schleife entsteht im Spiel mit Spülen auf Spülen oder ohne
+  Arbeitsplatte. **Lehre:** Einen Absturz im Testaufbau nicht als Testfehler abtun, sondern mit realistischen
+  Anordnungen nachstellen (`deco_test.py`), bevor man entscheidet.
+- **Die Vergleichswelt einer Version wird erst beim nächsten Release-Check geladen.** Ein Fehler darin fällt also eine
+  Version später auf. Ein Neuaufbau nur des Server-Teils (`--only static,server` mit dem `regdump.json` des Volllaufs)
+  ersetzt den Kanarienvogel in etwa 12 Minuten.
 

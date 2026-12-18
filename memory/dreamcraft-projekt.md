@@ -1475,3 +1475,21 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Axolotl, alle in der Oberwelt, 2 davon benannt (bleiben für immer), beide in der laufenden Welt noch unberührt.
   Vorbeugendes Umfärben per `data merge entity` wurde vom Auto-Modus blockiert; liegt beim Nutzer.
 
+## Stand 18.12.2026 (13:00 UTC) – Decocraft-Absturz gefunden und abgesichert, V1.7.1 mit Dreamcraft Fixes 1.1.0
+
+- **Release-Check V1.7.1 (rc171):** Start 3 stürzte beim Laden der V1.7.0-Vergleichswelt ab (StackOverflowError in
+  Decocraft 4.0.3). Ursache: `DecoFootprintRepair.onChunkLoad` legt fehlende Füllblöcke jedes Möbelstücks in Luft;
+  eine Spüle (`rest_on_below`) fragt die Kollisionsform des Blocks darunter ab (`restOffset`), ein Füllblock antwortet
+  mit der Form seines Hauptblocks, und ist das die Spüle selbst, endet es nie. Der Kanarienvogel hatte alle 1.218
+  Decocraft-Blöcke dicht nebeneinander ohne Füllblöcke. Reines V1.7.0 (volles Server-Pack mit WorldEdit) hing auf
+  derselben Welt bei „Preparing spawn area 4 %“ (Lithiums Hopper-Hook für WorldEdit lädt dann blockierend).
+- **Auch im Spiel möglich** (`tools/dctest/deco_test.py`): Spüle auf Spüle, Spüle frei, Spüle neben Arbeitsplatte →
+  Absturz beim nächsten Laden des Chunks; Spüle auf Arbeitsplatte allein: sicher. Mit **Dreamcraft Fixes 1.1.0**
+  (Mixin `@WrapMethod` an `DecoAnimatedBlock.restOffset`, Positionen pro Thread, eigene optionale Mixin-Konfig nur mit
+  Decocraft) kein Absturz; auch der alte Kanarienvogel lädt, mit dem Füllblock unter der Spüle.
+- Community-Server: Ledger-Suche nach allen 26 Spülen seit dem Update ohne Treffer (nur lesend).
+- **Release-Check:** Kanarienvogel ohne Decocraft-Blöcke (`continuity.SKIP_BLOCK_NAMESPACES`), V1.7.0-Kanarienvogel neu
+  gebaut (rc17g, 18.490 Blöcke) und in der Vergleichsbasis ersetzt. V1.7.1 mit 1.0.0 gegen die neue Basis: 58/58
+  (static, server). V1.7.1 jetzt mit 1.1.0 neu gebaut (Modpack 8f805bf), voller Release-Check rc171c läuft.
+- Upload von V1.7.1 wartet weiter auf die Freigabe des Nutzers.
+

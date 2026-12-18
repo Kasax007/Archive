@@ -1757,6 +1757,76 @@ Beitritt und Respawn „PlayerAbilityLibIntegration couldn't succeed“: Es nimm
 Essential Commands 0.42.0 enthalten) zurück, bevor der Spieler fertig gebaut ist, und fängt die NullPointerException
 selbst ab. Die Jars sind byte-gleich mit V1.6.12, die Meldung gab es dort also auch; harmlos, in `known_errors.json`.
 
+**Nachtrag 18.12.2026 (Rückmeldung des Nutzers, 06:15 UTC):** Er gab die Freigabe zum Hochladen unter Bedingungen:
+Quests für QoL-, Schmuck- und Tech-Mods („wenn man die Spieler nicht darauf hinweist, werden sie dieses niemals
+finden“), das Kochkapitel mit allen Koch-Mods, keine zu volle Welt („das überlasse ich deinem Judgment“), alles
+getestet. Server-Update, wenn niemand online ist, sonst mit 30-Minuten-Ankündigung.
+- **Quests 438 → 461** (`tools/dc_quests_v17.py`):
+  - Neues Seitenkapitel **Energized Power** (20 Quests vom Hammer bis zum Teleporter). Die Reihenfolge folgt den
+    Rezepten im Jar: Silizium aus Nether-Quarz (Ofen), Kabelisolierung = Wolle mit der Schere, der Maschinenrahmen
+    braucht einen Siliziumblock, die Metallpresse Stahl aus dem Legierungsofen, der Charger macht Energized Copper,
+    der Energizer braucht den Advanced Machine Frame. Die 6 EP-Quests aus Kapitel 3 sind dorthin gewandert;
+    Kapitel 3 hat einen Hinweis-Quest. Energized Power und Tech Reborn nutzen beide Team Reborn Energy.
+  - Quality of Life: „Too Loud?“ (Muffler-Knopf im Inventar, Extreme Sound Muffler), Bartering Station, Immersive
+    Melodies, „Rings and Relics“ (Zubehör-Plätze, Verweis auf Kapitel 4).
+  - Kitchen & Farm: Squat Grow; der Start-Quest verweist auf das Croptopia-Kapitel. Alle anderen Koch-Mods
+    hatten schon Quests (Farmer's/More/Rustic/Ube's/Chef's Delight, Crate Delight, Storage Delight, Additional
+    Additions, Ecologics, Cooking und Farming for Blockheads).
+  - Builder: Chisel Reborn; Dark Paintings und Paintings++ beim Namen. Creatures: More Axolotl Variants.
+    Atlas: Formations als Häkchen-Quest. Ein eigener Struktur-Tag im Datenpaket `wover-packs/dreamcraft-fixes`
+    ging auf dem Server (frische Welt und nach Neustart: `locate structure #dreamcraft:formations` findet), im
+    Einzelspieler aber nicht in der ersten Sitzung einer neuen Welt: WorldWeaver meldet das globale Paket erst
+    („Found new data pack wover/dreamcraft-fixes“), wenn die Weltgen-Registries schon geladen sind (Registry-Dump und
+    QuestRun ohne Tag). Das gilt auch für den BetterEnd-Fix im selben Paket (seit V1.6.x, erst ab der zweiten Sitzung).
+    Quest Icons kann bei Struktur-Aufgaben nur eine ID oder einen Tag, keine Liste.
+  - Darstellung: Neue 1.7-Quests, die an einer alten Quest hängen, zeigen keine Abhängigkeitslinie mehr
+    (`hide_dependency_lines`; vorher kreuzten lange Linien QoL, Atlas, Kitchen und Creatures). Im EP-Kapitel kommt
+    der Legierungsofen nach dem Powered Furnace.
+  - Extreme Sound Muffler: Sein Knopf lag bei (75, 7) im Inventar unter der Zubehör-Spalte (Trinkets, Totem Slot).
+    `config/extremesoundmuffler.json5` setzt ihn auf (158, −14), über die rechte obere Ecke des Inventars.
+  - Test: `QuestRun` (dctest) nimmt bei Item-Listen jetzt die letzte Alternative (vorher ClassCastException bei 5
+    Quests); Quest Icons zählt jede Alternative (`ItemSpec.isList`).
+  - Schon da und vom Nutzer gefragt: Easy Mob Farm, AdventureZ (7), Bergbau-Dimension, Time in a Bottle, XP Tome,
+    Crafting on a Stick, Totem Slot, Elevator, Schmuck und Relics (Kapitel 4), Lost Relics (Atlas).
+  - Nameless und Fancy Trinkets bleiben draußen: Sie brauchen Trinkets Updated 4.2.1 (nur Modrinth); im Pack ist
+    Trinkets 4.2.0.
+- **Strukturdichte** (`$SP/maj/tools/density.sh`, `count_structures.py`, `compare_density.py`): gleicher Seed,
+  Chunky über 128 × 128 Chunks Oberwelt und 64 × 64 Chunks Nether, gezählt werden die Structure Starts in den
+  Region-Dateien.
+  - Oberwelt V1.6.12 → V1.7.0: an Land 232 → 264 (+14 %; vor allem 8 CTOV-Dörfer in Biomen ohne Vanilla-Dorf,
+    15 Formations, 7 Explorify, 5 Epic), unterirdisch 339 → 340, im Wasser 106 → 179 (Underwater Village 57,
+    Formations-Flöße 16).
+  - Nether: 87 → 283, davon Formations Nether 85 (Sets `common` 5/2 und `ore_shards` 4/1 Chunks) und Nether-
+    Fossilien 26 → 115 (Incendium-Biome; Vanilla-Deko, bleibt).
+  - Geändert in `config/structurify.json`: `formationsnether:common` 12/6, `formationsnether:ore_shards` 10/5,
+    die 16 Underwater-Village-Sets mit Abstand × 1,5 (60–75/30).
+  - Nachmessung: Oberwelt im Wasser 142 (Underwater Village 20), Nether an Land 51 → 90 (Formations 17); der mittlere
+    Abstand zum nächsten Bau im Nether 48 Blöcke (V1.6.12: 51).
+- **Server-Update:** `server_update.py ... all --announce 30` zählt bei Spielern online im Chat herunter (30, 20, 10,
+  5, 2, 1 Minuten, `tellraw`, getestet) und aktualisiert dann; sonst sofort.
+- Changelog für CurseForge: `docs/curseforge/changelog-26.3-V1.7.0.md`.
+- **Upload (18.12.):** Client-Pack 10404392 um 08:01 UTC hochgeladen (sofort freigegeben, Status 4). Das Server-Pack
+  (552,6 MiB) brach fünfmal nach Sekunden mit „Connection reset“ ab. Ursache, gemessen mit unvollständigen Anfragen
+  (`$SP/maj/tools/probe_answer.py`: Metadaten und 1 MiB, dann lesen; so entsteht keine Datei): CurseForges Upload-API
+  antwortet „413 Payload Too Large“ ab 505,4 MiB, bis 500,0 MiB nimmt sie an. V1.6.12 hatte 453,8 MiB.
+  - `tools/slim_server.py` (läuft in `mk17.py` nach dem Bau) lässt im Server-Pack weg, was nur auf dem Client wirkt:
+    FancyMenu mit Konkrete und Melody (38 MiB), Skin Layers 3D, Not Enough Animations, Entity Culling, Subtle Effects,
+    Particular, Sound Physics Remastered, MezzConfig GUI (mezz_config bleibt, JEI braucht es), Biome Music, Durability
+    Tooltip, dazu FancyMenus Bilder in `config/fancymenu`. Dazu WorldEdit (Admin-Werkzeug, nie gewünscht; im
+    Client-Pack bleibt es). Jade, AppleSkin und Shulker Box Tooltip behalten ihre Server-Teile. Packen mit Stufe 9:
+    261 Mods, 496,7 MiB. `continuity_allow.json` nennt die weggelassenen Mods.
+  - Das Client-Pack auf CurseForge ist Eintrag für Eintrag gleich dem lokalen Bau (CRC-Vergleich der heruntergeladenen
+    Datei).
+  - Release-Check auf dem schlanken Server-Pack (`rc17e`, `--only static,server`): **55/55 PASS**, auch der
+    Beitritt mit dem vollen Client (319 Mods) auf dem Server ohne die Client-Mods, das Questbuch (461 Quests) über
+    den Server, die V1.6.12-Welt mit 0 Fehlern und alle Blöcke und Items ihres Kanarienvogels.
+  - Server-Pack **10404794** um 08:30 UTC hochgeladen (in 17 s, als Zusatzdatei des Clients 10404392). Als
+    Server-Pack markieren muss der Nutzer auf CurseForge.
+- **Community-Server:** `$SP/maj/tools/serverupdate170.sh` (Kopie in `research/dreamcraft-v170-2026-12-17/tools/`)
+  fragt alle 5 Minuten Bisects Katalog ab. Sobald er „1.7.0“ zeigt, folgen der Schnappschuss und
+  `all --announce 30`. Um 08:30 UTC waren 5 Spieler online. `server_update.py` (Modpack ea195b6): Antwortet `/list`
+  bei laufendem Server nicht, zählt es trotzdem herunter; vorher hätte das als „niemand online“ gegolten.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.

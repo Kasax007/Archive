@@ -1,0 +1,182 @@
+{
+  "ok": 29,
+  "failed": 0,
+  "forced_dependencies": 0,
+  "minutes": 0.8649666666666667,
+  "quests": [
+    {
+      "key": "industry:ep_pointer",
+      "title": "Energized Power",
+      "result": "OK",
+      "seconds": 2.084
+    },
+    {
+      "key": "kitchen:squat",
+      "title": "Grow by Crouching",
+      "result": "OK",
+      "seconds": 1.576
+    },
+    {
+      "key": "energized:start",
+      "title": "\u0026bEnergized Power",
+      "result": "OK",
+      "seconds": 1.532
+    },
+    {
+      "key": "energized:plates",
+      "title": "Plates and Wires",
+      "result": "OK",
+      "seconds": 2.1
+    },
+    {
+      "key": "energized:silicon",
+      "title": "Silicon",
+      "result": "OK",
+      "seconds": 1.895
+    },
+    {
+      "key": "energized:frame",
+      "title": "Basic Machine Frame",
+      "result": "OK",
+      "seconds": 1.853
+    },
+    {
+      "key": "energized:book",
+      "title": "The Guide Book",
+      "result": "OK",
+      "seconds": 1.307
+    },
+    {
+      "key": "energized:power",
+      "title": "First Power",
+      "result": "OK",
+      "seconds": 1.785
+    },
+    {
+      "key": "energized:cables",
+      "title": "Cables",
+      "result": "OK",
+      "seconds": 1.25
+    },
+    {
+      "key": "energized:battery",
+      "title": "Store the Energy",
+      "result": "OK",
+      "seconds": 1.74
+    },
+    {
+      "key": "energized:crusher",
+      "title": "Crusher and Pulverizer",
+      "result": "OK",
+      "seconds": 1.215
+    },
+    {
+      "key": "energized:furnace",
+      "title": "Powered Smelting",
+      "result": "OK",
+      "seconds": 1.767
+    },
+    {
+      "key": "energized:alloy",
+      "title": "Steel and Alloys",
+      "result": "OK",
+      "seconds": 1.231
+    },
+    {
+      "key": "energized:press",
+      "title": "Metal Press",
+      "result": "OK",
+      "seconds": 1.761
+    },
+    {
+      "key": "energized:belts",
+      "title": "Conveyor Belts",
+      "result": "OK",
+      "seconds": 1.245
+    },
+    {
+      "key": "energized:crafter",
+      "title": "The Auto Crafter",
+      "result": "OK",
+      "seconds": 1.756
+    },
+    {
+      "key": "energized:charger",
+      "title": "Charging",
+      "result": "OK",
+      "seconds": 1.252
+    },
+    {
+      "key": "energized:growth",
+      "title": "Plant Growth Chamber",
+      "result": "OK",
+      "seconds": 1.752
+    },
+    {
+      "key": "energized:advanced",
+      "title": "Advanced Machines",
+      "result": "OK",
+      "seconds": 1.252
+    },
+    {
+      "key": "energized:energizer",
+      "title": "Energized Metals",
+      "result": "OK",
+      "seconds": 1.735
+    },
+    {
+      "key": "energized:weather",
+      "title": "Weather and Time",
+      "result": "OK",
+      "seconds": 1.254
+    },
+    {
+      "key": "energized:teleporter",
+      "title": "\u0026bThe Teleporter",
+      "result": "OK",
+      "seconds": 1.733
+    },
+    {
+      "key": "builder:chisel_reborn",
+      "title": "A Second Chisel",
+      "result": "OK",
+      "seconds": 1.269
+    },
+    {
+      "key": "atlas:formations",
+      "title": "Formations",
+      "result": "OK",
+      "seconds": 1.245
+    },
+    {
+      "key": "creatures:axolotls",
+      "title": "Rare Axolotls",
+      "result": "OK",
+      "seconds": 1.72
+    },
+    {
+      "key": "qol:muffler",
+      "title": "Too Loud?",
+      "result": "OK",
+      "seconds": 1.255
+    },
+    {
+      "key": "qol:barter",
+      "title": "Bartering Station",
+      "result": "OK",
+      "seconds": 1.741
+    },
+    {
+      "key": "qol:melodies",
+      "title": "Music!",
+      "result": "OK",
+      "seconds": 1.755
+    },
+    {
+      "key": "qol:accessories",
+      "title": "Rings and Relics",
+      "result": "OK",
+      "seconds": 1.264
+    }
+  ]
+}

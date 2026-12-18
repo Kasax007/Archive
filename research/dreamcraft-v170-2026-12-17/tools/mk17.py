@@ -57,4 +57,8 @@ print(f'client manifest: {len(client)} projects ({n_file} new or changed, {n_dro
 if dry:
     print(' '.join(c if ' ' not in c else repr(c) for c in cmd[:6]), '...')
     sys.exit(0)
-sys.exit(subprocess.call(cmd))
+rc = subprocess.call(cmd)
+if rc:
+    sys.exit(rc)
+# below CurseForge's 500 MiB upload limit: no client-only mods in the server pack (tools/slim_server.py)
+sys.exit(subprocess.call([sys.executable, f'{W}/tools/slim_server.py', f'{out}/Dreamcraft 26.3 {version} Server Pack.zip']))

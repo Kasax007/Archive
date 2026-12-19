@@ -1572,3 +1572,19 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   laufenden Server: 261/261, keine Verschiebung.
 - **Lehre:** `files/pull` geht (Wings lädt selbst, kein Port 8080 nötig) – damit kommen Jars doch auf den Server.
   Server-Pack sofort nach der Freigabe markieren, bevor Bisect den Katalog baut. Nie ohne eine Mod des Packs starten.
+
+## Stand 19.12.2026 (11:15 UTC) – Koreanisch zeigt rohe Schlüssel (Spielermeldung), V1.7.2 vorbereitet
+
+- **Ursache:** Chalk 3.2.0 `assets/chalk/lang/ko_kr.json` ohne Komma nach Zeile 5 (Debugify 26.3.0.0 ebenso in
+  `vi_vn.json`). 26.3: `ClientLanguage.appendFrom` fängt nur IOException, Gson meldet JsonSyntaxException → die ganze
+  Sprache lädt nicht (`LanguageManager` loggt „Unable to load languages“). Start mit Koreanisch = nur rohe Schlüssel
+  (Meldung nachgestellt), Umschalten im Spiel = bleibt Englisch. Alle 120 Sprachen geprüft (`$SP/maj/tools/lang_scan.py`):
+  nur diese zwei. Keine neueren Mod-Versionen; Ressourcenpaket hilft nicht (jede Kopie wird gelesen).
+- **Korrektur:** Quest Icons 1.3.10 (26.3 = 68b611a), Pack-Korrektur `lang_skip_broken_files` (Client-Mixin
+  `LanguageFileGuardMixin`, WrapOperation um `Language.loadFromJson`), Standard aus. Test im Client (Szene `lang`):
+  an = Koreanisch/Vietnamesisch PASS, aus = 8/8 Schlüssel roh. Release-Check hat jetzt die statische Prüfung „jede
+  Sprache lädt“ (Modpack e5744c2).
+- **V1.7.2** (Plan `tools/weekly/plan-2026-12-19-v172.json`, Probelauf-Zips in `$SP/weekly-2026-12-19-v172`, statischer
+  Release-Check 11/11): **Upload wartet auf die Freigabe des Nutzers** (QI 1.3.10, dann V1.7.2; danach Server-Update).
+- Antwort an den Spieler als Entwurf beim Nutzer (Übergangslösung: `assets/chalk/lang/ko_kr.json` aus der Chalk-Jar
+  löschen).

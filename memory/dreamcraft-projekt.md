@@ -1599,3 +1599,17 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   (2,92 GB), Installation aus dem markierten Server-Pack 261/261, 461 Quests, Korrekturen an, Fehler wie unter V1.7.0.
 - **Lehre:** Server-Pack sofort nach der Freigabe markieren; ohne Markierung baut Bisect den Katalog spät oder aus dem
   Client-Pack.
+
+## Stand 19.12.2026 (22:10 UTC) – Meldung „Bisect 26.3 geht aus der Box nicht“ geprüft
+
+- Bisect-Katalog: Eintrag **3770 „Dreamcraft 26.3 Fabric“** (1.7.2, empfiehlt 6 GB), daneben alte Einträge 1381/1543/1701/
+  **2344 (1.20.1)**. Unsere Links (Beschreibung `modpack=27187`, In-Game-Menü bhmenu `pack_id=27187`) zeigen auf 26.3.
+  Bisect setzt bei der Installation Java 25 (`adopt25`) und schaltet Death Backup und den GPU-Fix ab.
+- **Nachgestellt (frischer Ordner, Java 25, -Xmx6144M wie der 6-GB-Tarif):**
+  - V1.7.2 aus dem markierten Server-Pack (so installiert Bisect jetzt): Start ohne Fehler, 461 Quests, Korrekturen an,
+    Testclient beitreten/neu beitreten/Reise 6/6 PASS.
+  - Wie gestern aus dem Client-Pack installiert (ohne die 7 Server-Mods, mit den 25 Client-Extras, Blur und Shoulder
+    Surfing aus): startet ebenfalls, 6/6 PASS. (Ein Nachbau mit *allen* Client-Mods stürzt über Drippy Loading Screen
+    ab; die lässt Bisect aber weg.)
+- Ergebnis: Mit dem jetzigen Stand geht es aus der Box. Antwortentwurf und Fragen an den Melder (Log, Tarif/RAM,
+  Zeitpunkt, Eintrag im Bisect-Installer) beim Nutzer.

@@ -1584,7 +1584,10 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   `LanguageFileGuardMixin`, WrapOperation um `Language.loadFromJson`), Standard aus. Test im Client (Szene `lang`):
   an = Koreanisch/Vietnamesisch PASS, aus = 8/8 Schlüssel roh. Release-Check hat jetzt die statische Prüfung „jede
   Sprache lädt“ (Modpack e5744c2).
-- **V1.7.2** (Plan `tools/weekly/plan-2026-12-19-v172.json`, Probelauf-Zips in `$SP/weekly-2026-12-19-v172`, statischer
-  Release-Check 11/11): **Upload wartet auf die Freigabe des Nutzers** (QI 1.3.10, dann V1.7.2; danach Server-Update).
+- **V1.7.2** (Plan `tools/weekly/plan-2026-12-19-v172.json`, Zips in `$SP/weekly-2026-12-19-v172`, statischer
+  Release-Check 11/11, Szene `lang` auf genau diesem Inhalt 3/3): mit Freigabe des Nutzers hochgeladen: Quest Icons
+  1.3.10 = **10435542** (freigegeben 12:33 UTC), Dreamcraft V1.7.2 Client **10435639** (12:40), Server-Pack
+  **10435640** (12:45). Server-Kette `$SP/maj/tools/serverupdate172.sh` (Log `serverupdate172.log`) wartet auf 1.7.2 im
+  Bisect-Katalog; der Nutzer markiert das Server-Pack und informiert den Spieler.
 - Antwort an den Spieler als Entwurf beim Nutzer (Übergangslösung: `assets/chalk/lang/ko_kr.json` aus der Chalk-Jar
   löschen).

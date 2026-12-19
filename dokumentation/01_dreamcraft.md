@@ -1899,8 +1899,9 @@ Stichproben roh); wer im laufenden Spiel umschaltet, bleibt auf Englisch. Alle 1
 diese zwei Dateien. Neuere Versionen der beiden Mods gibt es nicht; ein Ressourcenpaket hilft nicht (das Spiel liest
 jede Kopie). Korrektur: **Quest Icons 1.3.10**, Pack-Korrektur `lang_skip_broken_files` (überspringt so eine Datei und
 nennt sie im Log; nur die Texte dieser einen Mod bleiben englisch). Test: an = Koreanisch beim Start und Vietnamesisch
-nach dem Umschalten richtig; aus = rohe Schlüssel. **V1.7.2** = V1.7.1 + Quest Icons 1.3.10 + Schalter an (vorbereitet,
-statischer Release-Check 11/11).
+nach dem Umschalten richtig; aus = rohe Schlüssel. **V1.7.2** = V1.7.1 + Quest Icons 1.3.10 + Schalter an (statischer
+Release-Check 11/11), hochgeladen und freigegeben am 19.12.: Quest Icons 1.3.10 = 10435542, Client 10435639, Server-Pack
+10435640.
 
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 

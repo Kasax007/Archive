@@ -1591,3 +1591,11 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Bisect-Katalog; der Nutzer markiert das Server-Pack und informiert den Spieler.
 - Antwort an den Spieler als Entwurf beim Nutzer (Übergangslösung: `assets/chalk/lang/ko_kr.json` aus der Chalk-Jar
   löschen).
+- **Community-Server auf V1.7.2 seit 21:12 UTC (19.12.):** Katalog erst um 20:36 UTC auf 1.7.2, nachdem der Nutzer das
+  Server-Pack markiert hatte (vorher stand er 8 Stunden auf 1.7.1). Countdown 20:37–21:07 (6 Spieler). Danach brach die
+  Kette ab: `logs/latest.log` war nach einem Tag zu groß fürs Panel (FileSizeTooLargeException beim Spielerzählen), der
+  Server blieb unberührt. Skript repariert (Spielerzahl dann „unbekannt“, `all --warned` ohne zweiten Countdown,
+  Modpack-Commit nach ef8e0eb) und sofort fortgesetzt: Sicherung `/sicherung-vor-1.7.2/world-archive-2026-12-19T210902Z.zip`
+  (2,92 GB), Installation aus dem markierten Server-Pack 261/261, 461 Quests, Korrekturen an, Fehler wie unter V1.7.0.
+- **Lehre:** Server-Pack sofort nach der Freigabe markieren; ohne Markierung baut Bisect den Katalog spät oder aus dem
+  Client-Pack.

@@ -2282,3 +2282,27 @@ Release-Check (Abschnitt V1.6.12).
   - Universal Graves hat nur eine Datei für einen 26.3-Snapshot (3.13.0 vom September).
   - Corpse und GraveStone gibt es nur für NeoForge.
   - You're in Grave Danger reicht nur bis 1.21.1.
+
+### Ledger speicherte nichts mehr, Quest Icons 1.3.11 von Hand, /rtp bis 10.000 Blöcke (20.12.2026)
+
+- **Meldung:** `/lg i` fand nichts mehr („no search results found“).
+- **Ursache:** Ledger 1.3.25 trägt einen Spieler, den es nicht kennt, ohne Namen in seine Spielertabelle ein. Die
+  Datenbank lehnt das ab (`NOT NULL constraint failed: players.player_name`), der ganze Stapel scheitert, und Ledger
+  versucht denselben Stapel immer wieder. Auslöser ist ein „Fake Player“: Maschinen anderer Mods bauen mit so einem
+  Ersatz-Spieler ab oder setzen Blöcke, und der tritt nie bei. Seit 19.12. 22:22 UTC wurde nichts gespeichert; am
+  20.12. um 09:38 UTC warteten 184.979 Aktionen im Arbeitsspeicher. Ledger 1.3.26 gibt es nur für 26.4.
+- **Korrektur:** Quest Icons 1.3.11 mit der Pack-Korrektur `ledger_fake_players`: Kennt Ledger den Spieler nicht, legt
+  Quest Icons ihn vorher mit seinem Namen an (höchstens 16 Zeichen), mit Ledgers eigener Funktion. Bekannte Spieler
+  bleiben unberührt. Getestet mit nachgestellten Fake Players auf dem V1.7.2-Server-Pack: Schalter an 9/9 (alles
+  gespeichert), Schalter aus 5/5 (der Fehler tritt genau so auf).
+- **Auf dem Server:** Wunsch des Nutzers war sofort, ohne neue Modpack-Version und mit nur einem Neustart. Die Jar
+  liegt im Archiv unter `dreamcraft/server-hotfix/` und wurde vom Server selbst geholt; der Schalter ist in der
+  `pack_options.json` des Servers an. Quest Icons 1.3.11 kommt mit dem nächsten Modpack-Update auf CurseForge; der
+  Schalter steht dafür schon in der `pack_options.json` des Packs.
+- **/rtp:** Auf dem Community-Server führt `/rtp` jetzt bis zu 10.000 Blöcke weit (`config/fast-rtp.json`,
+  `"radius": 10000`; mindestens 300 Blöcke wie bisher). Das Update-Skript setzt den Wert nach jedem Update wieder.
+- **InvView:** `/view inv <Spieler>` und `/view echest <Spieler>` (nur OPs) zeigen Inventar und Endertruhe, auch von
+  Spielern, die offline sind. Änderungen werden gespeichert. Trinkets-Plätze zeigt InvView 1.4.22 nicht.
+- **Creator-Name:** Der Nutzer steht auf dem Server im Scoreboard-Team `creator`: Name in Dunkelrot, davor
+  „[Creator]“ (Chat, Tab-Liste, Namensschild). Rückgängig mit `/team leave <Name>` oder `/team remove creator`.
+

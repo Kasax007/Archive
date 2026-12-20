@@ -1629,3 +1629,35 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Linksklick = Blockgeschichte, Rechtsklick = Kisteninhalt) oder `/lg i <x y z>` (Tab füllt den angeschauten Block).
   Chunk für einen anderen Spieler beanspruchen: im Chunk `/oclaims claim for <Spieler>`; mehrere über
   `/oclaims impersonate <Spieler>` + Karte, Ende mit `/oclaims impersonate`. OPAC-Befehle heißen `/oclaims …`.
+
+## Stand 20.12.2026 (10:00 UTC) – Ledger speichert nichts: Quest Icons 1.3.11 von Hand auf den Server, /rtp 10 000
+
+- **Meldung des Nutzers:** „`lg i` liefert immer no search result found“. Ursache (im Code geprüft): Ledger 1.3.25 legt
+  einen unbekannten Spieler in `players` ohne Namen an (`getOrCreatePlayerId`), `player_name` ist NOT NULL, der ganze
+  Stapel (bis 1000 Aktionen) scheitert, und Ledger wiederholt ihn endlos. Auslöser: ein „Fake Player“ einer Maschine
+  (tritt nie bei). Seit 19.12. 22:22 UTC nichts gespeichert; `ledger status` um 09:38 UTC: 184 979 Aktionen im Speicher.
+  Ledger 1.3.26 gibt es nur für 26.4.
+- **Korrektur:** Quest Icons 1.3.11 (26.3 = 469a4ed), Pack-Korrektur `ledger_fake_players` (`LedgerFakePlayerMixin`,
+  `LedgerPlayers`): beim Speichern wird das Profil der Aktion gemerkt; kennt Ledger den Spieler nicht, legt Ledgers
+  eigenes `insertOrUpdatePlayer` (per Reflection, kein Ledger/Exposed beim Bauen) ihn mit Namen an (auf 16 Zeichen
+  gekürzt, `varchar(16)`, Exposed prüft die Länge). Bekannte Spieler bleiben unberührt. 56 Unit-Tests.
+- **Test:** `tools/dctest/ledger_check.py` + Test-Mod `tools/dctest-server` (`/dctestfake break <pos> <uuid> <name>`,
+  Fabric-FakePlayer) auf dem V1.7.2-Server-Pack (Modpack c43028a): Schalter an 9/9, aus 5/5 (NOT NULL nachgestellt).
+  Achtung: Ledger protokolliert auch `setblock` der Konsole (Quelle `command`), nur `player`-Zeilen zählen.
+- **Wunsch des Nutzers:** sofort auf den Community-Server, aber **keine neue Modpack-Version** und **nur ein Neustart**
+  („starten wir den Server halt erst neu, wenn die Jar verfügbar ist“). Der zuerst gestartete Countdown wurde nach 8 min
+  abgebrochen (Chat: „restart is postponed“). Jars kann die Sitzung nicht hochladen: die Jar liegt öffentlich im Archiv
+  (`dreamcraft/server-hotfix/`, 853dcab), der Server holt sie per `files/pull` (Größe geprüft). Schalter in der
+  Server-`pack_options.json`, 1.3.10 nach `/alte-mods-vor-ledger-fix`, `$SP/p1/deploy_ledger_fix.py` mit Countdown.
+- **/rtp 10 000** (Wunsch des Nutzers): `config/fast-rtp.json` `"radius": 10000` (Pack: 2000, `minRadius` 300 bleibt),
+  in `server_update.py` SETTINGS, damit Updates es nicht zurücksetzen. Im Pack selbst nicht geändert.
+- **Nächstes Modpack-Update:** Quest Icons 1.3.11 auf CurseForge mit hochladen (Changelog `docs/curseforge/
+  changelog-1.3.11+26.3.md`); `pack_options.json` des Packs hat den Schalter schon (c43028a). Dazu die Start-Quests
+  (81fb136) und die Discord-Nachricht (a341328).
+- **InvView (Frage des Nutzers):** `/view inv <Spieler>`, `/view echest <Spieler>` (OP 2), auch offline; Änderungen
+  werden gespeichert; bei Offline-Spielern vor ihrem Beitritt schließen; Trinkets-Plätze zeigt 1.4.22 nicht.
+- **Creator-Name (Wunsch des Nutzers, 20.12. 10:00 UTC):** Scoreboard-Team `creator` über die Konsole: Farbe `dark_red`,
+  Präfix `[Creator] ` (Klammern `dark_gray`, „Creator“ fett `dark_red`), Mitglied das Konto des Nutzers (Op, Stufe 4).
+  Wirkt sofort in Chat, Tab-Liste und Namensschild, bleibt über Neustarts (Scoreboard der Welt). Quest Icons nutzt keine
+  Vanilla-Teams (geprüft). Rückgängig: `/team leave <Name>` oder `/team remove creator`.
+

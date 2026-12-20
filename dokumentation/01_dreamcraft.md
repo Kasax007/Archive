@@ -2305,4 +2305,8 @@ Release-Check (Abschnitt V1.6.12).
   Spielern, die offline sind. Änderungen werden gespeichert. Trinkets-Plätze zeigt InvView 1.4.22 nicht.
 - **Creator-Name:** Der Nutzer steht auf dem Server im Scoreboard-Team `creator`: Name in Dunkelrot, davor
   „[Creator]“ (Chat, Tab-Liste, Namensschild). Rückgängig mit `/team leave <Name>` oder `/team remove creator`.
+- **Ergebnis:** Neustart am 20.12. um 10:26 UTC, nach 97 Sekunden lief der Server wieder. Gleich nach dem Start fand
+  die Korrektur den Auslöser: den Fake Player `[QuarryPlus]` der Steinbruch-Maschine aus QuarryPlus. Seine Aktionen
+  speichert Ledger jetzt unter diesem Namen, die Warteschlange ist leer. Die Aktionen zwischen 19.12. 22:22 UTC und
+  20.12. 10:26 UTC (rund 196.000) sind verloren, weil sie nur im Arbeitsspeicher lagen. Alles davor ist noch da.
 

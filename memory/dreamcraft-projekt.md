@@ -1660,4 +1660,10 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Präfix `[Creator] ` (Klammern `dark_gray`, „Creator“ fett `dark_red`), Mitglied das Konto des Nutzers (Op, Stufe 4).
   Wirkt sofort in Chat, Tab-Liste und Namensschild, bleibt über Neustarts (Scoreboard der Welt). Quest Icons nutzt keine
   Vanilla-Teams (geprüft). Rückgängig: `/team leave <Name>` oder `/team remove creator`.
+- **Ergebnis Neustart (20.12. 10:26:54 UTC, ein Neustart wie gewünscht):** vorher `Database Queue: 196038`. Server nach
+  97 s wieder da, Quest Icons 1.3.11+26.3 geladen, `ledger_fake_players` aktiv, Chat-Datenpaket an (Discord-Nachricht
+  live). 7 s nach dem Start meldete die Korrektur den Auslöser: Fake Player **`[QuarryPlus]`** (Steinbruch-Maschine des
+  Mods QuarryPlus), angelegt, seine Aktionen werden jetzt unter diesem Namen gespeichert. Queue 0, keine NOT-NULL-Zeile.
+  Die Aktionen vom 19.12. 22:22 bis 20.12. 10:26 UTC sind verloren (nur im Speicher; `/lg search after:3h before:2h`:
+  keine Ergebnisse); alles davor ist da (21:30–22:30 UTC: 1355 Seiten). Creator-Team nach dem Neustart noch da.
 

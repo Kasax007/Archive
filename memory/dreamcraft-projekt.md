@@ -1613,3 +1613,19 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
     ab; die lässt Bisect aber weg.)
 - Ergebnis: Mit dem jetzigen Stand geht es aus der Box. Antwortentwurf und Fragen an den Melder (Log, Tarif/RAM,
   Zeitpunkt, Eintrag im Bisect-Installer) beim Nutzer.
+
+## Stand 20.12.2026 (09:25 UTC) – Start-Quests Team/Claims, Discord-Chatnachricht, Admin-Befehle
+
+- **Start-Quests fürs nächste Update** (Wunsch des Nutzers, Modpack 81fb136): im Generator `tools/dc_quests.py` (die
+  SNBT-Dateien werden daraus erzeugt, nie direkt ändern!) zwei optionale Quests am Startquest: „Better Together“
+  (`/quests team create/invite/join/info/leave`) und „Claim Your Land“ (M → rechts gedrückt ziehen → Rechtsklick →
+  Claim Selected; an der Basis stehen, OPAC `maxClaimDistance` 5; Freunde über `'` → My Party → Create → Invite Players,
+  [ACCEPT]). qcheck 463/0, im Questbuch angesehen.
+- **Discord-Chatnachricht** (Wunsch des Nutzers, Modpack a341328): `dreamcraft_ads:discord`, Link
+  `https://discord.com/invite/zuZVtVvJaY` (Kasax Lounge, läuft nie ab), alle 45 min, 22,5 min versetzt zur Bisect-
+  Werbung, Zähler `#discord`. Test `chatad` 23/23. Dateien auf dem Server geschrieben (Sicherung der alten Dateien in
+  `$SP/p1/ads_remote_bak_discord`); `$SP/p1/deploy_discord.py` startet den Server neu, sobald niemand online ist.
+- **Admin-Befehle (für den Nutzer geprüft im Code):** Wer hat einen Block gesetzt: `/lg i` (Ledger-Inspektionsmodus,
+  Linksklick = Blockgeschichte, Rechtsklick = Kisteninhalt) oder `/lg i <x y z>` (Tab füllt den angeschauten Block).
+  Chunk für einen anderen Spieler beanspruchen: im Chunk `/oclaims claim for <Spieler>`; mehrere über
+  `/oclaims impersonate <Spieler>` + Karte, Ende mit `/oclaims impersonate`. OPAC-Befehle heißen `/oclaims …`.

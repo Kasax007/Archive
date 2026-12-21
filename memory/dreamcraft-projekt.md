@@ -1770,4 +1770,17 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   server) 90/90; Vergleichsbasis V1.7.3 aus rc173b (+ report-full-run.md). Achtung: `release_check.py --out` immer
   absolut angeben (relativ landeten die Spielszenen unter tools/dctest/). Die Neuerstellung der Zips im echten
   Upload-Lauf ist inhaltsgleich (CRC je Eintrag vorher geprüft). Modpack 040db79/db8366a.
+- **Community-Server auf V1.7.3 (21.12.2026, 23:22–23:57 UTC):** Der Nutzer markierte den Server-Pack erst am Abend
+  (bis 19:30 UTC war `hasServerPack` an Client 10503185 noch false; Prüfung über
+  `www.curseforge.com/api/v1/mods/545167/files/<id>`). Danach bot Bisect 1.7.3 an. Ablauf: `snapshot` (Ordner
+  `$SP/maj/server-snapshot-1.7.3`, server.properties gleich wie bei 1.7.2), dann `all --announce 30` mit VERSION
+  `1.7.3` (ohne „V“, sie wird mit `modpack_version` des Katalogs verglichen) aus `$SP/maj`. 9 Spieler online →
+  Countdown 30 Minuten, Stopp 23:53, Weltsicherung `/sicherung-vor-1.7.3/world-archive-2026-12-21T235326Z.zip`
+  (10,31 GB; vor 1.7.2 waren es 2,92 GB), Installation 86 s, 263/263 Mods, Start mit neuem Log 23:56:51. Die Einstellungen
+  (Voice-Chat-Port, RTP 10 000, ServerCore, Chunk-Loader 100/4320 nach dem Start) wurden wieder gesetzt. Prüfung
+  `$SP/verify173.py`: 16/16 PASS (QI 1.3.13 geladen, `ledger_container_close` und `worldgen_read_warnings` aktiv,
+  Nether-Datenpaket da, `/repair` an, Markt mit „selling“, RTP, Chunk-Loader). Das neue Log blieb klein (0,17 MiB nach
+  2 Minuten). Seine einzigen ERROR-Zeilen kommen von Walkers/PlayerAbilityLib beim Einloggen (bekannt, harmlos).
+  Plattenlimit des Servers ist 0 (= unbegrenzt). Die Tages-Logs rollen um Mitternacht Serverzeit (MEZ) um. Darum war
+  `latest.log` am Abend wieder klein und `players online` lesbar.
 

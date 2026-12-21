@@ -2358,4 +2358,8 @@ Release-Check (Abschnitt V1.6.12).
   Teams übernehmen, den eigenen behalten oder neu anfangen. Die beiden letzten ersetzen den Stand des ganzen Teams, darum
   muss der Team-Besitzer zustimmen. Eingelöste Belohnungen bleiben eingelöst. Getestet mit sieben Test-Spielern (18/18).
 - Alles kommt mit Dreamcraft V1.7.3 auf den Server (beide Korrekturen sind im Pack eingeschaltet).
+- **Server-Update am 21.12.2026:** Seit 23:57 UTC läuft der Community-Server mit V1.7.3. Vorher gab es 30 Minuten
+  Countdown im Chat, und die Welt wurde gesichert (10,3 GB). Danach liefen alle 263 Mods. Eine Prüfung mit 16 Punkten
+  war grün: Quest Icons 1.3.13, beide Korrekturen aktiv, Nether-Korrektur, `/repair`, voller Markt, RTP und
+  Chunk-Loader-Grenzen. Das Log bleibt jetzt klein, und Befehlsantworten sind wieder lesbar.
 

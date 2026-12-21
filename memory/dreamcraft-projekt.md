@@ -1702,3 +1702,27 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Panel-Grenze:** `latest.log` ist nach einem Tag zu groß fürs Panel (FileSizeTooLargeException) – dann kann ich
   weder Befehlsantworten noch `/list` lesen, bis zum nächsten Neustart.
 
+## Stand 21.12.2026 (12:40 UTC) – Discord-Meldungen: Trial Key, Quest-Team, Mining-Portal, Markt
+
+- **Trial Key wirft aus dem Einzelspieler:** Ursache Fancy World Animations 1.3.15 (neueste für 26.3): die
+  `VaultAnimation` liest im Render-Thread die Welt des eingebauten Servers (`getSingleplayerServer().getLevel(...)
+  .getChunkAt` → `getChunkOffThread`) und das Spiel hängt (Thread-Dump im Test). Der Schalter `vault_state` hilft nicht
+  (die Animation wird vor der Prüfung gebaut); `config/fwa-blacklist.json` mit `"blocks": ["minecraft:vault"]` schon.
+  Test (NewMods, Plan `$SP/maj/req1221/plan_reports.json`): vorher Hänger direkt nach „Under Lock and Key“, danach 6/6
+  (normaler und ominöser Tresor, Belohnung kommt). Nur Einzelspieler/LAN-Host; auf Servern ist der Zweig aus.
+- **Quest-Team:** QI-Befehl `/quests team join` löschte den eigenen Fortschritt des Beitretenden, `leave` startete leer,
+  `create` als Besitzer eines geteilten Teams verließ es. **QI 1.3.12** (26.3 = 37b6b66, noch nicht auf CurseForge):
+  `TeamData.mergeFrom` (erledigte Quests vereinigt, höherer Fortschritt, abgeholte Belohnungen bleiben abgeholt,
+  Team-Belohnungen nicht doppelt), `copyFor` beim Verlassen, Besitzer benennt um; 60 Unit-Tests. „Neither one of us can
+  progress“ ließ sich im Code nicht finden – im Antwortentwurf nachgefragt.
+- **Mining-Portal (Minion's Mining Dimension 1.1.2):** Multitool (Steinziegel/Steinspitzhacke/Steinziegel,
+  Feuerzeug, Stock); Rahmen = Multitool + 1 Steinziegel (formlos, Multitool bleibt, -1 Haltbarkeit); 10 Rahmen um eine
+  2×3-Öffnung, Ecken unnötig; Rechtsklick mit dem Multitool auf einen Rahmen; nicht im Nether/End. Quest-Text ergänzt.
+- **Markt zeigt nur Grundsachen:** Farming for Blockheads 26.3.0.2 hat `includedGroups = ["default"]` (nur Samen,
+  Setzlinge, Vanilla-Dünger). Pack: `config/farmingforblockheads-common.toml` mit `["default", "selling"]`: Test
+  `-Pscene=market` 31 Angebote/3 Kategorien → 109/6, Kauf klappt. Spawn-Eier (Tiere, keine Dorfbewohner) kosten 1
+  Diamant. Sofort im Spiel (OP 2): `/farmingforblockheads enable selling` (speichert die Config). Markt-Quest-Text
+  angepasst.
+- Modpack d6882dc (Markt, FWA-Blacklist, Quest-Texte), ccdeaff (Veinminer, Iron Furnaces, /repair, Nether). Alles fürs
+  nächste Update; nichts hochgeladen.
+

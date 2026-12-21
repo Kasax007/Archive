@@ -2330,3 +2330,14 @@ Release-Check (Abschnitt V1.6.12).
   Korrektur (Nether-Höhe für Portale wieder 128) ist im Pack fürs nächste Update; im Test steht das Portal damit
   unter dem Dach.
 
+### Discord-Meldungen vom 21.12.2026
+
+- **Trial Key wirft aus dem Einzelspieler:** Der Client-Mod Fancy World Animations hängt das Spiel auf, wenn ein Tresor
+  aufgeht (seine Tresor-Animation liest die Welt des eingebauten Servers aus dem falschen Thread). Das nächste Update
+  liefert `config/fwa-blacklist.json` mit dem Tresor; getestet: Tresor und ominöser Tresor gehen auf, kein Hänger.
+- **Quest-Team:** Beitreten hat den eigenen Fortschritt verworfen. Quest Icons 1.3.12 führt ihn mit dem des Teams
+  zusammen, beim Verlassen behält man eine Kopie, der Besitzer kann das Team umbenennen.
+- **Mining-Portal:** Das Quest erklärt jetzt Multitool, Rahmen-Rezept (Multitool + Steinziegel) und die 2×3-Öffnung.
+- **Markt zeigt nur Grundsachen:** Farming for Blockheads verkauft ab Werk nur Samen, Setzlinge und Dünger. Im Pack sind
+  jetzt alle Gruppen an (Blumen, Pilze, Böden, Spawn-Eier für einen Diamanten); getestet: 109 statt 31 Angebote.
+

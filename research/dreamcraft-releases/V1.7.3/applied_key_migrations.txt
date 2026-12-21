@@ -1,0 +1,6 @@
+# Quest Icons: the key migrations of the modpack (pack_options.json, "key_migrations") that already ran in
+# this game folder. Each runs once. Delete a line to run it again at the next start; it moves only keys that
+# are still on the pack's old key.
+dreamcraft-spell-keys
+dreamcraft-opac-party-key
+dreamcraft-rechiseled-chisel-key

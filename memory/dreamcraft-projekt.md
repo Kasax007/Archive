@@ -1763,4 +1763,11 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   `$SP/maj/jars173`), Pläne `tools/weekly/plan-2026-12-21-v173*.json`.
 - Spieler-Teleport auf Bitte des Nutzers per Panel-Befehl (`execute in minecraft:overworld run tp …`): Antwort 204,
   Ergebnis wegen des zu großen Logs nicht lesbar.
+- **V1.7.3 veröffentlicht:** QI 1.3.13 = 10501224 (freigegeben 14:09 UTC), Client 10503185 (15:30), Server-Pack
+  10503189 (15:35 UTC). Release-Check `$SP/maj/rc173` 131/135 (4 FAIL, keine Pack-Fehler: Xaero's World Map meldet
+  „Online mod data expired“, weil die Versionsdatei auf data.chocolateminecraft.com seit 20.12. zu alt ist → in
+  known_errors.json; `/repair` stand noch in der „absent“-Liste → jetzt „present“), Nachlauf `rc173b` (world, keys,
+  server) 90/90; Vergleichsbasis V1.7.3 aus rc173b (+ report-full-run.md). Achtung: `release_check.py --out` immer
+  absolut angeben (relativ landeten die Spielszenen unter tools/dctest/). Die Neuerstellung der Zips im echten
+  Upload-Lauf ist inhaltsgleich (CRC je Eintrag vorher geprüft). Modpack 040db79/db8366a.
 

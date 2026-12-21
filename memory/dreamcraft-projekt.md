@@ -1667,3 +1667,38 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Die Aktionen vom 19.12. 22:22 bis 20.12. 10:26 UTC sind verloren (nur im Speicher; `/lg search after:3h before:2h`:
   keine Ergebnisse); alles davor ist da (21:30–22:30 UTC: 1355 Seiten). Creator-Team nach dem Neustart noch da.
 
+## Stand 21.12.2026 (02:00 UTC) – Vein Miner, Öfen, Generatoren, /repair, Litematica, Nether-Dach
+
+- **Wünsche des Nutzers:** Vein Miner, mehr Generatoren, Admin-`/repair`, aufrüstbare Öfen/Fässer, Litematica prüfen
+  („not too important“), Nether-Portal kam auf dem Nether-Dach raus – Fehler?
+- **Fürs nächste Update im Pack (Modpack ccdeaff, noch nicht hochgeladen):**
+  - **Profet's Veinminer 2.3.13** (CF 1709829, Datei 10068850): Schleichen + Erz abbauen = ganze Ader (max. 64,
+    Haltbarkeit pro Block, Werkzeug geht nie kaputt), kein Telemetrie-/Update-Code. Lizenz: im Pack Profet nennen
+    und verlinken. Test (NewMods, neue Schritte `sneakattack`, `keyname`): 27/27 mit Schleichen, 1 ohne.
+    Verworfen: VeinMiner (Miraculixx; `metrics` standardmäßig an, lädt Jars nach `config/Veinminer/update`), Veinst
+    (eigene Taste auf „5“ = Hotbar, max. 32).
+  - **Iron Furnaces (Fabric & NeoForge) 1.1.0** (CF 1506700, Datei 8948133): Test 4/4 (setzen, schmelzen, GUI,
+    Upgrade mit Schleichen + Rechtsklick; ohne Schleichen öffnet der Rechtsklick nur den Ofen).
+  - Essential Commands `enable_repair=true` (`/repair`, `/repair <Spieler>`, OP 2), Server-README ergänzt.
+  - `wover-packs/dreamcraft-fixes/data/minecraft/dimension_type/the_nether.json` = Incendiums Nether-Typ mit
+    `logical_height` 128 (siehe unten).
+- **Fässer:** für 26.3 Fabric nichts Brauchbares (Metal Barrels nur bis 26.1.2, Reinforced Barrels nur 26.4,
+  „Expanded Storage REMAKE“ 307 Downloads, drei Wochen alt). Upgraded Iron Chests (im Pack) hat nur Truhen.
+- **Generatoren:** Tech Reborn 6.2.2 + Reborn Core sind schon im Pack (viele Generatoren) neben Energized Power;
+  Powah nur Alpha, Oritech bis 26.1.2, Mekanism nur NeoForge. Iron Furnaces hat ein Generator-Augment.
+- **Litematica 0.29.1 (Beta) + MaLiLib 0.30.2:** laden ohne Fehler; Taste M ist im Pack schon belegt (Simple
+  Voice Chat: Onboarding/Stumm, Weltkarte), Werkzeug = Stock. Nicht ins Pack; Spieler können es selbst (nur Client)
+  hinzufügen.
+- **/repair auf dem Server:** `enable_repair=true` in `/config/EssentialCommands.properties` geschrieben (Sicherung
+  `$SP/p1/ec_bak_20261221`), aktiv ab dem nächsten Neustart. Bis dahin Vanilla (getestet):
+  `/item modify entity @s weapon.mainhand {type:"minecraft:set_damage",damage:1.0}` – 26.3 heißt der Schlüssel
+  `type`, nicht mehr `function`.
+- **Nether-Dach (Fehler bestätigt):** Incendium (seit V1.7.0) macht den Nether 192 hoch (`logical_height` 192, Dach
+  bei y 186–191). Die Welt des Community-Servers ist vom 16.12.; im damals erkundeten Nether liegt das alte Dach bei
+  y 123–127, und darauf darf ein neues Portal stehen. Test `nether_portal_check.py` (altes Dach nachgebaut, Schwein
+  durchs Portal): ohne Korrektur Portal auf dem Dach, mit `logical_height` 128 darunter. Die Datei auf dem Live-
+  Server zu schreiben, hat die Sicherheitsprüfung blockiert (Welt-Änderung ohne ausdrücklichen Auftrag) – braucht
+  das OK des Nutzers; im Pack für das nächste Update vorbereitet.
+- **Panel-Grenze:** `latest.log` ist nach einem Tag zu groß fürs Panel (FileSizeTooLargeException) – dann kann ich
+  weder Befehlsantworten noch `/list` lesen, bis zum nächsten Neustart.
+

@@ -2310,3 +2310,23 @@ Release-Check (Abschnitt V1.6.12).
   speichert Ledger jetzt unter diesem Namen, die Warteschlange ist leer. Die Aktionen zwischen 19.12. 22:22 UTC und
   20.12. 10:26 UTC (rund 196.000) sind verloren, weil sie nur im Arbeitsspeicher lagen. Alles davor ist noch da.
 
+### Wünsche vom 21.12.2026: Vein Miner, Öfen, Generatoren, /repair, Litematica, Nether-Dach
+
+- **Vein Miner:** Profet's Veinminer 2.3.13 kommt ins nächste Update. Wer schleicht und ein Erz abbaut, baut die ganze
+  Ader ab (höchstens 64 Blöcke). Jeder Block kostet Haltbarkeit, ein Werkzeug geht dabei aber nie kaputt. Getestet:
+  27 von 27 mit Schleichen, ohne Schleichen nur der eine Block. VeinMiner von Miraculixx sendet von Haus aus
+  Statistiken und lädt Dateien nach, Veinst braucht eine eigene Taste (Standard 5) – beide nicht genommen.
+- **Aufrüstbare Öfen:** Iron Furnaces 1.1.0 (Kupfer bis Netherite, Aufrüsten mit Schleichen + Rechtsklick). Getestet:
+  setzen, schmelzen, Fenster, Aufrüsten.
+- **Fässer:** Für 26.3 Fabric gibt es keinen brauchbaren Mod.
+- **Generatoren:** Tech Reborn und Energized Power sind schon im Pack und bringen viele Generatoren mit. Andere
+  Generator-Mods gibt es für 26.3 Fabric nicht.
+- **Litematica:** läuft mit dem Pack, die Taste M ist aber schon belegt (Sprachchat, Weltkarte). Nicht im Pack;
+  wer will, kann es selbst hinzufügen (nur Client).
+- **/repair:** Essential Commands hat `/repair` für OPs; im Pack und auf dem Server eingeschaltet, auf dem Server ab dem
+  nächsten Neustart. Ohne Mod geht es mit `/item modify entity @s weapon.mainhand {type:"minecraft:set_damage",damage:1.0}`.
+- **Portal auf dem Nether-Dach:** Fehler bestätigt. Incendium macht den Nether seit V1.7.0 höher. Wo der Nether vorher
+  schon erkundet war, liegt noch das alte Dach bei y 127, und das Spiel durfte ein neues Portal darauf bauen. Die
+  Korrektur (Nether-Höhe für Portale wieder 128) ist im Pack fürs nächste Update; im Test steht das Portal damit
+  unter dem Dach.
+

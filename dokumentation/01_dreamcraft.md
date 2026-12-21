@@ -2341,3 +2341,21 @@ Release-Check (Abschnitt V1.6.12).
 - **Markt zeigt nur Grundsachen:** Farming for Blockheads verkauft ab Werk nur Samen, Setzlinge und Dünger. Im Pack sind
   jetzt alle Gruppen an (Blumen, Pilze, Böden, Spawn-Eier für einen Diamanten); getestet: 109 statt 31 Angebote.
 
+### Abstürze des Community-Servers und Quest Icons 1.3.13 (21.12.2026)
+
+- **Was passierte:** Der Server stürzte am 20.12. (11:20 UTC) und am 21.12. (13:09 UTC) ab. Ursache war der Log-Mod
+  Ledger: Er merkt sich, was ein Spieler in eine Truhe legt, und schreibt es beim Schließen ins Protokoll. Hatte sich ein
+  Gegenstand in der Zwischenzeit verändert, fand Ledger seinen eigenen Eintrag nicht mehr und warf einen Fehler. Beim
+  Verlassen des Spiels mit offener Truhe riss dieser Fehler den ganzen Server mit.
+- **Fix:** Quest Icons 1.3.13 bringt die Pack-Korrektur `ledger_container_close`. Sie baut Ledgers Notiz vor dem Lesen
+  neu auf, sodass Ledger weiter protokolliert. Scheitert Ledger trotzdem, schließt die Truhe normal und der Server läuft
+  weiter. Im Test mit dem echten Server-Pack: ohne Korrektur derselbe Fehler wie auf dem Server, mit Korrektur kein Fehler.
+- **Log-Flut:** Die „überrannten Dörfer“ von The Graveyard schreiben beim Entstehen neuer Landschaft für jeden geprüften
+  Block eine Fehlerzeile. Das waren 1,4 Millionen Zeilen am Tag, ein einziges Dorf im Test 231.233 Zeilen. Die
+  Korrektur `worldgen_read_warnings` schreibt je Struktur nur noch 3 Zeilen und zählt den Rest. Die Welt entsteht wie
+  vorher.
+- **Team-Auswahl (Wunsch):** Wer einem Quest-Team mit anderem Stand beitritt, wählt im Chat: zusammenführen, den Stand des
+  Teams übernehmen, den eigenen behalten oder neu anfangen. Die beiden letzten ersetzen den Stand des ganzen Teams, darum
+  muss der Team-Besitzer zustimmen. Eingelöste Belohnungen bleiben eingelöst. Getestet mit sieben Test-Spielern (18/18).
+- Alles kommt mit Dreamcraft V1.7.3 auf den Server (beide Korrekturen sind im Pack eingeschaltet).
+

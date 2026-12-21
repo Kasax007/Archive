@@ -1726,3 +1726,41 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - Modpack d6882dc (Markt, FWA-Blacklist, Quest-Texte), ccdeaff (Veinminer, Iron Furnaces, /repair, Nether). Alles fürs
   nächste Update; nichts hochgeladen.
 
+## Stand 21.12.2026 (14:20 UTC) – Abstürze des Community-Servers (Ledger), Log-Flut, Team-Auswahl: Quest Icons 1.3.13
+
+- **Abstürze 20.12. 11:20 und 21.12. 13:09 UTC** (je „Exception in server tick loop“, Server startete selbst neu):
+  Ledger 1.3.25 `AbstractContainerMenuMixin.ledgerCloseScreenLogChanges` (Inject RETURN in `removed`) geht über
+  `changedStacks.keySet()` und holt `get(key)`; hat sich ein Schlüssel (`ItemData(item, DataComponentPatch)`, die
+  Komponenten-Werte sind geteilte Objekte) nach dem Notieren in place geändert, kommt null → NPE. Ablauf beide Male: das
+  Schließen-Paket scheitert („Failed to handle packet ServerboundContainerClosePacket, suppressing error“), der
+  Bildschirm bleibt offen, beim Tick (`ServerPlayer.tick` → `closeContainer`, Neruina kickt) bzw. beim Verlassen
+  (`Player.remove` → `doCloseContainer`) kommt die NPE im Server-Tick → Absturz. Beide Male derselbe Spieler (Name nicht
+  ins Archiv). Ledger-master hat denselben Code (kein Fix upstream).
+- **Fix QI 1.3.13 `ledger_container_close`** (Schalter, nur mit Ledger): Inject HEAD `AbstractContainerMenu.removed`:
+  findet ein Schlüssel seinen Wert nicht (`!Objects.equals(get(k), v)`), wird die Notiz neu aufgebaut (gleich gewordene
+  Schlüssel addiert) – Ledger loggt dann normal. Dazu `@WrapMethod` auf `removed`: eine Ausnahme mit Ledgers Handler im
+  Stack (oberhalb unseres Wrappers) wird geloggt, der Container schließt normal (bei ChestMenu läuft `stopOpen` weiter).
+  WrapMethod umfasst Ledgers RETURN-Handler (im Test mit einer ClassCastException bewiesen).
+- **Log-Flut:** 26.x loggt in `WorldGenRegion.warnIfReadOutsideWriteZone` (`Util.logAndPauseIfInIde`) jeden Lesezugriff
+  einer Struktur außerhalb ihres Schreibbereichs. The Graveyard (overrun_plains/snowy/savanna/taiga_village): 1,47 Mio.
+  Zeilen in 13 h (447 MB, gz 2,4 MB); ein einziges Dorf im Test: 231.233 Zeilen. Folge auch: `latest.log` > 4 MiB nach
+  Minuten, das Panel liest es nicht (keine Befehlsantworten). **Fix QI 1.3.13 `worldgen_read_warnings`** (Schalter):
+  die ersten 3 Zeilen je Art (Schritt + Struktur), dann gezählt mit Zeile bei 1.000/10.000/100.000 …; Worldgen gleich.
+- **Panel-Trick:** `files/contents` liefert Bytes unverändert: rotierte `.log.gz` lassen sich byte-genau holen und
+  entpacken (`$SP/crash1221/fetchraw.py`). `.dat` lehnt das Panel ab (HTTP 400).
+- **Team-Auswahl (Wunsch des Nutzers, QI 1.3.13):** `/quests team join <spieler> [combine|team|mine|fresh]`; ohne
+  Auswahl und mit Fortschritt, den das Team nicht hat, kommen anklickbare Wörter (RunCommand). `mine`/`fresh` ersetzen den
+  Team-Stand → Besitzer muss zustimmen (`/quests team accept|decline <spieler>`, 5 min, nur online). Eingelöste
+  Belohnungen bleiben immer eingelöst (auch nach `fresh`, sonst ließe sich mit Beitreten/Verlassen farmen). `TeamData.join`,
+  `lacksProgressOf`, `JoinMode`.
+- **Tests:** QI 69 Unit-Tests; `tools/dctest/crash1221_check.py` 47/47 (Modpack 040db79): teams 18 (Minimalserver nur
+  Fabric API + QI + Testmod: Test-Spieler in der PlayerList brachten Open Parties and Claims zum Absturz, Spreadout-Task
+  null), on 17 (Truhe schließt, Ledger loggt auch das geänderte Papier, 3 Worldgen-Zeilen + Zähler), off 12 (NPE wie auf
+  dem Server, Truhe bleibt offen; CCE; 231.233 Zeilen). Testmod: `/dctestfake ledgerclose`, `/dctestteam`.
+- **CurseForge:** QI 1.3.12 = 10500553 (freigegeben 13:32 UTC), QI 1.3.13 = 10501224 (QI 26.3 = 4207791). Freigabe des
+  Nutzers: „Sobald du Quest-Icons 13 fertig gebaut hast, kannst du es auch hochladen und dann das in den Modpack 1.7.3
+  reinmachen und hochladen.“ V1.7.3: pack_options mit beiden Schaltern, Release-Check `$SP/maj/rc173` (Jars
+  `$SP/maj/jars173`), Pläne `tools/weekly/plan-2026-12-21-v173*.json`.
+- Spieler-Teleport auf Bitte des Nutzers per Panel-Befehl (`execute in minecraft:overworld run tp …`): Antwort 204,
+  Ergebnis wegen des zu großen Logs nicht lesbar.
+

@@ -1822,8 +1822,10 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   0.0625000015` (Faktor 62.500.001, ungerade: der Überlauf wird groß und positiv, die Kappung stimmt wieder). Der Wert
   ändert für Spieler nichts Messbares. Dazu `config/neruina.json5` → `ticking_exception_threshold: 500` als Netz.
   Nachgestellt auf dem Testserver: alter Wert = gleicher Absturz, neuer Wert = Steinbruch lädt voll, kein Fehler.
-- **Live seit 20:17:20 UTC**, danach fünf Spieler ohne neue Ausnahme. Die Datei `quarryplus.toml` liegt nicht im Pack, sie
-  übersteht also ein Pack-Update.
+- **Live seit 20:17:20 UTC**, danach fünf Spieler ohne neue Ausnahme. Beide Dateien liegen nicht im Pack. Bisects
+  Pack-Installation löscht solche Configs (die Mods legen beim nächsten Start ihre Standardwerte neu an), deshalb beim
+  Update mit `server_update.py … --put quarryplus.toml=/config/quarryplus.toml --put neruina.json5=/config/neruina.json5`
+  wieder einspielen.
 - **Dauerhaft:** Quest Icons 1.3.15, Schalter `quarryplus_energy_overflow` (kappt das Angebot vor der Umrechnung).
 - Abgeschaltete Kabel weckt `/neruina resume block_entity <x y z>` (nur in geladenen Chunks).
 - Ein Server, der so abstürzt, beendet seine Java-Prozesse nicht von selbst (Mods lassen Threads offen): im Testlauf per PID

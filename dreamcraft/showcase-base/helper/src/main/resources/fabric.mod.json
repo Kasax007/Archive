@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "dcbase",
+  "version": "1.0.0",
+  "name": "Dreamcraft base workshop",
+  "description": "Local test worlds only: dumps block data, loads a terrain volume, checks a finished build.",
+  "environment": "*",
+  "entrypoints": { "main": ["net.kasax.dcbase.BaseTools"] },
+  "depends": { "fabric-api": "*" }
+}

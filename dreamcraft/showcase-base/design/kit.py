@@ -9,6 +9,7 @@ for _l in open(BASE+'/blocks.jsonl'):
 S=['minecraft:air']; IX={'minecraft:air':0}; _C={}
 V=np.zeros((SY,SZ,SX),np.uint16)
 BE={}; ENT=[]; UNKNOWN=set()
+DRY=('magic_vibe_decorations','additional_lights','betterarcheology','ubesdelight')
 def sid(s):
     """index of a block state; missing properties get the block's defaults"""
     if isinstance(s,(int,np.integer)): return int(s)
@@ -18,6 +19,7 @@ def sid(s):
     if o is None: UNKNOWN.add(b); full=s if ':' in s else 'minecraft:'+s
     else:
         d=dict(kv.split('=') for kv in o['d'].split(',')) if o['d'] else {}
+        if d.get('waterlogged')=='true' and b.split(':')[0] in DRY: d['waterlogged']='false'   # wet by default, but made for rooms: such a block would pour water
         for kv in (m.group(2) or '').split(','):
             if '=' in kv:
                 k,v=kv.split('=')
@@ -170,7 +172,7 @@ def shot(out,cam=None,look=None,box=None,ortho=None,size=(1280,720),spp=3,ao=3,s
     if fog: a+=['--fog',str(fog)]
     r=subprocess.run(a,capture_output=True,text=True)
     if r.returncode: print('RENDER',r.stderr[-300:])
-    Image.open(f+'.ppm').convert('RGB').save(out); os.remove(f+'.bin'); os.remove(f+'.ppm'); return out
+    raw=open(f+'.ppm','rb').read(); h=raw.split(b'\n',3); w_,h_=map(int,h[1].split()); Image.frombytes('RGB',(w_,h_),h[3][:w_*h_*3]).save(out); os.remove(f+'.bin'); os.remove(f+'.ppm'); return out
 def load_tile(path,ox,oz):
     """a saved volume (world coordinates) into V; ox/oz = world position of local 0/0"""
     with gzip.open(path) as f: d=f.read()

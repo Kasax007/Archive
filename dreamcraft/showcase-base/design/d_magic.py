@@ -32,7 +32,7 @@ def window(cx,cz,r,y,a,h=3,pal='purple_stained_glass_pane',frame='dark_oak_wood[
         for o in(-1,0,1):
             x,z=round(cx+math.cos(a)*r-math.sin(a)*o),round(cz+math.sin(a)*r+math.cos(a)*o)
             if get(x,y+v,z)==0: continue
-            put1(x,y+v,z,pal if o==0 and 0<=v<h else frame if (abs(o)==1 and v in(0,1,2)) or v in(-1,h) else get(x,y+v,z))
+            put1(x,y+v,z,pal if o==0 and 0<=v<h else 'pearlescent_froglight[axis=y]' if o==0 and v==h else frame if (abs(o)==1 and v in(0,1,2)) or v in(-1,h) else get(x,y+v,z))
 def ringcrystals(cx,cy,cz,R,n=10,seed=0,pal=('amethyst_block','light_blue_stained_glass','magenta_stained_glass')):
     """crystals that float in a ring around the tower"""
     Rn=random.Random(seed)
@@ -42,7 +42,7 @@ def ringcrystals(cx,cy,cz,R,n=10,seed=0,pal=('amethyst_block','light_blue_staine
 def island():
     I=Isle(CX,CZ,33,GY,40,31,ex=1.1,ez=.95,wob=.4,amp=5,rim=5); I.flat(CX,CZ-3,13,GY+1,7); I.flat(CX-20,CZ+10,8,GY,5); I.flat(CX+19,CZ+13,8,GY-1,5)
     PUR=Mix(('grass_block',5),('moss_block',2),('mycelium',1.8),('podzol',1.2),noise=8,seed=6); under=rock(31,GY,42,[Mix(('stone',4),('andesite',2),('tuff',1.5),noise=7,seed=1),Mix(('deepslate',3),('tuff',2),('stone',1.5),noise=8,seed=2),Mix(('deepslate',4),('smooth_basalt',2),('amethyst_block',.7),noise=6,seed=3),Mix(('amethyst_block',4),('calcite',1),('smooth_basalt',2),noise=5,seed=4)])
-    I.paint(top=PUR,under=under); I.rocks(8,3); return I
+    I.paint(top=PUR,under=under); I.rocks(8,3,top=PUR); return I
 def build(load=True):
     I=island(); y=GY+1; R=random.Random(9); H=46; lean=lambda t:(math.sin(t*3.2)*2.6,-math.sin(t*2.2)*1.6)
     rad=lambda t:5.6+2.6*max(0,1-t*7)-.9*math.sin(min(1,t/.62)*math.pi)*.9+(3.0*smooth(.60,.74,t))*1.
@@ -104,7 +104,8 @@ def build(load=True):
         x0,z0=CX+dx,CZ+dz; yy=I.h(x0+1,z0+1)
         for x in range(x0,x0+3):
             for z in range(z0,z0+4): 
-                put1(x,yy,z,'farmland[moisture=7]'); put1(x,yy+1,z,['additionaladditions:cottonshiver_crop[age=2]','additionaladditions:frostleaf_crop[age=2]','additionaladditions:wisteria_crop[age=2]','additionaladditions:snapdragon_crop[age=2]'][k]); [put1(x,yy+v,z,'air') for v in(2,3)]
+                put1(x,yy,z,'farmland[moisture=7]'); put1(x,yy+1,z,['additionaladditions:cottonshiver_crop[age=2]','additionaladditions:frostleaf_crop[age=2]','torchflower_crop[age=1]','additionaladditions:snapdragon_crop[age=2]'][k]); [put1(x,yy+v,z,'air') for v in(2,3)]
+    for dx,dz in((13,6),(9,4)): yy=I.h(CX+dx,CZ+dz); put1(CX+dx,yy,CZ+dz,'water[level=0]'); put1(CX+dx,yy+1,CZ+dz,'lily_pad')     # water for the herb beds
     SC=[('short_grass',5),('fern',3),('allium',2),('blue_orchid',1.5),('red_mushroom',1),('brown_mushroom',1),('large_fern[half=lower]',1,'large_fern[half=upper]'),('azure_bluet',1),('lilac[half=lower]',1,'lilac[half=upper]')]
     scatter(I,SC,.42,seed=3,ok=('grass_block','moss_block','mycelium','podzol')); return I
 if __name__=='__main__':

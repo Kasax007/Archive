@@ -99,7 +99,7 @@ def build():
         sp.append((x,z)); shroomtree(x,y+1,z,R.uniform(8,15),R,'crimson' if R.random()<.62 else 'warped')
         if len(sp)>17: break
     scatter(I,[('crimson_roots',5),('warped_roots',1.6),('crimson_fungus',1),('nether_sprouts',2),('betternether:nether_grass',3)],.34,sc=8,seed=5,ok=('minecraft:crimson_nylium','minecraft:warped_nylium') if 'ok' in scatter.__code__.co_varnames else None)
-    I.rocks(12,pal=NUND(14,GY,46)); return I
+    I.rocks(12,pal=NUND(14,GY,46),top=NTOP); return I
 if __name__=='__main__':
     t=time.time(); build(); connect((CX-60,GY-50,CZ-65,271,250,CZ+65)); print(round(time.time()-t,1),kit.UNKNOWN)
     bx=(CX-62,GY-58,CZ-68,271,260,CZ+68)

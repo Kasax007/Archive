@@ -22,7 +22,7 @@ def tower(x,z,y0,h,r=8):
         for a in range(8):
             A=(a+.5)*math.pi/4
             for q in(r,r-1):
-                for v in range(5): put1(round(x+math.cos(A)*q),y0+k+v,round(z+math.sin(A)*q),'magenta_stained_glass')
+                for v in range(5): put1(round(x+math.cos(A)*q),y0+k+v,round(z+math.sin(A)*q),'magenta_stained_glass' if q==r or v not in(0,4) else 'pearlescent_froglight[axis=y]')
     return y0+h
 def endtree(x,y,z,h,R):
     """tenanea-like tree with hanging blossoms"""
@@ -79,14 +79,21 @@ def build():
             for q in range(1): chorus(round(x),y,round(z),R)
         if len(sp)>15: break
     scatter(I,[('betterend:chorus_grass',5),('betterend:shadow_plant',2),('betterend:pink_moss' if 0 else 'betterend:chorus_grass',2),('betterend:creeping_moss',2)],.3,sc=9,seed=4,ok=('betterend:chorus_nylium','betterend:end_moss','betterend:pink_moss','minecraft:end_stone') if 'ok' in scatter.__code__.co_varnames else None)
-    I.rocks(12,pal=EUND(13,GY,54)); return I
-def chorus(x,y,z,R,h=None,dep=0):
-    h=h or R.randint(3,6)
-    for k in range(h): put1(x,y+k,z,'chorus_plant')
-    put1(x,y+h,z,'chorus_flower[age=5]')
-    if dep<3:
-        for (dx,dz) in R.sample(list(D4.values()),2):
-            if get(x+dx,y+h-1,z+dz)==0: put1(x+dx,y+h-1,z+dz,'chorus_plant'); chorus(x+dx,y+h,z+dz,R,R.randint(1,3),dep+1)
+    I.rocks(12,pal=EUND(13,GY,54),top=ETOP); return I
+def chorus(x,y,z,R,start=None,dep=0):
+    """grows by the rules of the game: a stem, then arms that start beside its top with nothing below or around them"""
+    CP='chorus_plant'; alone=lambda a,b,c,skip=None: all(get(a+dx,b,c+dz)==0 for d,(dx,dz) in D4.items() if d!=skip)
+    if start is None: start=(x,z); put1(x,y,z,CP)
+    h=R.randint(1,4)+(dep==0)
+    for k in range(h):
+        if not alone(x,y+k+1,z): return
+        put1(x,y+k+1,z,CP)
+    grown=False
+    if dep<4:
+        for _ in range(R.randint(0,3)+(dep==0)):
+            d=R.choice(list(D4)); a,c=x+D4[d][0],z+D4[d][1]
+            if max(abs(a-start[0]),abs(c-start[1]))<8 and get(a,y+h,c)==0 and get(a,y+h-1,c)==0 and alone(a,y+h,c,OPP[d]): grown=True; put1(a,y+h,c,CP); chorus(a,y+h,c,R,start,dep+1)
+    if not grown: put1(x,y+h,z,'chorus_flower[age=5]')
 if __name__=='__main__':
     t=time.time(); build(); connect((CX-75,GY-60,-248,CX+60,319,CZ+75)); print(round(time.time()-t,1),kit.UNKNOWN)
     bx=(CX-75,GY-60,-248,271,319,CZ+75)

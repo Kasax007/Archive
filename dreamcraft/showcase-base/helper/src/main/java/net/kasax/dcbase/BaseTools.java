@@ -40,6 +40,11 @@ import java.util.zip.GZIPOutputStream;
  * /dcbase save X Y Z X2 Y2 Z2 FILE   a volume (palette + ints) with block entities as SNBT
  * /dcbase load FILE               puts such a volume back (no neighbour updates)
  * /dcbase survive X Y Z X2 Y2 Z2 FILE   blocks that could not stay where they are, and block entities' data
+ * /dcbase items X Y Z                   what the item storage at that block offers (all sides), as one sorted line
+ * /dcbase shape X Y Z X2 Y2 Z2 FILE     blocks whose state would change on a neighbour update (only lists them)
+ * /dcbase fluids X Y Z X2 Y2 Z2 x        every fluid in the volume gets its tick, as after a block update: shows what would flow
+ * /dcbase mobs OX OZ                    hostile mobs near the players, in coordinates relative to OX/OZ, with the light where they stand
+ * /dcbase reshape X Y Z X2 Y2 Z2 REGEX  gives the blocks whose id matches the state a neighbour update would give them
  */
 public class BaseTools implements ModInitializer {
     interface Job { String run() throws Exception; }
@@ -79,6 +84,16 @@ public class BaseTools implements ModInitializer {
             .then(Commands.literal("load").then(Commands.argument("file", StringArgumentType.greedyString())
                 .executes(c -> job(c, () -> load(c.getSource().getLevel(), Path.of(StringArgumentType.getString(c, "file")))))))
             .then(Commands.literal("save").then(box(c -> job(c, () -> save(c.getSource().getLevel(), lo(c), hi(c), Path.of(StringArgumentType.getString(c, "file")))))))
+            .then(Commands.literal("items").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())
+                .then(Commands.argument("z", IntegerArgumentType.integer()).executes(c -> job(c, () -> items(c.getSource().getLevel(), new BlockPos(i(c, "x"), i(c, "y"), i(c, "z")))))))))
+            .then(Commands.literal("shape").then(box(c -> job(c, () -> shape(c.getSource().getLevel(), lo(c), hi(c), Path.of(StringArgumentType.getString(c, "file")), null)))))
+            .then(Commands.literal("reshape").then(box(c -> job(c, () -> shape(c.getSource().getLevel(), lo(c), hi(c), null, java.util.regex.Pattern.compile(StringArgumentType.getString(c, "file")))))))
+            .then(Commands.literal("mobs").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
+                .executes(c -> job(c, () -> mobs(c.getSource().getLevel(), i(c, "x"), i(c, "z")))))))
+            .then(Commands.literal("fluids").then(box(c -> job(c, () -> fluids(c.getSource().getLevel(), lo(c), hi(c))))))
+            .then(Commands.literal("soils").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())
+                .then(Commands.argument("z", IntegerArgumentType.integer()).then(Commands.argument("file", StringArgumentType.greedyString())
+                .executes(c -> job(c, () -> soils(c.getSource().getLevel(), new BlockPos(i(c, "x"), i(c, "y"), i(c, "z")), Path.of(StringArgumentType.getString(c, "file"))))))))))
             .then(Commands.literal("survive").then(box(c -> job(c, () -> survive(c.getSource().getLevel(), lo(c), hi(c), Path.of(StringArgumentType.getString(c, "file")))))))));
     }
 
@@ -99,6 +114,22 @@ public class BaseTools implements ModInitializer {
         JsonArray a = new JsonArray();
         for (T v : p.getPossibleValues()) a.add(p.getName(v));
         return a;
+    }
+
+    static String mobs(ServerLevel level, int ox, int oz) {
+        Map<String, Integer> n = new java.util.TreeMap<>();
+        StringBuilder where = new StringBuilder();
+        int k = 0;
+        for (net.minecraft.world.entity.Entity e : level.getAllEntities()) {
+            if (!(e instanceof net.minecraft.world.entity.Mob) || e.getType().getCategory() != net.minecraft.world.entity.MobCategory.MONSTER) continue;
+            BlockPos p = e.blockPosition();
+            int x = p.getX() - ox, z = p.getZ() - oz;
+            if (x < -272 || x > 271 || z < -248 || z > 247) continue;
+            n.merge(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString(), 1, Integer::sum);
+            if (k++ < 60) where.append(' ').append(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()).append('@').append(x).append('/').append(p.getY()).append('/').append(z)
+                .append(":b").append(level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p)).append('s').append(level.getBrightness(net.minecraft.world.level.LightLayer.SKY, p));
+        }
+        return "MONSTERS " + n + where;
     }
 
     static String blocks(Path file) throws Exception {
@@ -136,6 +167,15 @@ public class BaseTools implements ModInitializer {
             }
         }
         return n + " blocks -> " + file;
+    }
+
+    static String fluids(ServerLevel level, BlockPos lo, BlockPos hi) {
+        int n = 0;
+        for (BlockPos p : BlockPos.betweenClosed(lo, hi)) {
+            net.minecraft.world.level.material.FluidState f = level.getFluidState(p);
+            if (!f.isEmpty()) level.scheduleTick(p.immutable(), f.getType(), 1 + n++ % 40);
+        }
+        return n + " fluid ticks scheduled";
     }
 
     static String save(ServerLevel level, BlockPos lo, BlockPos hi, Path file) throws Exception {
@@ -197,6 +237,47 @@ public class BaseTools implements ModInitializer {
         return "loaded " + set + " blocks, " + nbe + " block entities, " + bad + " unknown states";
     }
 
+    static String items(ServerLevel level, BlockPos p) {
+        String best = "no item storage at " + p.toShortString();
+        java.util.Set<Object> seen = new java.util.HashSet<>();
+        for (net.minecraft.core.Direction d : new net.minecraft.core.Direction[]{null, net.minecraft.core.Direction.UP, net.minecraft.core.Direction.DOWN, net.minecraft.core.Direction.NORTH}) {
+            net.fabricmc.fabric.api.transfer.v1.storage.Storage<net.fabricmc.fabric.api.transfer.v1.item.ItemVariant> st =
+                net.fabricmc.fabric.api.transfer.v1.item.ItemStorage.SIDED.find(level, p, d);
+            if (st == null) continue;
+            java.util.TreeMap<String, Long> m = new java.util.TreeMap<>();
+            int slots = 0, free = 0;
+            for (net.fabricmc.fabric.api.transfer.v1.storage.StorageView<net.fabricmc.fabric.api.transfer.v1.item.ItemVariant> v : st) {
+                slots++;
+                if (v.isResourceBlank() || v.getAmount() == 0) { free++; continue; }
+                m.merge(BuiltInRegistries.ITEM.getKey(v.getResource().getItem()).getPath(), v.getAmount(), Long::sum);
+            }
+            return p.toShortString() + " side " + d + ": " + slots + " slots, " + free + " free, " + m;
+        }
+        return best;
+    }
+
+    static String shape(ServerLevel level, BlockPos lo, BlockPos hi, Path file, java.util.regex.Pattern only) throws Exception {
+        int n = 0, diff = 0;
+        List<String> out = new ArrayList<>();
+        Map<BlockState, Boolean> match = new HashMap<>();
+        for (int round = 0; round < (only == null ? 1 : 3); round++)
+            for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
+                BlockState s = level.getBlockState(q);
+                if (s.isAir()) continue;
+                if (only != null && !match.computeIfAbsent(s, k -> only.matcher(BuiltInRegistries.BLOCK.getKey(k.getBlock()).toString()).find())) continue;
+                n++;
+                BlockPos p = q.immutable();
+                BlockState t;
+                try { t = Block.updateFromNeighbourShapes(s, level, p); } catch (Throwable e) { t = s; }
+                if (t == s) continue;
+                diff++;
+                if (only == null) out.add(p.getX() + " " + p.getY() + " " + p.getZ() + " " + str(s) + " -> " + str(t));
+                else level.setBlock(p, t, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);
+            }
+        if (file != null) Files.write(file, out);
+        return n + " blocks, " + diff + (only == null ? " would change -> " + file : " changed");
+    }
+
     static String survive(ServerLevel level, BlockPos lo, BlockPos hi, Path file) throws Exception {
         int bad = 0, n = 0;
         try (BufferedWriter w = Files.newBufferedWriter(file)) {
@@ -210,5 +291,49 @@ public class BaseTools implements ModInitializer {
             }
         }
         return n + " blocks, " + bad + " cannot stay -> " + file;
+    }
+
+    /** for every block that needs a support below: the full blocks it can stand on (in daylight, dry) */
+    static String soils(ServerLevel level, BlockPos at, Path file) throws Exception {
+        int flags = Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+        BlockPos up = at.above();
+        BlockState o1 = level.getBlockState(at), o2 = level.getBlockState(up), air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        level.setBlock(up, air, flags);
+        level.setBlock(at, air, flags);
+        List<BlockState> plants = new ArrayList<>(), grounds = new ArrayList<>();
+        for (Block b : BuiltInRegistries.BLOCK) {
+            BlockState s = b.defaultBlockState();
+            if (s.isAir()) continue;
+            boolean ok;
+            try { ok = s.canSurvive(level, up); } catch (Throwable e) { ok = true; }
+            if (!ok) plants.add(s);
+            String id = BuiltInRegistries.BLOCK.getKey(b).toString();
+            if (!(b instanceof net.minecraft.world.level.block.EntityBlock) && (s.isCollisionShapeFullBlock(level, at) || id.endsWith("farmland") || id.endsWith("dirt_path") || id.endsWith("soul_sand") || id.endsWith("mud"))) grounds.add(s);
+        }
+        Map<BlockState, List<Integer>> on = new java.util.LinkedHashMap<>();
+        for (BlockState q : plants) on.put(q, new ArrayList<>());
+        for (int g = 0; g < grounds.size(); g++) {
+            level.setBlock(at, grounds.get(g), flags);
+            for (BlockState q : plants) {
+                try { if (q.canSurvive(level, up)) on.get(q).add(g); } catch (Throwable e) { }
+            }
+        }
+        level.setBlock(at, o1, flags);
+        level.setBlock(up, o2, flags);
+        JsonObject o = new JsonObject();
+        JsonArray a = new JsonArray();
+        for (BlockState g : grounds) a.add(BuiltInRegistries.BLOCK.getKey(g.getBlock()).toString());
+        o.add("grounds", a);
+        JsonObject m = new JsonObject();
+        for (Map.Entry<BlockState, List<Integer>> e : on.entrySet()) {
+            String id = BuiltInRegistries.BLOCK.getKey(e.getKey().getBlock()).toString();
+            if (e.getValue().size() * 2 > grounds.size()) { m.addProperty(id, "any"); continue; }
+            JsonArray l = new JsonArray();
+            for (int g : e.getValue()) l.add(g);
+            m.add(id, l);
+        }
+        o.add("on", m);
+        Files.writeString(file, o.toString());
+        return "soils: " + plants.size() + " blocks on " + grounds.size() + " grounds -> " + file;
     }
 }

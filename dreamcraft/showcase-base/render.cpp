@@ -15,7 +15,7 @@ static inline V norm(V a){float l=sqrtf(dot(a,a));return a*(1/l);} static inline
 static inline float&at(V&v,int i){return (&v.x)[i];} static inline float at(const V&v,int i){return (&v.x)[i];}
 struct Face{int tex;float uv[4];int rot;float t[3];int ctm;};
 struct Elem{float f[3],t[3];int ax;float ang;float o[3];int resc;int m[3];int uvlock;int kind;Face fc[6];
-  float M[9];bool hasM;float R[9];bool hasR;float sc[3];};
+  float M[9];bool hasM;float R[9];bool hasR;float sc[3];float c2[3];};
 struct State{int off,n,solid,light,group;};
 struct Tex{int w,h;vector<uint8_t>d;bool alpha;};
 int SX,SY,SZ,X0,Y0,Z0;vector<State>st;vector<Elem>el;vector<Tex>tx;vector<vector<int>>ctm;vector<uint16_t>vol;vector<uint8_t>brick;vector<uint8_t>lightmap;
@@ -35,7 +35,7 @@ static bool hitState(int id,int cx,int cy,int cz,V o,V d,float tmin,float tmax,H
   State&S=st[id];bool any=false;float best=tmax;
   for(int e=S.off;e<S.off+S.n;e++){Elem&E=el[e];if(shadow&&E.kind==1)continue;V lo=o,ld=d;
     if(E.hasM){V c={.5f,.5f,.5f};lo=applT(E.M,o-c)+c;ld=applT(E.M,d);}
-    if(E.hasR){V c={E.o[0],E.o[1],E.o[2]};lo=applT(E.R,lo-c);ld=applT(E.R,ld);lo.x/=E.sc[0];lo.y/=E.sc[1];lo.z/=E.sc[2];ld.x/=E.sc[0];ld.y/=E.sc[1];ld.z/=E.sc[2];lo=lo+c;}
+    if(E.hasR){V c={E.o[0],E.o[1],E.o[2]},c2={E.c2[0],E.c2[1],E.c2[2]};lo=applT(E.R,lo-c2);ld=applT(E.R,ld);lo.x/=E.sc[0];lo.y/=E.sc[1];lo.z/=E.sc[2];ld.x/=E.sc[0];ld.y/=E.sc[1];ld.z/=E.sc[2];lo=lo+c;}
     float t0=-1e9f,t1=1e9f;int a0=-1;bool miss=false;
     for(int a=0;a<3;a++){float p=at(lo,a),q=at(ld,a);if(fabsf(q)<1e-9f){if(p<E.f[a]-1e-6f||p>E.t[a]+1e-6f){miss=true;break;}continue;}
       float x=(E.f[a]-p)/q,y=(E.t[a]-p)/q;if(x>y)swap(x,y);if(x>t0){t0=x;a0=a;}if(y<t1)t1=y;}
@@ -106,9 +106,9 @@ int main(int argc,char**argv){
   FILE*f=fopen(in.c_str(),"rb");char mg[4];int hd[10];if(!f||fread(mg,1,4,f)!=4||fread(hd,4,10,f)!=10)return 1;SX=hd[0];SY=hd[1];SZ=hd[2];X0=hd[3];Y0=hd[4];Z0=hd[5];st.resize(hd[6]);el.resize(hd[7]);tx.resize(hd[8]);ctm.resize(hd[9]);
   auto R=[&](void*p,size_t n){if(fread(p,1,n,f)!=n){fprintf(stderr,"short file\n");exit(1);}};
   for(auto&s:st)R(&s,20);
-  for(auto&e:el){R(e.f,12);R(e.t,12);R(&e.ax,4);R(&e.ang,4);R(e.o,12);R(&e.resc,4);R(e.m,12);R(&e.uvlock,4);R(&e.kind,4);for(auto&q:e.fc){R(&q.tex,4);R(q.uv,16);R(&q.rot,4);R(q.t,12);R(&q.ctm,4);}
+  for(auto&e:el){R(e.f,12);R(e.t,12);R(&e.ax,4);R(&e.ang,4);R(e.o,12);R(&e.resc,4);R(e.m,12);R(&e.uvlock,4);R(&e.kind,4);for(int q=0;q<3;q++)e.c2[q]=e.o[q];if(e.ax==9){R(e.R,36);R(e.c2,12);}for(auto&q:e.fc){R(&q.tex,4);R(q.uv,16);R(&q.rot,4);R(q.t,12);R(&q.ctm,4);}
     e.hasM=e.m[0]||e.m[1]||e.m[2];float a=-e.m[0]*M_PI/180,b=-e.m[1]*M_PI/180,g=-e.m[2]*M_PI/180;float RX[9]={1,0,0,0,cosf(a),-sinf(a),0,sinf(a),cosf(a)},RY[9]={cosf(b),0,sinf(b),0,1,0,-sinf(b),0,cosf(b)},RZ[9]={cosf(g),-sinf(g),0,sinf(g),cosf(g),0,0,0,1};matmul(RX,RZ,e.M);matmul(RY,e.M,e.M);
-    e.hasR=e.ax>=0;if(e.hasR){float c=cosf(e.ang),s=sinf(e.ang);float A[3][9]={{1,0,0,0,c,-s,0,s,c},{c,0,s,0,1,0,-s,0,c},{c,-s,0,s,c,0,0,0,1}};memcpy(e.R,A[e.ax],36);float k=e.resc?1/fabsf(cosf(e.ang)):1;for(int q=0;q<3;q++)e.sc[q]=q==e.ax?1:k;}}
+    e.hasR=e.ax>=0;if(e.ax==9){for(int q=0;q<3;q++)e.sc[q]=1;}else if(e.hasR){float c=cosf(e.ang),s=sinf(e.ang);float A[3][9]={{1,0,0,0,c,-s,0,s,c},{c,0,s,0,1,0,-s,0,c},{c,-s,0,s,c,0,0,0,1}};memcpy(e.R,A[e.ax],36);float k=e.resc?1/fabsf(cosf(e.ang)):1;for(int q=0;q<3;q++)e.sc[q]=q==e.ax?1:k;}}
   for(auto&c:ctm){int n;R(&n,4);c.resize(n);R(c.data(),4*n);}
   for(auto&t:tx){R(&t.w,4);R(&t.h,4);t.d.resize(t.w*t.h*4);R(t.d.data(),t.d.size());}
   vol.resize((size_t)SX*SY*SZ);R(vol.data(),vol.size()*2);fclose(f);omp_set_num_threads(th);

@@ -69,7 +69,7 @@ def build():
         if 'snow' in name(get(x,y+1,z)) or get(x,y+1,z)==0:
             if get(x,y+2,z)==0 and k%2==0: put1(x,y+1,z,'mcwholidays:snowman_bottom'); put1(x,y+2,z,R.choice(['mcwholidays:snowman_with_santa_hat','mcwholidays:snowman_with_top_hat','mcwholidays:snowman']))
             else: put1(x,y+1,z,R.choice(['mcwholidays:big_red_present','mcwholidays:big_green_present','mcwholidays:big_yellow_present']))
-    I.rocks(6,pal=WROCK(12,GY,44)); return I
+    I.rocks(6,pal=WROCK(12,GY,44),top='snow_block'); return I
 if __name__=='__main__':
     t=time.time(); build(); connect((CX-70,120,CZ-63,CX+70,260,CZ+70)); print(round(time.time()-t,1),kit.UNKNOWN)
     bx=(CX-70,110,-248,CX+70,250,CZ+75)

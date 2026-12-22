@@ -3,7 +3,7 @@ import glob, io, json, os, pickle, sys, zipfile, collections
 SP='/tmp/claude-0/s/227496826151/scratchpad/'
 def jars():
     v=[p for p in glob.glob('/root/.gradle/caches/fabric-loom/26.3/**/minecraft-client*.jar',recursive=True) if 'sources' not in p]
-    L=v[:1]+sorted(glob.glob(SP+'maj/jars173/*.jar'))+sorted(glob.glob(SP+'new1222/jars/*.jar'))
+    L=v[:1]+sorted(glob.glob(SP+'maj/jars173/*.jar'))+sorted(glob.glob(SP+'new1222/jars/*.jar'))+glob.glob('/home/user/Kasax_Raft_Mod/build/libs/raft-3.4.15+26.3.jar')
     return L
 def build():
     idx={}; nested=[]

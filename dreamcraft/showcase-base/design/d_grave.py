@@ -7,12 +7,22 @@ from d_magic import bent
 CX,CZ,GY=-74,192,172
 GR='graveyard:'; HO='mcwholidays:'; MV='magic_vibe_decorations:'
 DARK=dict(style(wall=Mix(('dark_oak_planks',4),('graveyard:charred_planks',2),('pale_oak_planks',.7),noise=3,seed=3),post='stripped_pale_oak_log[axis=y]',beam='stripped_pale_oak_log[axis={a}]',beamw='stripped_pale_oak_log[axis={n}]',roof=fam('deepslate_tiles'),trim=fam('pale_oak_planks'),floor='dark_oak_planks',door='pale_oak_door',glass='orange_stained_glass_pane',shut='pale_oak_trapdoor',fence='pale_oak_fence',boxfill='pale_oak_leaves[persistent=true]'),base=Mix(('deepslate_bricks',3),('cobbled_deepslate',3),('cracked_deepslate_bricks',1),noise=3,seed=2))
+def limb(P,wood):
+    """a thin branch whose cells touch each other with a whole side, not only with an edge"""
+    q=None
+    for p in P:
+        c=tuple(round(a) for a in p)
+        while q is not None and q!=c:
+            i=max(range(3),key=lambda k:abs(c[k]-q[k])); q=tuple(q[k]+((c[k]>q[k])-(c[k]<q[k]) if k==i else 0) for k in range(3))
+            if get(*q)==0: put1(*q,wood)
+        if q is None and get(*c)==0: put1(*c,wood)
+        q=c
 def dead(x,y,z,h=10,seed=0,wood='pale_oak_wood[axis=y]',moss=True):
     """a bare tree with crooked branches"""
     R=random.Random(seed*17+3); a=R.uniform(0,6.28); T=bez([(x,y,z),(x+math.cos(a)*2,y+h*.45,z+math.sin(a)*2),(x-math.cos(a)*1.4,y+h,z-math.sin(a)*1.4)],h*2); tube(T,lambda t:1.05-.75*t,wood)
     for k in range(7):
-        b=T[int((.35+.09*k)*len(T))] if .35+.09*k<1 else T[-1]; an=a+k*2.4; l=R.uniform(2.6,5.2)*(1-.05*k); e=(b[0]+math.cos(an)*l,b[1]+R.uniform(.8,3),b[2]+math.sin(an)*l); P=bez([b,((b[0]+e[0])/2,b[1]-.2,(b[2]+e[2])/2),e],int(l*2.4)); tube(P,.5,wood)
-        e2=(e[0]+math.cos(an+.8)*2,e[1]+1.4,e[2]+math.sin(an+.8)*2); tube(line3(e,e2),.5,wood)
+        b=T[int((.35+.09*k)*len(T))] if .35+.09*k<1 else T[-1]; an=a+k*2.4; l=R.uniform(2.6,5.2)*(1-.05*k); e=(b[0]+math.cos(an)*l,b[1]+R.uniform(.8,3),b[2]+math.sin(an)*l); P=bez([b,((b[0]+e[0])/2,b[1]-.2,(b[2]+e[2])/2),e],int(l*2.4)); limb(P,wood)
+        e2=(e[0]+math.cos(an+.8)*2,e[1]+1.4,e[2]+math.sin(an+.8)*2); limb(line3(e,e2),wood)
         if moss and k%2:
             px,py,pz=[round(q) for q in e]; m=R.randint(2,4)
             for j in range(1,m+1):

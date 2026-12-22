@@ -20,7 +20,7 @@ def sow(I,P):
             if e: put1(x,y,z,f'{edge}[axis={"x" if z in(z0-1,z1+1) else "z"}]'); continue
             if u%(water+1)==water//2: put1(x,y,z,'water[level=0]'); put1(x,y-1,z,'mud'); (put1(x,y+1,z,'lily_pad') if rnd(x,y,z,seed)<.12 else None); continue
             row=(u//(water+1)*2+(u%(water+1)>water//2))%len(crops); c=crops[row]
-            if c=='rice': put1(x,y,z,'mud'); put1(x,y+1,z,'farmersdelight:rice[age=3,supporting=true]'); put1(x,y+2,z,'farmersdelight:rice_panicles[age=3]'); continue
+            if c=='rice': put1(x,y-1,z,'mud'); put1(x,y,z,'farmersdelight:rice[age=3,supporting=true]'); put1(x,y+1,z,'farmersdelight:rice_panicles[age=3]'); continue   # rice stands in the water, its lower half is a water block itself
             put1(x,y,z,'farmland[moisture=7]'); put1(x,y+1,z,crop(c))
 def windmill(x,y,z,f,h=26,r=6.2):
     st_=Mix(('stone_bricks',3),('cobblestone',2),('mossy_cobblestone',.7),('andesite',1),noise=4,seed=3); wl=Mix(('dawnoftimebuilder:white_wattle_and_daub',4),('calcite',1),seed=4)
@@ -96,7 +96,7 @@ def glasshouse(x,y,z,f,hw=8,d=26,wall=4):
             for v in range(1,wall+1): F.set(sd*hw,v,w,'bricks' if v==1 else fr if rb else 'glass')
         for u in range(-hw,hw+1):
             v=wall+1+round((hw-abs(u))*.78); 
-            for q in range(wall+1+round((hw-abs(u)-1)*.78)+1 if abs(u)<hw else wall+1,v+1): F.set(u,q,w,fr if rb or u==0 else 'glass')
+            for q in range(min(v,wall+1+round((hw-abs(u)-1)*.78)+1) if abs(u)<hw else wall+1,v+1): F.set(u,q,w,fr if rb or u==0 else 'glass')
             if w in(0,d-1):
                 for q in range(1,v): F.set(u,q,w,'bricks' if q==1 else fr if (u%4==0 or q==wall+1) else 'glass')
     for u in(-1,0,1):
@@ -108,7 +108,7 @@ def glasshouse(x,y,z,f,hw=8,d=26,wall=4):
         for sd in(-1,1):
             for k,u in enumerate((3,4,5,6,7)):
                 if k in(0,): F.set(sd*2,1,w,'brick_slab[type=bottom]') if 0 else None
-                if k==2: F.set(sd*u,0,w,'water[level=0]'); continue
+                if k==2: F.set(sd*u,0,w,'water[level=0]' if 3<w<d-4 else 'spruce_planks'); continue
                 F.set(sd*u,0,w,'farmland[moisture=7]'); F.set(sd*u,1,w,crop(exo[(w//5*2+(k>2)+(sd>0)*5)%len(exo)]))
         if w%5==0: F.set(0,wall+5,w,'lantern[hanging=true]')
     return F

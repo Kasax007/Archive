@@ -1,7 +1,7 @@
 import json,glob,time,numpy as np, pickle
 from kit import *
 import kit
-def load(cache=BASE+'/terrain/all.npz'):
+def load(cache=BASE+'/terrain/'+(__import__('os').environ.get('BASE_TERRAIN') or 'all')+'.npz'):
     if os.path.exists(cache):
         d=np.load(cache,allow_pickle=True); names=[str(x) for x in d['s']]; m=np.array([sid(q) for q in names],np.uint16); kit.V[:]=m[d['v']]; kit.BE.update(json.loads(str(d['be']))and{tuple(map(int,k.split())):v for k,v in json.loads(str(d['be'])).items()}); return
     P=json.load(open(BASE+'/private.json'))

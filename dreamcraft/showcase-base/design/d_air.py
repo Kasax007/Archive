@@ -20,6 +20,7 @@ def balloon(x,y,z,r=6,cols=('red_wool','white_wool'),seed=0,n=12,swirl=0.,basket
                 for yy in range(y+1,y0+1): 
                     if get(x+sx,yy,z+sz)==0 or yy==y+1: put1(x+sx,yy,z+sz,'dark_oak_fence' if yy<=y+2 else 'iron_chain[axis=y]')
         put1(x,y0-1,z,'lantern[hanging=true]'); put1(x,y0,z,'iron_chain[axis=y]'); put1(x,y0+1,z,'dark_oak_planks')
+    import d_night; d_night.balloon(x,y,z,r,n,swirl)
 def airship(x,y,z,f='west',L=40,seed=0):
     """a big ship under a striped envelope; f = where the bow points; y = deck"""
     F=Fr(x,y,z,f); H2=L//2; K=Mix((RA+'teak_planks',3),('dark_oak_planks',3),seed=5); T='stripped_dark_oak_log'
@@ -42,8 +43,8 @@ def airship(x,y,z,f='west',L=40,seed=0):
     # stern cabin and helm
     for u in range(-3,4):
         for v in range(1,3): F.set(u,v,H2,'yellow_stained_glass' if u%2 else T+'[axis=y]')
-    F.set(0,4,H2-3,RA+'ship_wheel[facing={b}]'); F.set(2,4,H2-3,RA+'chart_table[facing={f}]'); F.set(-2,4,H2-2,'cartography_table')
-    for (u,i,q) in((-2,16,'barrel[facing=up]'),(-3,17,'barrel[facing=up]'),(3,20,RA+'wooden_crate[facing={f}]'),(3,21,RA+'wooden_crate[facing={f}]'),(-2,26,RA+'rope_coil'),(2,27,'cratedelight:apple_crate' if 'cratedelight:apple_crate' in B else 'hay_block'),(0,30,RA+'ship_bell')): F.set(u,round(sheer(i/L))+1,-(i-H2),q)
+    F.set(0,4,H2-3,RA+'ship_wheel[facing={b}]'); F.set(0,4,H2-4,T+'[axis=y]'); F.set(0,5,H2-4,RA+'ship_lantern[hanging=false]'); F.set(2,4,H2-3,RA+'chart_table[facing={f}]'); F.set(-2,4,H2-2,'cartography_table')
+    for (u,i,q) in((-2,16,'barrel[facing=up]'),(-3,17,'barrel[facing=up]'),(3,20,RA+'wooden_crate[facing={f}]'),(3,21,RA+'wooden_crate[facing={f}]'),(-2,26,RA+'rope_coil'),(2,27,'cratedelight:apple_crate' if 'cratedelight:apple_crate' in B else 'hay_block'),(0,30,RA+'ship_bell[facing={b}]')): F.set(u,round(sheer(i/L))+1,-(i-H2),q)
     # stairs to the rear deck
     for s in(-3,3):
         for k in range(3): F.set(s,1+k,H2-10+k-0,'spruce_stairs[facing={b}]'); [F.set(s,1+j,H2-10+k,'spruce_planks') for j in range(k)]
@@ -80,6 +81,7 @@ def airship(x,y,z,f='west',L=40,seed=0):
                 if F.get(c,v,w)==0: F.set(c,v,w,'iron_chain[axis=y]')
                 else: break
     for i in(8,16,24,32): F.set(0,round(sheer(i/L))+4,-(i-H2),'air')
+    import d_night; d_night.airship(F,ey,La,Rr,wid,sheer,L,H2)
 def station():
     """platform with balloons high above the lagoon; the elevator in the middle leads down to the beach"""
     x,z,y=-150,-128,168; f=circle(x,z,9); f.fill(f.m,y,y,Mix(('spruce_planks',5),('stripped_spruce_wood[axis=x]',1),seed=2)); f.fill(f.edge(),y,y,'stripped_dark_oak_wood[axis=y]'); f.fill(f.edge(),y+1,y+1,'dark_oak_fence'); f.fill(f.m,y-1,y-1,'dark_oak_planks'); lathe(x,z,y-15,[(0,.3),(6,2),(12,6),(14,8.4)],Mix(('stone',3),('andesite',2),('mossy_cobblestone',1),noise=4,seed=3))

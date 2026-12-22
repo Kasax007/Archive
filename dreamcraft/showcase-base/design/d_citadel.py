@@ -107,7 +107,7 @@ def rtower(cx,cz,r,y0,h,roofh,wins=4,win=(3,8),floors=None,pal=None,R=REED,bands
         for d in list(D4)[:4]: dormer(cx,cz,rad,d,y+dorm,R)
     return top
 def island():
-    I=Isle(60,-10,82,GY,64,11,amp=3.5,wob=.30); I.flat(CX,CZ,50,GY,12); I.flat(60,40,24,GY-1,14); return I
+    I=Isle(60,-10,82,GY,64,11,amp=3.5,wob=.30); I.flat(CX,CZ,50,GY,12); I.flat(60,40,29,GY-1,12); return I
 def plinth():
     f=octagon(CX,CZ,42); e=f.edge(n=2,diag=True); f.fill(f.m,GY-3,PL-1,'stone'); f.fill(e,GY-3,PL-1,STB); f.fill(f.m,PL,PL,Mix(('polished_andesite',4),('stone_bricks',3),('chisel:small_bricks/andesite' if 'chisel:small_bricks/andesite' in B else 'andesite',2),noise=6,seed=9))
     o=f.edge(); f.fill(o,PL,PL,Q); f.fill(o,GY+1,GY+1,'polished_deepslate')
@@ -256,15 +256,15 @@ def gardens(I):
     for k in range(8):
         a=(k+.5)*math.pi/4; x,z=60+math.cos(a)*10.6,40+math.sin(a)*10.6; f=max(D4,key=lambda d:-(D4[d][0]*math.cos(a)+D4[d][1]*math.sin(a))); bench(round(x),fy+1,round(z),f)
     for sx in(-1,1):
-        gx,gz=60+sx*34,46; gazebo(gx,I.h(gx,gz),gz,4,REED); path(I,[(60+sx*12,41),(60+sx*22,45),(gx-sx*5,gz)],1.4,PATHQ,None)
-        for (bx,bz,br) in((60+sx*19,33,3.4),(60+sx*18,52,3),(60+sx*11,24,2.6)): bed(I,bx,bz,br,['allium','pink_tulip','lilac','azure_bluet','lily_of_the_valley',('peony[half=lower]','peony[half=upper]'),'allium','pink_petals[flower_amount=4]'] if 0 else ['allium','pink_tulip','azure_bluet','lily_of_the_valley',('peony[half=lower]','peony[half=upper]'),'allium',('lilac[half=lower]','lilac[half=upper]')],seed=int(bx))
+        gx,gz=60+sx*34,46; gazebo(gx,I.h(gx,gz),gz,4,REED); path(I,[(60+sx*12,40),(60+sx*21,40),(gx-sx*5,gz)],1.6,PATHQ,None)
+        # the gardens of the court are built by d_sky.py
     # trees
     spots=[]
     for _ in range(900):
         a=R.uniform(0,6.28); d=82*math.sqrt(R.random())*1.05; x,z=60+math.cos(a)*d,-10+math.sin(a)*d
         if not I.on(x,z): continue
         i,j=I.i(x,z); 
-        if I.f[i,j]<.045 or I.wet[i,j] or math.hypot(x-CX,z-CZ)<59 or math.hypot(x-60,z-40)<19: continue
+        if I.f[i,j]<.045 or I.wet[i,j] or math.hypot(x-CX,z-CZ)<59 or (32<x<88 and 14<z<68): continue
         if I.path[max(0,i-3):i+4,max(0,j-3):j+4].any() or any(math.hypot(x-p,z-q)<(8.5) for p,q in spots) or any(math.hypot(x-60-s*34,z-46)<9 for s in(-1,1)): continue
         spots.append((x,z))
         if len(spots)>=46: break

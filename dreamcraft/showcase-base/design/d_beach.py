@@ -3,6 +3,7 @@ import math, random, time, sys
 import numpy as np
 import kit
 from kit import *; from land import *; from arch import *; from props import *; from house import *
+from rooms import text
 from d_sakura import jroof
 CX,CZ,SEA=-165,-165,62
 RA='raft:'; THATCH=fam(RA+'palm_thatch'); LEAF=RA+'palm_leaves[persistent=true]'; NUT=RA+'palm_coconut_leaves[persistent=true]'
@@ -114,13 +115,25 @@ def bungalow(x,z,f,hw=4,d=8,seed=0):
     F.set(0,4,d//2,RA+'jelly_lamp[hanging=true]'); F.fill(-1,1,2,1,1,d-3,RA+'woven_rug'); F.set(-3,1,-2,RA+'sun_lounger[facing={f}]'); F.set(3,1,-2,RA+'deck_chair[facing={f}]'); F.set(0,4,-3,RA+'wind_chime') if 0 else None
 def lighthouse(x,z,y,h=34):
     lathe(x,z,y-6,[(0,8),(6,7.4),(8,6.4)],Mix((RA+'coral_stone_bricks',3),('stone_bricks',3),('andesite',1),noise=3,seed=3))
-    r=lambda v:5.4-2.0*(v/h)
+    # shaft: red and white bands, each a little slimmer than the one below, with a stone course on every step
+    RR=[5.7,5.4,5.1,4.7,4.5,4.5]; inn=lambda a,b,r:a*a+b*b<=r*r; rim=lambda a,b,r:inn(a,b,r) and not all(inn(a+i,b+j,r) for i,j in((1,0),(-1,0),(0,1),(0,-1)))
+    W1_=Mix(('white_concrete',4),('calcite',1.3),seed=2); R1_=Mix(('red_concrete',4),('red_terracotta',1.),seed=2)
     for v in range(2,h):
-        f=circle(x,z,r(v)); red=((v-2)//6)%2==1; f.fill(f.m,y+v,y+v,'air'); f.fill(f.edge(),y+v,y+v,Mix(('red_concrete',4),('red_terracotta',1.),seed=2) if red else Mix(('white_concrete',4),('calcite',1.3),seed=2))
-    for v in range(8,h-4,6):
+        k=min((v-2)//6,5); r=RR[k]
+        for a in range(-6,7):
+            for b in range(-6,7):
+                if rim(a,b,r): fill(x+a,y+v,z+b,x+a,y+v,z+b,'smooth_quartz' if k and (v-2)%6==0 else (R1_ if k%2 else W1_))
+                elif inn(a,b,r): put1(x+a,y+v,z+b,'air')
+                elif k and (v-2)%6==0 and rim(a,b,RR[k-1]): put1(x+a,y+v,z+b,'smooth_quartz_slab[type=bottom]')
+    for k in range(1,5):
+        q=int(RR[k])
         for d,(dx,dz) in D4.items():
-            q=round(r(v)); 
-            for k in(0,1): put1(x+dx*q,y+v+k,z+dz*q,RA+'porthole' if 0 else 'glass_pane')
+            if (d in('north','south'))==(k%2==0):
+                for e in(2,3): put1(x+dx*q,y+2+6*k+e,z+dz*q,'glass_pane')
+                put1(x+dx*(q+1),y+2+6*k+4,z+dz*(q+1),'red_nether_brick_slab[type=bottom]'); put1(x+dx*(q+1),y+2+6*k+1,z+dz*(q+1),'smooth_quartz_slab[type=top]')
+    for a in range(-6,7):
+        for b in range(-6,7):
+            if inn(a,b,5.2) and not inn(a,b,4.5): put1(x+a,y+h-1,z+b,'smooth_quartz_slab[type=top]')
     F=Fr(x,y,z+5,'south'); F.fill(0,2,0,0,4,1,'air'); F.set(0,2,0,'spruce_door[facing={b},half=lower]'); F.set(0,3,0,'spruce_door[facing={b},half=upper]')
     for k in range(3): F.fill(-1,2-k-1,-1-k,1,2-k-1,-1-k,'stone_brick_stairs[facing={b}]')
     spiral(x,z,3,y+2,y+h,fam('spruce_planks'),core='spruce_log[axis=y]',width=2)
@@ -128,6 +141,11 @@ def lighthouse(x,z,y,h=34):
     c=circle(x,z,2.6); c.fill(c.m,y+h+1,y+h+4,'air'); c.fill(c.edge(),y+h+1,y+h+4,'glass_pane'); put1(x,y+h+1,z,RA+'lighthouse_lens'); put1(x,y+h+2,z,RA+'lighthouse_lens'); put1(x,y+h+3,z,RA+'lighthouse_lens')
     for (dx,dz) in((0,-2),(0,2)): put1(x+dx,y+h+1,z+dz,'air')
     cone(x,z,2.6,y+h+5,5,fam('red_nether_bricks') if 0 else ('red_concrete','crimson_stairs' if 0 else 'red_nether_brick_stairs','red_nether_brick_slab'),over=1.4,flare=.4,tip=('gold_block','lightning_rod[facing=up]')); spiral(x,z,3,y+h-1,y+h,fam('spruce_planks'),width=2) if 0 else None
+def windwatch(x,z,y,h=34):
+    """two wind turbines on the gallery of the lighthouse, above the trees and the clouds of the volcano: each fills a battery below it and the compressor beside it"""
+    for s,f in((-1,'west'),(1,'east')):
+        a=x+6*s; put1(a,y+h-1,z,'red_nether_brick_wall'); put1(a,y+h,z,RA+'makeshift_battery'); put1(a,y+h+1,z,RA+f'wind_turbine[facing={f}]'); put1(x+5*s,y+h+1,z,RA+'air_compressor[facing=%s]'%OPP[f])
+        text(x+.5+4.4*s,y+h+2.6,z+.5,OPP[f],'Wind watch','#8fe8ff',.6); text(x+.5+4.4*s,y+h+2.35,z+.5,OPP[f],'wind turbines need height: above 90 and free air in front','#ffffff',.32)
 def ship(x,z,f='north',L=38,B=11,y=SEA):
     """three-masted ship; f = where the bow points; x/z = middle"""
     F=Fr(x,y,z,f); K=Mix((RA+'teak_planks',4),('dark_oak_planks',2),seed=5); T='stripped_dark_oak_log'; H2=L//2
@@ -172,7 +190,7 @@ def ship(x,z,f='north',L=38,B=11,y=SEA):
     for u in range(-n+1,n): 
         for v in(2,3): F.set(u,v,H2,RA+'porthole' if u%2==0 else K) if 0 else F.set(u,v,H2,'yellow_stained_glass' if u%2==0 else T+'[axis=y]')
     for u in(-n,0,n): F.set(u,round(sheer(0))+2,H2,RA+'ship_lantern')
-    F.set(0,round(sheer(.1))+1,round(H2-L*.12),RA+'ship_wheel[facing={b}]'); F.set(1,round(sheer(.1))+1,round(H2-L*.12)+1,RA+'chart_table[facing={f}]')
+    F.set(0,round(sheer(.1))+1,round(H2-L*.12),RA+'ship_wheel[facing={b}]'); F.set(0,round(sheer(.1))+1,round(H2-L*.12)-1,T+'[axis=y]'); F.set(0,round(sheer(.1))+2,round(H2-L*.12)-1,RA+'ship_lantern[hanging=false]'); F.set(1,round(sheer(.1))+1,round(H2-L*.12)+1,RA+'chart_table[facing={f}]')
     b=round(sheer(.4))
     for i in(12,16,24,28):
         for s in(-1,1): 
@@ -181,6 +199,20 @@ def ship(x,z,f='north',L=38,B=11,y=SEA):
     F.set(int(round(wid(.88)))+0,round(sheer(.88))-1,-(round(.88*L)-H2),RA+'ship_anchor[facing={r}]')
 def dome2(x,z,y,r,h,glass,rib,floor):
     f=circle(x,z,r+1); f.fill(f.m,y-3,y,floor); f.fill(f.edge(),y,y+1,rib); dome(x,z,r,y+1,h,glass,ribs=rib,nrib=8); g=G(x-r,y+1,z-r,x+r,y+h,z+r); q=((g.x-x)/(r-.6))**2+((g.z-z)/(r-.6))**2+((g.y-y-1)/(h-.6))**2; put(g,(q<=1),'air')
+def rcable(C,M=(),kind='copper_cable'):
+    """cables of the raft mod over the cells C; M = machines they reach"""
+    S_=dict(down=(0,-1,0),up=(0,1,0),north=(0,0,-1),south=(0,0,1),west=(-1,0,0),east=(1,0,0)); A=set(C)|set(M)
+    for a,b,c in C: put1(a,b,c,RA+kind+'[covered=false,%s,waterlogged=false]'%','.join('%s=%s'%(d,'true' if (a+i,b+j,c+k) in A else 'false') for d,(i,j,k) in S_.items()))
+def solarfloat(x,y,z):
+    """a float of its own beside the raft: nine makeshift panels in the open sun on both sides of a copper line; x/z = middle of the raft"""
+    for px in range(x-15,x-10):
+        for pz in range(z-8,z-1): e=px in(x-15,x-11) or pz in(z-8,z-2); put1(px,y,pz,RA+('reinforced_foundation' if e else 'raft_foundation')); [put1(px,y+k,pz,'air') for k in range(1,5)]
+    for px in(x-10,x-9): put1(px,y,z-5,RA+'raft_foundation')
+    P=[(x+a,y+1,z+b) for a in(-14,-12) for b in range(-7,-2) if (a,b)!=(-12,-5)]; C=[(x-13,y+1,z+b) for b in range(-7,-2)]+[(x+a,y+1,z-5) for a in range(-12,-5)]
+    for p in P: put1(*p,RA+'makeshift_solar_panel')
+    rcable(C,P+[(x-5,y+1,z-5)])
+    for a,b in((-15,-8),(-15,-2),(-11,-8),(-11,-2)): put1(x+a,y+1,z+b,RA+'driftwood_log[axis=y]'); put1(x+a,y+2,z+b,RA+'hurricane_lantern[hanging=false,lit=true]')
+    text(x-12.5,y+2.5,z-1.4,'south','Solar float','#ffd76a',.7); text(x-12.5,y+2.2,z-1.4,'south','nine panels, 90 E per tick while the sun shines','#ffffff',.4)
 def raft(x,z,hx=8,hz=6):
     y=SEA
     for px in range(x-hx,x+hx+1):
@@ -206,13 +238,14 @@ def raft(x,z,hx=8,hz=6):
         for u in range(-3,4): put1(mx+1+(1 if 6<=v<=9 and abs(u)<3 else 0),y+v,mz+u,RA+('sail_canvas_red_striped' if (u%2==0) else 'sail_canvas'))
     for u in range(-4,5): put1(mx+1,y+12,mz+u,RA+'stripped_palm_log[axis=z]')
     put1(mx,y+13,mz,RA+'raft_flag[facing=east]')
-    A=[(-7,-5,RA+'makeshift_solar_panel'),(-6,-5,RA+'makeshift_solar_panel'),(-5,-5,RA+'makeshift_solar_panel'),(-7,-4,RA+'makeshift_solar_panel'),(-6,-4,RA+'makeshift_solar_panel'),(-5,-4,RA+'makeshift_battery'),(-4,-4,RA+'copper_cable'),(-3,-4,RA+'copper_cable'),(-2,-4,RA+'air_compressor[facing=south]'),(-3,-5,RA+'wind_turbine[facing=west]'),(0,-5,RA+'water_purifier[facing=south]'),(1,-5,RA+'simple_grill[facing=south]'),(2,-5,RA+'brick_furnace[facing=south]'),(3,-5,RA+'titanium_furnace[facing=south]'),(4,-5,RA+'cooking_pot[facing=south]'),(6,-5,RA+'crop_plot'),(7,-5,RA+'crop_plot'),(6,-4,RA+'crop_plot'),(7,-4,RA+'crop_plot'),(7,3,RA+'raft_motor[facing=west]'),(5,4,RA+'helm[facing=east]' if 0 else RA+'ship_wheel[facing=west]'),(6,5,RA+'fish_trap[facing=south]'),(4,5,RA+'deck_chair[facing=south]'),(3,5,RA+'scarecrow[half=lower]' if 0 else RA+'deck_chair[facing=south]'),(7,-1,RA+'life_ring[facing=west]' if 0 else RA+'rope_coil'),(7,0,RA+'wicker_basket[facing=west]')]
+    A=[(-5,-5,RA+'makeshift_battery'),(-3,-5,RA+'air_compressor[facing=north]'),(0,-5,RA+'water_purifier[facing=south]'),(1,-5,RA+'simple_grill[facing=south]'),(2,-5,RA+'brick_furnace[facing=south]'),(3,-5,RA+'titanium_furnace[facing=south]'),(4,-5,RA+'cooking_pot[facing=south]'),(6,-5,RA+'crop_plot'),(7,-5,RA+'crop_plot'),(6,-4,RA+'crop_plot'),(7,-4,RA+'crop_plot'),(7,3,RA+'raft_motor[facing=west]'),(5,4,RA+'helm[facing=east]' if 0 else RA+'ship_wheel[facing=west]'),(6,4,RA+'driftwood_log[axis=y]'),(6,5,RA+'fish_trap[facing=south]'),(4,5,RA+'deck_chair[facing=south]'),(3,5,RA+'scarecrow[half=lower]' if 0 else RA+'deck_chair[facing=south]'),(7,-1,RA+'life_ring[facing=west]' if 0 else RA+'rope_coil'),(7,0,RA+'wicker_basket[facing=west]')]
     for (dx,dz,q) in A: put1(x+dx,y+1,z+dz,q)
+    solarfloat(x,y,z); rcable([(x-4,y+1,z-5)],[(x-5,y+1,z-5),(x-3,y+1,z-5)])
     for dx,dz,c in((6,-5,'pineapple_crop[age=3]'),(7,-5,'chili_crop[age=3]'),(6,-4,'sea_grapes_crop[age=3]'),(7,-4,'sweet_potatoes[age=3]')): put1(x+dx,y+2,z+dz,RA+c if RA+c.split('[')[0] in B else 'air')
 def build(load=True):
     if load: import terrain; terrain.load()
     I=Cove(); R=random.Random(4); lx,lz=pol(-8,47); lx,lz=round(lx),round(lz); I.flat(lx,lz,9,SEA+4,7); bx,bz=pol(112,45); bx,bz=round(bx),round(bz); I.flat(bx,bz,12,SEA+3,7); px,pz=pol(-72,46); px,pz=round(px),round(pz); I.flat(px,pz,6,SEA+4,6); I.pour()
-    lighthouse(lx,lz,SEA+4); 
+    lighthouse(lx,lz,SEA+4); windwatch(lx,lz,SEA+4); 
     # domes on the lagoon's floor
     fl=52; TB=Mix((RA+'tidestone_bricks',5),(RA+'mossy_tidestone_bricks',1.5),(RA+'cracked_tidestone_bricks',1),noise=3,seed=6)
     dome2(CX-2,CZ-2,fl,9,8,RA+'sanctum_glass',RA+'tidestone_pillar[axis=y]',TB); 
@@ -254,7 +287,7 @@ def build(load=True):
         for w in(-3,3):
             for v in(1,2,3,4): F.set(u,v,w,RA+'palm_log[axis=y]')
     X=F.box(-6,-3,6,3); jroof(X[0],X[1],X[2],X[3],y+5,6,2,0,R=THATCH,pw=1.05); F.fill(-6,5,-3,6,5,-3,RA+'stripped_palm_log[axis={a}]'); F.fill(-6,5,3,6,5,3,RA+'stripped_palm_log[axis={a}]')
-    for u in range(-5,6): F.set(u,1,-1,RA+'palm_planks'); F.set(u,1,-2,RA+'bar_stool') if u%2 else None; F.set(u,1,3,[RA+'teak_shelf[facing={f}]',RA+'palm_shelf[facing={f}]',RA+'simple_grill[facing={f}]',RA+'cooking_pot[facing={f}]',RA+'wicker_basket[facing={f}]'][u%5]); F.set(u,3,3,RA+'driftwood_shelf[facing={f}]') if u%2 else None; F.set(u,4,-3,RA+'string_lights_colorful[facing={f}]') if u not in(-2,2) else None
+    for u in range(-5,6): F.set(u,1,-1,RA+'palm_planks'); F.set(u,1,-2,RA+'bar_stool') if u%2 else None; F.set(u,1,3,[RA+'teak_shelf[facing={f}]',RA+'palm_shelf[facing={f}]',RA+'simple_grill[facing={f}]',RA+'cooking_pot[facing={f}]',RA+'wicker_basket[facing={f}]'][u%5]); F.set(u,3,3,RA+'driftwood_shelf[facing={f}]') if u%2 else None; F.set(u,4,-3,RA+'stripped_palm_log[axis={a}]') if u not in(-2,2) else None; F.set(u,4,-4,RA+'string_lights_colorful[facing={f}]') if F.get(u,4,-4)==0 else None; [F.set(u,v,4,RA+('bamboo_blinds' if 0 else 'driftwood_planks')) for v in(1,2,3) if F.get(u,v,4)==0]
     for u,q in((-4,RA+'rum_bottles[bottles=3,facing={f}]'),(-1,RA+'serving_plate'),(2,RA+'coconut_planter'),(4,RA+'coral_vase')): F.set(u,2,-1,q)
     for k,(dx,dz) in enumerate(((-12,-6),(-7,-8),(-1,-9),(9,-7),(14,-3),(-15,0))):
         x,z=bx+dx,bz+dz

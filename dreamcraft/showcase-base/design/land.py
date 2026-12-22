@@ -56,13 +56,13 @@ class Isle:
         put(g,m&(d==0)&~steep[None]&~wet[None],top or Mix(('grass_block',9),('moss_block',1.6),noise=9,seed=s.seed+51,jit=.2))
         if wet.any(): put(g,m&(d<=1)&wet[None],bed or Mix(('sand',3),('gravel',2),('clay',1),noise=5,seed=s.seed+52)); put(g,L[None]&wet[None]&(Y>T[None])&(Y<=s.water[None]),'water[level=0]')
         s.steep=steep; s.wet=wet; return s
-    def rocks(s,n=8,seed=0,pal=None):
+    def rocks(s,n=8,seed=0,pal=None,top='grass_block'):
         """little rocks floating around the rim"""
         R=random.Random(s.seed+seed); k=0
         for _ in range(n*6):
             a=R.uniform(0,2*math.pi); d=s.R*R.uniform(1.02,1.38); x,z=s.cx+math.cos(a)*d,s.cz+math.sin(a)*d; r=R.uniform(2,5.5)
             if s.on(x,z) or abs(x)>HX-9 or abs(z)>HZ-9: continue
-            y=s.y-R.uniform(-4,s.depth*.6); rockball(x,y,z,r,r*R.uniform(.8,1.5),s.seed+k,pal,cap=R.random()<.7); k+=1
+            y=s.y-R.uniform(-4,s.depth*.6); rockball(x,y,z,r,r*R.uniform(.8,1.5),s.seed+k,pal,cap=R.random()<.7,top=top); k+=1
             if k>=n: break
 def rockball(x,y,z,r,h,seed=0,pal=None,cap=True,top='grass_block'):
     g=G(x-r-2,y-h*1.6-2,z-r-2,x+r+2,y+2,z+r+2)

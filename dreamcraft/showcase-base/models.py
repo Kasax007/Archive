@@ -11,7 +11,7 @@ def rd(n):
     return _Z[k].read(n)
 def js(n):
     if n not in IDX: return None
-    try: return json.loads(rd(n).decode('utf-8','replace'),strict=False)
+    try: return json.loads(rd(n).decode('utf-8-sig','replace'),strict=False)
     except Exception: return None
 def nid(s,d='minecraft'):
     return s if ':' in s else d+':'+s
@@ -61,7 +61,9 @@ class Tex:
         if tid in s.ids: return s.ids[tid]
         ns,p=tid.split(':',1); n=f'assets/{ns}/textures/{p}.png'
         if n not in IDX: return s.color((255,0,255))
-        im=Image.open(io.BytesIO(rd(n))).convert('RGBA'); mc=js(n+'.mcmeta') or {}
+        try: im=Image.open(io.BytesIO(rd(n))).convert('RGBA')
+        except Exception as e: print('BAD TEXTURE',n,rd(n)[:12]); im=Image.new('RGBA',(16,16),(150,150,150,255))
+        mc=js(n+'.mcmeta') or {}
         w,h=im.size
         if 'animation' in mc or (h>w and h%w==0 and 'fusion' not in mc):
             fh=mc.get('animation',{}).get('height',w) if 'animation' in mc else w
@@ -154,6 +156,11 @@ def resolve(st):
         lv=int(pr.get('level','0')); h=14.2 if lv==0 else (16 if lv>=8 else max(2,14-1.7*lv)); return [box((0,0,0),(16,h,16),T.get('minecraft:block/lava_still'))]
     E=[]
     if pr.get('waterlogged')=='true' or bid in WATERY: E.append(box((0,0,0),(16,16,16),T.get('minecraft:block/water_still'),WATER,1))
+    if bid.startswith('decocraft:'):
+        import deco; L=deco.els(T,n)
+        if L:
+            for f,t,rr,fc in L: E.append(dict(f=f,t=t,rot=rr,m=(0,{'north':0,'east':90,'south':180,'west':270}.get(pr.get('facing','north'),0),0),uvlock=False,kind=0,faces=fc))
+            return E
     vs,bs=variant(bid,pr)
     ath=(bs or {}).get('athena:loader') if bs else None
     if ath in('athena:ctm','athena:carpet_ctm') and bs.get('ctm_textures'):
@@ -219,9 +226,23 @@ def light(st):
     return 0 if l else b['lmax']
 def write_scene(path,vol,states,origin):
     """vol: uint16 array [y,z,x]; states: list of state strings (index = id)"""
-    els=[]; st=[]; groups={}
-    for s in states:
-        E=resolve(s); bid=parse(s)[0]; g=groups.setdefault(bid,len(groups)); solid=0
+    els=[]; st=[]; groups={}; virt={}; states=list(states)
+    fl=[i for i,s in enumerate(states) if s.startswith('decocraft:filler')]
+    if fl:
+        import deco; vol=vol.copy(); src=vol.copy()
+        for i in fl:
+            p=parse(states[i])[1]; o=[4-int(p.get(k,4)) for k in('dx','dy','dz')]   # this cell seen from the main block
+            for y,z,x in np.argwhere(src==i):
+                Y,Z,X=y-o[1],z-o[2],x-o[0]
+                if 0<=Y<vol.shape[0] and 0<=Z<vol.shape[1] and 0<=X<vol.shape[2] and states[src[Y,Z,X]].startswith('decocraft:'):
+                    k=(int(src[Y,Z,X]),tuple(o))
+                    if k not in virt: virt[k]=len(states); states.append(states[k[0]])
+                    vol[y,z,x]=virt[k]
+    back={v:k for k,v in virt.items()}
+    for n_,s in enumerate(states):
+        E=resolve(s); bid=parse(s)[0]
+        if n_ in back: E=deco.shift(E,back[n_][1])
+        g=groups.setdefault(bid,len(groups)); solid=0
         if len(E)==1 and E[0]['rot'] is None and E[0]['f']==(0,0,0) and E[0]['t']==(16,16,16) and len(E[0]['faces'])==6 and E[0]['kind']==0:
             if all((T.img[f[0]][...,3]>=250).all() for f in E[0]['faces'].values()): solid=1
         st.append((len(els),len(E),solid,light(s),g)); els+=E
@@ -230,8 +251,10 @@ def write_scene(path,vol,states,origin):
         f.write(struct.pack('<4siii iii iiii',b'DCB1',sx,sy,sz,*origin,len(st),len(els),len(T.img),len(CTM)))
         for a in st: f.write(struct.pack('<5i',*a))
         for e in els:
-            r=e['rot'] or (-1,0,(8,8,8),False)
+            r=e['rot'] or (-1,0,(8,8,8),False); full_=None
+            if r[0]==9: full_=r; r=(9,0,(0,0,0),False)
             f.write(struct.pack('<6f i f 3f i 3i i i',*[v/16 for v in e['f']],*[v/16 for v in e['t']],r[0],math.radians(r[1]),*[v/16 for v in r[2]],int(r[3]),*e['m'],int(e['uvlock']),e['kind']))
+            if full_: f.write(struct.pack('<9f3f',*full_[1],*[v/16 for v in full_[2]]))
             for d in DIRS:
                 q=e['faces'].get(d)
                 if q is None: f.write(struct.pack('<i4fi3fi',-1,0,0,0,0,0,1,1,1,-1))

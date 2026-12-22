@@ -47,8 +47,14 @@ def receiver(x,y,z,name_): rf(x,y,z,U+'matter_receiver',None,100000,att='"rftool
 def transmitter(x,y,z,name_,to=None,toname=''):
     d='destination:{pos:{dimension:"minecraft:overworld",pos:[I;<<%d,%d,%d>>]},name:"%s",privateAccess:0b},'%(*to,toname) if to else ''
     rf(x,y,z,U+'matter_transmitter',None,200000,att='"rftoolsutility:mattertransmitter_data":{%sbeamHidden:0b,name:"%s",once:0b,privateAccess:0b,players:[]}'%(d,name_),extra='infusable:256')
-def environment(x,y,z,mods,radius,miny,maxy):
-    """environmental controller: complete NBT in one go, everybody inside the cylinder gets the effects"""
+RATE=dict(flight=.004,featherfalling=.001,saturation=.001,luck=.002,peaceful=.0015)
+def environment(x,y,z,mods,radius,miny,maxy,feeds=1):
+    """environmental controller: complete NBT in one go, everybody inside the cylinder gets the effects.  Its cost per tick must stay below what
+    its shared storages can give (8,192 per side), otherwise it switches off and on again: the field gets a little lower then"""
+    cost=lambda top: sum(RATE[m] for m in mods)*math.pi*radius**2*(top-miny+1)*.75
+    top=maxy
+    while cost(maxy)>8000*feeds: maxy-=1
+    if maxy!=top: print('field at',(x,y,z),'lowered from',top,'to',maxy,'cost',round(cost(maxy)))
     rf(x,y,z,U+'environmental_controller',None,500000,[it(k,U+m+'_module') for k,m in enumerate(mods)],7,'"rftoolsutility:environmental_data":{radius:%d,miny:%d,maxy:%d,mode:"blacklist",players:[]}'%(radius,miny,maxy),'infusable:256')
 def tag(x,y,z,f,t,sub='',s=.27,col=MINT):
     """two lines on the dark band above a machine"""

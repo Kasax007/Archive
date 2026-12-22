@@ -225,7 +225,7 @@ def library():
             x=x0+1+i; 
             if s<0: continue
         
-    spiral(CX+30,CZ-3,2.4,F0,y2,('dark_oak_planks','dark_oak_stairs','dark_oak_slab'),a0=math.pi,turn=1,core='stripped_dark_oak_log[axis=y]',width=2)
+    helix(CX+29,CZ+4,2.2,F0,y2+1,('dark_oak_planks','dark_oak_stairs','dark_oak_slab'),1.5,a0=-math.pi/2,turn=-1,core='stripped_dark_oak_log[axis=y]')     # comes up through the south-east corner of the gallery
     # enchanting circle
     ex,ez=CX+20,CZ; c=circle(ex,ez,3.6); c.fill(c.m,PL,PL,'chisel:mosaic/deepslate'); c.fill(c.edge(),PL,PL,GD); put1(ex,PL,ez,'magic_vibe_decorations:ametrine_crystal_lamp')
     put1(ex,F0,ez,'enchanting_table')

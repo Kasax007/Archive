@@ -164,7 +164,7 @@ def pagoda():
     R.put(0,0,1,D+'spruce_low_table[axis=z,lit=true]'); R.put(0,0,-1,D+'spruce_low_table[axis=z,lit=true]'); R.put(1,0,0,D+'spruce_legless_chair[facing={l}]'); R.put(-1,0,0,D+'spruce_legless_chair[facing={r}]') if 0 else None; R.put(-1,0,1,D+'spruce_legless_chair[facing={r}]'); R.put(1,0,-1,D+'spruce_legless_chair[facing={l}]'); R.put(1,0,1,D+'spruce_legless_chair[facing={l}]'); R.put(-2,0,-2,'lectern[facing={b},has_book=false,powered=false]') if 0 else None; R.put(0,0,4,D+'ikebana_flower_pot[facing={f}]')
     # guest room
     tat(3,3); R=rm(3)
-    for u in(-1,1,3): R.put(u,0,2,D+'light_gray_futon[facing={b},part=foot,occupied=false]'); R.put(u,0,3,D+'light_gray_futon[facing={b},part=head,occupied=false]')
+    for u in(q for q in(-1,1,3) if R.F.p(q,0,3)[::2] not in R.keep): R.put(u,0,2,D+'light_gray_futon[facing={b},part=foot,occupied=false]'); R.put(u,0,3,D+'light_gray_futon[facing={b},part=head,occupied=false]')
     R.put(0,0,3,D+'paper_lamp'); R.put(2,0,3,D+'paper_lamp'); R.put(3,0,-3,CF+'dark_oak_nightstand[facing={b}]' if 0 else 'barrel[facing=up]'); R.put(3,1,-3,D+'sake_bottle'); R.put(3,0,-1,D+'ikebana_flower_pot[facing={l}]'); R.put(0,0,-1,D+'spruce_low_table[axis=z,lit=false]'); R.put(1,0,-1,D+'white_cushion[facing={l}]'); R.put(-1,0,-1,D+'white_cushion[facing={r}]')
     # look-out
     R=rm(4)
@@ -188,6 +188,7 @@ def windmill():
             if (d>=3 or q>=5) and w>-3 and not(u>0 and w>0):
                 for v in range(1+(r.random()<.6)+(r.random()<.25)): G1.put(u,v,w,r.choice(('hay_block[axis=y]','farmersdelight:rice_bag','cratedelight:wheat_seeds_bag','cratedelight:pumpkin_seeds_bag','barrel[facing=up]','hay_block[axis=x]','rusticdelight:coffee_beans_bag','cratedelight:beetroot_seeds_bag')))
     for v in range(0,7): G1.put(0,v,0,T+'[axis=y]')
+    G1.lamp(-2,4,-2); G1.lamp(2,4,-2)
     G2=Room(F,17,lift)   # the miller lives here
     for v in range(0,7): G2.put(0,v,0,T+'[axis=y]')
     for u,v,w,q in((-3,0,1,'orange_bed[facing={b},part=foot,occupied=false]'),(-3,0,2,'orange_bed[facing={b},part=head,occupied=false]'),(-2,0,3,CF+'spruce_nightstand[facing={f}]'),(-2,1,3,'candle[candles=3,lit=true]'),(-3,0,-1,'bookshelf'),(-3,1,-1,'potted_poppy'),(-3,0,-2,'bookshelf'),(-3,1,-2,'bookshelf'),(0,0,3,CF+'spruce_table'),(1,0,3,CF+'spruce_table'),(0,1,3,'cake[bites=1]'),(0,0,2,CF+'orange_chair[facing={b}]'),(3,0,-1,'farmersdelight:stove[facing={l},lit=true]'),(3,1,-1,'farmersdelight:skillet[facing={l},support=false]'),(3,0,0,'barrel[facing={l}]'),(2,0,-3,'loom[facing={b}]'),(-1,0,-3,'barrel[facing=up]'),(-1,1,-3,'potted_azure_bluet')): G2.put(u,v,w,q)

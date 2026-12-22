@@ -148,7 +148,7 @@ def pavilion(k):
 def heart():
     """controller for the main island, fed by three shared storages; in the massif between vault and machine hall"""
     x,y,z=60,159,-4
-    RF.environment(x,y,z,('flight','featherfalling','peaceful'),98,150,276)
+    RF.environment(x,y,z,('flight','featherfalling','peaceful'),98,150,276,feeds=3)
     for d in('east','west','north'): node(x+D4[d][0],y,z+D4[d][1],OPP[d])
 def build(only=None):
     if only in(None,'court'):

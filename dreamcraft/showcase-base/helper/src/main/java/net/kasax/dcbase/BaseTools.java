@@ -94,7 +94,24 @@ public class BaseTools implements ModInitializer {
             .then(Commands.literal("soils").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())
                 .then(Commands.argument("z", IntegerArgumentType.integer()).then(Commands.argument("file", StringArgumentType.greedyString())
                 .executes(c -> job(c, () -> soils(c.getSource().getLevel(), new BlockPos(i(c, "x"), i(c, "y"), i(c, "z")), Path.of(StringArgumentType.getString(c, "file"))))))))))
+            .then(Commands.literal("tess").then(box(c -> job(c, () -> tess(c.getSource().getLevel(), new BlockPos(i(c, "x"), i(c, "y"), i(c, "z")), new BlockPos(i(c, "x2"), i(c, "y2"), i(c, "z2")))))))
             .then(Commands.literal("survive").then(box(c -> job(c, () -> survive(c.getSource().getLevel(), lo(c), hi(c), Path.of(StringArgumentType.getString(c, "file")))))))));
+    }
+
+    /** links two tesseracts to a new energy channel (a player does that in the screen) */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    static String tess(net.minecraft.server.level.ServerLevel l, BlockPos a, BlockPos b) throws Exception {
+        Class type = Class.forName("com.supermartijn642.tesseract.EnumChannelType");
+        Object energy = Enum.valueOf(type, "ENERGY");
+        Object mgr = Class.forName("com.supermartijn642.tesseract.manager.TesseractChannelManager").getField("SERVER").get(null);
+        Object ch = mgr.getClass().getMethod("addChannel", type, java.util.UUID.class, boolean.class, String.class).invoke(mgr, energy, new java.util.UUID(0, 1), false, "test");
+        int id = ch.getClass().getField("id").getInt(ch);
+        for (BlockPos p : java.util.List.of(a, b)) {
+            Object be = l.getBlockEntity(p);
+            Object ref = be.getClass().getMethod("getReference").invoke(be);
+            ref.getClass().getMethod("setChannel", type, int.class).invoke(ref, energy, id);
+        }
+        return "TESSERACTS linked, channel " + id;
     }
 
     static <T extends Comparable<T>> String val(BlockState s, Property<T> p) { return p.getName(s.getValue(p)); }

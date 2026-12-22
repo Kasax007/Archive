@@ -56,12 +56,6 @@ def build(load=True):
     # windows spiral up the tower
     for k in range(18):
         t=.10+k*.045; l=lean(t); window(CX+l[0],CZ-3+l[1],rad(t),y+int(t*H),.9+k*1.25,h=3 if k<13 else 4,pal='purple_stained_glass_pane' if k%2 else 'light_blue_stained_glass_pane')
-    # spiral stairs in the axis of the tower
-    for i in range((H-6)*2):
-        v=i/2+1; t=v/H; l=lean(t); a=i*.34; r=rad(t)-1.6
-        if t>.86: break
-        for q in(r,r-1.):
-            px,pz=round(CX+l[0]+math.cos(a)*q),round(CZ-3+l[1]+math.sin(a)*q); yy=y-1+int(v); put1(px,yy+1 if 0 else yy,pz,st('dark_oak_slab',type='top' if i%2 else 'bottom')); [put1(px,yy+j,pz,'air') for j in(1,2,3) if get(px,yy+j,pz) and 'dark_oak_planks' in name(get(px,yy+j,pz))]
     # floors: library, potions, runes, enchanting
     def ring(t,items,rr=1.,n=16,dy=1,a0=0.):
         l=lean(t/H)
@@ -71,6 +65,10 @@ def build(load=True):
     ring(9,['bookshelf','bookshelf',MV+'large_book_pile','bookshelf',None]); ring(9,['bookshelf','bookshelf',None,'bookshelf',None],dy=2); ring(17,['brewing_stand','cauldron',None,'barrel[facing=up]',MV+'small_book_pile',None]); ring(25,[MV+'nature_rune',None,MV+'air_rune',None,MV+'fire_rune',None,MV+'water_rune',None,MV+'galaxy_rune',None])
     l=lean(33/H); ex,ez=round(CX+l[0]),round(CZ-3+l[1]); put1(ex,y+33,ez,'enchanting_table'); ring(33,['bookshelf','bookshelf',None,'bookshelf'],n=22,rr=1.1); ring(33,['bookshelf',None,'bookshelf'],n=22,rr=1.1,dy=2); put1(ex+3,y+33,ez,'enchantinginfuser:advanced_enchanting_infuser') if get(ex+3,y+33,ez)==0 else None
     l=lean(40/H); ox,oz=round(CX+l[0]),round(CZ-3+l[1]); put1(ox,y+40,oz,'lectern[facing=south]'); ring(40,['lost_relics:jungle_altar',None,'jewelry:jewelers_kit',None,'smithing_table',None,'archers:archers_workbench',None,'cartography_table',None],n=14,rr=1.3)
+    # winding stair along the wall from floor to floor; whatever stands in its way makes room
+    wall={sid(q) for q in ('mossy_cobblestone','cobblestone','mossy_stone_bricks','stone_bricks','cracked_stone_bricks','andesite','deepslate_bricks','cracked_deepslate_bricks','deepslate_tiles','dark_oak_wood[axis=y]','purple_stained_glass_pane','light_blue_stained_glass_pane','pearlescent_froglight[axis=y]')}
+    band=[min(rad(v/H) for v in range(fl[i],fl[i+1]+1))-1.2 for i in range(len(fl)-1)]      # one radius per storey
+    helix(CX,CZ-3,lambda h:band[max(0,sum(h-y>v for v in fl[:-1])-1)],y+1,y+fl[-1],('dark_oak_planks','dark_oak_stairs','dark_oak_slab'),(fl[-1]-1)/9.24,a0=0,width=2.2,axis=lambda h:lean((h-y)/H),keep=lambda a,v,b:get(a,v,b) in wall)
     for t in fl[1:]:
         l=lean((t-1)/H); 
         for k in range(3): a=k*2.1; px,pz=round(CX+l[0]+math.cos(a)*2),round(CZ-3+l[1]+math.sin(a)*2); put1(px,y-2+t,pz,'soul_lantern[hanging=true]') if get(px,y-2+t,pz)==0 else None

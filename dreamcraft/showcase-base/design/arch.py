@@ -122,24 +122,49 @@ def arch(x,y,z,f,w,h,pal,depth=1,fillw=None,point=.0,trim=None):
                 px,py,pz=x+rx*u2-ox*d,y+v,z+rz*u2-oz*d
                 if inside(u,v): put1(px,py,pz,'air' if fillw is None else pick(fillw,px,py,pz) if d==depth-1 or depth==1 else 'air')
                 elif trim is not None and inside(u,v,1.0) and d==0: put1(px,py,pz,pick(trim,px,py,pz))
-def spiral(cx,cz,r,y0,y1,R,a0=0,turn=1,core=None,width=2,rail=None):
-    """spiral stairs around a core (r = outer radius)"""
-    n=y1-y0; per=2*math.pi*(r-width/2)
+def spiral(cx,cz,r,y0,y1,R,a0=0,turn=1,core=None,width=2,rail=None,a1=None):
+    """spiral stairs around a core (r = outer radius); a0 = direction of the lowest step, a1 = direction of the highest one (the stair turns a little faster or slower to end there)"""
+    n=y1-y0; per=2*math.pi*(r-width/2); rate=1.15/(r-width/2)
+    if a1 is not None: k=round((n*rate-turn*(a1-a0))/(2*math.pi)); rate=(turn*(a1-a0)+2*math.pi*k)/n
     for i in range(int(n*2)+1):
-        a=a0+turn*(i/2)*1.15/(r-width/2); y=y0+i/2
+        a=a0+turn*(i/2)*rate; y=y0+i/2
         for q in np.arange(r-width+.3,r+.3,.5):
             x,z=round(cx+math.cos(a)*q),round(cz+math.sin(a)*q); yy=int(math.floor(y)); half=(y-yy)>=.5
             put1(x,yy,z,st(R[2],type='top' if half else 'bottom'))
             for k in(1,2,3): put1(x,yy+k,z,'air')
     if core: fill(cx,y0,cz,cx,y1,cz,core)
+def helix(cx,cz,r,h0,h1,R,turns,a0=0,width=None,core=None,turn=1,axis=None,keep=None):
+    """comfortable spiral stair of half slabs: every column gets the height of its own direction, so a walker never has to jump.
+    h0, h1 = height of the floor below and above (top of the blocks); a0 = direction in which it starts, turns = how often it goes round, turn = +1/-1 its sense;
+    r = outer radius (a number or a function of the height), width = how far it reaches inwards (all the way to the core without it),
+    axis = function height -> (dx,dz) for a leaning tower, keep(x,y,z) = True where a block must stay (walls).  Returns the steps (height, x, y, z)"""
+    ro=r if callable(r) else (lambda H:r); ax=axis or (lambda H:(0,0)); n=int(round((h1-h0)*2)); hs=[h0+i/2 for i in range(n+1)]
+    A=[(H,*ax(H),ro(H),2*math.pi*turns*(H-h0)/(h1-h0)) for H in hs]; m=int(max(q[3]+max(abs(q[1]),abs(q[2])) for q in A))+2; out=[]
+    for x in range(round(cx)-m,round(cx)+m+1):
+        for z in range(round(cz)-m,round(cz)+m+1):
+            p=None
+            for H,dx,dz,rr,want in A:
+                u,w=x-cx-dx,z-cz-dz; q=math.hypot(u,w); e=(turn*(math.atan2(w,u)-a0)-want+math.pi)%(2*math.pi)-math.pi
+                if p is not None and p>=0>e and p-e<math.pi:
+                    h=H if -e<=p else H-.5
+                    if h>h0 and .4<q<=rr+.35 and(width is None or q>rr-width+.4):
+                        y=math.ceil(h)-1
+                        if not(keep and any(keep(x,y+k,z) for k in(0,1,2,3))): out.append((h,x,y,z))
+                p=e
+    for H,x,y,z in out:
+        for k in(1,2,3):
+            if get(x,y+k,z): put1(x,y+k,z,'air')
+    for H,x,y,z in out: put1(x,y,z,st(R[2],type='top' if H==int(H) else 'bottom'))
+    if core: fill(round(cx),int(h0),round(cz),round(cx),int(h1)-1,round(cz),core)
+    return out
 def lathe(cx,cz,y0,prof,pal):
     """turned shape: list of (height, radius) -> solid of revolution"""
     H=prof[-1][0]; R=max(r for _,r in prof); g=G(cx-R-1,y0,cz-R-1,cx+R+1,y0+H,cz+R+1); hs=[a for a,_ in prof]; rs=[b for _,b in prof]; rr=np.interp((g.y-y0).astype(float),hs,rs); put(g,np.hypot(g.x-cx,g.z-cz)<=rr+.1,pal)
-def bridge(p,q,width,style,rise=6,step=7,seed=0,lamp=None,rail=None,thin=1.):
+def bridge(p,q,width,style,rise=6,step=7,seed=0,lamp=None,rail=None,thin=1.,ease=1.):
     """arched bridge between two points (x,y,z): deck of slabs/blocks, railings, arches underneath. style: dict(deck, edge, under, rail, slab)"""
     (x0,y0,z0),(x1,y1,z1)=p,q; L=math.hypot(x1-x0,z1-z0); ux,uz=(x1-x0)/L,(z1-z0)/L; nx,nz=-uz,ux; hw=width/2
     X0,X1=sorted((x0,x1)); Z0,Z1=sorted((z0,z1)); f=Foot(X0-width-2,Z0-width-2,X1+width+2,Z1+width+2,lambda X,Z:0*X>1); dx,dz=f.X-x0,f.Z-z0; t=(dx*ux+dz*uz)/L; o=dx*nx+dz*nz
-    m=(t>=0)&(t<=1)&(np.abs(o)<=hw+.5); H=y0+(y1-y0)*(t*t*(3-2*t)) + rise*4*t*(1-t); H=np.where(m,H,0)
+    m=(t>=0)&(t<=1)&(np.abs(o)<=hw+.5); H=y0+(y1-y0)*(ease*t*t*(3-2*t)+(1-ease)*t) + rise*4*t*(1-t); H=np.where(m,H,0)
     styles=style; per=max(2,round(L/ (step*2.6))); arc=np.abs(((t*per)%1)-.5)*2; low=1+ (arc**2.2)*min(9,L/per*.32)
     for a,b in zip(*np.nonzero(m)):
         x,z=int(f.x[b]),int(f.z[a]); h=H[a,b]; k=int(round(h*2)); top=(k-1)//2 if k%2 else k//2-1; edge=abs(o[a,b])>hw-.5; bot=int(round(h-low[a,b]*thin))

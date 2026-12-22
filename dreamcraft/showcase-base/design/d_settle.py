@@ -116,6 +116,17 @@ def connectors(m):
     for x,y,z in cells('^toms_storage:inventory_cable_connector$',m):
         s=state(x,y,z); f=prop(s,'facing'); t=swap(s,**{d:'true' if d==f or joins(state(x+a,y+b,z+c),d) else 'false' for d,(a,b,c) in SIDE.items()})
         if t!=s: put1(x,y,z,t,kit.BE.get((x,y,z))); N['connector']+=1
+def orphans():
+    """wild plants whose ground the design has changed into something they cannot live on"""
+    b=d_soil.natural(); wild=kit.V==b; moved=np.zeros_like(wild); moved[1:]=~wild[:-1]; W=wild&moved; ids=[]; need={}
+    for i,s in enumerate(kit.S):
+        n=d_soil.full_(s.split('[')[0]) if s else ''
+        if i and ('half=upper' in s or n in d_soil.ON and d_soil.ON[n]!='any' and 'hanging=true' not in s): ids.append(i); need[i]=(n,'half=upper' in s,None if 'half=upper' in s else set(d_soil.ON[n]))
+    for y,z,x in np.argwhere(np.isin(kit.V,np.array(ids or [65535],kit.V.dtype))&W):
+        X,Y,Z=int(x)-HX,int(y)+Y0,int(z)-HZ; s=state(X,Y,Z); n,up,al=need[int(kit.V[y,z,x])]; g=d_soil.full_(state(X,Y-1,Z).split('[')[0])
+        if (g==n) if up else d_soil.GI.get(g,-1) in al: continue
+        wet='seagrass' in n or 'kelp' in n or 'waterlogged=true' in s; k=Y
+        while d_soil.full_(state(X,k,Z).split('[')[0])==n: put1(X,k,Z,'water[level=0]' if wet else 'air'); k+=1; N['wild plant without ground']+=1
 def table():
     """states the game gave these blocks in a test build; only where the design is still the same"""
     for x,y,z,o,n in json.load(open('settle.json')):
@@ -148,4 +159,4 @@ def levees(m):
                 if not free(x+a,y-k,z+c): break
                 r=rnd(x+a,y-k,z+c,77); put1(x+a,y-k,z+c,'magma_block' if r<.3 else 'blackstone' if r<.7 else 'basalt[axis=y]'); N['bank']+=1
 def build():
-    N.clear(); m=own(); single(); halves(m); levees(own()); m=own(); falling(m); corals(m); seep(m); flowers(m); weather(own()); chorus(own()); vines(own()); table(); connectors(own()); print('settled',dict(N),flush=True)
+    N.clear(); m=own(); single(); halves(m); levees(own()); m=own(); falling(m); corals(m); seep(m); flowers(m); weather(own()); chorus(own()); vines(own()); orphans(); table(); connectors(own()); print('settled',dict(N),flush=True)

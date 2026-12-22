@@ -66,14 +66,19 @@ def groups(bad):
                     if q in P: P.discard(q); st.append(q); g.append(q)
         out.append(g)
     return out
+BOLLARD=(None,'polished_deepslate','waxed_copper_bulb[lit=true,powered=false]','waxed_cut_copper_slab[type=bottom,waterlogged=false]')
+ENDPOST=('purpur_block','purpur_pillar[axis=y]','purpur_pillar[axis=y]','betterend:violecite_lantern[is_floor=true]')
+PLACES=[(52,60,137,133,BOLLARD),(64,60,137,133,BOLLARD),(52,69,137,133,BOLLARD),(64,69,137,133,BOLLARD),(163,-127,173,168,ENDPOST),      # terrace of the works, islet at the End tower
+ (221,127,152,148,(None,'light_gray_concrete','betterend:iron_bulb_lantern_light_blue[is_floor=true]')),(221,132,152,148,(None,'light_gray_concrete','betterend:iron_bulb_lantern_light_blue[is_floor=true]')),   # under the look-out on the mast
+ (-42,-22,138,133,(None,'quartz_pillar[axis=y]',AL+'quartz_lantern[hanging=false,on=true]')),(-45,173,132,127,(None,'mossy_cobblestone','soul_lantern[hanging=false]'))]                                      # small garden islets below the villa and the graveyard
 def posts():
-    """eight lamp posts on the plaza round the End tower: its roof is too far up for a lamp on a chain"""
-    n=0
-    for k in range(8):
-        w=np.pi*(k/4+.125); x=round(220+13*float(np.cos(w))); z=round(-154+13*float(np.sin(w)))
-        for y in range(201,192,-1):
+    """lamp posts where the roof is too far up for a lamp on a chain: eight round the End tower, some more at PLACES"""
+    n=0; Q=list(PLACES)
+    for k in range(8): w=np.pi*(k/4+.125); Q.append((round(220+13*float(np.cos(w))),round(-154+13*float(np.sin(w))),201,192,ENDPOST))
+    for x,z,y1,y0,P in Q:
+        for y in range(y1,y0,-1):
             if get(x,y,z) and B.get(name(get(x,y,z)),{}).get('full') and all(get(x,y+v,z)==0 or not B.get(name(get(x,y+v,z)),{}).get('solid') for v in(1,2,3)) and not any((x,y+v,z) in kit.BE for v in(0,1,2,3)):
-                put1(x,y,z,'purpur_block'); put1(x,y+1,z,'purpur_pillar[axis=y]'); put1(x,y+2,z,'purpur_pillar[axis=y]'); put1(x,y+3,z,'betterend:violecite_lantern[is_floor=true]'); n+=1; break
+                [put1(x,y+v,z,q) for v,q in enumerate(P) if q]; n+=1; break
     return n
 def build(terrain=None,low=3,least=5,say=print):
     import tech, d_vault as VA

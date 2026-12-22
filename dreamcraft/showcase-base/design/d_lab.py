@@ -33,10 +33,11 @@ def fusion():
     c=circle(CX,CZ,2.4); c.fill(c.m,GY+1,y-2,DARK); c.fill(c.m,y-1,y-1,'factory_blocks:hazard' if 'factory_blocks:hazard' in B else FR); c.fill(c.edge(),GY+3,GY+3,CY)
     tr(CX,y,CZ,'south','fusion_control_computer',60000000,((0,'techreborn:deuterium_cell',16),(1,'techreborn:tritium_cell',16)),{0:{'north':'in'},1:{'south':'in'},2:{'west':'out'}},3,'size:16')
     node(CX+1,y,CZ,'west')       # gives the start charge from the side
-    # below the reactor: superconductors spread its power over the input sides of four shared storages (8,192 E per tick and side)
-    SC='superconductor'; wire(SC,(CX,y-1,CZ),(CX,y-9,CZ))
-    for v in range(y-9,y,2): wire(SC,(CX,v,CZ),(CX+1,v,CZ))
-    for v in range(y-8,y,2):
+    # below the reactor: superconductors spread its power over the input sides of eight shared storages (8,192 E per tick and side = 327,000 E per tick;
+    # the environmental controllers alone need 151,000)
+    SC='superconductor'; wire(SC,(CX,y-1,CZ),(CX,y-17,CZ))
+    for v in range(y-17,y,2): wire(SC,(CX,v,CZ),(CX+1,v,CZ))
+    for v in range(y-16,y,2):
         node(CX+1,v,CZ,'east')
         for s in(-1,1): wire(SC,(CX,v,CZ),(CX,v,CZ+s)); wire(SC,(CX,v,CZ+s),(CX+1,v,CZ+s))
     intake(CX,y,CZ-1,'techreborn:deuterium_cell','south'); intake(CX,y,CZ+1,'techreborn:tritium_cell','north')

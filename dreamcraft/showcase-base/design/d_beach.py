@@ -133,19 +133,21 @@ def lighthouse(x,z,y,h=34):
                 put1(x+dx*(q+1),y+2+6*k+4,z+dz*(q+1),'red_nether_brick_slab[type=bottom]'); put1(x+dx*(q+1),y+2+6*k+1,z+dz*(q+1),'smooth_quartz_slab[type=top]')
     for a in range(-6,7):
         for b in range(-6,7):
-            if inn(a,b,5.2) and not inn(a,b,4.5): put1(x+a,y+h-1,z+b,'smooth_quartz_slab[type=top]')
+            if inn(a,b,5.6) and not inn(a,b,4.5): put1(x+a,y+h-1,z+b,'smooth_quartz_slab[type=top]')
     F=Fr(x,y,z+5,'south'); F.fill(0,2,0,0,4,1,'air'); F.set(0,2,0,'spruce_door[facing={b},half=lower]'); F.set(0,3,0,'spruce_door[facing={b},half=upper]')
-    for k in range(3): F.fill(-1,2-k-1,-1-k,1,2-k-1,-1-k,'stone_brick_stairs[facing={b}]')
-    spiral(x,z,3,y+2,y+h,fam('spruce_planks'),core='spruce_log[axis=y]',width=2)
-    f=circle(x,z,5.2); f.fill(f.m,y+h,y+h,'polished_andesite'); f.fill(f.edge(),y+h,y+h,'red_concrete'); f.fill(f.edge(),y+h+1,y+h+1,RA+'steel_railing'); g=circle(x,z,6); g.fill(g.edge()&~np.zeros(g.m.shape,bool),y+h-1,y+h-1,'smooth_quartz_slab[type=top]') if 0 else None
-    c=circle(x,z,2.6); c.fill(c.m,y+h+1,y+h+4,'air'); c.fill(c.edge(),y+h+1,y+h+4,'glass_pane'); put1(x,y+h+1,z,RA+'lighthouse_lens'); put1(x,y+h+2,z,RA+'lighthouse_lens'); put1(x,y+h+3,z,RA+'lighthouse_lens')
-    for (dx,dz) in((0,-2),(0,2)): put1(x+dx,y+h+1,z+dz,'air')
-    cone(x,z,2.6,y+h+5,5,fam('red_nether_bricks') if 0 else ('red_concrete','crimson_stairs' if 0 else 'red_nether_brick_stairs','red_nether_brick_slab'),over=1.4,flare=.4,tip=('gold_block','lightning_rod[facing=up]')); spiral(x,z,3,y+h-1,y+h,fam('spruce_planks'),width=2) if 0 else None
+    for k in range(3): F.fill(-1,2-k-1,-1-k,1,2-k-1,-1-k,'stone_brick_stairs[facing={b}]'); F.fill(-1,2-k,-1-k,1,5,-1-k,'air')
+    f=circle(x,z,6.2); f.fill(f.m,y+h,y+h,'polished_andesite'); f.fill(f.edge(),y+h,y+h,'red_concrete'); f.fill(f.edge(),y+h+1,y+h+1,RA+'steel_railing'); g=circle(x,z,6); g.fill(g.edge()&~np.zeros(g.m.shape,bool),y+h-1,y+h-1,'smooth_quartz_slab[type=top]') if 0 else None
+    c=circle(x,z,3.3); c.fill(c.m,y+h+1,y+h+4,'air'); c.fill(c.edge(),y+h+1,y+h+4,'glass_pane'); [fill(x+a*s,y+h+1,z+b*t,x+a*s,y+h+4,z+b*t,'smooth_quartz') for a,b in((3,2),(2,3)) for s in(-1,1) for t in(-1,1)]; put1(x,y+h+1,z,RA+'lighthouse_lens'); put1(x,y+h+2,z,RA+'lighthouse_lens'); put1(x,y+h+3,z,RA+'lighthouse_lens')
+    for dz in(-3,3): put1(x,y+h+1,z+dz,'air'); put1(x,y+h+2,z+dz,'air')
+    cone(x,z,3.4,y+h+5,6,fam('red_nether_bricks') if 0 else ('red_concrete','crimson_stairs' if 0 else 'red_nether_brick_stairs','red_nether_brick_slab'),over=1.4,flare=.4,tip=('gold_block','lightning_rod[facing=up]'))
+    # winding stair along the wall, from the door up into the lantern room
+    room=lambda a,b,v:a*a+b*b<=8 if v>=h else inn(a,b,RR[min(max((v-2)//6,0),5)]) and not rim(a,b,RR[min(max((v-2)//6,0),5)])
+    helix(x,z,5.4,y+2,y+h+1,fam('spruce_planks'),5.5,a0=math.pi/2,core='spruce_log[axis=y]',keep=lambda a,v,b:not room(a-x,b-z,v-y))
 def windwatch(x,z,y,h=34):
     """two wind turbines on the gallery of the lighthouse, above the trees and the clouds of the volcano: each fills a battery below it and the compressor beside it"""
     for s,f in((-1,'west'),(1,'east')):
-        a=x+6*s; put1(a,y+h-1,z,'red_nether_brick_wall'); put1(a,y+h,z,RA+'makeshift_battery'); put1(a,y+h+1,z,RA+f'wind_turbine[facing={f}]'); put1(x+5*s,y+h+1,z,RA+'air_compressor[facing=%s]'%OPP[f])
-        text(x+.5+4.4*s,y+h+2.6,z+.5,OPP[f],'Wind watch','#8fe8ff',.6); text(x+.5+4.4*s,y+h+2.35,z+.5,OPP[f],'wind turbines need height: above 90 and free air in front','#ffffff',.32)
+        a=x+7*s; put1(a,y+h-1,z,'red_nether_brick_wall'); put1(a,y+h,z,RA+'makeshift_battery'); put1(a,y+h+1,z,RA+f'wind_turbine[facing={f}]'); put1(x+6*s,y+h+1,z,RA+'air_compressor[facing=%s]'%OPP[f])
+        text(x+.5+5.4*s,y+h+2.6,z+.5,OPP[f],'Wind watch','#8fe8ff',.6); text(x+.5+5.4*s,y+h+2.35,z+.5,OPP[f],'wind turbines need height: above 90 and free air in front','#ffffff',.32)
 def ship(x,z,f='north',L=38,B=11,y=SEA):
     """three-masted ship; f = where the bow points; x/z = middle"""
     F=Fr(x,y,z,f); K=Mix((RA+'teak_planks',4),('dark_oak_planks',2),seed=5); T='stripped_dark_oak_log'; H2=L//2

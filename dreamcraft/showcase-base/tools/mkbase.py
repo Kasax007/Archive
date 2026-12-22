@@ -1,0 +1,85 @@
+"""mkbase.py OUTDIR [--per N] : writes the data pack that paints the base (functions only).  PRIVATE: contains coordinates, never commit OUTDIR."""
+import sys, os, re, json, shutil, subprocess, time, collections
+import numpy as np
+from concurrent.futures import ThreadPoolExecutor
+import exp
+from exp import HX,HZ,Y0,BASE
+TX=[9,9,8,8]; TZ=[8,8,8,7]
+def edges(w):
+    e=[0]
+    for q in w: e.append(e[-1]+q*16)
+    return e
+def cover(T,rk,rock,tag):
+    n=len(rk); a,b=f'/dev/shm/bx{tag}.in',f'/dev/shm/bx{tag}.out'
+    with open(a,'wb') as f: np.array([T.shape[2],T.shape[0],T.shape[1],n],np.int32).tofile(f); T.astype(np.int32).tofile(f); rk.astype(np.int32).tofile(f); rock.astype(np.int32).tofile(f)
+    subprocess.run(['nice','-n','8',BASE+'/boxes',a,b],check=True,stderr=subprocess.DEVNULL); q=np.fromfile(b,np.int32); os.remove(a); os.remove(b); return q[1:].reshape(q[0],7)
+FUNC=__import__('re').compile(r'^(toms_storage|storagedrawers|easy_mob_farm|energizedpower|rftools\w*|chunkloaders):|^raft:\w*(solar|battery|turbine|cable|compressor|generator|water_wheel|dynamo|purifier|desalinator|net_|pump)|^techreborn:(?!.*(_storage_block|_ore|_planks|_log|_wood|_leaves|_casing|glass|_stairs|_slab|_wall|rubber|_door|_fence))')
+LATE=re.compile(r'^(techreborn|energizedpower):\w+_cable(\[|$)|^toms_storage:inventory_cable(_framed)?(\[|$)')   # all networks appear in one tick, after everything else
+def world(nb,ox,oz):
+    """design coordinates inside block data -> world coordinates"""
+    nb=re.sub(r'<<(-?\d+),(-?\d+),(-?\d+)>>',lambda m:f'{int(m[1])+ox},{m[2]},{int(m[3])+oz}',nb)
+    nb=re.sub(r'<<x ([-\d ]+)>>',lambda m:','.join(str(int(q)+ox) for q in m[1].split()),nb); nb=re.sub(r'<<z ([-\d ]+)>>',lambda m:','.join(str(int(q)+oz) for q in m[1].split()),nb)
+    assert '<<' not in nb,nb[:200]; return nb
+def functional(v,s):
+    """chunks (of the claim, 34x31) that hold machines, cables or storage"""
+    f=np.array([bool(FUNC.match(q)) for q in s]); m=f[v].any(0); return [(cx,cz) for cx in range(34) for cz in range(31) if m[cz*16:cz*16+16,cx*16:cx*16+16].any()]
+def rects(C):
+    C=set(C); R=[]
+    while C:
+        x,z=min(C); x1=x
+        while (x1+1,z) in C: x1+=1
+        z1=z
+        while all((q,z1+1) in C for q in range(x,x1+1)): z1+=1
+        R.append((x,z,x1,z1)); C-={(a,b) for a in range(x,x1+1) for b in range(z,z1+1)}
+    return R
+def main(out,per=4000):
+    t0=time.time(); v,s,b,p,tb,_,ts=exp.load(); B=exp.blocks(); BE=p['BE']; ENT=p['ENT']; UPD=p.get('UPD',[]); FC=functional(v,s);  T,rock=exp.targets(v,s,b,B,BE,tb); n=len(s)
+    P=json.load(open(BASE+'/private.json')); ox,oz=P['ox'],P['oz']; X=edges(TX); Z=edges(TZ); late=np.array([bool(LATE.match(q)) for q in s])[v]; T[late]=-3; LC=[tuple(int(c) for c in q) for q in np.argwhere(late)]
+    lost=[k for k in BE if not (B.get(s[v[k[1]-Y0,k[2]+HZ,k[0]+HX]].split('[')[0]) or {}).get('be')]
+    if lost: print('data without its block',len(lost),[(k,s[v[k[1]-Y0,k[2]+HZ,k[0]+HX]]) for k in lost[:4]])
+    BE={k:world(q,ox,oz) for k,q in BE.items() if k not in set(lost)}; new={k:q for k,q in BE.items() if tb.get(k)!=q and not late[k[1]-Y0,k[2]+HZ,k[0]+HX]}
+    # block entities whose state did not change still need their data; they are written after the boxes
+    short=[exp.short(q,B) for q in s]+['stone']; F={}; sim=np.where(v==b,v,b).astype(np.int32); base_unknown=(b==65535)
+    jobs=[]
+    for i in range(4):
+        for j in range(4): jobs.append((i,j,X[i],X[i+1],Z[j],Z[j+1]))
+    def one(q):
+        i,j,x0,x1,z0,z1=q; t=T[:,z0:z1,x0:x1]
+        if not ((t>=0)|(t==-2)).any(): return q,None
+        c=np.bincount(t[t>=0],minlength=n); rk=np.empty(n,np.int32); rk[np.argsort(-c,kind='stable')]=np.arange(n); return q,cover(np.ascontiguousarray(t),rk,rock,f'{i}{j}')
+    with ThreadPoolExecutor(3) as ex: R=list(ex.map(one,jobs))
+    d=out+'/data/base/function'; shutil.rmtree(out,ignore_errors=True); os.makedirs(d+'/t'); open(out+'/pack.mcmeta','w').write('{"pack":{"description":"base","min_format":[107,1],"max_format":999}}'); total=0; parts=0; K=[]
+    for k,(q,A) in enumerate(R):
+        i,j,x0,x1,z0,z1=q; L=[]
+        if A is not None:
+            for r in A:
+                a=(r[1]+x0-HX,r[2]+Y0,r[3]+z0-HZ,r[4]+x0-HX,r[5]+Y0,r[6]+z0-HZ); sim[r[2]:r[5]+1,r[3]+z0:r[6]+z0+1,r[1]+x0:r[4]+x0+1]=r[0]
+                L.append((f'setblock ~{a[0]} ~{a[1]} ~{a[2]} ' if a[:3]==a[3:] else f'fill ~{a[0]} ~{a[1]} ~{a[2]} ~{a[3]} ~{a[4]} ~{a[5]} ')+short[r[0]]+' strict')
+        inside=lambda x,z:x0<=x+HX<x1 and z0<=z+HZ<z1
+        for (x,y,z),nb in new.items():
+            if inside(x,z): L.append(f'setblock ~{x} ~{y} ~{z} {short[v[y-Y0,z+HZ,x+HX]]}{nb} strict')
+        for x,y,z in UPD:
+            if inside(x,z): L+= [f'setblock ~{x} ~{y} ~{z} air strict',f'setblock ~{x} ~{y} ~{z} {short[v[y-Y0,z+HZ,x+HX]]}']
+        E=[e for e in ENT if inside(e[1],e[3])]; L.append(f'kill @e[tag=dcb{k}]')   # its own tag: a box would also catch entities of the next tile that stand close to the border
+        for ty,x,y,z,nb in E: assert 'Tags:["dcbase"]' in nb,(ty,nb[:80]); L.append(f'summon {ty} ~{x:g} ~{y:g} ~{z:g} '+nb.replace('Tags:["dcbase"]',f'Tags:["dcbase","dcb{k}"]',1))
+        if len(L)==1 and not E: continue
+        K.append((k,x0-HX+ox,z0-HZ+oz,x1-HX+ox-1,z1-HZ+oz-1,L)); total+=len(L)
+    def w(name,lines): open(f'{d}/{name}.mcfunction','w').write('\n'.join(lines)+'\n')
+    size=0
+    for a,(k,wx0,wz0,wx1,wz1,L) in enumerate(K):
+        ch=[(cx*16+8,cz*16+8) for cx in range(wx0>>4,(wx1>>4)+1) for cz in range(wz0>>4,(wz1>>4)+1)]; nxt=f'base:t/{K[a+1][0]}' if a+1<len(K) else 'base:end'; N=(len(L)+per-1)//per
+        w(f't/{k}',[f'forceload add {wx0} {wz0} {wx1} {wz1}',f'schedule function base:t/{k}w 2s'])
+        w(f't/{k}w',[f'execute unless loaded {x} 64 {z} run return run schedule function base:t/{k}w 1s' for x,z in ch]+[f'say BASE tile {a+1}/{len(K)}',f'schedule function base:t/{k}s0 1t'])
+        for m in range(N):
+            w(f't/{k}p{m}',L[m*per:(m+1)*per]); size+=sum(len(q)+1 for q in L[m*per:(m+1)*per]); parts+=1
+            w(f't/{k}s{m}',[f'execute positioned {ox}.0 0 {oz}.0 run function base:t/{k}p{m}',f'schedule function base:t/{k}s{m+1} 4t' if m+1<N else f'schedule function base:t/{k}e 20t'])
+        w(f't/{k}e',[f'forceload remove {wx0} {wz0} {wx1} {wz1}',f'function {nxt}'])
+    w('go',[f'function base:t/{K[0][0]}']); R_=rects(FC); fl=[f'forceload add {a*16-HX+ox} {b*16-HZ+oz} {c*16-HX+ox} {e*16-HZ+oz}' for a,b,c,e in R_]; print('forced chunks',len(FC),'in',len(fl),'rectangles, late cells',len(LC))
+    w('end',fl+['schedule function base:endw 2s']); w('endw',[f'execute unless loaded {a*16-HX+ox+8} 64 {b*16-HZ+oz+8} run return run schedule function base:endw 1s' for a,b in FC]+['say BASE networks','schedule function base:late 5t'])
+    LL=[f'setblock ~{x-HX} ~{y+Y0} ~{z-HZ} {short[v[y,z,x]]}{BE.get((x-HX,y+Y0,z-HZ),"")} strict' for y,z,x in LC]; N=(len(LL)+per-1)//per
+    for m in range(N): w(f'late{m}',LL[m*per:(m+1)*per])
+    w('late',[f'execute positioned {ox}.0 0 {oz}.0 run function base:late{m}' for m in range(N)]+['say BASE DONE']); sim[late]=v[late]
+    hid=(T==-2)|(T==-3); wrong=(sim!=v)&~hid&~((v==b))|((sim!=v)&(v==b)&~hid&~base_unknown)
+    rk_=np.concatenate([rock,[True]]); hb=hid&(sim!=v)&~(rk_[np.minimum(sim,n)]); print('commands',total,'parts',parts,'MB',round(size/1e6,2),'tiles',len(K),'| simulated: wrong',int(wrong.sum()),'hidden not rock',int(hb.sum()),'|',round(time.time()-t0,1),'s')
+    return sim
+if __name__=='__main__': main(sys.argv[1],int(sys.argv[sys.argv.index('--per')+1]) if '--per' in sys.argv else 4000)

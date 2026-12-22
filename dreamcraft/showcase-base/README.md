@@ -41,6 +41,9 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `design/d_feet.py`, `tools/walk.py`, `t_net.py` | Fußwege: Gehmodell (halbe Stufen, Aufzüge, Leitern), schließt Lücken an Brückenenden, prüft 33 Orte vom Hof aus |
 | `tools/envs.py`, `mobsum.py`, `livewatch.py` | Energie der Schutzfelder und des gemeinsamen Speichers / Monster im Nachttest / Beobachtung des Servers (liest nur) |
 | `tools/act.py`, `tour.py`, `nightadd.py`, `picsadd.py`, `duo.sh` | Rundgang und Funktionstests mit dem echten Spiel-Client |
+| `tools/force.py` | sucht die kleinste Menge dauerhaft geladener Chunks, mit der alle Farmen und das Lager weiterlaufen, und die besten Stellen für die Brücken zwischen den Lagernetzen |
+| `tools/tomnets.py`, `trnets.py`, `machlist.py`, `bein.py`, `chunkcost.py`, `costplan.py` | Lagernetze, Stromnetze, Maschinen und Rechenzeit nach Insel und Chunk |
+| `tools/sprint.py`, `tickq.py` | Rechenzeit des echten Servers: leer im Zeitraffer / dreimal `tick query` |
 | `tools/lim.sh` | führt eine Nebenrechnung mit Speichergrenze aus, wenn Server und Client laufen |
 | `helper/` | kleine Mod nur für den Testserver: Volumen speichern, Haltbarkeit prüfen, Monster zählen |
 
@@ -61,6 +64,11 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 - **Ledger** protokolliert jeden Block von `/setblock` und `/fill`. Vor einem Großbau in `config/ledger.toml`
   `sourceBlacklist = ["command"]` setzen, danach zurück.
 - `execute positioned X 0 Z` mit ganzen Zahlen zentriert auf den Block (+0,5). Figuren deshalb mit `X.0 0 Z.0` setzen.
+- **Dauerhaft geladene Chunks kosten mehr, als man sieht.** Regeln des Spiels: Im geladenen Chunk selbst läuft alles, auch das
+  Wachstum. In seinen acht Nachbarn laufen Maschinen, Trichter und Kabel mit. Im Ring danach sind die Blöcke nur geladen und lesbar.
+  Mit allen Kabelwegen als geladenen Chunks (204) blieb deshalb fast jede Maschine wach. `force.py` lädt nur noch Felder, Farmen und
+  Lagerknoten; für reine Kabelstrecken reicht der äußere Ring. Tom's Simple Storage merkt sich sein Netz nach dem ersten Durchlauf:
+  Fehlt dabei ein Chunk mit Kabeln, fehlt der Teil in den Terminals, bis sich am Netz etwas ändert.
 - **Schallplattenspieler nicht neben andere Blöcke mit Daten stellen:** Wird ein Chunk neu gesendet (zum Beispiel nach
   Tod und Wiedereinstieg in der Nähe), fliegt der Client mit „Network Protocol Error“ raus (Cooking for Blockheads sucht
   beim Entfernen des Plattenspielers nach Nachbarn). Korrektur vorbereitet in Quest Icons (`chunk_refresh_kick`).

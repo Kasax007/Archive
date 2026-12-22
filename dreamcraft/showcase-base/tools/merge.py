@@ -1,5 +1,5 @@
 """merge.py REGION REGION2 REGION3 STORAGE: puts the real blocks of the live world (copies made by `function base:scan`) into the terrain the design stands on.
-REGION, REGION2: region files with the copies (30.30 and 30.31), REGION3: the one with the copies of unexpected boxes (31.30), STORAGE: command storage file with the numbers of the boxes that should have been empty.
+REGION, REGION2: region files with the copies (30.30 and 30.32), REGION3: the one with the copies of unexpected boxes (32.30), STORAGE: command storage file with the numbers of the boxes that should have been empty.
 Writes terrain/live.npz (same form as all.npz) and terrain/keep.json (what players have built: never to be overwritten).  Local coordinates only."""
 import collections, gzip, json, re, sys
 import numpy as np
@@ -28,7 +28,7 @@ def hits(f):
     return walk(r) or []
 def main(region,region2,region3,storage=None):
     V,S,BE=read(region); VOL={(0,0):V}; mx={q:i for i,q in enumerate(S)}
-    for key,f in(((0,1),region2),((1,0),region3)):
+    for key,f in(((0,2),region2),((2,0),region3)):
         V2,S2,BE2=read(f); BE.update(BE2)
         for q in S2:
             if q not in mx: mx[q]=len(S); S.append(q)

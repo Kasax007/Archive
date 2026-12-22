@@ -3,9 +3,9 @@ import numpy as np, pickle, collections, sys, re, os, json, subprocess, time, sh
 BASE=os.path.dirname(os.path.abspath(__file__)); HX,HZ,Y0=272,248,32
 ROCK=re.compile(r'^minecraft:(stone|deepslate\[axis=y\]|tuff|andesite|diorite|granite|calcite|blackstone|basalt\[axis=y\]|smooth_basalt|dirt|coarse_dirt|sandstone|sand|gravel|netherrack|end_stone|cobblestone|cobbled_deepslate|mossy_cobblestone|obsidian|packed_ice|blue_ice|snow_block|gray_concrete)$|^raft:(coral_stone|shell_sand)$|^betterend:(umbralith|violecite)$|^minecraft:[a-z_]*_ore(\[lit=false\])?$|^techreborn:[a-z_]*_ore$|^minecraft:(clay|mud|terracotta|dripstone_block|amethyst_block)$')
 def load():
-    d=np.load(BASE+'/full.npz',allow_pickle=True); v=d['v']; s=[str(x) for x in d['s']]
+    o=__import__('os').environ.get('BASE_OUT','full'); d=np.load(BASE+'/'+o+'.npz',allow_pickle=True); v=d['v']; s=[str(x) for x in d['s']]
     t=np.load(BASE+'/terrain/'+(__import__('os').environ.get('BASE_TERRAIN') or 'all')+'.npz',allow_pickle=True); ts=[str(x) for x in t['s']]; m={q:i for i,q in enumerate(s)}
-    b=np.array([m.get(q,65535) for q in ts],np.uint16)[t['v']]; p=pickle.load(open(BASE+'/full.pkl','rb')); tb=json.loads(str(t['be'])); tb={tuple(map(int,k.split())):q for k,q in tb.items()}
+    b=np.array([m.get(q,65535) for q in ts],np.uint16)[t['v']]; p=pickle.load(open(BASE+'/'+o+'.pkl','rb')); tb=json.loads(str(t['be'])); tb={tuple(map(int,k.split())):q for k,q in tb.items()}
     return v,s,b,p,tb,t['v'],ts
 def blocks():
     B={}

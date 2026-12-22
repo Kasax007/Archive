@@ -99,15 +99,18 @@ if q: add('wireless',{'c':'clear @p','t':3},{'c':'give @p toms_storage:adv_wirel
         {'terminal':60,'has':HAS,'name':'wireless terminal shows the storage'},{'shot':'wireless'},{'esc':1,'t':5},{'c':'clear @p','t':3})
 # --- villagers trade
 steps=[]
-for x,z,yaw in((-111.5,-206.5,180),(-91.5,-200.5,180),(-90.5,-167.5,0)):
+for x,z,yaw in((-111.5,-206.5,180),(-91.5,-200.5,180)):
     steps+=[tpf((x,173,z),(yaw,10)),{'w':20},{'c':'execute as @p at @s run tp @e[type=minecraft:villager,sort=nearest,limit=1] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':f'villager near {x},{z} trades'},{'shot':'trade_%d'%abs(int(x))},{'esc':1,'t':5}]
+steps+=[tpf((-98.5,173,-186.5),(180,10)),{'w':20},{'c':'execute as @p at @s run tp @e[type=minecraft:villager,limit=1,sort=nearest,nbt={VillagerData:{profession:"techreborn:electrician"}}] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':'electrician trades'},{'shot':'trade_electrician'},{'esc':1,'t':5}]
 add('villagers',*steps)
 # --- screens of the working blocks
 G=[]
-for nm,pos,front,want in(('fusion reactor',(186,156,165),'south','reborncore|techreborn'),('lapotronic storage',(60,136,30),'south','reborncore|techreborn'),('industrial grinder',(152,152,168),'south','reborncore|techreborn'),('blast furnace',(213,145,18),'west','reborncore|techreborn'),
-        ('fusion fuel box',(144,152,180),'north','reborncore|techreborn'),('energized sawmill',(183,153,199),'east','energizedpower'),('crafter',(230,153,152),'south','rftools'),('drawer controller',(37,143,-30),'east','null|storagedrawers'),
-        ('market',(-98,173,-196),'north','farmingforblockheads'),('cooking table',(35,166,-24),'north','cookingforblockheads'),('waystone',(55,167,-35),'south','waystones'),('research table',(-153,63,-154),'south','raft'),('beacon',(133,164,-52),'south','Beacon')):
-    G+=spot(nm,pos,front,want,True,20)
+for nm,pos,front,want,*aim in(('fusion reactor',(186,156,165),'south','reborncore|techreborn',(0,.5,-.45)),('lapotronic storage',(60,136,30),'south','reborncore|techreborn'),('industrial grinder',(152,152,168),'south','reborncore|techreborn'),('blast furnace',(213,145,18),'west','reborncore|techreborn'),
+        ('deuterium centrifuge',(145,152,180),'north','reborncore|techreborn'),('energized sawmill',(183,153,199),'east','jddev0'),('crafter',(230,153,152),'south','rftools'),('drawer controller',(37,143,-30),'east','null|storagedrawers'),
+        ('market',(-98,173,-196),'north','farmingforblockheads'),('cooking table',(35,166,-24),'north','cookingforblockheads'),('waystone',(55,167,-35),'south','waystones'),('research table',(-152,53,-141),'north','raft'),('beacon',(133,164,-52),'south','Beacon')):
+    q=spot(nm,pos,front,want,True,20,aim=aim[0] if aim else (0,0,0))
+    if nm=='waystone' and q: q[2:2]=[{'use':1,'t':30},{'esc':1,'t':6}]      # the first click only discovers it
+    G+=q
 add('screens',*G)
 # --- night: do monsters appear in the districts?  Counted by the helper mod of the local server
 SITES=[('court',(60.5,160,34.5)),('works',(62.5,135,30.5)),('deep',(60.5,119,14.5)),('forge',(189.5,143,10.5)),('tech',(168.5,151,180.5)),('grid',(226.5,151,150.5)),('farm',(60.5,147,150.5)),('village',(-98.5,173,-186.5)),('villa',(-140.5,173,-40.5)),('sakura',(-205.5,170,-10.5)),('beach',(-126.5,67,-160.5)),('end',(195.5,201,-131.5)),('winter',(60.5,177,-160.5)),('wizard',(-46.5,188,76.5)),('hallow',(-46.5,174,184.5)),('wild',(-180.5,195,170.5))]
@@ -115,12 +118,27 @@ q=[{'c':'gamemode creative @p','t':2},{'c':'gamerule spawn_monsters','t':2},{'c'
 for nm,c in SITES: q+=[tpf(c,(0,0)),{'w':420},{'c':f'dcbase mobs {OX} {OZ}','t':6}]
 add('night',*q,{'c':'time set 5000','t':4},{'c':'difficulty normal','t':2})
 # --- the portals to other worlds
-add('worlds',tpf((-150.5,68,-208.5),(0,0),4),{'w':160},{'c':'data get entity @p Dimension','expect':'raft:raftdim','name':'raft portal leads to the Endless Sea'},{'shot':'endless_sea'},
+add('worlds',{'c':'gamemode creative @p','t':4},{'hud':True},tpf((-150.5,68,-208.5),(0,0),4),{'w':160},{'c':'data get entity @p Dimension','expect':'raft:raftdim','name':'raft portal leads to the Endless Sea'},{'shot':'endless_sea'},
     {'c':'execute in minecraft:overworld run tp @p '+' '.join(str(q) for q in (HOME[0]+OX,HOME[1],HOME[2]+OZ)),'t':60},tpf((60.5,120,-4.5),(0,0),4),{'w':200},{'c':'data get entity @p Dimension','expect':'mining_world','name':'mining portal leads to the mining dimension'},{'shot':'mining_world'},
     {'c':'execute in minecraft:overworld run tp @p '+' '.join(str(q) for q in (HOME[0]+OX,HOME[1],HOME[2]+OZ)),'t':60})
+# --- the furnished rooms of the ships, the pagoda and the mill (rooms.json: name, camera, target)
+R=[{'hud':False},{'c':'gamemode spectator @p','t':5},{'rd':6,'t':5}]
+for n,c,t in json.load(open(BASE+os.environ.get('ROOMS','rooms.json'))):
+    yaw,pit=look(c,t); R+=[{'tp':[round(c[0]+OX,2),round(c[1]-1.62,2),round(c[2]+OZ,2),yaw,pit],'t':12},{'w':16},{'drawn':1},{'w':4},{'shot':'room_'+n}]
+add('rooms',*R,{'hud':True},{'c':'gamemode creative @p','t':4},{'rd':8,'t':5})
 if __name__=='__main__':
     import os
     if os.environ.get('ONLY'): T=[q for q in T if q['mod'] in os.environ['ONLY'].split(',')]
+    last=None       # after a long jump the client first has to receive and draw the surroundings
+    for t in T:
+        if t['mod'] in('worlds','night','halls','flight','elevators'): last=None; continue
+        n=[]
+        for i,q in enumerate(t['steps']):
+            n.append(q)
+            if 'tp' in q:
+                far=last is None or math.dist(q['tp'][:3],last)>40; last=q['tp'][:3]
+                if far and not any('drawn' in r for r in t['steps'][i+1:i+3]): n+=[{'w':12},{'drawn':1},{'w':6}]
+        t['steps']=n
     P=dict(setup=['time set 5000','weather clear','gamerule advance_time false','gamerule advance_weather false','gamemode creative @p'],tests=T)
     if len(sys.argv)>2: tour=json.load(open(BASE+f'out/{sys.argv[2]}.plan.json')); P['tests']=tour['tests']+[dict(mod='between',steps=[{'c':'gamemode creative @p','t':4},{'hud':True},{'rd':8,'t':10}])]+T
     json.dump(P,open(BASE+f'out/{name}.plan.json','w'))

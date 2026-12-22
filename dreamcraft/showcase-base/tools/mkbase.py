@@ -20,6 +20,10 @@ def world(nb,ox,oz):
     nb=re.sub(r'<<(-?\d+),(-?\d+),(-?\d+)>>',lambda m:f'{int(m[1])+ox},{m[2]},{int(m[3])+oz}',nb)
     nb=re.sub(r'<<x ([-\d ]+)>>',lambda m:','.join(str(int(q)+ox) for q in m[1].split()),nb); nb=re.sub(r'<<z ([-\d ]+)>>',lambda m:','.join(str(int(q)+oz) for q in m[1].split()),nb)
     assert '<<' not in nb,nb[:200]; return nb
+MOVES=re.compile(r'(^|:|_)(air|cave_air|water|lava|bubble_column|grass_block|dirt|mycelium|podzol|farmland|dirt_path|fire|soul_fire|snow|ice|leaves|vines?|vines_plant|crop|crops|sapling|bush|grass|fern|kelp|kelp_plant|seagrass|\w*nylium|end_moss|\w*eyeblossom|sculk\w*|redstone_wire)$|leaves|sand$|gravel$|_crop')
+def sample(v,b,s,cells,rnd,n):
+    """n cells of the design to look at right after the build: what the design has set and what does not change by itself"""
+    ok=np.array([bool(q) and not MOVES.search(q.split('[')[0]) for q in s]); m=ok[v]&(v!=b); q=np.argwhere(m if cells is None else m&cells); return q[rnd.choice(len(q),min(n,len(q)),replace=False)] if len(q) else q
 def functional(v,s):
     """chunks (of the claim, 34x31) that hold machines, cables or storage"""
     f=np.array([bool(FUNC.match(q)) for q in s]); m=f[v].any(0); return [(cx,cz) for cx in range(34) for cz in range(31) if m[cz*16:cz*16+16,cx*16:cx*16+16].any()]
@@ -65,20 +69,28 @@ def main(out,per=4000):
         if len(L)==1 and not E: continue
         K.append((k,x0-HX+ox,z0-HZ+oz,x1-HX+ox-1,z1-HZ+oz-1,L)); total+=len(L)
     def w(name,lines): open(f'{d}/{name}.mcfunction','w').write('\n'.join(lines)+'\n')
-    size=0
+    size=0; rnd=np.random.default_rng(7); LOOK=[]
+    def look(q):
+        """commands that note every cell of q (y,z,x) with another block than the design's (its number goes into the storage base:v)"""
+        R=[]
+        for y,z_,x in q.tolist(): LOOK.append((x-HX,y+Y0,z_-HZ,s[v[y,z_,x]])); R.append(f'execute unless block {x-HX+ox} {y+Y0} {z_-HZ+oz} {s[v[y,z_,x]].split("[")[0]} run data modify storage base:v bad append value {len(LOOK)-1}')
+        return R
     for a,(k,wx0,wz0,wx1,wz1,L) in enumerate(K):
+        box=np.zeros(v.shape,bool); box[:,wz0-oz+HZ:wz1-oz+HZ+1,wx0-ox+HX:wx1-ox+HX+1]=True; w(f't/{k}v',look(sample(v,b,s,box&~late&(sim==v),rnd,500))+[f'execute unless entity @e[tag=dcb{k}] run data modify storage base:v noent append value {k}' for _ in (0,) if any(q.startswith('summon') for q in L)])     # sim==v: not the cells that stay as they are because they are hidden in the rock
         ch=[(cx*16+8,cz*16+8) for cx in range(wx0>>4,(wx1>>4)+1) for cz in range(wz0>>4,(wz1>>4)+1)]; nxt=f'base:t/{K[a+1][0]}' if a+1<len(K) else 'base:end'; N=(len(L)+per-1)//per
         w(f't/{k}',[f'forceload add {wx0} {wz0} {wx1} {wz1}',f'schedule function base:t/{k}w 2s'])
         w(f't/{k}w',[f'execute unless loaded {x} 64 {z} run return run schedule function base:t/{k}w 1s' for x,z in ch]+[f'say BASE tile {a+1}/{len(K)}',f'schedule function base:t/{k}s0 1t'])
         for m in range(N):
             w(f't/{k}p{m}',L[m*per:(m+1)*per]); size+=sum(len(q)+1 for q in L[m*per:(m+1)*per]); parts+=1
             w(f't/{k}s{m}',[f'execute positioned {ox}.0 0 {oz}.0 run function base:t/{k}p{m}',f'schedule function base:t/{k}s{m+1} 4t' if m+1<N else f'schedule function base:t/{k}e 20t'])
-        w(f't/{k}e',[f'forceload remove {wx0} {wz0} {wx1} {wz1}',f'function {nxt}'])
-    w('go',[f'function base:t/{K[0][0]}']); R_=rects(FC); fl=[f'forceload add {a*16-HX+ox} {b*16-HZ+oz} {c*16-HX+ox} {e*16-HZ+oz}' for a,b,c,e in R_]; print('forced chunks',len(FC),'in',len(fl),'rectangles, late cells',len(LC))
+        w(f't/{k}e',[f'function base:t/{k}v',f'forceload remove {wx0} {wz0} {wx1} {wz1}',f'function {nxt}'])
+    w('go',['data modify storage base:v bad set value []','data modify storage base:v noent set value []','data modify storage base:v done set value 0b',f'function base:t/{K[0][0]}']); R_=rects(FC); fl=[f'forceload add {a*16-HX+ox} {b*16-HZ+oz} {c*16-HX+ox} {e*16-HZ+oz}' for a,b,c,e in R_]; print('forced chunks',len(FC),'in',len(fl),'rectangles, late cells',len(LC))
     w('end',fl+['schedule function base:endw 2s']); w('endw',[f'execute unless loaded {a*16-HX+ox+8} 64 {b*16-HZ+oz+8} run return run schedule function base:endw 1s' for a,b in FC]+['say BASE networks','schedule function base:late 5t'])
     LL=[f'setblock ~{x-HX} ~{y+Y0} ~{z-HZ} {short[v[y,z,x]]}{BE.get((x-HX,y+Y0,z-HZ),"")} strict' for y,z,x in LC]; N=(len(LL)+per-1)//per
     for m in range(N): w(f'late{m}',LL[m*per:(m+1)*per])
-    w('late',[f'execute positioned {ox}.0 0 {oz}.0 run function base:late{m}' for m in range(N)]+['say BASE DONE']); sim[late]=v[late]
+    w('late',[f'execute positioned {ox}.0 0 {oz}.0 run function base:late{m}' for m in range(N)]+['schedule function base:check 40t']); sim[late]=v[late]
+    w('check',look(np.array(LC)[rnd.choice(len(LC),min(400,len(LC)),replace=False)])+['execute store result storage base:v n int 1 run data get storage base:v bad','execute store result storage base:v e int 1 run data get storage base:v noent','data modify storage base:v done set value 1b','function base:rep with storage base:v'])
+    w('rep',[f'$say BASE DONE, {len(LOOK)} blocks looked at, wrong $(n), areas without figures $(e)']); json.dump(LOOK,open(out+'/../'+os.path.basename(out)+'.look.json','w'))
     hid=(T==-2)|(T==-3); wrong=(sim!=v)&~hid&~((v==b))|((sim!=v)&(v==b)&~hid&~base_unknown)
     rk_=np.concatenate([rock,[True]]); hb=hid&(sim!=v)&~(rk_[np.minimum(sim,n)]); print('commands',total,'parts',parts,'MB',round(size/1e6,2),'tiles',len(K),'| simulated: wrong',int(wrong.sum()),'hidden not rock',int(hb.sum()),'|',round(time.time()-t0,1),'s')
     return sim

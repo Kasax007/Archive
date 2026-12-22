@@ -38,6 +38,8 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `tools/mkscan.py`, `merge.py`, `scanread.py` | lesen, was auf dem Grundstück wirklich steht, und schützen es |
 | `tools/stor.py`, `pwr.py`, `leaks.py`, `dark.py`, `texts.py`, `cmdcheck.py`, `cover.py` | Prüfungen am Entwurf: Lagernetz, Strom, Lecks, Dunkelstellen, Schilder, Befehle, gezeigte Mods |
 | `tools/srvrun.py`, `cmp.py`, `lost.py`, `nets.py`, `mach.py`, `fluids.py`, `ents.py`, `sprof*.py` | Probebau auf dem Testserver und Auswertung |
+| `design/d_feet.py`, `tools/walk.py`, `t_net.py` | Fußwege: Gehmodell (halbe Stufen, Aufzüge, Leitern), schließt Lücken an Brückenenden, prüft 33 Orte vom Hof aus |
+| `tools/envs.py`, `mobsum.py`, `livewatch.py` | Energie der Schutzfelder und des gemeinsamen Speichers / Monster im Nachttest / Beobachtung des Servers (liest nur) |
 | `tools/act.py`, `tour.py`, `nightadd.py`, `duo.sh` | Rundgang und Funktionstests mit dem echten Spiel-Client |
 | `tools/lim.sh` | führt eine Nebenrechnung mit Speichergrenze aus, wenn Server und Client laufen |
 | `helper/` | kleine Mod nur für den Testserver: Volumen speichern, Haltbarkeit prüfen, Monster zählen |
@@ -74,6 +76,13 @@ Leuchtfeuer für das kabellose Terminal verbunden.
   bei Hitze 0 und liefert 260 E/t.
 - **RFTools-Umgebungsregler** mit dem Friedlich-Modul halten Monster fern (Reichweite bis 100 Blöcke, 0,001 E je Block
   und Tick). Neun davon stehen verborgen im Fels.
+- **Energie der Schutzfelder:** Kosten je Tick = Summe der Modulwerte × π × Radius² × Höhe × 0,75 (Flug 0,004, Federfall
+  und Sättigung 0,001, Friedlich 0,0015, Glück 0,002). Eine Seite eines Dimensionsspeichers (Tech Reborn, IDSU) liefert
+  höchstens 8.192 E/t; braucht ein Feld mehr, schaltet es ständig aus und an. `RF.environment` senkt die Höhe
+  deshalb selbst. Alle 26 Felder zusammen brauchen ~150.000 E/t. Der Fusionsreaktor (613.580 E/t) speist über acht
+  Dimensionsspeicher ein; mit vier lief der gemeinsame Speicher leer und im Dorf standen Monster.
+- **Wendeltreppen und Brücken:** Halbe Stufen, je Umdrehung höchstens 6–9 Blöcke Höhe, sonst fehlt Kopffreiheit
+  (`arch.helix`). Brücken steiler als 0,5 sind zu Fuß nicht begehbar, dort hängen Wendeltreppen (`skystair`).
 - **Aufzüge und Tests:** Die Aufzug-Mod liest die Sprungtaste einmal je Tick und nie bei Zuschauern. Ein Testklick muss
   deshalb länger als einen Tick dauern.
 - **Regionsdateien:** Halbfertige Nachbar-Chunks belegen je 4 KiB. Kopien in die Mitte einer Region legen, damit die Datei

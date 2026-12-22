@@ -1,5 +1,16 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 22.12.2026 (21:45 UTC, Community-Server auf V1.8.0).** Der Server läuft seit 21:42 UTC mit V1.8.0 (269 Mods, 597 Quests,
+27 von 27 Prüfungen bestanden, rund vier Minuten offline). Die Absturzschleife vom Abend ist behoben (Details in 01, „Absturzschleife
+am 22.12.2026“). Quest Icons 1.3.15 ist gebaut und auf dem Testserver geprüft, aber nicht hochgeladen.
+**Für dich offen:**
+- Die Beschreibung und den neuen Kurztext für V1.8.0 auf CurseForge einfügen (Übergabeseite „CurseForge Beschreibungen“).
+- Freigabe für Quest Icons 1.3.15 (drei Korrekturen: Absturz durch Steinbruch und Tesserakt, Tech-Reborn-Last, Rauswurf nach
+  dem Wiedereinstieg neben einem Plattenspieler).
+- Entscheiden, welche alten Sicherungen vom Server dürfen: Welt-Archive vor V1.6.12 bis V1.8.0 (zusammen 31 GB) und die alte
+  1.20.1-Welt (30,7 GB). Ohne dein OK bleibt alles liegen.
+- `ledger.sqlite` ist auf 750 MB gewachsen. Ledger kann alte Einträge löschen (`/ledger purge`); auch das nur mit deinem OK.
+
 **Stand 18.12.2026 (02:40 UTC, Backup-Nachprüfung).** Seit dem 15.12. kommt weiter keine Tagessicherung. Sechs
 Abfragen (12, 9, 12, 12, 8 und 13 Einträge) ergeben zusammen 13 Sicherungen vom 3.12. bis 15.12.; die neueste ist vom
 15.12., 02:01 UTC. Für den 16., 17. und 18.12. gibt es keine. Von der 26.3-Welt hat Bisect damit noch gar keine

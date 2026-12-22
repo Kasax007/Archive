@@ -2402,3 +2402,16 @@ Release-Check (Abschnitt V1.6.12).
 - **Dauerhaft:** Quest Icons 1.3.15 (noch nicht hochgeladen) bekommt den Schalter `quarryplus_energy_overflow`.
 - **Offen:** Die zwei Abstürze haben 20 Kabel dieses Spielers abgeschaltet. `/neruina resume block_entity <x y z>` weckt sie,
   sobald der Bereich geladen ist.
+
+### Update auf V1.8.0 (22.12.2026, 21:08–21:42 UTC)
+
+- **Ablauf:** Bisects Katalog hatte V1.8.0 um 20:57 UTC, rund fünf Stunden nach der Markierung auf CurseForge. Acht Spieler
+  waren online, deshalb 30 Minuten Countdown im Chat (Hinweise bei 30, 20, 10, 5, 2 und 1 Minute).
+- **Ausfall:** rund vier Minuten (gestoppt 21:38:36, wieder da 21:42:30 UTC). Davor hat das Werkzeug die Welt gesichert:
+  `/sicherung-vor-1.8.0/`, 12,87 GB.
+- **Danach geprüft, 27 von 27:** 269 Mods wie im Server-Pack, 597 Quests in 22 Kapiteln, alle sieben Pack-Korrekturen aktiv,
+  Chunk-Loader-Grenzen, `/rtp` bis 10.000 Blöcke, `/repair`, Markt, Nether-Fix. Kein Fehler außer der bekannten, harmlosen
+  Meldung von Walkers. Nach einer Minute waren vier Spieler wieder da.
+- **Mit eingespielt** (liegen nicht im Pack, Bisects Installation löscht sie): die zwei Einstellungen gegen die Absturzschleife
+  (oben) und `config/ledger.toml` mit `sourceBlacklist = ["command"]`. Letzteres gilt nur, bis die Schaubasis steht: Ledger würde
+  sonst jeden gebauten Block einzeln aufschreiben. Danach wieder `[]`.

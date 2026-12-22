@@ -579,3 +579,21 @@ siehe Abschnitt 18).
   - Selbsttest 198/198 auf demselben Code (15.12.).
   - Im Dreamcraft-Pack mit der Release-Jar: Loot-Kisten 0 von 12 ohne Beute (1.3.6: 12 von 12)
     (`research/dreamcraft-v1610-2026-12-16/`).
+
+## 19. Quest Icons 1.3.8 bis 1.3.14 (16. bis 22.12.2026, nur Fabric 26.3)
+
+| Version | Datei | Inhalt |
+| --- | --- | --- |
+| 1.3.8 | Wochenrunde 18.12. | `key_migrations` (Tasten in einem Update verlegen, ohne die Wahl des Spielers anzufassen), `default_servers` (eigener Server in der Mehrspielerliste) |
+| 1.3.9 | 10414350 | `pack_fixes`: Korrekturen für andere Mods an einer Stelle, jede hinter einem Schalter, ab Werk aus. Dabei: `axolotl_legacy_variant`, `decocraft_sink_loop`, `betterend_tree_fur`, `farming_market_displays` |
+| 1.3.10 | 10435542 | `lang_skip_broken_files`: eine kaputte Sprachdatei eines Mods macht nicht mehr die ganze Sprache kaputt (Koreanisch) |
+| 1.3.11 | nur auf dem Server | `ledger_fake_players`: Maschinen anderer Mods legen Ledger nicht mehr lahm |
+| 1.3.12 | 10500553 | Quest-Teams: Beitreten führt den Fortschritt zusammen, Verlassen behält eine Kopie, der Besitzer benennt um |
+| 1.3.13 | 10501224 | Auswahl beim Beitritt (combine, team, mine, fresh), `ledger_container_close`, `worldgen_read_warnings` |
+| 1.3.14 | 10524291 | Rezept- und Bauplan-Bilder im Questtext (`{grid:…}`), `vein_miner_key`, `missing_names`, `rftools_claims` |
+
+- **In Arbeit: 1.3.15** mit drei weiteren Schaltern: `chunk_refresh_kick` (Rauswurf „Network Protocol Error“ beim Respawn neben
+  einem Plattenspieler), `techreborn_recipe_lookup` (Tech-Reborn-Maschinen suchen nicht mehr in jedem Tick alle Rezepte ab) und
+  `quarryplus_energy_overflow` (Absturz vom 22.12., siehe 01). Hochgeladen wird sie erst nach deiner Freigabe.
+- Die Regel dahinter: Korrekturen für andere Mods kommen in Quest Icons statt in geänderte Jars, weil ein CurseForge-Pack keine
+  fremden Jars enthalten darf.

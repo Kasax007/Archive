@@ -973,3 +973,17 @@ Compat-Mixins für BetterEnd und den Market von Farming for Blockheads.
 - **Hochgeladen:** CurseForge **10350877** „Beach Craft 3.4.12 (Minecraft 26.3)“ (07:52, freigegeben 08:02 UTC), zwei
   Tage vor der geplanten Wochenrunde, zusammen mit Quest Icons 1.3.7 und Dreamcraft V1.6.10. Der Nutzer wollte nach
   V1.6.9 alle fertigen Fixes sofort draußen haben.
+
+## 17. Beach Craft 3.4.13 bis 3.4.15 (16. bis 22.12.2026, nur Fabric 26.3)
+
+- **3.4.13** (10356216): Verkohltes und versengtes Holz aus The Graveyard ergibt 4 Bretter, und die Bretter zählen als Bretter.
+- **3.4.14** (10414351): Die zwei Korrekturen für andere Mods (BetterEnd-Bäume, Markt) sind nach Quest Icons 1.3.9 umgezogen.
+- **3.4.15** (10524292): Vorschläge eines Spielers, alle umgesetzt.
+  - **Seesterne:** Leuchtseestern in fünf Farben (Seestern plus Leuchttinte, Glow Jelly oder Glow Goop), Farbstoff aus Seesternen,
+    Trank der Unterwasseratmung, Seestern-Eintopf (Glück II für 5 Minuten, hilft beim Angeln). Die Seesterne von Naturalist und This Rocks
+    gehen überall mit (Tag `c:starfish`).
+  - **Reis:** Gekochter Reis von Beach Craft, Farmer's Delight, Rustic Delight und Ube's Delight ist austauschbar.
+  - **Kokosnuss:** Die Kokosnüsse von Beach Craft und Ecologics sind austauschbar. Eine ganze Nuss ergibt 2 Stücke, auf dem
+    Schneidebrett 3.
+  - **Test:** 288 von 288 Prüfungen mit den anderen Mods, 107 von 107 allein.
+- **Branches:** `release/3.4.15` = `26.3` = `2aceef3f`.

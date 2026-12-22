@@ -1904,6 +1904,30 @@ Release-Check 11/11), hochgeladen und freigegeben am 19.12.: Quest Icons 1.3.10 
 10435640. Community-Server seit 21:12 UTC auf V1.7.2 (261/261 Mods aus dem markierten Server-Pack, 461 Quests;
 ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repariert und fortgesetzt).
 
+## V1.8.0 (22.12.2026, hochgeladen: Client 10526378, Server-Pack 10527047): RFTools, Nameless Trinkets, eigene Vein-Miner-Taste
+
+- **Neu im Pack:** Nameless Trinkets und alle acht RFTools-Mods (Base, Power, Utility, Builder, Storage, Control, Dimensions
+  und McJtyLib), dazu 33 Mod-Updates. Der Client hat 328 Mods und 2 Shader, der Server-Pack 269 Mods. (Profet's Veinminer
+  und Iron Furnaces kamen schon mit V1.7.3, ihre Quests kommen jetzt.)
+- **Quests: 597 in 22 Kapiteln.**
+  - 114 neue Quests zu RFTools (vier Kapitel) und Nameless Trinkets. Die RFTools-Reihe führt vom ersten Generator über
+    Lager, Builder, Schild und Umgebungsregler bis zur eigenen Dimension.
+  - Das Mining-Portal ist Schritt für Schritt erklärt, mit Rezept- und Bauplan-Bildern im Questtext.
+  - Iron Furnaces hat 13 Quests, der Veinminer steht im Prolog, vier Quests drehen sich um Seesterne und Kokosnüsse.
+- **Vein Miner:** eine eigene Taste in der Steuerung (links neben der 1), Schleichen geht weiter. Die Taste kommt aus Quest
+  Icons 1.3.14 (Schalter `vein_miner_key`).
+- **RFTools und Claims:** Builder, Schild und Absorber fragten Open Parties and Claims nicht. Der Schalter `rftools_claims`
+  in Quest Icons 1.3.14 ergänzt das (19 Prüfungen im Spiel).
+- **Bewusst anders:**
+  - DecoCraft bleibt auf 4.0.3. Die Version 4.0.6 stürzt mit Sodium Extra 0.9.7 bei jedem Client ab.
+  - Vier Sanduhren von Nameless Trinkets sind aus, weil sie die Geschwindigkeit des ganzen Servers ändern.
+  - Der Server-Pack kommt ohne spark, fzzy_config und creativecore: CurseForge nimmt höchstens 500 MiB je Datei.
+  - Die Taste der Chunk Loaders liegt wieder auf F10.
+- **Was Spieler wissen sollten:** Alle RFTools-Mods sind Betas. Auf Fabric gibt es weder das Handbuch noch die
+  Sicherheits-Items. Eine neue Dimension ließ den Testclient einmal 13 Sekunden stehen.
+- **Geprüft:** Release-Check gegen V1.7.3 111 von 114, Nachläufe 91 von 92 und 6 von 6 (Gründe der Abweichungen stehen in der
+  Vergleichsbasis), der verkleinerte Server-Pack 63 von 63. Vergleichsbasis: `research/dreamcraft-releases/V1.8.0`.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.
@@ -2363,3 +2387,18 @@ Release-Check (Abschnitt V1.6.12).
   war grün: Quest Icons 1.3.13, beide Korrekturen aktiv, Nether-Korrektur, `/repair`, voller Markt, RTP und
   Chunk-Loader-Grenzen. Das Log bleibt jetzt klein, und Befehlsantworten sind wieder lesbar.
 
+### Absturzschleife am 22.12.2026: Steinbruch, Tesserakt und Tech-Reborn-Kabel
+
+- **Was passierte:** Der Community-Server stürzte um 19:56 und 19:57 Uhr (MEZ) ab und blieb aus, bis 21:17 Uhr. Ein Spieler
+  hatte einen Steinbruch (QuarryPlus) über einen Tesserakt mit Glasfaserkabeln von Tech Reborn verbunden.
+- **Ursache:** Tech Reborn fragt jeden Verbraucher, ob er „beliebig viel“ Strom nimmt. QuarryPlus rechnet diese riesige Zahl
+  um, und das Ergebnis läuft über: Aus „alles“ wird „minus eins“. Ein Tesserakt prüft die Antwort und meldet einen Fehler. Der
+  Mod Neruina schaltet das Kabel dann ab, damit der Server weiterläuft; nach zehn solchen Kabeln beendet er den Server.
+- **Korrektur auf dem Server:** zwei Einstellungen, keine neue Mod-Version.
+  - `config/quarryplus.toml`: `rebornEnergyConversionCoefficient` von `0.0625` auf `0.0625000015`. Damit bleibt das Ergebnis der
+    Umrechnung positiv, und der Steinbruch lädt normal. Für Spieler ändert sich nichts Messbares.
+  - `config/neruina.json5`: `ticking_exception_threshold` von 10 auf 500, damit ein einzelner Fehler den Server nicht mehr beendet.
+- **Geprüft:** Auf dem Testserver kommt mit dem alten Wert derselbe Absturz, mit dem neuen lädt der Steinbruch voll, ohne Fehler.
+- **Dauerhaft:** Quest Icons 1.3.15 (noch nicht hochgeladen) bekommt den Schalter `quarryplus_energy_overflow`.
+- **Offen:** Die zwei Abstürze haben 20 Kabel dieses Spielers abgeschaltet. `/neruina resume block_entity <x y z>` weckt sie,
+  sobald der Bereich geladen ist.

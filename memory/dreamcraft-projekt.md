@@ -1784,3 +1784,80 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
   Plattenlimit des Servers ist 0 (= unbegrenzt). Die Tages-Logs rollen um Mitternacht Serverzeit (MEZ) um. Darum war
   `latest.log` am Abend wieder klein und `players online` lesbar.
 
+
+## Stand 22.12.2026 (20:30 UTC) – Dreamcraft V1.8.0 mit Quest Icons 1.3.14 und Beach Craft 3.4.15
+
+- **Auftrag des Nutzers (22.12., 09:22 UTC):** eigene Vein-Miner-Taste in Quest Icons (sichtbar in der Steuerung), Quests
+  zum Mining-Portal, zu Iron Furnaces und zum Veinminer (Prolog), alle Vorschläge eines Spielers zu Beach Craft (Reis,
+  Kokosnuss, Seesterne), Nameless Trinkets und **alle** RFTools-Mods mit ausführlicher Questreihe, dazu eine
+  Showcase-Basis auf dem Community-Server. Freigabe für QI, BC, Client und Server-Pack: „You can upload once ready.“
+- **Quest Icons 1.3.14** = 10524291 (26.3 = cadb16a): Pack-Korrekturen `vein_miner_key`, `missing_names`, `rftools_claims`
+  (Builder, Schild und Absorber von RFTools fragten Claims nicht), Rezeptbilder für alle Rezeptarten; 77 Unit-Tests.
+- **Beach Craft 3.4.15** = 10524292 (`release/3.4.15` = `26.3` = 2aceef3f): 288/288 mit anderen Mods, 107/107 allein.
+- **V1.8.0:** Client 10526378 (328 Mods + 2 Shader), Server-Pack 10527047 (269 Mods), beide freigegeben, vom Nutzer um 15:48
+  UTC markiert. 597 Quests in 22 Kapiteln, 114 davon zu Nameless Trinkets und RFTools. Release-Check rc180 111/114, rc180b
+  91/92, rc180c 6/6, schlanker Server-Pack rc180d 63/63; Vergleichsbasis `research/dreamcraft-releases/V1.8.0`.
+- **DecoCraft bleibt auf 4.0.3:** 4.0.6 stürzt zusammen mit Sodium Extra 0.9.7 bei jedem Client ab.
+- **CurseForge nimmt höchstens 500,0 MiB je Datei.** Der Server-Pack lag darüber: spark, fzzy_config und creativecore sind
+  nicht mehr drin (für den Server nicht nötig), `weekly_upload.py` bricht ab 499 MiB ab. Nächste Reserve wären Ledger
+  (19,0 MiB) und fabric-language-kotlin (8,0 MiB), nur mit OK des Nutzers.
+- **Grenzen, die Spieler merken:** alle acht RFTools-Mods sind Betas; auf Fabric gibt es kein Handbuch und keine
+  Sicherheits-Items; eine neue RFTools-Dimension ließ den Testclient einmal 13 s stehen. Vier Sanduhren von Nameless
+  Trinkets sind aus, weil sie die Tickrate des ganzen Servers ändern (Rückweg in der README von `dreamcraft-fixes`).
+  Auf dem Live-Server nie `/rftoolsdim create|tp|setpower`: die Befehle schalten Minecrafts Entwickler-Schalter ein.
+- Die Taste der Chunk Loaders liegt wieder auf F10. Beschreibung und Kurztext für V1.8.0 liegen auf der Übergabeseite
+  „CurseForge Beschreibungen“ (Version 29), einfügen muss sie der Nutzer.
+
+## Stand 22.12.2026 (20:30 UTC) – Community-Server in der Absturzschleife: Steinbruch + Tesserakt + Tech-Reborn-Kabel
+
+- **Bild:** Abstürze 18:56:04 und 18:57:01 UTC, danach blieb der Server aus (Bisect startet nur einmal neu). Meldung
+  „Neruina has caught too many ticking exceptions“: zehn Ausnahmen an Glasfaserkabeln von Tech Reborn, jede
+  `Energy storage of class 'com.yogpc.qp.fabric.integration.RebornEnergyStorage' … returned '-1' for #insert()`.
+- **Ursache:** Tech Reborns Kabel fragen jeden Verbraucher mit `Long.MAX_VALUE`, wie viel er nimmt. QuarryPlus rechnet erst
+  in seine Einheit um (`maxAmount * conversionRate`, 62.500.000 bei Faktor 0,0625) und kappt danach. Das läuft über: bei
+  einem geraden Faktor kommt eine kleine negative Zahl heraus, geteilt -1. Direkt am Kabel fällt das nicht auf, ein
+  Tesserakt prüft die Antwort und wirft. Neruina schaltet das Kabel ab, das nächste Kabel wirft wieder, nach zehn Fehlern
+  beendet Neruina den Server. Jeder Neustart „verbraucht“ so zehn weitere Kabel (`neruina$errored:1b` im Blockdatensatz).
+- **Sofort-Korrektur (ohne neue Mod-Version):** `config/quarryplus.toml` → `rebornEnergyConversionCoefficient =
+  0.0625000015` (Faktor 62.500.001, ungerade: der Überlauf wird groß und positiv, die Kappung stimmt wieder). Der Wert
+  ändert für Spieler nichts Messbares. Dazu `config/neruina.json5` → `ticking_exception_threshold: 500` als Netz.
+  Nachgestellt auf dem Testserver: alter Wert = gleicher Absturz, neuer Wert = Steinbruch lädt voll, kein Fehler.
+- **Live seit 20:17:20 UTC**, danach fünf Spieler ohne neue Ausnahme. Die Datei `quarryplus.toml` liegt nicht im Pack, sie
+  übersteht also ein Pack-Update.
+- **Dauerhaft:** Quest Icons 1.3.15, Schalter `quarryplus_energy_overflow` (kappt das Angebot vor der Umrechnung).
+- Abgeschaltete Kabel weckt `/neruina resume block_entity <x y z>` (nur in geladenen Chunks).
+- Ein Server, der so abstürzt, beendet seine Java-Prozesse nicht von selbst (Mods lassen Threads offen): im Testlauf per PID
+  beenden.
+
+## Stand 22.12.2026 (20:30 UTC) – Showcase-Basis: Werkzeuge und Lehren
+
+Anleitung und Werkzeuge: `dreamcraft/showcase-base/` (README auf Deutsch). Privat bleiben Koordinaten, Seed, Spielernamen,
+Server-Id und alle erzeugten Pakete.
+
+- **Weg auf den Server:** Entwurf in Python → Datenpaket (`mkbase.py`, 250.000 Befehle mit `strict`, 16 Kacheln, 33 s) →
+  Dateien über das Panel → `/reload` bei leerem Server → `function base:go` → Selbstprüfung (8.400 Stichproben) → Paket
+  löschen. Das echte Gelände kommt über `mkscan.py`: Kopien der Bereiche in eine leere Dimension, drei Region-Dateien von
+  2,1 bis 2,9 MB (das Panel liest höchstens 4 MiB). Generalprobe 20:20–20:26 UTC: alles in 7 Minuten, 0 Blöcke falsch, 0
+  von 22 nachgestellten Spielerblöcken verloren.
+- **Ein leerer Server pausiert** (`pause-when-empty-seconds=60`): geplante Funktionen stehen dann still. `tick sprint N` von
+  der Konsole hält ihn wach, beim Beitritt eines Spielers `tick sprint stop`.
+- **Ein Datenpaket ohne `pack.mcmeta`** wird bei `/reload` still ignoriert („Found non-pack entry“).
+- **Ledger protokolliert auch `/setblock` und `/fill`:** vor einem großen Einbau `sourceBlacklist = ["command"]` in
+  `config/ledger.toml` (braucht einen Serverstart), danach zurück auf `[]`.
+- **Halb fertige Randchunks** machen Region-Dateien groß: Kopien in die Ecken der Regionen legen, 1.024 Blöcke
+  auseinander.
+- **Tech Reborn:** jede laufende Maschine filtert in jedem Tick alle 13.000 Rezepte (1,7 bis 2,8 ms), Übertakter ohne Strom
+  suchen endlos weiter; Hallen deshalb mit Spieler-Detektor und schaltbarer IDSU, sie laufen nur, wenn jemand da ist.
+  Schalter `techreborn_recipe_lookup` in QI 1.3.15 hebt die Suche auf.
+- **Tom's Storage:** ein Netz braucht mindestens einen Inventar-Verbinder an einem Kabel; Zierleisten (`trim`) leiten weiter;
+  ein Kabel-Verbinder der einen Seite gegenüber einem Inventar-Verbinder der anderen ist eine Brücke zwischen zwei Netzen.
+- **Easy Mob Farm:** Abgabe an jeder Seite außer oben, eine volle Farm hält an. **Storage Drawers:** `controller_io` nimmt
+  Trichter an; ohne Leerungs-Upgrade stoppt die Maschine, wenn das Fach voll ist (gewollt).
+- **Rauswurf „Network Protocol Error“ beim Respawn nahe der Basis:** ein Plattenspieler neben einer Kiste, Cooking for
+  Blockheads sucht beim Entladen des Chunks nach einem Kuhglas. In der Basis steht deshalb keiner; Schalter
+  `chunk_refresh_kick` in QI 1.3.15.
+- **Friedenszonen:** RFTools-Umgebungsregler mit dem Friedensmodul halten Monster fern, ohne unsichtbare Lichtblöcke.
+- **Blockzustände in Daten** (26.3): `"minecraft:stone"` oder `{id:…,properties:{…}}` in Kleinschreibung, die alte Form
+  mit `Name`/`Properties` scheitert.
+- **Speicher im Container:** Server und Client zusammen brauchen 13 von 16 GB. Daneben nichts Großes starten, sonst beendet
+  der Kernel den Client.

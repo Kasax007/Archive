@@ -55,7 +55,7 @@ def ground(F,R,A):
         g=(R[y]|path[V[y]])&~shut&(top<0); top[g&F[y+1]&F[y+2]]=y; shut|=~F[y]&~leaf[V[y]]
     return top,nm
 OWN=(-104,-60,-58,-14)     # the island with the player's own first base: hands off
-def own(c): return OWN[0]<=c[0]<=OWN[2] and OWN[1]<=c[2]<=OWN[3] and c[1]<176
+def own(c): return OWN[0]<=c[0]<=OWN[2] and OWN[1]<=c[2]<=OWN[3] and c[1]<176 or 53<=c[0]<=67 and 11<=c[2]<=24 and 157<=c[1]<=169     # nor a post in the middle of the grand stair
 def outdoor(L,O,F,R,A,busy,terrain=None,say=print,low=4):
     import d_lamp
     V=kit.V; top,nm=ground(F,R,A); way=np.array([bool(WAY.search(q)) for q in nm]); Z,X=np.nonzero(top>0); Y=top[Z,X]; at=lambda y,z,x:(int(x)-272,int(y)+32,int(z)-248)

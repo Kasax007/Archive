@@ -31,6 +31,10 @@ def halves(m):
     for x,y,z in cells(r'\[(.*,)?half=upper',own(),True):
         s=state(x,y,z); u=state(x,y-1,z)
         if u.split('[')[0]!=s.split('[')[0]: put1(x,y,z,'air'); N['upper half alone '+s.split('[')[0]]+=1
+    w=own(); w[:-1]=w[1:]&~w[:-1]; w[-1]=False      # wild plants whose upper half the design has replaced
+    for x,y,z in cells(r'\[(.*,)?half=lower',w,True):
+        s=state(x,y,z)
+        if state(x,y+1,z).split('[')[0]!=s.split('[')[0]: put1(x,y,z,'air'); N['lower half alone '+s.split('[')[0]]+=1
     for x,y,z in cells(r'^graveyard:.*(coffin|sarcophagus)\[.*part=foot',m,True):
         s=state(x,y,z); f=prop(s,'facing')
         for g in [f]+[q for q in D4 if q!=f]:

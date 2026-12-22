@@ -3,6 +3,7 @@ import sys, numpy as np, kit, os
 from kit import *
 from PIL import Image
 d=np.load(sys.argv[1],allow_pickle=True); m=np.array([sid(str(q)) for q in d['s']],np.uint16); kit.V[:]=m[d['v']]
+if os.path.exists(sys.argv[1].replace('.npz','.clime.npz')): import d_clime; d_clime.paint(np.load(sys.argv[1].replace('.npz','.clime.npz'))['C'])      # every isle in the colours of its climate
 W_,H_=800,560; L=sys.argv[3:]; n=len(L); S_=Image.new('RGB',(W_*2 if n>1 else W_,H_*((n+1)//2)))
 for i,q in enumerate(L):
     p=q.split(';'); c=[float(k) for k in p[0].split(',')]; l=[float(k) for k in p[1].split(',')]; fov=float(p[2]) if len(p)>2 and p[2] else 85; night='night' in p

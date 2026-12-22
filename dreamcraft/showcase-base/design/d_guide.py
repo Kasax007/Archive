@@ -14,12 +14,13 @@ PAGES=[
  ('Tech Isle','blue','Dome: the reactor.\nTeal hall: Tech Reborn.\nOrange hall: Energized Power and generators.\nGreen lab: RFTools, with screens and a hologram.\n\nOutside: a rocket and the solar field.'),
  ('Open-air plants','blue','Behind the dome stands a nuclear plant that starts when you walk in, with its substation.\n\nPipe Works: lava, water, belts and carts.\nPower garden: wind, water and lightning.\nRubber grove: sap.'),
  ('Harvest Isle','dark_green','Lamps, greenhouses and harvest robots keep the fields going day and night.\n\nThe animals of the barn live in small farm blocks. Everything flows into the vault.'),
- ('Ember Forge','dark_red','A volcano, a fortress and a steelworks: iron and coal go in, steel comes out.\n\nNether farms line the hall, nether wart grows in the glasshouse.'),
+ ('Ember Forge','dark_red','A volcano, a fortress and a steelworks: iron and coal go in, steel comes out.\n\nNether farms line the hall, nether wart grows in the glasshouse. South of it: the altar of a golem.'),
  ('End Spire','dark_purple','Shulkers, chorus and dragon lore on five floors.\n\nThe flight deck on top is a good place to spread your wings.'),
  ('Hollow Hill','dark_gray','Graves, crooked trees and a crypt below them. The monster farms down there bring bones, string, gunpowder and pearls.'),
  ('Coral Cove','dark_aqua','Beach Craft: huts, a raft with solar float, a lighthouse with wind watch, a volcano and the lagoon with its fishing station.\n\nThe driftwood portal leads to the Endless Sea.'),
  ('Magic and calm','light_purple','Crooked Tower: spells, runes, jewelry and enchanting.\n\nSakura Garden: tea house and a kitchen that cooks from the vault.\n\nWinter Market: lights, stalls and snow.'),
  ('People','dark_green','More than thirty traders wait in the market village.\n\nThe villa shows furniture from every mod that has some. Beacon Hill, the balloons and the Wild Island are for the view.'),
+ ('Seasons','gold','It is always spring at the citadel and in the Sakura Garden, always autumn on Harvest Isle, and snow falls on the Winter Market.\n\nSky, fog and music change from isle to isle.'),
  ('Quiet nights','dark_aqua','Wards hidden in the rock keep monsters away from every isle and from the balloons.\n\nThey are Environmental Controllers from RFTools, like the ones that let you fly here.'),
  ('It is yours','dark_purple','Move it, change it, tear it down and build it better.\n\nThe quest book knows the way to every single thing you see here.\n\nSweet dreams!')]
 def lines(s,bold=False):
@@ -44,6 +45,12 @@ def guide(x,y,z,f,up=1.35):
     text(x+.5+dx*.1,y+up,z+.5+dz*.1,f,'GUIDE','#ffd76a',.55)
 def build():
     guide(60,160,24,'south'); guide(-83,171,4,'north',.95+.4)
+    for x in(57,63): put1(x,160,24,'quartz_pillar[axis=y]'); put1(x,161,24,'potted_flowering_azalea_bush')      # two pillars frame the book at the foot of the grand stair
+    for z in(16,20):                                                                                         # lights let into two of its steps
+        for x in(56,60,64):
+            y=next(v for v in range(168,157,-1) if get(x,v,z)); put1(x,y,z,'pearlescent_froglight[axis=y]')
+    for x in(52,68):                                                                                         # and lanterns stand on its banisters
+        for z,y in((12,168),(16,166),(20,164),(23,162)): put1(x,y,z,'additionallanterns:purple_amethyst_lantern[hanging=false,on=true]')
     return len(PAGES)
 if __name__=='__main__':
     for h,c,b in PAGES: print(lines(h,True)+1+lines(b),h)

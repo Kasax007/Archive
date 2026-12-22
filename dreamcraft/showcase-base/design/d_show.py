@@ -385,6 +385,43 @@ def beacon():
 def LAMP(x,y,z): 
     from props import LAMP_Q
     LAMP_Q(x,y-1,z)
+# ------------------------------------------------------------------ nether isle
+GOLEM=[(2,1,-2,'s',''),(2,1,-3,'t',''),(1,1,-7,'b',''),(2,2,-3,'s',''),(2,2,-4,'t',''),(1,2,-6,'u',''),(1,2,-7,'b',''),(2,3,-4,'s',''),(2,3,-5,'b',''),(2,3,-6,'b',''),(1,3,-7,'S','south'),(0,3,-5,'b',''),(0,3,-6,'b',''),(2,4,-5,'S','in'),(2,4,-6,'S','in'),(0,4,-5,'b',''),(0,4,-6,'S','south'),(0,4,-4,'b',''),(0,5,-4,'l','')]
+def altar():
+    """altar of the Blackstone Golem (AdventureZ): four holders with their shards around the platform, the golem as it rises, banners of the piglins, a shadow chest.
+    It wakes only in the Nether; here it is the model to copy."""
+    X,Z,Y=204,52,142; PB='polished_blackstone'; R=random.Random(12)
+    fill(X-5,Y+1,Z-5,X+5,Y+9,Z+5,'air'); fill(X-5,Y,Z-5,X+5,Y,Z+5,PB)
+    for x in range(X-5,X+6):
+        for z in range(Z-5,Z+6):
+            for y in(Y-1,Y-2):
+                if get(x,y,z)==0: put1(x,y,z,'blackstone')
+    for x in range(X-4,X+5):
+        for z in range(Z-4,Z+5):
+            a,b=abs(x-X),abs(z-Z); put1(x,Y,z,'gilded_blackstone' if (a,b) in((4,4),(0,0),(2,2)) else PB if a==0 or b==0 or a==4 or b==4 else 'cracked_polished_blackstone_bricks' if R.random()<.18 else 'polished_blackstone_bricks')
+    H='adventurez:chiseled_polished_blackstone_holder'
+    for a,b in((0,-5),(0,5),(5,0),(-5,0)): put1(X+a,Y,Z+b,H,'{Items:[{Slot:0b,id:"adventurez:gilded_blackstone_shard",count:1}]}')
+    # the golem halfway out of the ground, block for block as the altar builds it
+    st='blackstone_stairs[facing=%s,half=%s,shape=straight,waterlogged=false]'
+    for x,y,z,k,f in GOLEM:
+        for s in((1,-1) if x else (1,)):
+            q={'s':st%('north','bottom'),'t':st%('south','top'),'b':'blackstone','u':'blackstone_slab[type=top,waterlogged=false]','l':'blackstone_slab[type=bottom,waterlogged=false]','S':st%(f if f!='in' else 'west' if s>0 else 'east','bottom')}[k]; put1(X+s*x,Y+y,Z+5+z,q)
+    for a in(-5,5):
+        for b in(-5,5): put1(X+a,Y+1,Z+b,'chiseled_polished_blackstone'); fill(X+a,Y+2,Z+b,X+a,Y+3,Z+b,'polished_blackstone_brick_wall'); put1(X+a,Y+4,Z+b,'soul_lantern[hanging=false,waterlogged=false]')
+    for a in range(-2,3):   # steps from the path
+        x,z=X+a,Z-6; fill(x,Y,z,x,Y+3,z,'air'); put1(x,Y,z,'polished_blackstone_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]'); 
+        if get(x,Y-1,z)==0: put1(x,Y-1,z,'blackstone')
+    for s in(-1,1):
+        x,z=X+4*s,Z-6; fill(x,Y,z,x+s,Y+2,z,'air'); put1(x,Y,z,'adventurez:piglin_flag[facing=%s]'%('east' if s>0 else 'west'))
+    x,z=X+7,Z; y=surf_(x,z,136,150)+1; put1(x,y,z,'gilded_blackstone'); put1(x,y+1,z,'adventurez:shadow_chest[facing=west,waterlogged=false]','{Items:[%s]}'%','.join('{Slot:%db,id:"%s",count:%d}'%(k,i,c) for k,(i,c) in enumerate((('adventurez:gilded_blackstone_shard',16),('minecraft:gold_ingot',64),('minecraft:netherite_scrap',12),('minecraft:ghast_tear',24),('minecraft:blaze_rod',64),('minecraft:magma_cream',64),('minecraft:gilded_blackstone',64),('minecraft:quartz',64),('minecraft:glowstone_dust',64)))))
+    for s in(-1,1): put1(x,surf_(x,z+s,136,150)+1,z+s,'polished_blackstone_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]'%('north' if s>0 else 'south'))
+    label(X+.5,Y+3.1,Z-5+.1,'north','ALTAR OF THE BLACKSTONE GOLEM','#ffcf5a',.5); label(X+.5,Y+2.75,Z-5+.1,'north','a gilded shard on each of the four holders wakes it, but only in the Nether','#ffffff',.26,False)
+def chalk_():
+    """glowing chalk arrows in the mining hub: from the lift to the portal"""
+    n=0
+    for x,z,o in((51,3,2),(53,1,2),(55,0,5),(57,0,5),(59,0,1)):
+        if get(x,119,z)==0 and get(x,118,z)!=0: put1(x,119,z,f'chalk:white_glow_chalk_mark[facing=up,orientation={o}]'); n+=1
+    return n
 # ------------------------------------------------------------------ single pieces
 def bits():
     """dragon head at the gate of the End, shulker boxes, heater and hazard stripes in the machine hall, trophies"""
@@ -397,6 +434,8 @@ def bits():
     import d_crypt as C
     x,z=C.X0+4+5*3,C.Z1
     if get(x,C.FY+2,z)==0: put1(x,C.FY+1,z,'chiseled_deepslate'); put1(x,C.FY+2,z,'mutantmonsters:mutant_skeleton_skull[powered=false,rotation=0]'); n+=1
+    x+=3   # and the cup of Lootr for a hundred opened treasure chests
+    if get(x,C.FY+2,z)==0: put1(x,C.FY+1,z,'chiseled_deepslate'); put1(x,C.FY+2,z,'lootr:trophy[facing=north]'); n+=1
     # End tower, second floor: shulker boxes filled with the spoils of the End
     for (x,z),(lo,hi) in zip(((212,-158),(220,-158),(212,-150),(220,-150)),(('shulker_box','purple_shulker_box'),('magenta_shulker_box','shulker_box'),('purple_shulker_box','pink_shulker_box'),('shulker_box','magenta_shulker_box'))):
         for v,(q,it) in enumerate(((lo,'minecraft:chorus_fruit'),(hi,'minecraft:end_rod'))):
@@ -404,7 +443,7 @@ def bits():
     # machine hall: the heater of Iron Furnaces beside the wall of furnaces
     put1(82,136,42,'ironfurnaces:heater'); label(81.95,137.15,42.5,'west','HEATER','#ffb36b',.28); n+=1
     return n
-def build(): cove(); mining(); volt(); lab(); yard(); glass(); beacon(); print('single pieces',bits())
+def build(): cove(); mining(); volt(); lab(); yard(); glass(); beacon(); altar(); print('chalk arrows',chalk_()); print('single pieces',bits())
 if __name__=='__main__':
     import time, sys
     t=time.time(); d=np.load('../full.npz',allow_pickle=True); m=np.array([sid(str(s)) for s in d['s']],np.uint16); kit.V[:]=m[d['v']]

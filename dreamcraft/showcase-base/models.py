@@ -224,9 +224,21 @@ def light(st):
     l=b.get('l',{})
     if k in l: return l[k]
     return 0 if l else b['lmax']
+CLIME=None      # (biome number of every cell of 4x4x4 blocks [y,z,x] from local -272/32/-248 on, {number:(grass,leaves,water)})
+def climate(vol,states,origin):
+    """every plant and every water that takes its colour from the biome gets a state of its own per biome"""
+    C,P=CLIME; i=lambda o,n,d,m:np.clip((np.arange(n)+int(o)-d)//4,0,m-1); lab=C[np.ix_(i(origin[1],vol.shape[0],32,C.shape[0]),i(origin[2],vol.shape[1],-248,C.shape[1]),i(origin[0],vol.shape[2],-272,C.shape[2]))]
+    out=vol.copy(); states=list(states); R={}
+    for n,s in enumerate(list(states)):
+        if not any(q and q[3] in(GRASS,FOL,WATER) for e in resolve(s) for q in e['faces'].values()): continue
+        m=vol==n
+        for l in np.unique(lab[m]):
+            if l: R[len(states)]=dict(zip((GRASS,FOL,WATER),P[int(l)])); out[m&(lab==l)]=len(states); states.append(s)
+    return out,states,R
 def write_scene(path,vol,states,origin):
     """vol: uint16 array [y,z,x]; states: list of state strings (index = id)"""
-    els=[]; st=[]; groups={}; virt={}; states=list(states)
+    els=[]; st=[]; groups={}; virt={}; states=list(states); hue={}
+    if CLIME is not None: vol,states,hue=climate(vol,states,origin)
     fl=[i for i,s in enumerate(states) if s.startswith('decocraft:filler')]
     if fl:
         import deco; vol=vol.copy(); src=vol.copy()
@@ -242,6 +254,7 @@ def write_scene(path,vol,states,origin):
     for n_,s in enumerate(states):
         E=resolve(s); bid=parse(s)[0]
         if n_ in back: E=deco.shift(E,back[n_][1])
+        if n_ in hue: E=[dict(e,faces={d:q and (*q[:3],hue[n_].get(q[3],q[3]),*q[4:]) for d,q in e['faces'].items()}) for e in E]
         g=groups.setdefault(bid,len(groups)); solid=0
         if len(E)==1 and E[0]['rot'] is None and E[0]['f']==(0,0,0) and E[0]['t']==(16,16,16) and len(E[0]['faces'])==6 and E[0]['kind']==0:
             if all((T.img[f[0]][...,3]>=250).all() for f in E[0]['faces'].values()): solid=1

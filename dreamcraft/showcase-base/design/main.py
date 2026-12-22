@@ -171,7 +171,7 @@ def homestair():
 def fam_(n): return tri(n)
 if __name__=='__main__':
     t=time.time(); build(); print('built',round(time.time()-t,1),kit.UNKNOWN,flush=True); import d_soil; print('plants moved to good ground, removed, snowy',d_soil.fix(),flush=True); import tech, d_vault, d_works, d_settle; X_=(set(tech.WIRES)|set(tech.EPW))&d_vault.CABLES; assert not X_,('power and storage lines in one cell',sorted(X_)[:20])
-    tech.lay_wires(); d_vault.lay_cables(); d_works.lsu(); connect(); import d_feet; d_feet.build(); print('hanging things',d_soil.hang()); d_settle.build(); import d_lamp; d_lamp.build(kit.TER); import d_signs; d_signs.build(); print('connected',round(time.time()-t,1),kit.UNKNOWN,flush=True)
+    tech.lay_wires(); d_vault.lay_cables(); d_works.lsu(); connect(); import d_feet; d_feet.build(); print('hanging things',d_soil.hang()); d_settle.build(); import d_glow; d_glow.build(); import d_lamp; d_lamp.build(kit.TER); import d_signs; d_signs.build(); import d_clime; clime=d_clime.build(); print('connected',round(time.time()-t,1),kit.UNKNOWN,flush=True)
     import os, json
     if os.environ.get('BASE_TERRAIN')=='live':      # what players have built in the claim stays, whatever the design wants there
         K=json.load(open('../terrain/keep.json')); C=[]
@@ -179,5 +179,5 @@ if __name__=='__main__':
             if new.split('[')[0].split(':')[-1] in('air','cave_air','void_air') or kit.S[get(x,y,z)]==new: continue
             C.append((x,y,z,new.split('[')[0],kit.S[get(x,y,z)].split('[')[0])); kit.BE.pop((x,y,z),None); put1(x,y,z,new); kit.BE.pop((x,y,z),None)
         print('built by players',len(K),'kept against the design',len(C),C[:40],flush=True)
-    import pickle; pickle.dump(dict(BE=kit.BE,ENT=kit.ENT,CABLES=d_vault.CABLES,FRAMED=d_vault.FRAMED,WIRES=tech.WIRES,EPW=tech.EPW),open('../'+os.environ.get('BASE_OUT','full')+'.pkl','wb'))
-    np.savez_compressed('../'+os.environ.get('BASE_OUT','full')+'.npz',v=kit.V,s=np.array(kit.S)); print('saved',round(time.time()-t,1),flush=True)
+    import pickle; pickle.dump(dict(BE=kit.BE,ENT=kit.ENT,CABLES=d_vault.CABLES,FRAMED=d_vault.FRAMED,WIRES=tech.WIRES,EPW=tech.EPW,CLIME=clime),open('../'+os.environ.get('BASE_OUT','full')+'.pkl','wb'))
+    np.savez_compressed('../'+os.environ.get('BASE_OUT','full')+'.npz',v=kit.V,s=np.array(kit.S)); np.savez_compressed('../'+os.environ.get('BASE_OUT','full')+'.clime.npz',C=clime); print('saved',round(time.time()-t,1),flush=True)

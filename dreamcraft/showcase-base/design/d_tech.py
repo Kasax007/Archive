@@ -14,11 +14,19 @@ def gdome(x,y,z,r,ribs=12,glass=GL,rib='white_concrete',ring=4,base=5,sq=.92):
     b=sh&(Y<=0); put(g,b,W1); put(g,b&(Y==0),HAZ if 0 else TEAL); put(g,b&(np.round(Y)==-2)&(da>2.0),CG)
     f=circle(x,z,r+1); o=f.m&~circle_mask(f,x,z,r); f.fill(o,y,y+1,DARK); return
 def circle_mask(f,x,z,r): return np.hypot(f.X-x,f.Z-z)<=r+.35
+def streaks(x,z,h,seed=17):
+    """bare concrete in the weather: fine ribs, grey streaks of rain below the crown and of damp above the ground"""
+    def f(px,pz,k):
+        b=int((math.atan2(pz-z,px-x)/(2*math.pi)+.5)*56)%56; t,u=rnd(b,1,0,seed),rnd(b,2,0,seed)
+        if u<.42 and k>=h-9-h*(.1+.45*t*t) or u>.72 and k<5+h*(.08+.28*t): return 'light_gray_concrete'
+        return 'calcite' if b%4==0 else 'white_concrete'
+    return f
 def cooling(x,y,z,r0,r1,r2,h,stripe=True):
     """hyperbolic cooling tower with a red-white crown and steam"""
+    wall=streaks(x,z,h)
     for k in range(h+1):
         t=k/h; tm=.72; q=((t-tm)/tm)**2 if t<tm else ((t-tm)/(1-tm))**2*.35; r=r1+(r0-r1)*q if t<tm else r1+(r2-r1)*((t-tm)/(1-tm))**1.6
-        c=circle(x,z,r); e=c.edge()|(c.edge(n=2)&(k<3)); col=Mix(('white_concrete',4),('light_gray_concrete',1.2),('smooth_quartz' if 0 else 'calcite',1.5),noise=5,seed=11)
+        c=circle(x,z,r); e=c.edge()|(c.edge(n=2)&(k<3)); col=None
         if k in(h-2,h-3,h-4) : col='red_concrete'
         if k in(h-5,h-6): col='white_concrete'
         if k in(h-7,h-8): col='red_concrete'
@@ -27,7 +35,9 @@ def cooling(x,y,z,r0,r1,r2,h,stripe=True):
             for a,b in zip(*np.nonzero(e)):
                 px,pz=int(c.x[b]),int(c.z[a]); an=math.atan2(pz-z,px-x); 
                 if abs((an/(math.pi/10)+.5)%1-.5)<.27 or k==4: put1(px,y+k,pz,DARK if k<4 else 'white_concrete')
-        else: c.fill(e,y+k,y+k,col)
+        elif col: c.fill(e,y+k,y+k,col)
+        else:
+            for a,b in zip(*np.nonzero(e)): px,pz=int(c.x[b]),int(c.z[a]); put1(px,y+k,pz,wall(px,pz,k))
         c.fill(c.m&~e,y+k,y+k,'water[level=0]' if k==0 else 'air')
     c=circle(x,z,r1-1.2); yy=y+h-9; c.fill(c.m,yy-1,yy-1,'hay_block[axis=y]'); g=circle(x,z,r1-1.2); g.fill(g.m&((g.X+g.Z)%2==0),yy,yy,'campfire[lit=true,signal_fire=true]'); g.fill(g.m&((g.X+g.Z)%2!=0),yy,yy,'white_concrete')
 def hall(x,y,z,f,hw,d,wall=6,accent=TEAL,name_=None,doorw=3,rib=5):

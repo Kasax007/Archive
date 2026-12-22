@@ -31,8 +31,8 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `design/kit.py` | Volumen, Blockzustände, Rauschen, Malen, Verbindungen (Zäune, Mauern, Treppen), Bilder |
 | `design/land.py`, `arch.py`, `props.py`, `house.py`, `sculpt.py`, `rooms.py` | Inseln, Bäume, Wege / Dächer, Türme, Brücken / Gartenmöbel / Häuser / Figuren / Räume |
 | `design/tech.py`, `farms.py`, `supply.py`, `stock.py` | Maschinen mit Inhalt, Kabel, Lagerregale, Farmreihen |
-| `design/d_*.py` | die einzelnen Bereiche; `d_settle`, `d_lamp`, `d_night`, `d_signs` sind Durchgänge über das fertige Bild |
-| `design/main.py` | baut alles (~95 s) und schreibt `full.npz` (Blöcke) und `full.pkl` (Block-Daten, Figuren, Schilder) |
+| `design/d_*.py` | die einzelnen Bereiche; `d_settle`, `d_glow` (Gebäude, die nachts leuchten), `d_lamp`, `d_night`, `d_signs`, `d_clime` (Klima je Insel) sind Durchgänge über das fertige Bild |
+| `design/main.py` | baut alles (~2 min) und schreibt `full.npz` (Blöcke), `full.pkl` (Block-Daten, Figuren, Schilder) und `full.clime.npz` (Biome in Zellen von 4 × 4 × 4) |
 | `design/vin.py`, `rc.py`, `camfr.py` | Bilder aus Kameras, Räume von innen |
 | `tools/mkbase.py` | schreibt das Datenpaket (nur Funktionen), das die Basis in die Welt malt |
 | `tools/mkscan.py`, `merge.py`, `scanread.py` | lesen, was auf dem Grundstück wirklich steht, und schützen es |
@@ -40,7 +40,7 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `tools/srvrun.py`, `cmp.py`, `lost.py`, `nets.py`, `mach.py`, `fluids.py`, `ents.py`, `sprof*.py` | Probebau auf dem Testserver und Auswertung |
 | `design/d_feet.py`, `tools/walk.py`, `t_net.py` | Fußwege: Gehmodell (halbe Stufen, Aufzüge, Leitern), schließt Lücken an Brückenenden, prüft 33 Orte vom Hof aus |
 | `tools/envs.py`, `mobsum.py`, `livewatch.py` | Energie der Schutzfelder und des gemeinsamen Speichers / Monster im Nachttest / Beobachtung des Servers (liest nur) |
-| `tools/act.py`, `tour.py`, `nightadd.py`, `duo.sh` | Rundgang und Funktionstests mit dem echten Spiel-Client |
+| `tools/act.py`, `tour.py`, `nightadd.py`, `picsadd.py`, `duo.sh` | Rundgang und Funktionstests mit dem echten Spiel-Client |
 | `tools/lim.sh` | führt eine Nebenrechnung mit Speichergrenze aus, wenn Server und Client laufen |
 | `helper/` | kleine Mod nur für den Testserver: Volumen speichern, Haltbarkeit prüfen, Monster zählen |
 
@@ -80,7 +80,7 @@ Leuchtfeuer für das kabellose Terminal verbunden.
   und Sättigung 0,001, Friedlich 0,0015, Glück 0,002). Eine Seite eines Dimensionsspeichers (Tech Reborn, IDSU) liefert
   höchstens 8.192 E/t; braucht ein Feld mehr, schaltet es ständig aus und an. `RF.environment` senkt die Höhe
   deshalb selbst. Alle 26 Felder zusammen brauchen ~150.000 E/t. Der Fusionsreaktor (613.580 E/t) speist über acht
-  Dimensionsspeicher ein; mit vier lief der gemeinsame Speicher leer und im Dorf standen Monster.
+  Dimensionsspeicher ein; mit vier lief der gemeinsame Speicher leer.
 - **Wendeltreppen und Brücken:** Halbe Stufen, je Umdrehung höchstens 6–9 Blöcke Höhe, sonst fehlt Kopffreiheit
   (`arch.helix`). Brücken steiler als 0,5 sind zu Fuß nicht begehbar, dort hängen Wendeltreppen (`skystair`).
 - **Aufzüge und Tests:** Die Aufzug-Mod liest die Sprungtaste einmal je Tick und nie bei Zuschauern. Ein Testklick muss
@@ -89,3 +89,10 @@ Leuchtfeuer für das kabellose Terminal verbunden.
   unter der Lesegrenze des Panels (4 MiB) bleibt.
 - **Speicher (16 GB):** Server und Client zusammen brauchen ~13 GB. Nebenrechnungen nur mit `lim.sh`, und ohne eigene
   Arbeitsprozesse (die Grenze gilt je Prozess).
+- **Zombie-Belagerung im Dorf:** Minecraft lost jede Nacht eine Belagerung aus (1:10), sobald ein Spieler in einem Dorf ist.
+  Diese Zombies umgehen das Friedlich-Modul, weil sie geprüft werden, bevor sie an ihren Platz kommen. Nur im Biom
+  `mushroom_fields` gibt es keine Belagerung (Tag `without_zombie_sieges`), deshalb liegt das Dorf im Pilzland.
+- **Klima je Insel:** `/fillbiome` rundet auf Zellen von 4 × 4 × 4 Blöcken und nimmt höchstens 32 × 32 × 32 Blöcke je Befehl.
+  Das Spiel verwischt die Grenzen, Prüfpunkte (`execute unless biome`) deshalb nur dort setzen, wo ringsum dasselbe Biom
+  liegt. Himmel, Nebel, Musik, Gras und Laub wechseln mit; Schnee fällt nur bei weniger als Lichtstufe 10.
+- **Laternen** stehen nicht auf Stufen oder unteren halben Stufen, hängen aber unter ihnen.

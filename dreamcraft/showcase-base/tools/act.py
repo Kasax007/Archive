@@ -2,21 +2,23 @@
 villagers, machines' screens (PRIVATE: world coordinates, only in out/).  Used with duo.sh, on the local server only."""
 import json, math, os, pickle, re, sys
 from tour import BASE, OX, OZ, V, S, E, BE, free, sight, look
+import walk; walk.init(V,S)
 name=sys.argv[1]; T=[]
 OPP=dict(north='south',south='north',east='west',west='east'); D=dict(north=(0,-1),south=(0,1),west=(-1,0),east=(1,0))
 def st(x,y,z): return S[V[y-32,z+248,x+272]]
 def bl(x,y,z): return f'{x+OX} {y} {z+OZ}'
 def tpf(c,yp,t=12): return {'tp':[round(c[0]+OX,2),round(c[1],2),round(c[2]+OZ,2),*yp],'t':t}              # feet
 def stand(t,front,lo=1.4,hi=3.6,aim=(0,0,0)):
-    """a place in front of block t (its front side) from where a player on the floor sees it"""
-    x,y,z=t; dx,dz=D[front]; tc=(x+.5+dx*.45+aim[0],y+.5+aim[1],z+.5+dz*.45+aim[2]); best=None
+    """a place in front of block t (its front side) from where a player on the floor sees it; the floor's real height counts (petals are no floor, a mat is a bit higher)"""
+    x,y,z=t; dx,dz=D[front]; tc=(x+.5+dx*.45+aim[0],y+.5+aim[1],z+.5+dz*.45+aim[2])
     for r in (2,2.5,1.5,3,3.5):
         for s in (0,.5,-.5,1,-1):
             cx,cz=x+.5+dx*(r+.5)+s*abs(dz),z+.5+dz*(r+.5)+s*abs(dx)
-            for fy in range(y+1,y-4,-1):
-                if free(cx,fy,cz) and free(cx,fy+1,cz) and not free(cx,fy-1,cz):
-                    eye=(cx,fy+1.62,cz)
-                    if math.dist(eye,tc)<4.3 and sight(eye,tc,.6): return (cx,fy,cz),look(eye,tc)
+            cells={(math.floor(cx+a),math.floor(cz+b)) for a in(-.3,.3) for b in(-.3,.3)}
+            for f in sorted({h for c in cells for h,_,_ in walk.floors(*c,y-4,y+1.5)},reverse=True):
+                if all(walk.free(c[0],f,c[1]) for c in cells):
+                    eye=(cx,f+1.62,cz)
+                    if math.dist(eye,tc)<4.3 and sight(eye,tc,.6): return (cx,f+.02,cz),look(eye,tc)
     return None
 def chk(pos,state,nm,yes=True): return {'c':f'execute if block {bl(*pos)} {state}','expect':'passed','name':nm,'t':4,**({} if yes else {'not':True})}
 def add(mod,*steps): T.append(dict(mod=mod,steps=list(steps)))
@@ -101,7 +103,7 @@ if q: add('wireless',{'c':'clear @p','t':3},{'c':'give @p toms_storage:adv_wirel
 steps=[]
 for x,z,yaw in((-111.5,-206.5,180),(-91.5,-200.5,180)):
     steps+=[tpf((x,173,z),(yaw,10)),{'w':20},{'c':'execute as @p at @s run tp @e[type=minecraft:villager,sort=nearest,limit=1] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':f'villager near {x},{z} trades'},{'shot':'trade_%d'%abs(int(x))},{'esc':1,'t':5}]
-steps+=[tpf((-98.5,173,-186.5),(180,10)),{'w':20},{'c':'execute as @p at @s run tp @e[type=minecraft:villager,limit=1,sort=nearest,nbt={VillagerData:{profession:"techreborn:electrician"}}] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':'electrician trades'},{'shot':'trade_electrician'},{'esc':1,'t':5}]
+steps+=[tpf((-98.5,173,-186.5),(180,10)),{'w':20},{'c':'execute as @p at @s run tp @e[type=minecraft:villager,limit=1,sort=nearest,nbt={VillagerData:{profession:"energizedpower:electrician"}}] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':'electrician trades'},{'shot':'trade_electrician'},{'esc':1,'t':5}]
 add('villagers',*steps)
 # --- screens of the working blocks
 G=[]
@@ -121,6 +123,18 @@ add('night',*q,{'c':'time set 5000','t':4},{'c':'difficulty normal','t':2})
 add('worlds',{'c':'gamemode creative @p','t':4},{'hud':True},tpf((-150.5,68,-208.5),(0,0),4),{'w':160},{'c':'data get entity @p Dimension','expect':'raft:raftdim','name':'raft portal leads to the Endless Sea'},{'shot':'endless_sea'},
     {'c':'execute in minecraft:overworld run tp @p '+' '.join(str(q) for q in (HOME[0]+OX,HOME[1],HOME[2]+OZ)),'t':60},tpf((60.5,120,-4.5),(0,0),4),{'w':200},{'c':'data get entity @p Dimension','expect':'mining_world','name':'mining portal leads to the mining dimension'},{'shot':'mining_world'},
     {'c':'execute in minecraft:overworld run tp @p '+' '.join(str(q) for q in (HOME[0]+OX,HOME[1],HOME[2]+OZ)),'t':60})
+# --- the newest pieces: every page of the guide book, the altar with its shadow chest
+def places(rx):
+    import numpy as np
+    return [((int(c)-272,int(a)+32,int(b)-248),s) for i,s in enumerate(S) if re.match(rx,s) for a,b,c in np.argwhere(V==i)]
+G=spot('guide book',(60,160,24),'south','Lectern|Book',False,20,[q for k in range(18) for q in({'w':3},{'shot':'guide_%02d'%k},{'key':267,'t':5})])
+G+=spot('guide book at the waypoint',(-83,171,4),'north','Lectern|Book',True,20)
+for p,s in places('adventurez:shadow_chest'): G+=spot('shadow chest',p,'west','Container|Chest',True,20)+[chk(p,'adventurez:shadow_chest','shadow chest stays while something is in it')]
+for p,s in places('adventurez:chiseled_polished_blackstone_holder'): G+=[chk(p,'adventurez:chiseled_polished_blackstone_holder{Items:[{id:"adventurez:gilded_blackstone_shard"}]}',f'holder {p} keeps its shard')]
+G+=[{'c':'execute if entity @e[type=adventurez:blackstone_golem]','expect':'passed','name':'no golem wakes in the overworld','not':True,'t':4}]
+for p,s in places('lootr:trophy'): G+=[chk(p,'lootr:trophy','trophy stands')]
+for p,s in places('chalk:white_glow'): G+=[chk(p,'chalk:white_glow_chalk_mark','chalk arrow')]
+add('extras',*G)
 # --- the furnished rooms of the ships, the pagoda and the mill (rooms.json: name, camera, target)
 R=[{'hud':False},{'c':'gamemode spectator @p','t':5},{'rd':6,'t':5}]
 for n,c,t in json.load(open(BASE+os.environ.get('ROOMS','rooms.json'))):

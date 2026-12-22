@@ -10,6 +10,7 @@ def shape(s):
     if 'trapdoor' in n: return (0,0) if p.get('open')=='true' else (.81,1) if p.get('half')=='top' else (0,.19)
     if NO.search(n): return (0,0)
     if CAR.search(n): return (0,.06)
+    if n.endswith('tatami_floor'): return (0,1.0625)      # planks with the mat on top
     if re.search(r'_fence$|_wall$|railing|_bars$|_pane$|fence_gate',n): return (0,0) if p.get('open')=='true' else (0,1.5)
     return (0,1)
 def init(v,states):

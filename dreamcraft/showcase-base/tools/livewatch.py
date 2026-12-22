@@ -3,13 +3,20 @@ with 0 when nobody has been on for a minute (--empty) or when the time is over (
 import re, sys, time
 args = sys.argv[1:]; sys.argv = ['x']; sys.path.insert(0, '.')
 import deploy
-S = deploy.Live(); deploy.S = S; end = time.time() + 60 * float(args[0]); last = None; empty = 0; seen = 0
+S = deploy.Live(); deploy.S = S; end = time.time() + 60 * float(args[0]); last = None; empty = 0; before = set(); on = set(); length = 0      # before: who was on when the log started anew (midnight)
 while time.time() < end:
     try:
         st = S.state(); t = S.raw('/logs/latest.log').decode('utf-8', 'replace')
     except Exception as e:
+        if 'Large' in str(e) or 'too many' in str(e):       # over 4 MiB: ask the game itself, seldom
+            n = deploy.players(); deploy.log('log too large; players', n); empty = empty + 1 if n == 0 else 0
+            if '--empty' in args and empty >= 2:
+                deploy.log('EMPTY'); sys.exit(0)
+            time.sleep(150); continue
         deploy.log('no answer:', str(e)[:90]); time.sleep(60); continue
-    on = set()
+    if len(t) < length:
+        before = set() if 'Starting minecraft server' in t else set(on)      # a restart, or the new log at midnight
+    length = len(t); on = set(before)
     for l in t.split('\n'):
         m = re.search(r'(?:System chat: |INFO\]: )(\S+) (joined|left) the game', l)
         if m:

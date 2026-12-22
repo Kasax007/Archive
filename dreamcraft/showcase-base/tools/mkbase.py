@@ -43,6 +43,7 @@ def main(out,per=4000):
     if lost: print('data without its block',len(lost),[(k,s[v[k[1]-Y0,k[2]+HZ,k[0]+HX]]) for k in lost[:4]])
     BE={k:world(q,ox,oz) for k,q in BE.items() if k not in set(lost)}; new={k:q for k,q in BE.items() if tb.get(k)!=q and not late[k[1]-Y0,k[2]+HZ,k[0]+HX]}
     # block entities whose state did not change still need their data; they are written after the boxes
+    import importlib; sys.path.insert(0,BASE+'/design'); CL=importlib.import_module('d_clime'); C=p.get('CLIME'); C=np.zeros((72,124,136),np.uint8) if C is None else C
     short=[exp.short(q,B) for q in s]+['stone']; F={}; sim=np.where(v==b,v,b).astype(np.int32); base_unknown=(b==65535)
     jobs=[]
     for i in range(4):
@@ -66,6 +67,8 @@ def main(out,per=4000):
             if inside(x,z): L+= [f'setblock ~{x} ~{y} ~{z} air strict',f'setblock ~{x} ~{y} ~{z} {short[v[y-Y0,z+HZ,x+HX]]}']
         E=[e for e in ENT if inside(e[1],e[3])]; L.append(f'kill @e[tag=dcb{k}]')   # its own tag: a box would also catch entities of the next tile that stand close to the border
         for ty,x,y,z,nb in E: assert 'Tags:["dcbase"]' in nb,(ty,nb[:80]); L.append(f'summon {ty} ~{x:g} ~{y:g} ~{z:g} '+nb.replace('Tags:["dcbase"]',f'Tags:["dcbase","dcb{k}"]',1))
+        Q=C[:,z0//4:z1//4,x0//4:x1//4]                       # the climate of the isles: biomes in boxes of at most 32 blocks
+        for n_,a0,b0,c0,a1,b1,c1 in CL.boxes(Q): L.append(f'fillbiome ~{a0+x0} ~{b0} ~{c0+z0} ~{a1+x0} ~{b1} ~{c1+z0} {CL.ZONE[n_][0]}')
         if len(L)==1 and not E: continue
         K.append((k,x0-HX+ox,z0-HZ+oz,x1-HX+ox-1,z1-HZ+oz-1,L)); total+=len(L)
     def w(name,lines): open(f'{d}/{name}.mcfunction','w').write('\n'.join(lines)+'\n')
@@ -75,8 +78,13 @@ def main(out,per=4000):
         R=[]
         for y,z_,x in q.tolist(): LOOK.append((x-HX,y+Y0,z_-HZ,s[v[y,z_,x]])); R.append(f'execute unless block {x-HX+ox} {y+Y0} {z_-HZ+oz} {s[v[y,z_,x]].split("[")[0]} run data modify storage base:v bad append value {len(LOOK)-1}')
         return R
+    IN_=np.zeros(C.shape,bool); IN_[1:-1,1:-1,1:-1]=np.logical_and.reduce([C[1:-1,1:-1,1:-1]==C[1+a:C.shape[0]-1+a,1+b:C.shape[1]-1+b,1+c:C.shape[2]-1+c] for a in(-1,0,1) for b in(-1,0,1) for c in(-1,0,1)])
     for a,(k,wx0,wz0,wx1,wz1,L) in enumerate(K):
-        box=np.zeros(v.shape,bool); box[:,wz0-oz+HZ:wz1-oz+HZ+1,wx0-ox+HX:wx1-ox+HX+1]=True; w(f't/{k}v',look(sample(v,b,s,box&~late&(sim==v),rnd,500))+[f'execute unless entity @e[tag=dcb{k}] run data modify storage base:v noent append value {k}' for _ in (0,) if any(q.startswith('summon') for q in L)])     # sim==v: not the cells that stay as they are because they are hidden in the rock
+        t_=C[:,(wz0-oz+HZ)//4:(wz1-oz+HZ+1)//4,(wx0-ox+HX)//4:(wx1-ox+HX+1)//4]; CK=[]      # a few places of every climate zone of the tile: is the biome there?
+        for n_ in np.unique(t_[t_>0]):
+            q=np.argwhere(t_==n_); e_=IN_[:,(wz0-oz+HZ)//4:(wz1-oz+HZ+1)//4,(wx0-ox+HX)//4:(wx1-ox+HX+1)//4]; q_=np.argwhere((t_==n_)&e_); q=q_ if len(q_) else q      # the game blurs the borders: only places with the same climate all around
+            for y,z,x in q[rnd.choice(len(q),min(6,len(q)),replace=False)]: CK.append(f'execute unless biome {x*4+wx0+1} {y*4+Y0+1} {z*4+wz0+1} {CL.ZONE[int(n_)][0]} run data modify storage base:v noent append value {1000+int(n_)}')
+        box=np.zeros(v.shape,bool); box[:,wz0-oz+HZ:wz1-oz+HZ+1,wx0-ox+HX:wx1-ox+HX+1]=True; w(f't/{k}v',CK+look(sample(v,b,s,box&~late&(sim==v),rnd,500))+[f'execute unless entity @e[tag=dcb{k}] run data modify storage base:v noent append value {k}' for _ in (0,) if any(q.startswith('summon') for q in L)])     # sim==v: not the cells that stay as they are because they are hidden in the rock
         ch=[(cx*16+8,cz*16+8) for cx in range(wx0>>4,(wx1>>4)+1) for cz in range(wz0>>4,(wz1>>4)+1)]; nxt=f'base:t/{K[a+1][0]}' if a+1<len(K) else 'base:end'; N=(len(L)+per-1)//per
         w(f't/{k}',[f'forceload add {wx0} {wz0} {wx1} {wz1}',f'schedule function base:t/{k}w 2s'])
         w(f't/{k}w',[f'execute unless loaded {x} 64 {z} run return run schedule function base:t/{k}w 1s' for x,z in ch]+[f'say BASE tile {a+1}/{len(K)}',f'schedule function base:t/{k}s0 1t'])

@@ -135,14 +135,15 @@ def spiral(cx,cz,r,y0,y1,R,a0=0,turn=1,core=None,width=2,rail=None):
 def lathe(cx,cz,y0,prof,pal):
     """turned shape: list of (height, radius) -> solid of revolution"""
     H=prof[-1][0]; R=max(r for _,r in prof); g=G(cx-R-1,y0,cz-R-1,cx+R+1,y0+H,cz+R+1); hs=[a for a,_ in prof]; rs=[b for _,b in prof]; rr=np.interp((g.y-y0).astype(float),hs,rs); put(g,np.hypot(g.x-cx,g.z-cz)<=rr+.1,pal)
-def bridge(p,q,width,style,rise=6,step=7,seed=0,lamp=None,rail=None):
+def bridge(p,q,width,style,rise=6,step=7,seed=0,lamp=None,rail=None,thin=1.):
     """arched bridge between two points (x,y,z): deck of slabs/blocks, railings, arches underneath. style: dict(deck, edge, under, rail, slab)"""
     (x0,y0,z0),(x1,y1,z1)=p,q; L=math.hypot(x1-x0,z1-z0); ux,uz=(x1-x0)/L,(z1-z0)/L; nx,nz=-uz,ux; hw=width/2
     X0,X1=sorted((x0,x1)); Z0,Z1=sorted((z0,z1)); f=Foot(X0-width-2,Z0-width-2,X1+width+2,Z1+width+2,lambda X,Z:0*X>1); dx,dz=f.X-x0,f.Z-z0; t=(dx*ux+dz*uz)/L; o=dx*nx+dz*nz
     m=(t>=0)&(t<=1)&(np.abs(o)<=hw+.5); H=y0+(y1-y0)*(t*t*(3-2*t)) + rise*4*t*(1-t); H=np.where(m,H,0)
-    per=max(2,round(L/ (step*2.6))); arc=np.abs(((t*per)%1)-.5)*2; low=1+ (arc**2.2)*min(9,L/per*.32)
+    styles=style; per=max(2,round(L/ (step*2.6))); arc=np.abs(((t*per)%1)-.5)*2; low=1+ (arc**2.2)*min(9,L/per*.32)
     for a,b in zip(*np.nonzero(m)):
-        x,z=int(f.x[b]),int(f.z[a]); h=H[a,b]; k=int(round(h*2)); top=(k-1)//2 if k%2 else k//2-1; edge=abs(o[a,b])>hw-.5; bot=int(round(h-low[a,b]))
+        x,z=int(f.x[b]),int(f.z[a]); h=H[a,b]; k=int(round(h*2)); top=(k-1)//2 if k%2 else k//2-1; edge=abs(o[a,b])>hw-.5; bot=int(round(h-low[a,b]*thin))
+        if isinstance(styles,(list,tuple)): style=styles[int(np.clip(t[a,b]+(rnd(x,5,z,seed)-.5)*.22,0,.999)*len(styles))]
         for y in range(min(bot,top),top): 
             if get(x,y,z)==0: put1(x,y,z,pick(style['under'],x,y,z))
         if k%2: put1(x,top,z,st(style['slab'] if not edge else style.get('eslab',style['slab']),type='bottom'))

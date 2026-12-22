@@ -114,7 +114,7 @@ def _cls():
         o=B.get(s.split('[')[0]); 
         if not o: continue
         solid[i]=o['full'] and 'leaves' not in s; p=o['p']; c=o['cls']
-        if p.get('north')==['none','low','tall']: fam[i]=3
+        if p.get('north')==['none','low','tall'] and 'up' in p and 'bottom' not in p: fam[i]=3
         elif set(p.get('north',()))=={'true','false'} and 'east' in p and 'up' not in p: fam[i]=1 if 'Fence' in c or 'fence' in s.split('[')[0] else 2
         stair[i]='shape' in p and 'half' in p and 'facing' in p
     return fam,solid,stair

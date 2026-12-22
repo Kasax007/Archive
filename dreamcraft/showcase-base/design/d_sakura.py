@@ -143,7 +143,7 @@ def build():
     for k,x in enumerate((CX+34,CX+28,CX+22,CX+16)): torii(x,I.h(x,CZ+3),CZ+3 if k else CZ+2,'east',4,8 if k else 9,big=k==0)
     teahouse(CX+2,I.h(CX+2,CZ+19),CZ+16,'north'); zen(I,CX+21,CZ+17)
     # arched bridge over the pond
-    y=GY; bridge((CX+12,y+1,CZ-30),(CX+12,y+1,CZ-5),3,dict(deck=D+'red_painted_oak_planks',edge=D+'red_painted_oak_planks',under=D+'red_painted_oak_planks',slab=D+'red_painted_oak_planks_slab',rail=D+'red_painted_railing'),rise=4,step=5)
+    y=GY; bridge((CX+12,y+1,CZ-30),(CX+12,y+1,CZ-5),3,dict(deck=D+'red_painted_oak_planks',edge=D+'red_painted_oak_planks',under=D+'red_painted_oak_planks',slab=D+'red_painted_oak_planks_slab',rail=D+'red_painted_railing'),rise=4,step=5,thin=.55)
     for k in range(34):   # lotus and lily pads
         a,b=np.nonzero(I.wet); i=R.randrange(len(a)); x,z=int(I.x[b[i]]),int(I.z[a[i]]); w=int(I.water[a[i],b[i]])
         if get(x,w+1,z)==0 and x>CX-8: put1(x,w+1,z,'lily_pad' if R.random()<.55 else 'additionaladditions:lotus_lily')

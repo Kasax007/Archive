@@ -283,20 +283,19 @@ s     s"""},{'s':Mix(('stone_bricks',4),('chisel:small_bricks/andesite',2),('pol
     for u in(-3,3): soft(fx+u,F0+4,CZ-6,'candle[candles=3,lit=true]')
     # kitchen along the south wall: counters, sink, oven, fridge, cooking table, cabinets above
     K='cookingforblockheads:'; f='north'; y=F0; z=zs-1; col='white'
-    L=['fridge','counter','sink','counter','oven','cooking_table','counter','oven','counter','fruit','fridge']
-    x=CX-30
-    g=G(x-1,PL,CZ+3,CX-13,PL,zs); put(g,np.ones(g.v.shape,bool),lambda x,y,z:np.where((x+z)%2==0,sid('smooth_quartz'),sid('chisel:mosaic/deepslate')).astype(np.uint16))
+    L=['fridge','counter','sink','fruit','cooking_table','oven','counter','fridge']     # the door to the covered walk begins at CX-23
+    x=CX-32
+    g=G(x,PL,CZ+3,CX-13,PL,zs); put(g,np.ones(g.v.shape,bool),lambda x,y,z:np.where((x+z)%2==0,sid('smooth_quartz'),sid('chisel:mosaic/deepslate')).astype(np.uint16))
     FOOD=items((0,'minecraft:beef',64),(1,'minecraft:chicken',64),(2,'minecraft:cod',64),(3,'minecraft:egg',16),(4,'minecraft:milk_bucket',1),(5,'minecraft:carrot',64),(6,'minecraft:potato',64),(7,'farmersdelight:tomato',64),(8,'farmersdelight:onion',64),(9,'farmersdelight:rice',64),(10,'minecraft:sugar',64),(11,'minecraft:wheat',64),(12,'farmersdelight:cabbage',64))
     for i,q in enumerate(L):
-        px=x+i*1 if i<9 else x+i
-        if px>=CX-19 and px<=CX-19: pass
+        px=x+i
         if q=='fruit': put1(px,y,z,st(K+col+'_counter',facing=f)); put1(px,y+1,z,F(K+'fruit_basket',f)); continue
         if q=='fridge': put1(px,y,z,st(K+col+'_fridge',facing=f,model='large_lower'),FOOD); put1(px,y+1,z,st(K+col+'_fridge',facing=f,model='large_upper')); continue
         put1(px,y,z,F(K+(q if q=='cooking_table' else col+'_'+q),f))
         if q=='counter': put1(px,y+2,z,st(K+col+'_cabinet',facing=f)); put1(px,y+1,z,R_(['toaster','coffee_machine','milk_jar','cow_jar'],i,f))
         elif q=='oven': put1(px,y+2,z,F(K+'spice_rack',f) if 'spice_rack' else None)
         elif q=='cooking_table': put1(px,y+2,z,F(K+'tool_rack',f))
-    for i in range(11):         # filled wall behind the counters
+    for i in range(len(L)):     # filled wall behind the counters
         for v in range(0,4): soft(x+i,y+v,zs,'dawnoftimebuilder:marble')
     # island with stoves and pots of Farmer's Delight
     for i,q in enumerate(['farmersdelight:stove[facing=south,lit=true]','farmersdelight:stove[facing=south,lit=true]','farmersdelight:dark_oak_cabinet[facing=south]','farmersdelight:dark_oak_cabinet[facing=south]','farmersdelight:stove[facing=south,lit=true]']):
@@ -398,7 +397,7 @@ def towers():
     cx,cz=TW['SE']; y=PL+1; T='tamacraft:'
     roundroom(cx,cz,5.4,y,[[T+'pet_incubator[facing={f},lit=true]'],[T+'pet_bed[color=pink]'],[T+'pet_house[facing={f}]'],[T+'food_bowl[fill=3]' if '3' in B[T+'food_bowl']['p'].get('fill',[]) else T+'food_bowl'],[T+'pet_bed[color=light_blue]'],[T+'pet_bath[filled=true]'],[T+'scratching_post'],[T+'running_wheel[facing={f}]'],[T+'toy_box'],[T+'egg_lamp[color=pink,facing={f},lit=true]'],[T+'pet_basket[color=lime,facing={f}]'],[T+'dragon_nest'],[T+'treat_dispenser[facing={f}]' if 'facing' in B[T+'treat_dispenser']['p'] else T+'treat_dispenser'],[T+'pet_bed[color=yellow]'],[T+'bouncy_mushroom'],['cobblefurnies:pink_sofa[facing={f},type=single]'],['cobblefurnies:pink_sofa[facing={f},type=single]']],skip=[('north',2)],start=5.3,carpet=[(3.6,'pink_carpet'),(1.4,'white_carpet')])
     y=LV[1]+1
-    roundroom(cx,cz,5.4,y,[['raft:steel_drum'],['note_block'],['note_block'],['bell[attachment=floor,facing={f}]'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['note_block'],['note_block'],['cobblefurnies:potted_pothos'],['jukebox'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['cobblefurnies:bonsai_plant']],skip=wn,start=.4,carpet=[(3.6,'lime_carpet'),(1.4,'yellow_carpet')])
+    roundroom(cx,cz,5.4,y,[['raft:steel_drum'],['note_block'],['note_block'],['bell[attachment=floor,facing={f}]'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['note_block'],['note_block'],['cobblefurnies:potted_pothos'],['barrel[facing={f}]','raft:expedition_radio[facing={f}]'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['cobblefurnies:lime_sofa[facing={f},type=single]'],['cobblefurnies:bonsai_plant']],skip=wn,start=.4,carpet=[(3.6,'lime_carpet'),(1.4,'yellow_carpet')])
     for lv,c in((2,'light_blue'),(3,'yellow')):
         y=LV[lv]+1
         for s in(-1,1): put1(cx+3*s,y,cz-3,f'{c}_bed[facing=north,part=head]'); put1(cx+3*s,y,cz-2,f'{c}_bed[facing=north,part=foot]')

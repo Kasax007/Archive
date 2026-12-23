@@ -30,6 +30,14 @@ def airship(F,ey,La,Rr,wid,sheer,L,H2):
             for q in range(27,8,-1):
                 c=F.p(round(math.cos(a)*q/2),ey+round(math.sin(a)*q/2),w)
                 if get(*c) and name(get(*c))=='minecraft:yellow_wool': put1(*c,FR['o']); break
+    # the envelope is hollow: lanterns on long chains keep it bright inside as well (a zombie stood on the wool during the night test)
+    for w in range(-30,31,6):
+        top=next((v for v in range(ey,ey+16) if F.get(0,v,w)),None)
+        if top is None or F.get(0,ey,w): continue
+        v0=next((v for v in range(ey-6,ey+1) if F.get(0,v,w)==0 and F.get(0,v-1,w)==0),None)
+        if v0 is None: continue
+        F.set(0,v0,w,'lantern[hanging=true]')
+        for v in range(v0+1,top): F.set(0,v,w,'iron_chain[axis=y]')
     for i in range(0,L+1,5):
         t=i/L; w=-(i-H2); hw=int(round(wid(t))); v=round(sheer(t))+2
         for u in {-hw,hw}:

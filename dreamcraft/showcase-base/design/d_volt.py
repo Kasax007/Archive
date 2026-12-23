@@ -55,11 +55,12 @@ def gallery():
     tr(x,y,zs[1],f,'solid_fuel_generator',None,(),{0:{'up':'in'}},2); shelf(x,y+1,zs[1],f,[('coal',9000)]); label(x,y+2,zs[1],f,'SOLID FUEL GENERATOR','coal','#ffc76a',.32)
     solid(zs[2],'rftoolspower:coalgenerator[facing=west]','{items:{Items:[{Slot:0b,id:"minecraft:coal",count:64}],Size:2}}',('coal',9000),'RFTOOLS GENERATOR','coal, 60 per tick')
     for z,b,fu,t1,t2 in((zs[3],'diesel_generator','diesel_cell','DIESEL GENERATOR','from the distillation tower'),(zs[4],'semi_fluid_generator','oil_cell','SEMI FLUID GENERATOR','oil'),(zs[5],'gas_turbine','hydrogen_cell','GAS TURBINE','hydrogen from the refinery'),(zs[6],'thermal_generator','lava_cell','THERMAL GENERATOR','lava'),(zs[7],'plasma_generator','heliumplasma_cell','PLASMA GENERATOR','helium plasma')): cellgen(x,y,z,f,b,('techreborn:'+fu,100000),t1,t2)
-    trim(*[(x,GY+v,zm) for v in(2,3)]); ctrl(x,GY+1,zm-1,f); port(x,GY,zm-1,'up'); VA.cable((x,GY-1,zm-1),(x,GY-1,za))
+    trim(*[(x,GY+v,zm) for v in(2,3)]); ctrl(x,GY+1,zm-1,f)     # the fuel is a store of its own: this row may sleep while nobody is there
     # heat generator with lava below it, closed in on every side
-    z=zs[8]; put1(x,y,z,'energizedpower:heat_generator'); put1(xp,y,z,AD); WIRES.pop((xp,y,z),None); put1(x,y-1,z,'lava[level=0]')
+    # (at the end of the row: beside the wooden drawers the lava could set fire to them)
+    z=zs[9]; put1(x,y,z,'energizedpower:heat_generator'); put1(xp,y,z,AD); WIRES.pop((xp,y,z),None); put1(x,y-1,z,'lava[level=0]')
     put1(x-1,GY+1,z,'techreborn:reinforced_glass'); wire(GLF,(xp,y,z-1),(xp,y+1,z-1)); wire(GLF,(xp,y+1,z-1),(xp,y+1,z+1)); wire(GLF,(xp,y+1,z+1),(xp,y,z+1)); wire(GLF,(x,y+1,z)); label(x,y+2,z,f,'HEAT GENERATOR','lava below it','#ffc76a',.32); wire(GLF,(xp,y+1,z),(x,y+1,z))
-    put1(x,y,zs[9],'techreborn:computer_cube[facing=west]' if 'facing' in B['techreborn:computer_cube']['p'] else 'techreborn:computer_cube')
+    put1(x,y,zs[8],'techreborn:computer_cube[facing=west]' if 'facing' in B['techreborn:computer_cube']['p'] else 'techreborn:computer_cube')
     node(xp,y,zb+1,'up'); text(x+.4,GY+7.0,Z0+14.5,'west','GENERATOR GALLERY','#ffb347',1.25); return (x,GY-1,za)
 def coil():
     """the lightning coil: a rod on the roof catches real lightning, elite battery boxes store it"""
@@ -118,8 +119,8 @@ def build():
     # floor marks and the coil's own line to the generator network
     for z in range(Z0+1,Z0+9): put1(X0-4,GY,z,HAZ); put1(X0+4,GY,z,HAZ)
     cx,cz=X0,Z0+14; wire(GLF,(cx+3,GY,cz),(X0+8,GY,cz),cover='{id:"minecraft:light_gray_concrete"}'); wire(GLF,(X0+8,GY,cz),(X0+8,GY+2,cz))
-    # both storage lines meet under the gate and run to the reactor's trunk
-    VA.cable(a,(a[0],GY-1,Z0+2),(b[0],GY-1,Z0+2),b); VA.cable((X0-7,GY-1,Z0+2),(X0-7,GY-1,CZ),(CX-1,GY-1,CZ)); return a,b
+    # the storage line of the machines runs under the gate to the reactor's trunk
+    VA.cable(a,(a[0],GY-1,CZ),(CX-1,GY-1,CZ)); return a,b
 if __name__=='__main__':
     import time
     t=time.time(); d=np.load('../full.npz',allow_pickle=True); m=np.array([sid(str(s)) for s in d['s']],np.uint16); kit.V[:]=m[d['v']]

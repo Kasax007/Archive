@@ -44,6 +44,7 @@ def build(load=True):
     bent(tx,tz,y+20,3.6,15,(-3.5,2.5),Mix(('deepslate_tiles',4),('cracked_deepslate_tiles',1),seed=3),brim=1.8,rim='pale_oak_planks'); put1(tx,y+17,tz,'shroomlight')
     for (dx,dy,dz) in((-5,3,-5),(4,3,-5),(-5,8,-5),(4,8,-5),(0,8,-6),(13,3,-7)): 
         if get(mx+dx,y+dy,mz+dz)==0: put1(mx+dx,y+dy,mz+dz,'soul_lantern[hanging=true]' if get(mx+dx,y+dy+1,mz+dz) else 'air')
+    import d_manor; d_manor.rooms(mx,mz-5,y)      # mz is the front wall
     # crypt cut into the hill
     kx,kz=CX+16,CZ-13; ky=I.h(kx,kz); F=Fr(kx,ky,kz,'south'); F.fill(-4,0,0,4,6,9,Mix(('polished_blackstone_bricks',4),('cracked_polished_blackstone_bricks',2),('blackstone',1),noise=3,seed=7)); F.fill(-3,1,1,3,4,8,'air'); X=F.box(-4,0,4,9); gable(X[0],X[1],X[2],X[3],ky+7,'z',fam('deepslate_tiles'),steep=.8,over=1); gable_wall(X[0],X[1],X[2],X[3],ky+7,'z',W,steep=.8)
     F.fill(-1,1,0,1,3,0,'air'); F.set(-1,1,0,GR+'dark_iron_door[facing={b},half=lower,hinge=left]') if 0 else None; F.set(-3,1,-1,GR+'soul_fire_brazier[lit=true]'); F.set(3,1,-1,GR+'soul_fire_brazier[lit=true]'); F.set(0,5,-0,'chiseled_polished_blackstone'); F.set(0,0,-1,'polished_blackstone_brick_stairs[facing={b}]')

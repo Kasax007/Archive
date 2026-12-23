@@ -53,7 +53,7 @@ def trunk(y0=46,y1=246,say=print):
                     if y0<=y+d[1]<y1: cost[y+d[1]-y0,z+d[2]+248,x+d[0]+272]=0
     def cable_cells(g): return [c for c in g if (c in VA.CABLES) and y0<=c[1]<y1]
     # terminals away from the vault sit directly on the main network; every other district keeps a small network of its own
-    TERM=('toms_storage:storage_terminal','toms_storage:crafting_terminal'); first=[g for g in rest if any(name(get(*c)) in TERM for c in g if get(*c))]; BRIDGES.clear()
+    TERM=('toms_storage:storage_terminal','toms_storage:crafting_terminal'); first=[g for g in rest if any(name(get(*c)) in TERM for c in g if get(*c))]; BRIDGES.clear(); LINES.clear()
     while rest:
         tgt=np.zeros(ny*nz*nx,np.uint8); now=[g for g in rest if g in first] or rest
         for i,g in enumerate(now):
@@ -74,25 +74,37 @@ def trunk(y0=46,y1=246,say=print):
                 q=near(c)   # under a bridge it takes the look of the bridge, under a rope bridge it hangs as a hose
                 if q: VA.FRAMED[c]=data(q)
             VA.CABLES.add(c); cost.reshape(-1)[idx(c)]=1
-        if g not in first: BRIDGES.append(split(new,hid,y0))
+        if g not in first: LINES.append(new)
         main|=set(P)|g; log.append((len(new),vis,air,tot.value,P[-1],P[0])); say('line',log[-1],flush=True)
-    return log,small
-BRIDGES=[]
-def split(new,hid,y0):
-    """cuts a new line close to its beginning: a cable connector on the main side looks at a connector block on the district's side. The connector block
-    hands over everything that hangs on its own small network, so no network has to walk through the cables of all the others"""
+    BRIDGES.extend(split(LINES,hid,y0,say)); return log,small
+BRIDGES=[]; LINES=[]
+def split(lines,hid,y0,say=print):
+    """cuts every new line once: a cable connector on the main side looks at a connector block on the district's side. The connector block hands over
+    everything that hangs on its own small network, so no network has to walk through the cables of all the others. Both have to work all the time, so
+    force.py picks the places at which the fewest machines have to stay awake for them"""
+    import sys, tech; sys.path.insert(0,kit.BASE) if kit.BASE not in sys.path else None; import force
     V6=((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)); BEP={(b[0],b[1],b[2]) for b in kit.BE}
     def nb(c): return {(c[0]+d[0],c[1]+d[1],c[2]+d[2]) for d in V6}
     def toms(c): i=get(*c); return c in VA.CABLES or bool(i and name(i).startswith('toms_storage:'))
     def rock(c): return bool(get(*c)) and hid[c[1]-y0,c[2]+248,c[0]+272] and c not in BEP and not nb(c)&BEP
-    for k in range(len(new)-3,0,-1):   # new[0] lies at the district, new[-1] at the main network
-        far,ic,cc,close=new[k-1:k+3]
-        if not(rock(ic) and rock(cc)): continue
-        if {c for c in nb(ic) if toms(c)}!={far,cc} or {c for c in nb(cc) if toms(c)}!={ic,close}: continue
-        f=next(n for n,(a,b,c) in zip(('east','west','up','down','south','north'),V6) if (cc[0]+a,cc[1]+b,cc[2]+c)==ic)
+    v=kit.V.copy(); S_=list(S)        # the world with all storage and power lines in it
+    for n,C in(('toms_storage:inventory_cable',VA.CABLES),('techreborn:superconductor_cable',set(tech.WIRES)|set(tech.EPW))):
+        S_.append(n)
+        for x,y,z in C: v[y-32,z+248,x+272]=len(S_)-1
+    ch=lambda c:((c[0]+272)//16,(c[2]+248)//16); A=[]
+    for new in lines:                 # new[0] lies at the district, new[-1] at the main network
+        T={}
+        for k in range(1,len(new)-2):
+            far,ic,cc,close=new[k-1:k+3]
+            if rock(ic) and rock(cc) and {c for c in nb(ic) if toms(c)}=={far,cc} and {c for c in nb(cc) if toms(c)}=={ic,close}: T[frozenset((ch(ic),ch(cc)))]=k   # the last one of a chunk lies nearest to the main network
+        assert T,('no place for a bridge',new[0],new[-1]); A.append({(len(new)-k,q):k for q,k in T.items()})
+    w=force.World(v,S_,kit.BE); F,_,_,_,_,best,p=force.solve(w,[list(a) for a in A]); out=[]
+    for new,a,b in zip(lines,A,best):
+        k=min((n,k) for (n,q),k in a.items() if n==b)[1]; ic,cc=new[k:k+2]
+        f=next(n for n,(x,y,z) in zip(('east','west','up','down','south','north'),V6) if (cc[0]+x,cc[1]+y,cc[2]+z)==ic)
         for c in(ic,cc): VA.CABLES.discard(c); VA.FRAMED.pop(c,None)
-        put1(*ic,'toms_storage:inventory_connector'); put1(*cc,f'toms_storage:inventory_cable_connector[facing={f}]'); return (cc,ic,len(new)-k)
-    return None
+        put1(*ic,'toms_storage:inventory_connector'); put1(*cc,f'toms_storage:inventory_cable_connector[facing={f}]'); out.append((cc,ic,len(new)-k))
+    say('bridges',out,'| chunks to keep loaded',len(F),'price',round(p),flush=True); return out
 def near(c):
     """the look of an ordinary block next to a free cell"""
     k,_=T_; x,y,z=c

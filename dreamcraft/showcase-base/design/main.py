@@ -91,7 +91,7 @@ def skystair(x,z,dlo,dhi,plo,phi,planks,core,fence,lamp='lantern',R=4,width=3,tr
         ropes(a,b,min(2.5,math.hypot(a[0]-b[0],a[2]-b[2])/11))
     print('hanging stair',(x,z),'from',g,'to',h,'turns',round(n,2),'steps',len(steps)); return steps
 INNER=('d_inside','d_vault','d_works','d_mine')
-OUTER=('d_harvest','d_ember','d_void','d_crypt','d_tidal','d_cook','d_lab','d_volt','d_rft','d_sky','d_extra','d_show','d_grid','d_cabin','d_ward','d_guide')   # everything that works on the islands
+OUTER=('d_harvest','d_ember','d_void','d_crypt','d_tidal','d_cook','d_lab','d_volt','d_rft','d_sky','d_extra','d_show','d_grid','d_cabin','d_ward','d_guide','d_finale')   # everything that works on the islands
 def build(quick=()):
     terrain.load(); T=time.time(); out={}; kit.TER=kit.V.copy()     # the ground as it was before
     for m in('d_beach','d_wild'):

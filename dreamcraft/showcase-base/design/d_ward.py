@@ -5,7 +5,8 @@ import kit
 from kit import *
 import d_rft as RF
 from d_harvest import node
-WARDS=((-120,-156,100,60,245),(-152,112,100,140,300),(48,200,100,60,240),(64,-168,100,160,245),(192,40,100,110,245),(-204,-156,82,60,240),(208,-156,80,165,250),(-4,172,100,125,200),(164,152,100,60,160))
+# places from wardpick.py: together they cover every dark spot of the base, and all but the one below the wild island stand in chunks that are awake anyway
+WARDS=((-148,-148,100,60,245),(-148,-188,100,60,245),(-157,115,100,130,255),(68,156,100,60,245),(196,-164,100,110,296),(28,42,100,60,280),(172,148,100,60,240),(180,12,100,60,240),(-204,-52,100,60,245),(-92,188,100,60,245),(84,-140,100,60,245),(-18,-15,100,60,255))
 ROCK='stone deepslate dirt andesite calcite tuff diorite granite blackstone basalt smooth_basalt end_stone sandstone cobbled_deepslate netherrack packed_ice sand coarse_dirt gravel clay'.split()
 AT=[]
 def spot(x,z,far=26,y0=40,y1=210):

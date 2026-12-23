@@ -127,7 +127,9 @@ def orphans():
         n=d_soil.full_(s.split('[')[0]) if s else ''
         if i and ('half=upper' in s or n in d_soil.ON and d_soil.ON[n]!='any' and 'hanging=true' not in s): ids.append(i); need[i]=(n,'half=upper' in s,None if 'half=upper' in s else set(d_soil.ON[n]))
     for y,z,x in np.argwhere(np.isin(kit.V,np.array(ids or [65535],kit.V.dtype))&W):
-        X,Y,Z=int(x)-HX,int(y)+Y0,int(z)-HZ; s=state(X,Y,Z); n,up,al=need[int(kit.V[y,z,x])]; g=d_soil.full_(state(X,Y-1,Z).split('[')[0])
+        X,Y,Z=int(x)-HX,int(y)+Y0,int(z)-HZ; s=state(X,Y,Z)
+        if int(kit.V[y,z,x]) not in need: continue      # its lower half has gone a moment ago
+        n,up,al=need[int(kit.V[y,z,x])]; g=d_soil.full_(state(X,Y-1,Z).split('[')[0])
         if (g==n) if up else d_soil.GI.get(g,-1) in al: continue
         wet='seagrass' in n or 'kelp' in n or 'waterlogged=true' in s; k=Y
         while d_soil.full_(state(X,k,Z).split('[')[0])==n: put1(X,k,Z,'water[level=0]' if wet else 'air'); k+=1; N['wild plant without ground']+=1

@@ -11,16 +11,23 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.ticks.BlackholeTickAccess;
+import net.minecraft.world.ticks.LevelTickAccess;
+import net.minecraft.world.ticks.ScheduledTick;
+import net.minecraft.world.ticks.TickPriority;
 
 import java.io.BufferedOutputStream;
 import java.io.BufferedWriter;
@@ -37,10 +44,12 @@ import java.util.zip.GZIPOutputStream;
 
 /**
  * /dcbase blocks FILE             every block: properties, default state, light, full cube, block entity
+ * /dcbase burn FILE               which blocks lava can set on fire, and which ones a fire can jump to or burn away (for burn.py)
  * /dcbase save X Y Z X2 Y2 Z2 FILE   a volume (palette + ints) with block entities as SNBT
  * /dcbase load FILE               puts such a volume back (no neighbour updates)
  * /dcbase survive X Y Z X2 Y2 Z2 FILE   blocks that could not stay where they are, and block entities' data
  * /dcbase items X Y Z                   what the item storage at that block offers (all sides), as one sorted line
+ * /dcbase terminal X Y Z FILE           what a storage terminal of Tom's Storage shows there (item id, amount), without any player
  * /dcbase shape X Y Z X2 Y2 Z2 FILE     blocks whose state would change on a neighbour update (only lists them)
  * /dcbase fluids X Y Z X2 Y2 Z2 x        every fluid in the volume gets its tick, as after a block update: shows what would flow
  * /dcbase mobs OX OZ                    hostile mobs near the players, in coordinates relative to OX/OZ, with the light where they stand
@@ -81,11 +90,16 @@ public class BaseTools implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((d, ctx, env) -> d.register(Commands.literal("dcbase")
             .then(Commands.literal("blocks").then(Commands.argument("file", StringArgumentType.greedyString())
                 .executes(c -> job(c, () -> blocks(Path.of(StringArgumentType.getString(c, "file")))))))
+            .then(Commands.literal("burn").then(Commands.argument("file", StringArgumentType.greedyString())
+                .executes(c -> job(c, () -> burn(Path.of(StringArgumentType.getString(c, "file")))))))
             .then(Commands.literal("load").then(Commands.argument("file", StringArgumentType.greedyString())
                 .executes(c -> job(c, () -> load(c.getSource().getLevel(), Path.of(StringArgumentType.getString(c, "file")))))))
             .then(Commands.literal("save").then(box(c -> job(c, () -> save(c.getSource().getLevel(), lo(c), hi(c), Path.of(StringArgumentType.getString(c, "file")))))))
             .then(Commands.literal("items").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())
                 .then(Commands.argument("z", IntegerArgumentType.integer()).executes(c -> job(c, () -> items(c.getSource().getLevel(), new BlockPos(i(c, "x"), i(c, "y"), i(c, "z")))))))))
+            .then(Commands.literal("terminal").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())
+                .then(Commands.argument("z", IntegerArgumentType.integer()).then(Commands.argument("file", StringArgumentType.greedyString())
+                .executes(c -> job(c, () -> terminal(c.getSource().getLevel(), new BlockPos(i(c, "x"), i(c, "y"), i(c, "z")), Path.of(StringArgumentType.getString(c, "file"))))))))))
             .then(Commands.literal("shape").then(box(c -> job(c, () -> shape(c.getSource().getLevel(), lo(c), hi(c), Path.of(StringArgumentType.getString(c, "file")), null)))))
             .then(Commands.literal("reshape").then(box(c -> job(c, () -> shape(c.getSource().getLevel(), lo(c), hi(c), null, java.util.regex.Pattern.compile(StringArgumentType.getString(c, "file")))))))
             .then(Commands.literal("mobs").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
@@ -135,18 +149,39 @@ public class BaseTools implements ModInitializer {
 
     static String mobs(ServerLevel level, int ox, int oz) {
         Map<String, Integer> n = new java.util.TreeMap<>();
-        StringBuilder where = new StringBuilder();
-        int k = 0;
+        List<Object[]> list = new ArrayList<>();
         for (net.minecraft.world.entity.Entity e : level.getAllEntities()) {
             if (!(e instanceof net.minecraft.world.entity.Mob) || e.getType().getCategory() != net.minecraft.world.entity.MobCategory.MONSTER) continue;
             BlockPos p = e.blockPosition();
             int x = p.getX() - ox, z = p.getZ() - oz;
             if (x < -272 || x > 271 || z < -248 || z > 247) continue;
             n.merge(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString(), 1, Integer::sum);
-            if (k++ < 60) where.append(' ').append(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()).append('@').append(x).append('/').append(p.getY()).append('/').append(z)
-                .append(":b").append(level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p)).append('s').append(level.getBrightness(net.minecraft.world.level.LightLayer.SKY, p));
+            list.add(new Object[]{p.getY(), " " + BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath() + "@" + x + "/" + p.getY() + "/" + z
+                + ":b" + level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p) + "s" + level.getBrightness(net.minecraft.world.level.LightLayer.SKY, p)});
         }
+        // the highest first: those on the isles must never fall off the end of the list
+        list.sort((u, v) -> Integer.compare((int) v[0], (int) u[0]));
+        StringBuilder where = new StringBuilder();
+        for (int k = 0; k < Math.min(60, list.size()); k++) where.append(list.get(k)[1]);
         return "MONSTERS " + n + where;
+    }
+
+    /** lava: blocks that lava's random tick may set on fire; fire: blocks a fire can jump to or burn away (vanilla table and Fabric's registry) */
+    static String burn(Path file) throws Exception {
+        var ignite = net.minecraft.world.level.block.FireBlock.class.getDeclaredMethod("getIgniteOdds", BlockState.class);
+        var burn = net.minecraft.world.level.block.FireBlock.class.getDeclaredMethod("getBurnOdds", BlockState.class);
+        ignite.setAccessible(true); burn.setAccessible(true);
+        Object fire = net.minecraft.world.level.block.Blocks.FIRE;
+        JsonArray l = new JsonArray(), f = new JsonArray();
+        for (Block b : BuiltInRegistries.BLOCK) {
+            BlockState d = b.defaultBlockState();
+            String id = BuiltInRegistries.BLOCK.getKey(b).toString();
+            if (d.ignitedByLava()) l.add(id);
+            if ((int) ignite.invoke(fire, d) > 0 || (int) burn.invoke(fire, d) > 0) f.add(id);
+        }
+        JsonObject o = new JsonObject(); o.add("lava", l); o.add("fire", f);
+        Files.writeString(file, o.toString());
+        return "BURN lava " + l.size() + " fire " + f.size();
     }
 
     static String blocks(Path file) throws Exception {
@@ -254,6 +289,22 @@ public class BaseTools implements ModInitializer {
         return "loaded " + set + " blocks, " + nbe + " block entities, " + bad + " unknown states";
     }
 
+    static String terminal(ServerLevel level, BlockPos p, Path file) throws Exception {
+        if (!level.isLoaded(p)) return "TERMINAL " + p.toShortString() + " is not loaded";
+        net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(p);
+        if (be == null) return "TERMINAL " + p.toShortString() + " no block entity";
+        java.lang.reflect.Method get = be.getClass().getMethod("getStacks"), tick = be.getClass().getMethod("updateServer");
+        get.invoke(be); tick.invoke(be);
+        java.util.TreeMap<String, Long> m = new java.util.TreeMap<>(); long n = 0; int e = 0;
+        for (Object o : ((Map<?, ?>) get.invoke(be)).values()) {
+            net.minecraft.world.item.ItemStack st = (net.minecraft.world.item.ItemStack) o.getClass().getMethod("getStack").invoke(o);
+            long q = (Long) o.getClass().getMethod("getQuantity").invoke(o);
+            m.merge(BuiltInRegistries.ITEM.getKey(st.getItem()).toString(), q, Long::sum); n += q; e++;
+        }
+        StringBuilder b = new StringBuilder(); m.forEach((k, v) -> b.append(k).append(' ').append(v).append('\n')); Files.writeString(file, b);
+        return "TERMINAL " + e + " entries, " + m.size() + " item types, " + n + " items";
+    }
+
     static String items(ServerLevel level, BlockPos p) {
         String best = "no item storage at " + p.toShortString();
         java.util.Set<Object> seen = new java.util.HashSet<>();
@@ -273,6 +324,26 @@ public class BaseTools implements ModInitializer {
         return best;
     }
 
+    private static final Direction[] SHAPE_ORDER = {Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH, Direction.DOWN, Direction.UP};
+
+    /** takes every wish for a later tick and forgets it: water, leaves and sand ask for one each time their neighbours are looked at */
+    private static final ScheduledTickAccess NO_TICKS = new ScheduledTickAccess() {
+        @Override public <T> ScheduledTick<T> createTick(BlockPos pos, T type, int delay, TickPriority priority) { return new ScheduledTick<>(type, pos, delay, priority, 0L); }
+        @Override public <T> ScheduledTick<T> createTick(BlockPos pos, T type, int delay) { return new ScheduledTick<>(type, pos, delay, 0L); }
+        @Override public LevelTickAccess<Block> getBlockTicks() { return BlackholeTickAccess.emptyLevelList(); }
+        @Override public LevelTickAccess<Fluid> getFluidTicks() { return BlackholeTickAccess.emptyLevelList(); }
+    };
+
+    /** Block.updateFromNeighbourShapes without scheduling anything (a whole sea of waiting water ticks once filled the memory) */
+    static BlockState quietShape(BlockState state, ServerLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos();
+        for (Direction d : SHAPE_ORDER) {
+            n.setWithOffset(pos, d);
+            state = state.updateShape(level, NO_TICKS, pos, d, n, level.getBlockState(n), level.getRandom());
+        }
+        return state;
+    }
+
     static String shape(ServerLevel level, BlockPos lo, BlockPos hi, Path file, java.util.regex.Pattern only) throws Exception {
         int n = 0, diff = 0;
         List<String> out = new ArrayList<>();
@@ -285,7 +356,7 @@ public class BaseTools implements ModInitializer {
                 n++;
                 BlockPos p = q.immutable();
                 BlockState t;
-                try { t = Block.updateFromNeighbourShapes(s, level, p); } catch (Throwable e) { t = s; }
+                try { t = quietShape(s, level, p); } catch (Throwable e) { t = s; }
                 if (t == s) continue;
                 diff++;
                 if (only == null) out.add(p.getX() + " " + p.getY() + " " + p.getZ() + " " + str(s) + " -> " + str(t));

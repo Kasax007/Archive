@@ -126,7 +126,7 @@ def heavy():
     # the reactor's own small network: only its two fuel drawers, a storage line two layers below the trunk and the two hoppers at the core
     port(146+O,y,bk,f); port(144+O,y,bk,f); L0=set(VA.CABLES); m=145+O; VA.cable((146+O,GY+1,bk),(144+O,GY+1,bk)); VA.cable((m,GY+1,bk),(m,GY-3,bk)); VA.cable((m,GY-3,bk),(CX-2,GY-3,bk),(CX-2,GY-3,CZ-2),(CX,GY-3,CZ-2)); VA.cable((CX-2,GY-3,CZ+2),(CX,GY-3,CZ+2))
     for s in(-2,2): VA.cable((CX,GY-3,CZ+s),(CX,GY+6,CZ+s))
-    put1(m,GY-4,bk,'toms_storage:inventory_connector'); VA.LOCAL|=VA.CABLES-L0
+    put1(CX-2,GY-4,CZ,'toms_storage:inventory_connector'); VA.LOCAL|=VA.CABLES-L0     # the network's connector has to tick: it stands below the reactor, which runs day and night, not in the hall that sleeps
     # lamps along the crown
     for x in range(X1-24,X1-1,6):
         for q in(-1,0,1): put1(x,GY+14,ZC+q,CY) if get(x,GY+14,ZC+q)==0 else None

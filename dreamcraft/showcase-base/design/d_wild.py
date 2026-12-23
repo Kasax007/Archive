@@ -66,7 +66,7 @@ def treehouse(x,z,y,r=6,seed=0,R=REED,h=5,doors=('south','north'),big=False,wood
         a=k*math.pi*2/10+.31; px,pz=round(x+math.cos(a)*(r-1.2)),round(z+math.sin(a)*(r-1.2))
         if get(px,y+1,pz)==0 and all(math.hypot(px-(x+D4[q][0]*r),pz-(z+D4[q][1]*r))>1.6 for q in doors): put1(px,y+1,pz,items[(k*3+seed)%len(items)])
     for k in range(3): a=k*2.1+seed; put1(round(x+math.cos(a)*(r-2)),y+h,round(z+math.sin(a)*(r-2)),'lantern[hanging=true]')
-def ropebridge(p,q,sag=3.,w=1,slab='spruce_slab',rail='raft:rope_railing',post='stripped_dark_oak_log[axis=y]'):
+def ropebridge(p,q,sag=3.,w=1,slab='spruce_slab',rail='raft:rope_railing',post='stripped_dark_oak_log[axis=y]',lamp='lantern[hanging=true]'):
     """hanging bridge: a chain of slabs that sags in the middle"""
     (x0,y0,z0),(x1,y1,z1)=p,q; L=math.hypot(x1-x0,z1-z0); nx,nz=-(z1-z0)/L,(x1-x0)/L; cells={}
     for i in range(int(L*3)+1):
@@ -81,19 +81,48 @@ def ropebridge(p,q,sag=3.,w=1,slab='spruce_slab',rail='raft:rope_railing',post='
         put1(x,top,z,st(slab,type='bottom' if k%2 else 'top'))
         if any((x+a,z+b) not in C for a,b in((1,0),(-1,0),(0,1),(0,-1))) and get(x,top+1,z)==0 and rail: 
             if all(math.hypot(x-e[0],z-e[2])>1.7 for e in(p,q)): put1(x,top+1,z,rail)
+    if lamp and L>14:      # lanterns hang below it, all of them about as far apart: nobody has to walk in the dark, and nothing appears on the boards
+        n=max(1,round(L/8.5))
+        for i in range(n):
+            t=(i+.5)/n; c=(x0+(x1-x0)*t,z0+(z1-z0)*t); N=sorted((math.hypot(x-c[0],z-c[1]),x,z) for (x,z) in C)
+            for _,x,z in N[:9]:
+                k=int(round(C[(x,z)]*2)); top=(k-1)//2 if k%2 else k//2-1
+                if slab not in name(get(x,top,z)) or get(x,top-1,z) or get(x,top-2,z): continue
+                if k%2==0: put1(x,top,z,st(slab,type='double'))      # an upper slab: only a whole block has an underside a lantern can hang from in this place
+                put1(x,top-1,z,'soul_lantern[hanging=true]' if math.hypot(x-75,z+176)<62 and lamp.startswith('lantern') else lamp); break      # soul lanterns do not melt the snow of the winter isle
     return C
-def stairs_around(x,z,y0,y1,r,slab='spruce_slab',a0=0.,turn=1):
-    """a wooden stair that winds up around a trunk"""
-    n=(y1-y0)*2; per=.92/r
+def stairs_around(x,z,y0,y1,r,slab='spruce_slab',a0=0.,turn=1,deck=None):
+    """a wooden stair that winds up around a trunk; deck=(inner radius, outer radius): it comes up through a railed deck whose boards are at y1"""
+    n=(y1-y0)*2+(1 if deck else 0); per=.92/r; way={}
     for i in range(n+1):
         a=a0+turn*i*per; y=y0+i/2; yy=int(math.floor(y)); half=(y-yy)>=.5
         for q in np.arange(r-.6,r+1.3,.5):
+            px,pz=round(x+math.cos(a)*q),round(z+math.sin(a)*q); way.setdefault((px,pz),(i,yy,half))
+    for (px,pz),(i,yy,half) in way.items():
+        for v in(1,2,3):
+            c=get(px,yy+v,pz)
+            if c and (deck and yy+v>=y1-9 and (i<n-1 or yy+v>y1) or soft(c) and 'jungle_wood' not in name(c)): put1(px,yy+v,pz,'air')      # head room, also through the struts and the boards of the deck
+        c=get(px,yy,pz)
+        if c==0 or soft(c) or deck and yy>=y1-9: put1(px,yy,pz,st(slab,type='top' if half else 'bottom'))
+    for i in range(0,n+1):
+        a=a0+turn*i*per; yy=int(math.floor(y0+i/2))
+        if i%4==0 and yy+1<y1:
+            px,pz=round(x+math.cos(a)*(r+1.7)),round(z+math.sin(a)*(r+1.7))
+            if get(px,yy,pz)==0 and (px,pz) not in way: put1(px,yy,pz,'dark_oak_fence'); put1(px,yy+1,pz,'dark_oak_fence'); (put1(px,yy+2,pz,'lantern') if i%16==0 else None)
+        if deck and i%6==3:      # a beam from the trunk carries every sixth step
+            for q in np.arange(1.5,r+.8,.5):
+                px,pz=round(x+math.cos(a)*q),round(z+math.sin(a)*q); c=get(px,yy-1,pz)
+                if c==0 or soft(c): put1(px,yy-1,pz,'dark_oak_wood[axis=y]')
+    if deck:      # railing around the opening in the deck: across at its low end, and along the open edge
+        lo=[(px,pz) for (px,pz),(i,yy,half) in way.items() if y0+i/2+3.1>y1]; L=set(lo); m=min(way[q][0] for q in lo); a=a0+turn*(m-1.2)*per
+        for q in np.arange(deck[0]+.6,deck[1]+.1,.4):
             px,pz=round(x+math.cos(a)*q),round(z+math.sin(a)*q)
-            for v in(1,2,3): put1(px,yy+v,pz,'air') if get(px,yy+v,pz) and (soft(get(px,yy+v,pz)) and 'jungle_wood' not in name(get(px,yy+v,pz))) else None
-            if get(px,yy,pz)==0 or soft(get(px,yy,pz)): put1(px,yy,pz,st(slab,type='top' if half else 'bottom'))
-        if i%4==0:
-            px,pz=round(x+math.cos(a)*(r+1.4)),round(z+math.sin(a)*(r+1.4))
-            if get(px,yy,pz)==0: put1(px,yy,pz,'dark_oak_fence'); put1(px,yy+1,pz,'dark_oak_fence'); (put1(px,yy+2,pz,'lantern') if i%16==0 else None)
+            if (px,pz) not in L and get(px,y1,pz) and get(px,y1+1,pz)==0: put1(px,y1+1,pz,'dark_oak_fence')
+        for (px,pz) in lo:
+            for dx,dz in((1,0),(-1,0),(0,1),(0,-1)):
+                q=(px+dx,pz+dz); d=math.hypot(q[0]-x,q[1]-z)
+                if q in L or q in way or not deck[0]+.6<d<deck[1]-.6: continue
+                if way[(px,pz)][0]<n-2 and get(q[0],y1,q[1]) and get(q[0],y1+1,q[1])==0: put1(q[0],y1+1,q[1],'dark_oak_fence')
     return a0+turn*n*per
 RK=Mix(('stone',5),('andesite',2),('mossy_cobblestone',2),('tuff',1),noise=5,seed=12)
 def terrace(cx,cz,r,y,seed=0,up=34,ex=1.,ez=1.,top=None):
@@ -192,7 +221,7 @@ def sanctuary(x,z,y):
     for (u,w,q) in((-5,-3,T+'running_wheel[facing={f}]'),(-7,-6,T+'bouncy_mushroom'),(-4,-7,T+'bouncy_mushroom'),(5,-3,T+'scratching_post'),(7,-5,T+'dragon_nest'),(4,-7,T+'dragon_nest'),(8,-8,T+'pet_house[facing={f}]'),(-8,-9,T+'pet_basket[color=pink,facing={f}]')): F.set(u,1,w,q)
 def build(load=True):
     if load: import terrain; terrain.load()
-    R=random.Random(3)
+    R=random.Random(3); foot=ground(-160,70)      # before the trees stand there
     A=[(-166,64,44,12,3.0,1),(-141,53,40,10,2.6,2),(-144,82,42,11,2.8,3),(-170,97,38,10,2.6,4)]; T_=[giant(*a[:3],crown=a[3],trunk=a[4],seed=a[5]) for a in A]
     H=[(0,220,7,('south','east'),True),(1,217,5,('west','south'),False),(2,223,6,('north','west'),False),(3,214,5,('north','east'),False)]
     for i,y,r,dr,big in H: treehouse(A[i][0],A[i][1],y,r,seed=i,doors=dr,big=big)
@@ -206,7 +235,7 @@ def build(load=True):
                     x,z=round(pt(k,b)[0])+dx,round(pt(k,b)[2])+dz
                     if 'fence' in name(get(x,H[k][1]+1,z)): put1(x,H[k][1]+1,z,'air')
     link(0,1); link(1,2); link(0,2,3); link(0,3)
-    y0=ground(A[0][0]+6,A[0][1]); stairs_around(A[0][0],A[0][1],y0+1,H[0][1],4.6,a0=.2); 
+    stairs_around(A[0][0],A[0][1],foot+1,H[0][1],8.4,a0=.80,deck=(H[0][2],H[0][2]+3))      # from the forest path up to the deck of the first house, next to its east door
     # the south: pet hall, giant egg, aviary, two paddocks
     sx,sz,sy=-190,165,194; terrace(-186,165,20,sy,seed=2,ex=1.05,ez=.85); av=(-147,170,193); terrace(av[0],av[1],17,av[2],seed=5)
     p1=(-170,146,194); terrace(p1[0],p1[1],10,p1[2],seed=7); p2=(-171,184,192); terrace(p2[0],p2[1],10,p2[2],seed=9)

@@ -37,8 +37,15 @@ def stand(x,y,z,look,armor=None,main=None,off=None,small=False,pose=None):
     if main: eq.append(f'mainhand:{{id:"{main}",count:1}}')
     if off: eq.append(f'offhand:{{id:"{off}",count:1}}')
     ent('minecraft:armor_stand',x+.5,y,z+.5,'{Tags:["dcbase"],ShowArms:1b,NoBasePlate:1b,Invulnerable:1b,NoGravity:1b,Rotation:[%df,0f],equipment:{%s}%s}'%(yaw,','.join(eq),',Small:1b' if small else ''))
+NAMES={}
+def itemname(item,color='#ffd76a'):
+    """the item's own name as a custom name: whoever looks at a frame then reads what it shows, in the language of the game (names from mklang.py)"""
+    if not NAMES: import os,json; NAMES.update(json.load(open(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/lang.json')))
+    n,_,q=(item if ':' in item else 'minecraft:'+item).partition(':'); k=next((a for a in(f'item.{n}.{q}',f'block.{n}.{q}') if a in NAMES),None)
+    return ',components:{"minecraft:custom_name":{translate:"%s",fallback:"%s",color:"%s",italic:0b}}'%(k,NAMES[k].replace('"',''),color) if k else ''
 def frame(x,y,z,f,item,glow=True,extra='',rot=0,invis=True):
     """item frame in the air block x/y/z on the wall behind it, looking to f. The pack's Fast Item Frames mod keeps frames as blocks (summoned frame entities vanish), so it is placed as one"""
+    extra=extra or itemname(item)
     put1(x,y,z,'fastitemframes:%sitem_frame[facing=%s,rotation=%d,invisible=%s]'%('glow_' if glow else '',f,rot,'true' if invis else 'false'),'{Items:[{Slot:0b,id:"%s",count:1%s}]}'%(item,extra))
 def painting(x,y,z,f,var): 
     ent('minecraft:painting',x+.5,y+.5,z+.5,'{Tags:["dcbase"],facing:%db,variant:"%s"}'%({'south':0,'west':1,'north':2,'east':3}[f],var))

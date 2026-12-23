@@ -128,13 +128,13 @@ def connect(box=None):
         i=v[y,z,x]; f=F[y,z,x]; con=[]
         for dz,dx in((-1,0),(1,0),(0,-1),(0,1)):
             nf=FP[y,z+1+dz,x+1+dx]; con.append(bool(W[y,z+1+dz,x+1+dx] or nf==f or (f==2 and nf==3) or (f==3 and nf==2)))
-        up=None
+        up=None; hi=False
         if f==3:
-            ab=bool(y+1<v.shape[0] and v[y+1,z,x]); n_,s_,w_,e_=con; up=ab or not((n_ and s_ and not w_ and not e_) or (w_ and e_ and not n_ and not s_))
-        k=(i,*con,up)
+            ab=bool(y+1<v.shape[0] and v[y+1,z,x]); n_,s_,w_,e_=con; up=ab or not((n_ and s_ and not w_ and not e_) or (w_ and e_ and not n_ and not s_)); hi=bool(ab and solid[v[y+1,z,x]])   # a full block above: the sides reach up to it
+        k=(i,*con,up,hi)
         if k not in cache:
             b,p=S[i].split('[')[0],dict(kv.split('=') for kv in S[i][S[i].index('[')+1:-1].split(','))
-            for d,c in zip(('north','south','west','east'),con): p[d]=(('low' if not up or True else 'tall') if c else 'none') if f==3 else ('true' if c else 'false')
+            for d,c in zip(('north','south','west','east'),con): p[d]=(('tall' if hi else 'low') if c else 'none') if f==3 else ('true' if c else 'false')
             if f==3: p['up']='true' if up else 'false'
             cache[k]=sid(b+'['+','.join(f'{a}={c}' for a,c in p.items())+']')
         v[y,z,x]=cache[k]

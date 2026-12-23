@@ -369,7 +369,7 @@ def beacon():
             if f in mid_: put1(X+dx*h,y,Z+dz*h,mid_[f])
     put1(X,Y+5,Z,'beacon','{primary_effect:"minecraft:speed",secondary_effect:"minecraft:regeneration",Levels:4}'); put1(X,Y+6,Z,'magenta_stained_glass_pane')
     for a_,b_ in((-6,-6),(6,-6),(-6,6),(6,6)):
-        a_,b_=int(a_*.83),int(b_*.83); x,z=X+a_,Z+b_; 
+        a_,b_=round(a_*.83),round(b_*.83); x,z=X+a_,Z+b_; 
         put1(x,Y+1,z,'chiseled_quartz_block'); fill(x,Y+2,z,x,Y+4,z,'quartz_pillar[axis=y]'); put1(x,Y+5,z,GD); put1(x,Y+6,z,'magic_vibe_decorations:ametrine_crystal_lamp'); put1(x,Y+7,z,'amethyst_cluster[facing=up]')
     # storage terminal at the south foot, its cable climbs behind it
     z=Z+6; put1(X,Y+1,z,GD); put1(X,Y+2,z,'toms_storage:storage_terminal[facing=north,pos=center]'); put1(X,Y+3,z,'purpur_slab[type=bottom]')

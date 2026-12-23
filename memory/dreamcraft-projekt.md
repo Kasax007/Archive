@@ -1863,3 +1863,58 @@ Server-Id und alle erzeugten Pakete.
   mit `Name`/`Properties` scheitert.
 - **Speicher im Container:** Server und Client zusammen brauchen 13 von 16 GB. Daneben nichts Großes starten, sonst beendet
   der Kernel den Client.
+
+
+## Stand 23.12.2026, früh – Showcase-Basis auf dem Community-Server eingebaut, V1.8.1 in Vorbereitung
+
+Beschreibung der Basis: `dokumentation/01_dreamcraft.md`, Abschnitt „Schaubasis“. Werkzeuge und Entwurf:
+`dreamcraft/showcase-base/`. Lage, Seed und Namen stehen bewusst nirgends im Archiv.
+
+- **Einbau:** 23.12.2026, 02:58–03:02 UTC mit 7 Spielern, ohne Neustart (Warnung, 30-s-Countdown, 124 s Bauzeit, längster Aussetzer
+  2,1 s, 8.400 Stichproben, 0 falsch).
+- **Rechenzeit:** live davor 30–36 ms je Tick, danach 31–33 ms (kein messbarer Unterschied).
+- **Dauerhaft geladene Chunks:** Ein mit `/forceload` geladener Chunk lässt in sich alles laufen (auch Wachstum), in seinen acht
+  Nachbarn Maschinen, Trichter, Kabel und geplante Block-Ticks; im Ring danach sind Blöcke nur geladen. Die Basis lädt deshalb
+  nur Felder, Farmen, Lagerknoten, den Fusionsreaktor samt Brennstoffleitung und die Schutzfelder (40 statt 204 Chunks,
+  `tools/force.py`): 9,4 → 3,1–3,7 ms je Tick auf dem Testrechner.
+- **Falle dabei:** Zuerst schlief der Reaktor ohne Besucher. Alle Flug- und Schutzfelder ziehen aber aus dem gemeinsamen
+  IDSU-Vorrat (1 Mrd. E), der nach wenigen Minuten bis einer Stunde leer gewesen wäre. Gefunden, weil im Nachttest ein Zombie in
+  der Luftschiffhülle stand: Schutzfelder wirken nur, solange ihr Chunk tickt (Simulationsweite + 1 Chunk um Spieler).
+- **Falle im eigenen Prüfwerkzeug:** `Block.updateFromNeighbourShapes` merkt für jeden Wasserblock einen Tick vor. Über das ganze
+  Grundstück waren das 5,9 Millionen, der Testserver lief beim Speichern in den Speichermangel. Prüfungen dürfen nichts vormerken
+  (`ScheduledTickAccess`, der alles vergisst). `tools/ticksaved.py` zählt vorgemerkte Ticks in einer Welt.
+- **Zombies im Marktdorf (Nachttest):** kein Fehler der Schutzfelder, sondern die Zombie-Belagerung aus Minecraft. Sie wird jede
+  Nacht mit 1:10 ausgelost, sobald ein Spieler in einem Dorf ist, und umgeht das Friedlich-Modul von RFTools. Nur im Biom
+  `mushroom_fields` findet sie nicht statt; das Dorf liegt deshalb im Pilzland.
+- **Kleinigkeiten aus dem Entwurf:** Rahmen des Mods Fast Item Frames zeigen beim Ansehen einen Namen, wenn der Gegenstand einen
+  `custom_name` hat (`rooms.itemname()`, übersetzbar). `tools/shut.py` findet überdachte Räume, die niemand zu Fuß erreicht; so fiel
+  auf, dass die Küche der Zitadelle einen Durchgang verstellte.
+- **Klima je Insel** mit `/fillbiome` (höchstens 32 × 32 × 32 Blöcke je Befehl, Raster 4 × 4 × 4): Himmel, Nebel, Musik, Gras, Laub.
+- **Quest Icons 1.3.15** (Release mit V1.8.1): fünf Dinge für das Pack: `chunk_refresh_kick`, `techreborn_recipe_lookup`,
+  `quarryplus_energy_overflow`, `flight_cut_off` (alle in `config/questsicons/pack_options.json` einschalten) und `other_addresses`
+  bei `default_servers` (ein Server mit mehreren Adressen steht nur noch einmal in der Liste).
+  - Rauswurf am Plattenspieler im Spiel nachgestellt: vier Plattenspieler zwischen 290 Kisten, sterben und wieder einsteigen.
+    Ohne Korrektur fliegt der Spieler beim ersten Mal raus, mit Korrektur bleibt er 3 von 3 Mal drin. Mit wenigen Kisten tritt der
+    Fehler nicht auf, ein bestandener Test ohne Gegenprobe beweist also nichts.
+  - Tech Reborn: 10 laufende Mahlwerke 12,5 ms → 2 ms je Tick. Auf dem Community-Server waren es am 22.12. abends mit 6
+    Spielern 32–36 ms je Tick (Grenze 50); die Korrektur dürfte dort spürbar helfen.
+- **Absturzschleife vom 22.12.:** Einstellungen `rebornEnergyConversionCoefficient` = 0.0625000015 und
+  `ticking_exception_threshold` = 500 sind nach dem Update auf V1.8.0 wieder gesetzt. 20 Kabel, die Neruina
+  abgeschaltet hat, warten noch: nach dem Update auf V1.8.1 (dann mit der Korrektur in Quest Icons) wieder einschalten.
+- **Panel und Log:** `latest.log` lässt sich nur bis 4 MiB lesen, bei 6 Spielern nach etwa drei Stunden erreicht; um Mitternacht
+  (Serverzeit) beginnt ein neues. `deploy.py` und `livewatch.py` kommen mit beidem zurecht.
+- **Flug bricht ab (`flight_cut_off`):** Essential Commands bringt die Bibliothek PlayerAbilityLib mit. Sie prüft bei jedem Senden
+  der Fähigkeiten, ob ein fremder Mod Fliegen erlaubt hat, verbietet es dafür kurz und beendet damit den Flug. RFTools sendet bei
+  jeder Erneuerung seines Flugfelds (alle 180 Ticks je Controller). Im Test 11 Abbrüche in 45 Sekunden. Nur auf Servern, nicht im
+  Einzelspieler. Dieselbe Bibliothek schreibt beim allerersten Start zu jeder Meldung einen Stacktrace ins Log (10 MB je Stunde),
+  bis zum nächsten Neustart; das Pack bringt deshalb `config/pal.properties` mit.
+- **Prüfungen müssen das Verhalten messen, nicht den Schalter:** `abilities.mayfly` stand die ganze Zeit auf 1.
+- **Maschinen, die ihren Inhalt beim ersten Tick lesen** (Umweltcontroller von RFTools), zusammen mit ihren Daten in einem Befehl
+  setzen (`setblock block{…} strict`), sonst merken sie sich das leere Fach.
+- **Leer-Erkennung ohne Log** (über 4 MiB liest das Panel nichts mehr): Netzwerkverkehr, CPU und das Alter der Spielerdateien.
+  Nie `save-all flush` in einer Schleife auf dem Live-Server: jedes Mal 3,5 Sekunden Stillstand.
+- **Wunsch des Nutzers (23.12.):** Zu jedem Server-Pack-Update gehört eine Anleitung, was Server-Betreiber tun müssen. Sie steht
+  jetzt im README des Server-Packs (`pack/server_readme_update.txt`) und kurz im Changelog.
+- **Fehlende Blockflächen neben TamaCraft-Möbeln und dem Steuerrad aus Beach Craft:** More Culling nimmt den *Umriss* eines Blocks als
+  das, was er verdeckt. Ist der Umriss größer als das Modell, sieht man durch den Boden. Abhilfe im Block selbst:
+  `getOcclusionShape` gibt `Shapes.empty()` zurück. `CullCheck` (Szene `cullcheck` im Test-Client) prüft alle Blöcke des Packs.

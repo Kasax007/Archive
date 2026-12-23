@@ -2415,3 +2415,52 @@ Release-Check (Abschnitt V1.6.12).
 - **Mit eingespielt** (liegen nicht im Pack, Bisects Installation löscht sie): die zwei Einstellungen gegen die Absturzschleife
   (oben) und `config/ledger.toml` mit `sourceBlacklist = ["command"]`. Letzteres gilt nur, bis die Schaubasis steht: Ledger würde
   sonst jeden gebauten Block einzeln aufschreiben. Danach wieder `[]`.
+
+### Schaubasis auf dem Community-Server (23.12.2026)
+
+Auftrag vom 22.12.: „the biggest and best base ever that showcases all the areas of the modpack“. Entstanden ist eine Landschaft aus
+schwebenden Inseln im Gebiet des Nutzers, 544 × 496 Blöcke groß. Die kleine alte Basis auf ihrer Insel ist unverändert.
+
+- **Zwölf Bezirke, durch Portale verbunden:** Zitadelle mit Bibliothek und Vault, Maschinenhalle „The Great Works“ mit dem Bergwerk
+  „The Deep“ darunter, Tech Isle (Fusionsreaktor, Atomkraftwerk, Tech Reborn, Energized Power, RFTools-Labor), Harvest Isle (Felder
+  und kleine Tierfarmen), Ember Forge (Nether, Stahlwerk, Golem-Altar), End Spire, Hollow Hill (Gruft mit Monsterfarmen), Coral Cove
+  (Beach Craft mit Floß, Leuchtturm und Portal zur Endless Sea), Crooked Tower (Magie), Sakura Garden (Teehaus mit Küche), Winter
+  Market, Wild Island. Dazu Marktdorf mit 33 Händlern, Villa, Beacon Hill, Luftschiff, Galeone, Pagode und Windmühle.
+- **Alles läuft:** Farmen und Maschinen füllen einen gemeinsamen Speicher (Tom's Storage und Storage Drawers), Strom liefern
+  Fusionsreaktor und Solardeck über Interdimensional SUs. Maschinen halten an, wenn ihr Vorrat voll ist, und laufen weiter, sobald
+  jemand etwas herausnimmt.
+- **Dauerhaft geladen** sind Felder, Tier- und Monsterfarmen, das Lager, der Fusionsreaktor und die Schutzfelder gegen Monster
+  (40 Chunks). Hallen und Ausstellungsstücke laufen, sobald jemand in der Nähe ist. Grund: Ein geladener Chunk hält auch die
+  Maschinen in seinen acht Nachbarn wach. Mit allen Kabelwegen geladen kostete die Basis 9,4 ms je Tick, so sind es 3,1 bis 3,7 ms
+  (Testrechner, etwa halb so schnell wie der Server). Der Reaktor muss dabei sein: Flug-, Schutz- und Portalfelder leben aus dem
+  gemeinsamen Energievorrat, ohne Nachschub wäre er nach wenigen Minuten bis einer Stunde leer.
+- **Jede Insel hat ihr eigenes Klima** (Biom): Frühling an der Zitadelle und im Sakura Garden, Herbst auf der Harvest Isle, Schnee auf
+  dem Winter Market. Gras, Laub, Himmel, Nebel und Musik wechseln von Insel zu Insel. Das Marktdorf liegt im Pilzland, weil dort
+  keine Zombie-Belagerung stattfindet.
+- **Sicher und erreichbar:** RFTools-Umweltcontroller erlauben Fliegen und halten Monster fern. Jede Insel ist auch zu Fuß
+  erreichbar, Aufzüge führen durch die Türme. Nachts leuchten Wege, Räume und Gebäude.
+- **Rund ums Questbuch:** Im „Walk of Chapters“, den vier Säulengängen der Zitadelle, hängt für jedes der 22 Kapitel ein Bild mit
+  Titel und Zahl der Quests. Das Juwelenzimmer im Nordostturm zeigt die 61 eingeschalteten Nameless Trinkets; wer einen ansieht,
+  liest seinen Namen. Über dem Winter Market fliegt ein Schlitten mit neun Rentieren.
+- **Ein Reiseführer** (geschriebenes Buch, 20 Seiten) liegt auf zwei Lesepulten.
+
+**Wie sie gebaut wurde:** Python-Entwurf (Werkzeuge und Entwurf im Archiv, `dreamcraft/showcase-base/`) → Datenpaket aus Funktionen →
+`/reload` und `function base:go` auf dem laufenden Server → Pack-Dateien wieder entfernt. Vorher wurde das Gelände des
+Servers gelesen, damit nichts von Spielern überbaut wird. Die betroffenen Weltdateien sind vor dem Einbau gesichert
+(`/sicherung-vor-basis`).
+
+**Prüfungen** (Testserver mit derselben Welt und denselben Mods):
+
+- Aufbau in 16 Abschnitten, 8.400 Stichproben, 0 falsch; Generalprobe des ganzen Einbaus auf einem pausierenden Server bestanden.
+- Neustart ohne Spieler: Das Lager zeigt wieder alle 558 Gegenstandsarten, jede Farm liefert weiter.
+- Hallen wachen auf, sobald jemand kommt, und schlafen danach wieder ein. Der Reaktor läuft durch, auch nach einem Neustart;
+  der Energievorrat blieb ohne Besucher voll.
+- Rundgang mit dem echten Spiel-Client: 52 von 52 Prüfungen bestanden (Portale, Aufzüge, Flugfelder, Lager,
+  Händler, Pflanzen, Bildschirme). Nachts an 16 Orten 0 Monster.
+- **Was der Rundgang nicht sah:** Er prüfte nur, ob Fliegen *erlaubt* ist, nicht ob ein Flug *anhält*. Auf Servern mit Essential
+  Commands brach er alle neun Sekunden ab (siehe Quest Icons 1.3.15, `flight_cut_off`). Seitdem fliegt der Testspieler 45 Sekunden
+  lang und zählt die Abstürze.
+- Einbau auf dem Community-Server: 23.12.2026, 02:58 bis 03:02 UTC, bei laufendem Betrieb mit 7 Spielern: Warnung im Chat, 30
+  Sekunden Countdown, 124 Sekunden Bauzeit, längster Aussetzer 2,1 Sekunden, niemand flog vom Server, kein Neustart. 8.400 Blöcke
+  nachgelesen, keiner falsch. Tickzeit davor 30–36 ms, danach 31–33 ms. Ledger war für die Dauer des Baus stumm geschaltet
+  (sonst stünde jeder gesetzte Block in seiner Datenbank).

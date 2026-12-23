@@ -146,7 +146,8 @@ def build():
     herd('beacon','fox',128,-20,16,2,157,161,10,['Type:"red"','Type:"snow"'],('grass','moss')); herd('beacon','llama',140,-30,14,2,157,161,9,['Variant:0,equipment:{body:{id:"minecraft:purple_carpet",count:1}}','Variant:1,equipment:{body:{id:"minecraft:light_blue_carpet",count:1}}'],('grass','moss'),5)
     # ------------------------------------------------ Sakura Garden
     swim('sakura','tropical_fish',-210,-37,15,8,164,167,11,KOI); swim('sakura','tropical_fish',-241,5,6,3,164,168,6,KOI); herd('sakura','panda',-253,-8,12,2,164,170,9,['MainGene:"brown",HiddenGene:"brown"','MainGene:"lazy",HiddenGene:"lazy"'],('grass','moss'),4)
-    put_('cat',-220.5,169.07,2.5,0,OWN+',variant:"minecraft:calico",CollarColor:14b,'+nm_('Mochi'),180); LOG.setdefault('sakura',[]).append(('cat',-221,169,2,0)); herd('sakura','naturalist:butterfly',-225,18,14,3,164,170,12,var('butterfly',3),up=1.5); person('sakura','florist',-200,168,-20,'Gardener Hana',10,0,'jungle',5)
+    put_('cat',-219.5,170.07,-.4,0,OWN+',variant:"minecraft:calico",CollarColor:14b,'+nm_('Mochi'),180); LOG.setdefault('sakura',[]).append(('cat',-220,170,-1,0));   # by the fire, on top of the tatami floor (its cell is y 169, its top 170.06)
+    herd('sakura','naturalist:butterfly',-225,18,14,3,164,170,12,var('butterfly',3),up=1.5); person('sakura','florist',-200,168,-20,'Gardener Hana',10,0,'jungle',5)
     # ------------------------------------------------ Villa
     stand('villa','cat',-141,173,-46,0,OWN+',variant:"minecraft:siamese",CollarColor:3b,'+nm_('Pancake'),45); stand('villa','wolf',-139,173,-40,0,OWN+',variant:"minecraft:pale",CollarColor:10b,'+nm_('Waffles'),0)
     herd('villa','naturalist:duck',-122,-56,8,2,170,174,7,NOEGG); herd('villa','naturalist:hedgehog',-133,-29,11,2,169,173,8,var('hedgehog',2),('grass','moss','path')); herd('villa','naturalist:butterfly',-140,-74,9,2,169,173,9,var('butterfly',2),('grass','moss'),up=1.5)

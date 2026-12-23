@@ -1928,6 +1928,24 @@ ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repa
 - **Geprüft:** Release-Check gegen V1.7.3 111 von 114, Nachläufe 91 von 92 und 6 von 6 (Gründe der Abweichungen stehen in der
   Vergleichsbasis), der verkleinerte Server-Pack 63 von 63. Vergleichsbasis: `research/dreamcraft-releases/V1.8.0`.
 
+## V1.8.1 (23.12.2026, hochgeladen: Client 10548119, Server-Pack 10548121): Slime Boots, Slime Slingshot, Infinite Steak, Korrekturen
+
+- **Neu in Beach Craft 3.4.16 (10547534):**
+  - Slime Boots: kein Fallschaden, man federt zurück, Schleichen landet weich.
+  - Slime Slingshot: auf den Boden zielen, wie einen Bogen ziehen, loslassen und davonfliegen.
+  - Infinite Steak: 20 Sekunden nach dem Essen ist es nachgewachsen. Es braucht Schuppen und ein Herz des Leviathans.
+  - Drei neue Quests (Kapitel „Island Life“ und „The Endless Sea“), zusammen 600 in 22 Kapiteln.
+- **Korrekturen:**
+  - TamaCraft 1.3.7 (10547535): Der Block unter Drachennest, Tierhaus und Hüpfpilz und die Wand hinter dem Bilderrahmen bleiben
+    sichtbar. Dasselbe gilt für das Steuerrad aus Beach Craft und 26 Blöcke anderer Mods.
+  - Quest Icons 1.3.15 (10547532): kein Rauswurf mehr nach dem Wiedereinstieg neben einem Plattenspieler, der Community-Server
+    steht nur noch einmal in der Serverliste, Fliegen in den Feldern der RFTools-Umgebungsregler bricht auf Servern nicht mehr ab.
+  - Für Server: Ein Steinbruch, der seinen Strom über Tech-Reborn-Kabel und einen Tesserakt bekommt, kann den Server nicht mehr
+    zum Absturz bringen. Laufende Tech-Reborn-Maschinen kosten 1,7 bis 2,8 ms weniger je Maschine (im Test).
+- **Update-Anleitung für Server-Betreiber:** kurz im Changelog, ausführlich im README des Server-Packs, beides Pflicht für jede
+  Version. Die Schritte sind auf einem echten Server nachgespielt: neuer Ordner und gleicher Ordner, 23 von 23 Prüfungen.
+- **Geprüft:** Release-Check gegen V1.8.0: läuft noch (Stand 13:04 UTC: 59 Prüfungen bestanden, 0 Fehler). Vergleichsbasis: `research/dreamcraft-releases/V1.8.1`.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.
@@ -2415,6 +2433,70 @@ Release-Check (Abschnitt V1.6.12).
 - **Mit eingespielt** (liegen nicht im Pack, Bisects Installation löscht sie): die zwei Einstellungen gegen die Absturzschleife
   (oben) und `config/ledger.toml` mit `sourceBlacklist = ["command"]`. Letzteres gilt nur, bis die Schaubasis steht: Ledger würde
   sonst jeden gebauten Block einzeln aufschreiben. Danach wieder `[]`.
+
+### Update auf V1.8.1 (23.12.2026, 12:22 bis 12:28 UTC)
+
+- **Ablauf:** Eingespielt mit `server_update.py … byhand`, ohne auf Bisects Katalog zu warten: 30 Minuten Countdown (6 Spieler online), 3 Mods getauscht, 9 Konfigurationsdateien und 5 Einstellungen geschrieben.
+- **Ausfall:** Rund 3 Minuten (12:22:57 bis 12:25:56 UTC). Vorher gesichert: `/sicherung-vor-1.8.1/`, 14,84 GB.
+- **Danach geprüft:** 29 von 30 Prüfungen bestanden; der Rest waren zwei Fehlermeldungen eines eigenen Befehls, der dabei noch lief. 269 Mods, 600 Quests, 11 Korrekturen aktiv.
+- **Mit eingespielt:** die zwei Einstellungen gegen die Absturzschleife und `config/ledger.toml` (`sourceBlacklist = []`, Ledger
+  schreibt also wieder alles mit, auch Befehle).
+- **20 abgeschaltete Kabel:** 14 arbeiten wieder, 6 haben Spieler inzwischen selbst abgebaut.
+- **Bounce Bay:** 2.576 Blöcke und 69 Figuren, 0 falsch.
+- **Tiere und Bewohner:** 156 Tiere und Bewohner, 0 falsch.
+- **Eingerichtete Räume:** 2.974 Blöcke, 0 falsch; 916 Behälter gefüllt, dazu 34 Notizen und 12 Büchlein.
+
+### Neuer Spawn des Community-Servers (23.12.2026)
+
+- **Anlass:** Neue Spieler wurden am Spawn von wilden Bären getötet (sie verteidigen ihre Jungen). Außerdem fehlte ein Ort, der
+  neuen Spielern den Einstieg erklärt.
+- **Woher die Bären kamen:** aus einem Gehege direkt am Rand des Spawns mit einem automatischen Futtertrog (Farming for Blockheads).
+  Der Trog züchtet von selbst nach, bis 24 Tiere da sind (`feedingTroughMaxAnimals`), und das Gehege war zum Spawn hin offen: Jeder
+  Bär, der hinauslief, wurde ersetzt. 39 Tiere im eigenen Claim wurden entfernt. Das neue Gelände schließt die Öffnung (18 von 18
+  Zellen geprüft). Außerhalb des eigenen Claims wurde nichts angefasst.
+- **Schutz im Spawn-Claim** (Open Parties and Claims, `/world/serverconfig/openpartiesandclaims-server-claim-config.toml` und
+  die Gruppen in `/config/openpartiesandclaims-server.toml`):
+  - `playersByMobs = false`: Kein Tier und kein Monster macht im Claim Schaden. Im Test: 0 Schaden mit einem Bären direkt neben
+    dem Spieler, außerhalb über 300 Lebenspunkte in 10 Sekunden.
+  - Barriere-Gruppe `Beasts` (108 Raubtiere und Monster) = `N`: Sie kommen nicht herein. Die Barriere prüft erst ab dem zweiten
+    Chunk-Wechsel eines Tieres nach dem Laden, deshalb räumt zusätzlich das Datenpaket auf (siehe unten).
+  - Alles, was ein neuer Spieler braucht, ist benutzbar: Werkbank, Öfen, Amboss, Zaubertisch, Webstuhl, Betten, Markt, Lesepulte,
+    Türen, Sitzbänke, Wegsteine, Bücher, Rückkehr-Rollen. Truhen und Fässer bleiben zu, Blöcke lassen sich nicht abbauen.
+- **Aufbau:** runder Platz mit Leuchtfeuer in der Mitte und geschmückter Tanne am Vorplatz, dazu sieben Stationen mit englischen Tafeln:
+  1. *Halle:* Lesepulte mit dem Buch „First Light“ (8 Seiten: Start, Schutz, Teams, Befehle, Regeln für gute Nachbarn)
+  2. *Werkstatt:* alle Arbeitsblöcke, Ambosse, die sich selbst reparieren (auch am Markt)
+  3. *Gasthaus:* Betten (setzen den Wiedereinstiegspunkt) und eine Wirtin, die Essen verkauft
+  4. *Garten:* genau ein Chunk groß, zeigt, wie ein Claim aussieht
+  5. *Wandertor:* durchgehen, und man steht irgendwo in der Wildnis (`/rtp`)
+  6. *Lagerfeuer:* Partys, Quest-Teams und Freunde (`/quests team …`, `/tpa`)
+  7. *Markt:* drei Händler und der Marktblock
+- **Neue Spieler** bekommen mit den ersten Schritten (spätestens nach 45 Sekunden) einmal eine Begrüßung und das Buch. So sieht
+  man sie erst, wenn die Welt fertig geladen ist. Das Startpaket kommt wie bisher vom Mod „Starter Kit“. Wer schon mehr als eine
+  Stunde gespielt hat, bekommt keine Begrüßung.
+- **Datenpaket `spawn`** (liegt nur auf dem Server, nicht im Pack): baut den Spawn nur in Zellen, die noch so aussehen wie beim
+  Entwurf, und zählt danach nach. Laub, Schnee, Gras und Erde, die sich von selbst ändern, zählen dabei als gleich. Zwei Sperren
+  im Bauplan sorgen dafür, dass nichts außerhalb des Server-Claims gesetzt wird. Danach laufen drei kleine Aufgaben: das Tor (alle 0,5 s), Bücher und Ambosse nachfüllen und
+  wilde Raubtiere aus dem eigenen Claim entfernen (alle 5 s; zahme, benannte und angeleinte Tiere bleiben).
+- **Fallen, die der Test gezeigt hat:**
+  - In 26.3 heißt der Schlüssel in Bedingungen `type`, nicht mehr `condition`.
+  - Befehle von Mods wie `/rtp` sind noch nicht da, wenn der Server beim Start die Funktionen liest. Eine Funktion mit so einem
+    Befehl lädt dann nicht. Lösung: Makro-Zeile `$$(c)`, sie wird erst beim Aufruf gelesen.
+  - Werkbank, Amboss und Zaubertisch werden von Visual Workbench, Easy Anvils und Easy Magic beim ersten Klick ausgetauscht. Der
+    Bauplan setzt deshalb gleich deren Blöcke. Ausnahme Schmiedetisch: Der Block von Visual Workbench öffnet dort die Werkbank,
+    also bleibt der normale stehen.
+  - Diese ausgetauschten Blöcke dürfen in keinem Block-Tag eines Datenpakets stehen. Sonst bricht `/reload` ab („Target block tags …
+    not empty“), und danach kann niemand mehr beitreten („Network Protocol Error“). Ein Neustart mit so einem Tag wurde nicht probiert. Jede Tag-Änderung
+    zuerst auf dem Testserver laden.
+  - Wer am alten Spawn ausgeloggt war, käme mitten in einer neuen Wand heraus. Das Datenpaket setzt solche Spieler auf den Platz.
+  - Blöcke zählen mit `clone` lässt die Ledger-Datenbank wachsen (jeder kopierte Block ist ein Eintrag). Lieber die Regionsdateien
+    lesen oder beim Setzen prüfen lassen.
+- **Ergebnis live:** gebaut um 12:27 UTC in 21 Sekunden, während kaum jemand da war: 74.818 Blöcke und 113 Figuren, Tafeln und
+  Schilder. 214 Zellen wichen ab, alles Schnee und Laub, die sich von selbst ändern. Generalproben auf dem Testserver mit einem
+  neuen Spieler: 88 von 93, danach mit den Korrekturen 20 von 20 Prüfungen bestanden.
+- **Anzeigeblöcke in 26.3:** Bei `block_display` heißt der Schlüssel in `block_state` jetzt `id` (und `properties`), nicht mehr `Name`
+  (und `Properties`). Mit dem alten Namen bleibt der Block unsichtbar, und im Log steht nur „Serialization errors“. 15 Teile der
+  Einrichtung (zwei Paar Ski, Fernrohr und Planeten der Sternwarte) waren so betroffen und sind seit 12:45 UTC berichtigt. Nach jedem
+  Einspielen im Log nach „Failed to decode“ suchen.
 
 ### Schaubasis auf dem Community-Server (23.12.2026)
 

@@ -1918,3 +1918,28 @@ Beschreibung der Basis: `dokumentation/01_dreamcraft.md`, Abschnitt „Schaubasi
 - **Fehlende Blockflächen neben TamaCraft-Möbeln und dem Steuerrad aus Beach Craft:** More Culling nimmt den *Umriss* eines Blocks als
   das, was er verdeckt. Ist der Umriss größer als das Modell, sieht man durch den Boden. Abhilfe im Block selbst:
   `getOcclusionShape` gibt `Shapes.empty()` zurück. `CullCheck` (Szene `cullcheck` im Test-Client) prüft alle Blöcke des Packs.
+
+## Stand 23.12.2026 (11:20 UTC) – Dreamcraft V1.8.1 mit Quest Icons 1.3.15, Beach Craft 3.4.16 und TamaCraft 1.3.7
+
+- **Auftrag des Nutzers (23.12., nachts):** durchsichtige Blöcke unter TamaCraft-Möbeln beheben, Slime Boots, Slime Slingshot und
+  Infinite Steak in Beach Craft nachbauen (mit Quests, das Steak schwer zu bekommen), die Absturzkorrektur ins Pack, künftig zu
+  jedem Server-Pack eine Update-Anleitung. Freigabe für Minecraft 26.3: erst 18 Uhr MEZ, am 23.12. mittags vorgezogen („jetzt
+  schon“), dazu ein neuer, sicherer Spawn für den Community-Server.
+- **Quest Icons 1.3.15** = 10547532 (26.3 = d384a28): `chunk_refresh_kick`, `techreborn_recipe_lookup`, `quarryplus_energy_overflow`,
+  `flight_cut_off` und `other_addresses` (Einzelheiten im Eintrag davor); 91 Unit-Tests, Selbsttest im Spiel 206/206.
+- **Beach Craft 3.4.16** = 10547534 (`release/3.4.16` = `26.3` = 34ebc95b): drei neue Gegenstände, alle mit Quest.
+  - *Slime Boots:* kein Fallschaden; ab drei Blöcken Fallhöhe federt man zurück (90 % der Geschwindigkeit, auf Schleimblöcken
+    100 %). 30 Blöcke Fall geben sechs Sprünge, der erste 14,8 Blöcke hoch. Schleichen landet weich.
+  - *Slime Slingshot:* im Stehen auf einen Block in Reichweite zielen, eine Sekunde ziehen, loslassen: Flug entgegen der
+    Blickrichtung, voller Schuss gemessen 41 Blöcke, mit den Stiefeln 57.
+  - *Infinite Steak:* wächst 20 Sekunden nach dem Essen nach. Braucht Schuppen und Herz des Leviathans, also spät im Spiel.
+  - Das Steuerrad nimmt der Wand dahinter nicht mehr die Textur.
+- **TamaCraft 1.3.7** = 10547535 (`release/1.3.7` = 9dcbc16): `getOcclusionShape` leer bei 14 Block-Klassen (Drachennest, Tierhaus,
+  Hüpfpilz, Bilderrahmen). Nachprüfung über 19.835 Blöcke: 31 Fehler vorher, 0 nachher. 26 Blöcke anderer Mods mit demselben Fehler
+  stehen im Tag `moreculling:dont_cull` in `wover-packs/dreamcraft-fixes`.
+- **V1.8.1:** Client 10548119 (328 Mods + 2 Shader), Server-Pack 10548121 (269 Mods), beide freigegeben. 600 Quests in 22
+  Kapiteln. Release-Check: läuft noch (Stand 13:04 UTC: 59 Prüfungen bestanden, 0 Fehler). Vergleichsbasis `research/dreamcraft-releases/V1.8.1`.
+- **Update-Anleitung ist jetzt Pflicht:** Abschnitt „How to update your server“ im Changelog, lange Fassung im README des
+  Server-Packs. `weekly_upload.py` bricht ab, wenn der Abschnitt fehlt. `tools/dctest/update_steps.py` spielt die Schritte auf
+  einem echten Server nach (neuer Ordner und gleicher Ordner): V1.8.0 → V1.8.1 23 von 23 Prüfungen bestanden.
+- **Community-Server:** seit 12:26 UTC auf V1.8.1. Eingespielt mit `server_update.py … byhand`, ohne auf Bisects Katalog zu warten: 30 Minuten Countdown (6 Spieler online), 3 Mods getauscht, 9 Konfigurationsdateien und 5 Einstellungen geschrieben. 29 von 30 Prüfungen bestanden; der Rest waren zwei Fehlermeldungen eines eigenen Befehls, der dabei noch lief. 269 Mods, 600 Quests, 11 Korrekturen aktiv. 14 arbeiten wieder, 6 haben Spieler inzwischen selbst abgebaut. 2.576 Blöcke und 69 Figuren, 0 falsch. 156 Tiere und Bewohner, 0 falsch. 2.974 Blöcke, 0 falsch; 916 Behälter gefüllt, dazu 34 Notizen und 12 Büchlein. Neuer, geschützter Spawn seit 12:27 UTC (siehe `dokumentation/01_dreamcraft.md`).

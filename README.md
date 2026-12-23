@@ -14,7 +14,7 @@ Ablage für alles rund um den Mod *Challenge Craft*, das nicht in den Mod-Code g
 | `motion/` | Motion-Graphics-Projekt (Remotion) |
 | `research/` | Recherche, z. B. Transkripte von Lockout-Bingo-Videos für Bob |
 | `curseforge/` | CurseForge-Beschreibungen (Mod und Modpack, Markdown) und der Changelog 1.1.2 |
-| `dreamcraft/` | Modpack Dreamcraft 26.3: Promo-Shorts, Schaubasis für den Community-Server (`showcase-base/`, siehe `README.md` dort) |
+| `dreamcraft/` | Modpack Dreamcraft 26.3: Promo-Shorts, Schaubasis und neuer Spawn für den Community-Server (`showcase-base/`, siehe `README.md` dort) |
 | `beachcraft/`, `tamagotchi/` | Videos, Logos und Prüfberichte zu den Mods Beach Craft und TamaCraft |
 | `icons/` | Icon-Pack aller Projekte |
 | `dokumentation/`, `memory/` | Gesamtdokumentation auf Deutsch (Einstieg `dokumentation/README.md`) und Langzeitgedächtnis der Projekte |

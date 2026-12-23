@@ -1,5 +1,23 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 23.12.2026 (12:26 UTC, Community-Server auf V1.8.1).** V1.8.1 ist veröffentlicht (Client 10548119, Server-Pack
+10548121) und läuft seit 12:26 UTC auf dem Community-Server. Die Showcase-Basis steht seit dem 23.12., 03:02 UTC; dazu kamen
+heute die Bounce Bay, die Tiere und Bewohner und viele eingerichtete Räume. Der Spawn ist seit 12:27 UTC neu gebaut und geschützt
+(Einzelheiten in `01_dreamcraft.md`). Die Absturzschleife vom 22.12. ist im Pack behoben, die abgeschalteten Kabel laufen wieder.
+**Für dich offen:**
+- Beschreibung und Kurztext für V1.8.1 auf CurseForge einfügen (Übergabeseite „CurseForge Beschreibungen“), falls die Fassung
+  für V1.8.0 noch nicht eingefügt ist.
+- Entscheiden, welche alten Sicherungen vom Server dürfen: die Welt-Archive vor V1.6.12 bis V1.8.1 und die alte
+  1.20.1-Welt (30,7 GB). Ohne dein OK bleibt alles liegen.
+- Umgang mit Tieren und Bauten auf fremden Claims rund um den Spawn: Der eigene Claim ist geschützt, alles außerhalb bleibt, wie
+  es ist, bis du entscheidest.
+- `ledger.sqlite` ist 1,69 GB groß und wächst um 100 bis 250 MB am Tag (die Schaubasis ist nicht der Grund, im Test rund
+  600 Einträge je Stunde mit Besucher). Rund 760 MB davon stammen vom Zählen der Blöcke am Spawn am 23.12.: Jeder mit `clone`
+  kopierte Block ist ein Eintrag. Diese Einträge lassen sich gezielt löschen (`/ledger purge`), nur mit deinem OK. Vorschlag: `autoPurgeDays = 30` in `config/ledger.toml`, dann löscht Ledger beim Start
+  alles, was älter als 30 Tage ist. Nur mit deinem OK.
+
+Bisects Tagessicherungen laufen wieder jeden Morgen gegen 3 Uhr MEZ (19. bis 23.12. sind da, nur 16. bis 18.12. fehlen).
+
 **Stand 22.12.2026 (21:45 UTC, Community-Server auf V1.8.0).** Der Server läuft seit 21:42 UTC mit V1.8.0 (269 Mods, 597 Quests,
 27 von 27 Prüfungen bestanden, rund vier Minuten offline). Die Absturzschleife vom Abend ist behoben (Details in 01, „Absturzschleife
 am 22.12.2026“). Quest Icons 1.3.15 ist gebaut und auf dem Testserver geprüft, aber nicht hochgeladen.
@@ -232,7 +250,7 @@ Spielmechaniken oder per Code eingefügter Beute. Die Beach-Craft-Checks (Szene 
   Fabric“ nach: bei V1.6.10 nach 29 Minuten (markiert 08:28, Katalog 08:56), bei V1.6.11 nach 24 Minuten (15:27 →
   15:50). Bei V1.6.12 kam er erst um 00:13 UTC (nach 1 Stunde 46 Minuten). Der Community-Server läuft seit 00:28 UTC mit
   V1.6.12; die Panne beim ersten Versuch und die Behebung stehen in 01 („Update auf V1.6.12“).
-- [ ] **Bisect-Tagessicherung:** Seit dem 16.12. kommt keine mehr; auch die vom 17.12. fehlt (geprüft um 02:58 UTC).
+- [x] **Bisect-Tagessicherung:** Läuft seit dem 19.12. wieder (geprüft am 23.12.: 19. bis 23.12. sind da). Damals: Seit dem 16.12. kam keine mehr; auch die vom 17.12. fehlt (geprüft um 02:58 UTC).
   Die API zeigt 13 Sicherungen (3.12. bis 15.12., je etwa 02:00 UTC), bei jedem Aufruf eine andere Teilmenge.
   Belegt sind 34,9 GB, davon 30,7 GB in `/alte-welt-1.20.1` (Tabelle in 01). Die Welt vor dem Update liegt als Zip in
   `/sicherung-vor-V1.6.12`, aber auf demselben Server. Nächster Blick: 18.12. nach 02:00 UTC.

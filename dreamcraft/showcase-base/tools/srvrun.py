@@ -7,7 +7,7 @@ name, script = sys.argv[1], open(sys.argv[2]).read().splitlines()
 xmx = sys.argv[3] if len(sys.argv) > 3 else '5G'
 os.makedirs(SP + 'base/out', exist_ok=True)
 log = open(SP + f'base/out/{name}.log', 'w')
-p = subprocess.Popen(['/opt/jdk25/jdk-25.0.5.1+2/bin/java', '-Xmx' + xmx, *os.environ.get('SRV_JAVA', '').split(), '-jar', 'fabric-server-launch.jar', 'nogui'],
+p = subprocess.Popen(['/opt/jdk25/jdk-25.0.5.1+2/bin/java', '-Xmx' + xmx, *os.environ.get('SRV_JAVA', '').split(), '-jar', 'fabric-server-launch.jar', 'nogui', *os.environ.get('SRV_ARGS', '').split()],
                      cwd=SP + os.environ.get('DCSRV', 'srv'), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
 lines, cond = [], threading.Condition()
 

@@ -51,6 +51,13 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `tools/flightplan.py` | Flugtest: 45 Sekunden über der Basis fliegen und zählen, wie oft der Flug von selbst endet |
 | `tools/live_design.sh`, `rehearse2.sh` | Entwurf auf dem echten Gelände rechnen und prüfen / Generalprobe des ganzen Einbaus |
 | `tools/lim.sh` | führt eine Nebenrechnung mit Speichergrenze aus, wenn Server und Client laufen |
+| `design/addon.py`, `d_bounce.py`, `d_life.py`, `d_home.py` | Nachträge zur stehenden Basis: Jeder ist ein eigenes Modul und bekommt den eingebauten Stand als Grundlage. Bounce Bay (Schleim-Schießstand), 156 Tiere und Bewohner, Einrichtung von Taverne, Winterhäusern, Turm, Baumhäusern |
+| `design/homeplan.py`, `catalog.py`, `cat2.py`, `tools/towerplan.py`, `roommap.py`, `bsprops.py` | Hilfen fürs Einrichten: Grundrisse als Text, Bildtafeln der Möbelblöcke mit Blickrichtung, Eigenschaften eines Blocks |
+| `tools/addpack.py`, `golive181.py`, `diffstate.py`, `guardtest.py`, `rehearse4.sh` | Nachtrag als kleines Datenpaket (`NAME:go`, `NAME:undo`), Einbau mit Warnung und Prüfung, Vergleich Welt gegen Plan, Probe, dass Verändertes unangetastet bleibt |
+| `tools/homewalk.py`, `treewalk.py`, `roomcheck.py`, `emptyareas.py`, `topmap.py` | Ist jede Etage zu Fuß erreichbar? Wo ist es noch leer? |
+| `tools/entcount.py`, `lifeeval.py`, `lifewho.py`, `near.py`, `whocell.py`, `design/lifeprobe*.py` | Tiere und Bewohner: Zählung, Dauertest über mehrere Tage, Lebensraum, wer steht in welchem Block |
+| `tools/bounce_test.py`, `shotsheet.sh`, `sayq.py`, `chain_*.sh` | Funktionstest am Schießstand, Kontaktbogen aus dem laufenden Test, Befehle an den Testserver, Abläufe |
+| `client/` | Szenen des Test-Clients dazu (`NewMods`: Rundgang, Schritte, Bilder; `CullCheck`: fehlende Blockseiten suchen); der Client selbst liegt im Modpack-Repo unter `tools/dctest` |
 | `helper/` | kleine Mod nur für den Testserver: Volumen speichern, Haltbarkeit prüfen, Monster zählen |
 
 ## Ablauf
@@ -64,6 +71,14 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 5. Einbau: Sicherung, `function base:scan` (kopiert das Gelände des Grundstücks in eine leere Ecke der Endlosen See),
    Dateien lesen, `merge.py`, Entwurf mit `BASE_TERRAIN=live` neu bauen (von Spielern Gebautes bleibt stehen),
    Datenpaket schreiben, `/reload` (2 Sekunden Aussetzer, geht auch mit Spielern nach einer Warnung), `function base:go`, warten auf `BASE DONE`, Dateien entfernen.
+
+### Nachträge
+
+1. Modul in `design/` schreiben und mit `addon.py MODUL --npz` gegen den eingebauten Stand rechnen (`in the way` muss 0 sein).
+2. `GUARD=1 addpack.py MODUL OUT` schreibt das Datenpaket. Mit `GUARD` wird jede Zelle nur gesetzt, wenn dort noch Luft oder
+   genau der Block aus dem Entwurf steht. Was der Besitzer inzwischen umgebaut hat, bleibt.
+3. Probe in einer Weltkopie (`rehearse4.sh`), Bilder mit dem echten Client, ein Dauertest mit `tick sprint`.
+4. Paket beim nächsten Update mit hochladen (kein zusätzliches `/reload`), danach `golive181.py probe`, `place`, `clean`.
 
 ## Was dabei gelernt wurde
 
@@ -116,3 +131,13 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 - **Live-Server beobachten:** Über 4 MiB liest das Panel das Log nicht mehr, und ein gepacktes Log ist nicht kleiner (Zip ohne
   Kompression). Dann zeigen Netzwerkverkehr und das Alter der Spielerdateien, ob jemand da ist (`online2.py`).
 - **Laternen** stehen nicht auf Stufen oder unteren halben Stufen, hängen aber unter ihnen.
+- **Leerer Server:** Nach 60 Sekunden ohne Spieler hält Minecraft die Welt an. Geplante Funktionen (`schedule`) laufen dann erst weiter,
+  wenn jemand kommt oder `tick sprint` läuft. `golive181.py` lässt den Server deshalb im leeren Zustand vorspulen.
+- **Tiere bleiben, wo sie hingehören:** `home_radius` und `home_pos` (Weltkoordinaten) halten jedes Tier in seinem Bereich,
+  `PersistenceRequired` verhindert das Verschwinden, `Invulnerable` schützt vor Füchsen, Wölfen und Stürzen. Verspielte Pandas rollen
+  trotzdem von der Insel, deshalb nur braune und träge. Otter brauchen freies Wasser über sich.
+- **Dorfbewohner gehen zu ihrem Arbeitsplatz**, egal wo sie stehen sollten: die Wirtin an den Kochtopf, der Magier an den Zaubertisch zwei
+  Etagen höher. Arbeitsblöcke also dorthin stellen, wo man die Figur sehen will.
+- **Möwen und Krähen** haben ihr eigenes Zuhause (den Ort, an dem sie entstanden sind). Vogelscheuchen halten Möwen von den Feldern fern.
+- **Blickrichtung von Deko:** Je Mod zeigt `facing` in den Raum, zur Wand oder an ihr entlang. Vor dem Einrichten je ein Stück im Spiel ansehen.
+- **Einrichten heißt nicht zustellen:** Nach jedem Raum prüfen, ob noch jede Ecke zu Fuß erreichbar ist (`homewalk.py`).

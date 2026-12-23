@@ -1171,6 +1171,8 @@ TikTok. Plan und Haken: `dreamcraft/PLAN.md`.
 - **Lehren:** Gradle in den Mod-Repos immer mit `--no-daemon` (sonst bleibt je Lauf ein Daemon mit bis zu 0,9 GB).
   Ein `git worktree` des Archivs checkt 6,7 GB aus. Für Doku-Commits neben dem TikTok-Agenten deshalb den
   Sparse-Klon `$SP/arc` nehmen (`dokumentation/`, `memory/`, `research/dreamcraft-releases/`).
+  Dort nie `git grep … <Commit>` oder `git log -S`: Dem Klon fehlen die Dateiinhalte, git lädt dann jede Datei samt Videos
+  nach (23.12.: 1,4 GB). Nur im Arbeitsbaum suchen.
 
 ## Stand 16.12.2026 (spät) – Community-Server: Chatnachricht, Schutz, Standard-Server, ServerCore
 
@@ -1938,7 +1940,7 @@ Beschreibung der Basis: `dokumentation/01_dreamcraft.md`, Abschnitt „Schaubasi
   Hüpfpilz, Bilderrahmen). Nachprüfung über 19.835 Blöcke: 31 Fehler vorher, 0 nachher. 26 Blöcke anderer Mods mit demselben Fehler
   stehen im Tag `moreculling:dont_cull` in `wover-packs/dreamcraft-fixes`.
 - **V1.8.1:** Client 10548119 (328 Mods + 2 Shader), Server-Pack 10548121 (269 Mods), beide freigegeben. 600 Quests in 22
-  Kapiteln. Release-Check: läuft noch (Stand 13:04 UTC: 59 Prüfungen bestanden, 0 Fehler). Vergleichsbasis `research/dreamcraft-releases/V1.8.1`.
+  Kapiteln. Release-Check: 135 von 135 Prüfungen bestanden (23.12., 12:34–13:38 UTC, mit den hochgeladenen Dateien). Vergleichsbasis `research/dreamcraft-releases/V1.8.1`.
 - **Update-Anleitung ist jetzt Pflicht:** Abschnitt „How to update your server“ im Changelog, lange Fassung im README des
   Server-Packs. `weekly_upload.py` bricht ab, wenn der Abschnitt fehlt. `tools/dctest/update_steps.py` spielt die Schritte auf
   einem echten Server nach (neuer Ordner und gleicher Ordner): V1.8.0 → V1.8.1 23 von 23 Prüfungen bestanden.

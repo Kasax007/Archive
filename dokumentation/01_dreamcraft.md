@@ -1944,7 +1944,7 @@ ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repa
     zum Absturz bringen. Laufende Tech-Reborn-Maschinen kosten 1,7 bis 2,8 ms weniger je Maschine (im Test).
 - **Update-Anleitung für Server-Betreiber:** kurz im Changelog, ausführlich im README des Server-Packs, beides Pflicht für jede
   Version. Die Schritte sind auf einem echten Server nachgespielt: neuer Ordner und gleicher Ordner, 23 von 23 Prüfungen.
-- **Geprüft:** Release-Check gegen V1.8.0: läuft noch (Stand 13:04 UTC: 59 Prüfungen bestanden, 0 Fehler). Vergleichsbasis: `research/dreamcraft-releases/V1.8.1`.
+- **Geprüft:** Release-Check gegen V1.8.0: 135 von 135 Prüfungen bestanden (23.12., 12:34–13:38 UTC, mit den hochgeladenen Dateien). Vergleichsbasis: `research/dreamcraft-releases/V1.8.1`.
 
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 

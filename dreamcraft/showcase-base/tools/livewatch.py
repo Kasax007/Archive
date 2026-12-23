@@ -2,17 +2,12 @@
 with 0 when nobody has been on for a minute (--empty) or when the time is over (3).  PRIVATE: prints counts only, no names."""
 import re, sys, time
 args = sys.argv[1:]; sys.argv = ['x']; sys.path.insert(0, '.')
-import deploy
+import deploy, biglog
 S = deploy.Live(); deploy.S = S; end = time.time() + 60 * float(args[0]); last = None; empty = 0; before = set(); on = set(); length = 0      # before: who was on when the log started anew (midnight)
 while time.time() < end:
     try:
-        st = S.state(); t = S.raw('/logs/latest.log').decode('utf-8', 'replace')
+        st = S.state(); t = biglog.text(S)
     except Exception as e:
-        if 'Large' in str(e) or 'too many' in str(e):       # over 4 MiB: ask the game itself, seldom
-            n = deploy.players(); deploy.log('log too large; players', n); empty = empty + 1 if n == 0 else 0
-            if '--empty' in args and empty >= 2:
-                deploy.log('EMPTY'); sys.exit(0)
-            time.sleep(150); continue
         deploy.log('no answer:', str(e)[:90]); time.sleep(60); continue
     if len(t) < length:
         before = set() if 'Starting minecraft server' in t else set(on)      # a restart, or the new log at midnight
@@ -29,5 +24,5 @@ while time.time() < end:
     empty = empty + 1 if not on and st == 'running' else 0
     if '--empty' in args and empty >= 2:
         deploy.log('EMPTY'); sys.exit(0)
-    time.sleep(40)
+    time.sleep(40 if length < 4 << 20 else 100)
 sys.exit(3)

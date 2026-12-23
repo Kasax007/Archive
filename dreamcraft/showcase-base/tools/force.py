@@ -1,7 +1,7 @@
 """force.py DESIGN.npz : which chunks have to stay loaded when nobody is there?
 The game's rules: a force-loaded chunk ticks completely (crops grow only here), its 8 neighbours tick their block entities (machines, hoppers, connectors), the ring
-after that is loaded without ticking (enough for the storage cables).  Wanted: all farms and the whole storage network work all the time, the halls and exhibits only
-with visitors.  choose(v,s) gives the list of chunks (of the claim, 34x31); bridges(v,s,lines) also picks the best place for the bridges between the storage networks."""
+after that is loaded without ticking (enough for the storage cables).  Wanted: all farms, the whole storage network, the fusion reactor and the wards against monsters
+work all the time, the halls and exhibits only with visitors.  choose(v,s) gives the list of chunks (of the claim, 34x31); bridges(v,s,lines) also picks the best place for the bridges between the storage networks."""
 import collections, re, sys
 import numpy as np
 X0, Y0, Z0, NX, NZ = -272, 32, -248, 34, 31
@@ -19,9 +19,12 @@ FC = dict(up=(1, 0, 0), down=(-1, 0, 0), north=(0, -1, 0), south=(0, 1, 0), west
 CABLE_US = .025                                                                         # a cable connector copies all cables of its network every second: this much per cable
 HEAD = (139 - Y0, -30 - Z0, 60 - X0)                                                    # the first cable below the storage core
 add = lambda p, d: (p[0] + d[0], p[1] + d[1], p[2] + d[2]); ch = lambda p: (p[2] // 16, p[1] // 16)
+def wards(BE):
+    """the controllers with nothing but the peaceful module: they keep the whole claim free of monsters, wherever the visitors are"""
+    return [(y - Y0, z - Z0, x - X0) for (x, y, z), nb in (BE or {}).items() if set(re.findall(r'rftoolsutility:(\w+)_module', nb)) == {'peaceful'}]
 class World:
-    def __init__(w, v, s):
-        w.v, w.s, w.n = v, s, [q.split('[')[0] if q else '' for q in s]; c = np.zeros(len(s))
+    def __init__(w, v, s, BE=None):
+        w.v, w.s, w.n = v, s, [q.split('[')[0] if q else '' for q in s]; c = np.zeros(len(s)); w.wards = wards(BE)
         for i, q in enumerate(w.n):
             if re.search(r'_storage_block|_ore$|_casing|_stairs|_slab|_wall$|_fence', q): continue
             for r, k in COST:
@@ -67,10 +70,27 @@ class World:
                 r = add(q, d)
                 if r not in D and w.at(r).startswith('storagedrawers:'): D.add(r); st.append(r)
         return C, W, K, D, len(done)
+def reactor(w):
+    """the fusion reactor fills the shared energy store that all fields, portals and wards live on: it runs day and night, and with it its fuel line"""
+    T = set(); L = set(); N, of, P = w.networks()
+    for p in w.cells(r'^techreborn:fusion_control_computer$'):
+        T.add(ch(p)); n = 0
+        for d in D6:
+            q = add(p, d)
+            if not re.match(r'toms_storage:\w*hopper', w.at(q)): continue
+            T.add(ch(q)); r = add(q, tuple(-a for a in w.face(q))); n += 1
+            if r not in of: print('reactor: no line behind the hopper', (q[2] + X0, q[0] + Y0, q[1] + Z0)); continue
+            for c in N[of[r]]:
+                L.add(ch(c))
+                if P[c].endswith(':inventory_connector'): T.add(ch(c))
+                if 'cable_connector' in P[c]: L.add(ch(add(c, w.face(c))))
+        if n < 2: print('reactor: only', n, 'fuel hoppers')
+    return T, L
 R = lambda c, r: [(a, b) for a in range(c[0] - r, c[0] + r + 1) for b in range(c[1] - r, c[1] + r + 1)]
 IN = lambda c: 0 <= c[0] < NX and 0 <= c[1] < NZ
 def needs(w):
     C, W, K, D, n = w.tree(); T = {ch(p) for p in W | K}; L = {ch(p) for p in C} | {ch(p) for p in D} | {ch(p) for p in w.cells(r'^toms_storage:(trim|filing_cabinet)$')}
+    t, l = reactor(w); T |= t | {ch(p) for p in w.wards}; L |= l
     M = w.cells(r'^easy_mob_farm:'); T |= {ch(p) for p in M}; hop = w.cells(r'^minecraft:hopper$'); T |= {ch(p) for p in hop if w.at(add(p, (1, 0, 0))).startswith('easy_mob_farm:')}
     T |= {ch(p) for p in w.cells(r'^minecraft:beacon$') if any(w.at((p[0] + a, p[1] + b, p[2] + c)).endswith('_terminal') for a in range(-8, 1) for b in range(-8, 9) for c in range(-8, 9))}
     T |= {ch(p) for p in w.cells(r'^toms_storage:(storage|crafting)_terminal$') if any(w.at((p[0] + a, p[1] + b, p[2] + c)) == 'minecraft:beacon' for a in range(0, 9) for b in range(-8, 9) for c in range(-8, 9))}
@@ -148,7 +168,7 @@ def solve(w, lines=()):
         tries += 1; miss += 1; f = rnd.choice(sorted(F - E)); r = rnd.choice((3, 4, 5)); G = {q for q in F if q in E or max(abs(q[0] - f[0]), abs(q[1] - f[1])) > r}; H, q = polish(fill(G, rnd))
         if q < p - .01: F, p = H, q; miss = 0
     return F, L, T, E, n, best(on1(F)), p
-def choose(v, s): return sorted(solve(World(v, s))[0])
+def choose(v, s, BE=None): return sorted(solve(World(v, s, BE))[0])
 def show(w, F, L, T, E):
     on = {q for f in F for q in R(f, 1) if IN(q)}; B = w.B
     print(len(F), 'forced,', len(on), 'ticking, block entities', round(sum(B[c] for c in on) / 1000, 2), 'ms of', round(B.sum() / 1000, 2)); print('must grow', len(E), 'must tick', len(T), 'must be loaded', len(L))
@@ -157,4 +177,4 @@ def show(w, F, L, T, E):
     print('what ticks all the time (us):', ', '.join(f'{q.split(":")[1]} {k[q]}x {a:.0f}' for q, a in c.most_common(22)))
     for b in range(NZ): print('%2d ' % b + ''.join('F' if (a, b) in F else 't' if (a, b) in T else '+' if (a, b) in on else 'l' if (a, b) in L else '.' for a in range(NX)), '|', ' '.join(f'{B[a, b]:3.0f}{"*" if (a, b) in on else " "}' if B[a, b] >= 20 else '  . ' for a in range(3, NX)))
 if __name__ == '__main__':
-    z = np.load(sys.argv[1], allow_pickle=True); w = World(z['v'], [str(q) for q in z['s']]); F, L, T, E, n, b, p = solve(w); print('networks on the core', n, 'price', round(p)); show(w, F, L, T, E)
+    import pickle; z = np.load(sys.argv[1], allow_pickle=True); w = World(z['v'], [str(q) for q in z['s']], pickle.load(open(sys.argv[1].replace('.npz', '.pkl'), 'rb'))['BE']); print('wards', len(w.wards)); F, L, T, E, n, b, p = solve(w); print('networks on the core', n, 'price', round(p)); show(w, F, L, T, E)

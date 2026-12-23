@@ -45,8 +45,8 @@ add('halls',tpf(HOME,(0,0)),{'w':80},chk((143,150,173),LAMP%'false','teal hall s
     tpf((208.5,143,18.5),(-90,0)),{'w':60},chk((218,145,17),LAMP%'true','steelworks wakes up'),{'w':200},chk((213,145,18),'techreborn:industrial_blast_furnace[active=true]','blast furnace runs'),{'shot':'steel_awake'},
     chk((143,150,173),LAMP%'false','teal hall sleeps again'))
 # --- portals
-steps=[]
-for k,v in sorted(BE.items()):
+steps=[tpf(HOME,(0,0)),{'w':300}]       # first from the court, so that the isles behind the portals are really asleep
+for k,v in sorted(BE.items(),key=lambda q:(not(40<=q[0][0]<=80 and 25<=q[0][2]<=60),q[0])):
     if 'matter_transmitter' not in st(*k): continue
     m=re.search(r'pos:\[I;<<(-?\d+),(-?\d+),(-?\d+)>>\]',str(v)); a=tuple(int(q) for q in m.groups()); nm=re.search(r'name:"Portal: ([^"]*)"',str(v))[1]
     steps+=[tpf((k[0]+.5,k[1]+1,k[2]+.5),(0,0),4),{'w':45},{'dist':[a[0]+OX+.5,a[2]+OZ+.5,0,2.2],'y':[a[1]+.4,a[1]+2.2],'name':f'portal {k} to {nm} {a}'}]
@@ -97,13 +97,15 @@ for i,s in enumerate(S):
 add('storage',*steps)
 # --- the wireless terminal, linked at Beacon Hill, used on the beach
 q=stand((133,161,-46),'south')
-if q: add('wireless',{'c':'clear @p','t':3},{'c':'give @p toms_storage:adv_wireless_terminal','t':8},tpf(q[0],q[1]),{'w':10},{'sneakuse':1,'t':10},tpf((-126.5,67,-165.5),(0,-30)),{'w':20},{'use':1,'t':30},{'screen':'com.tom.storagemod','name':'wireless terminal opens on the beach'},
-        {'terminal':60,'has':HAS,'name':'wireless terminal shows the storage'},{'shot':'wireless'},{'esc':1,'t':5},{'c':'clear @p','t':3})
+if q: add('wireless',{'c':'clear @p','t':3},{'c':'give @p toms_storage:adv_wireless_terminal','t':8},tpf(q[0],(q[1][0],20)),{'w':10},{'sneakuse':1,'t':10},tpf((-126.5,67,-165.5),(0,-30)),{'w':20},{'use':1,'t':30},{'screen':'com.tom.storagemod','name':'wireless terminal opens on the beach'},
+        {'terminal':60,'has':HAS,'name':'wireless terminal shows the storage'},{'shot':'wireless'},{'esc':1,'t':5},
+        {'c':'execute in raft:raftdim run tp @p 0.5 150 0.5','t':120},{'c':'data get entity @p Dimension','expect':'raft:raftdim','name':'now in the Endless Sea'},{'use':1,'t':30},{'screen':'com.tom.storagemod','name':'wireless terminal opens in another dimension'},
+        {'terminal':60,'has':HAS,'name':'wireless terminal shows the storage there as well'},{'shot':'wireless_far'},{'esc':1,'t':5},{'c':'execute in minecraft:overworld run tp @p '+' '.join(str(q) for q in (HOME[0]+OX,HOME[1],HOME[2]+OZ)),'t':60},{'c':'clear @p','t':3})
 # --- villagers trade
 steps=[]
 for x,z,yaw in((-111.5,-206.5,180),(-91.5,-200.5,180)):
-    steps+=[tpf((x,173,z),(yaw,10)),{'w':20},{'c':'execute as @p at @s run tp @e[type=minecraft:villager,sort=nearest,limit=1] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':f'villager near {x},{z} trades'},{'shot':'trade_%d'%abs(int(x))},{'esc':1,'t':5}]
-steps+=[tpf((-98.5,173,-186.5),(180,10)),{'w':20},{'c':'execute as @p at @s run tp @e[type=minecraft:villager,limit=1,sort=nearest,nbt={VillagerData:{profession:"energizedpower:electrician"}}] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':'electrician trades'},{'shot':'trade_electrician'},{'esc':1,'t':5}]
+    steps+=[tpf((x,173,z),(yaw,10)),{'w':20},{'c':'execute as @p at @s rotated ~ 0 run tp @e[type=minecraft:villager,sort=nearest,limit=1] ^ ^ ^2','t':3},{'use':1,'t':20},{'screen':'MerchantScreen','name':f'villager near {x},{z} trades'},{'shot':'trade_%d'%abs(int(x))},{'esc':1,'t':5}]
+steps+=[tpf((-93.5,173,-164.5),(-90,10)),{'w':20},{'c':'execute as @p at @s rotated ~ 0 run tp @e[type=minecraft:villager,limit=1,sort=nearest,nbt={VillagerData:{profession:"energizedpower:electrician"}}] ^ ^ ^2','t':20},{'shot':'electrician'},{'use':1,'t':20},{'screen':'MerchantScreen','name':'electrician trades'},{'shot':'trade_electrician'},{'esc':1,'t':5}]
 add('villagers',*steps)
 # --- screens of the working blocks
 G=[]
@@ -127,7 +129,7 @@ add('worlds',{'c':'gamemode creative @p','t':4},{'hud':True},tpf((-150.5,68,-208
 def places(rx):
     import numpy as np
     return [((int(c)-272,int(a)+32,int(b)-248),s) for i,s in enumerate(S) if re.match(rx,s) for a,b,c in np.argwhere(V==i)]
-G=spot('guide book',(60,160,24),'south','Lectern|Book',False,20,[q for k in range(18) for q in({'w':3},{'shot':'guide_%02d'%k},{'key':267,'t':5})])
+G=spot('guide book',(60,160,24),'south','Lectern|Book',False,20,[q for k in range(20) for q in({'w':3},{'shot':'guide_%02d'%k},{'key':267,'t':5})])
 G+=spot('guide book at the waypoint',(-83,171,4),'north','Lectern|Book',True,20)
 for p,s in places('adventurez:shadow_chest'): G+=spot('shadow chest',p,'west','Container|Chest',True,20)+[chk(p,'adventurez:shadow_chest','shadow chest stays while something is in it')]
 for p,s in places('adventurez:chiseled_polished_blackstone_holder'): G+=[chk(p,'adventurez:chiseled_polished_blackstone_holder{Items:[{id:"adventurez:gilded_blackstone_shard"}]}',f'holder {p} keeps its shard')]
@@ -138,8 +140,8 @@ add('extras',*G)
 # --- the furnished rooms of the ships, the pagoda and the mill (rooms.json: name, camera, target)
 R=[{'hud':False},{'c':'gamemode spectator @p','t':5},{'rd':6,'t':5}]
 for n,c,t in json.load(open(BASE+os.environ.get('ROOMS','rooms.json'))):
-    yaw,pit=look(c,t); R+=[{'tp':[round(c[0]+OX,2),round(c[1]-1.62,2),round(c[2]+OZ,2),yaw,pit],'t':12},{'w':16},{'drawn':1},{'w':4},{'shot':'room_'+n}]
-add('rooms',*R,{'hud':True},{'c':'gamemode creative @p','t':4},{'rd':8,'t':5})
+    yaw,pit=look(c,t); R+=[{'c':'time set 18000' if n.startswith('n_') else 'time set 5000','t':3},{'tp':[round(c[0]+OX,2),round(c[1]-1.62,2),round(c[2]+OZ,2),yaw,pit],'t':12},{'w':16},{'drawn':1},{'w':4},{'shot':'room_'+n}]
+add('rooms',*R,{'c':'time set 5000','t':3},{'hud':True},{'c':'gamemode creative @p','t':4},{'rd':8,'t':5})
 if __name__=='__main__':
     import os
     if os.environ.get('ONLY'): T=[q for q in T if q['mod'] in os.environ['ONLY'].split(',')]

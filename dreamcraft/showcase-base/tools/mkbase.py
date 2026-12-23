@@ -24,9 +24,9 @@ MOVES=re.compile(r'(^|:|_)(air|cave_air|water|lava|bubble_column|grass_block|dir
 def sample(v,b,s,cells,rnd,n):
     """n cells of the design to look at right after the build: what the design has set and what does not change by itself"""
     ok=np.array([bool(q) and not MOVES.search(q.split('[')[0]) for q in s]); m=ok[v]&(v!=b); q=np.argwhere(m if cells is None else m&cells); return q[rnd.choice(len(q),min(n,len(q)),replace=False)] if len(q) else q
-def functional(v,s):
+def functional(v,s,BE=None):
     """chunks (of the claim, 34x31) that stay loaded: all farms and the storage network work all the time, the halls with visitors"""
-    import force; return force.choose(v,[str(q) for q in s])
+    import force; return force.choose(v,[str(q) for q in s],BE)
 def busy(v,s):
     """every chunk that holds machines, cables or storage (for measurements: the base as if somebody was everywhere)"""
     f=np.array([bool(FUNC.match(q)) for q in s]); m=f[v].any(0); return [(cx,cz) for cx in range(34) for cz in range(31) if m[cz*16:cz*16+16,cx*16:cx*16+16].any()]
@@ -39,8 +39,25 @@ def rects(C):
         while all((q,z1+1) in C for q in range(x,x1+1)): z1+=1
         R.append((x,z,x1,z1)); C-={(a,b) for a in range(x,x1+1) for b in range(z,z1+1)}
     return R
-def main(out,per=4000):
-    t0=time.time(); v,s,b,p,tb,_,ts=exp.load(); B=exp.blocks(); BE=p['BE']; ENT=p['ENT']; UPD=p.get('UPD',[]); FC=functional(v,s);  T,rock=exp.targets(v,s,b,B,BE,tb); n=len(s)
+CELL=1/900     # writing 900 cells of a box takes about as long as one more command
+def cut(L,per):
+    """parts of a tile that take about the same time: at most `per` commands, big boxes count for more"""
+    A,P,c=[],[],0.
+    for q in L:
+        m=re.match(r'fill ~(-?\d+) ~(-?\d+) ~(-?\d+) ~(-?\d+) ~(-?\d+) ~(-?\d+) ',q); w=1.
+        if m: a=[int(t) for t in m.groups()]; w+=(a[3]-a[0]+1)*(a[4]-a[1]+1)*(a[5]-a[2]+1)*CELL
+        if P and c+w>per: A.append(P); P,c=[],0.
+        P.append(q); c+=w
+    return A+([P] if P else [])
+def note(store,text,macro=False):
+    """progress for the one who installs: kept in the pack's own storage and asked for at the console, so the players' chat stays clean (BASE_SAY=1: also a line in the chat, for test runs that wait for it)"""
+    m='$' if macro else ''; return [f'{m}data modify storage base:{store} say set value "{text}"']+([f'{m}say {dict(v="BASE",scan="SCAN")[store]} {text}'] if os.environ.get('BASE_SAY') else [])
+def force(w,name,rect,then,dim='',n=4,gap=2):
+    """forces the chunks of the rectangles (x0,z0,x1,z1 in blocks) n at a time and goes on with `then`: the game loads a forced chunk at once, in the same tick"""
+    R=[f'{dim}forceload add {max(cx*16,x0)} {max(cz*16,z0)} {min(cx*16+16*n-1,x1)} {min(cz*16+15,z1)}' for x0,z0,x1,z1 in rect for cz in range(z0>>4,(z1>>4)+1) for cx in range(x0>>4,(x1>>4)+1,n)]
+    for i,q in enumerate(R): w(name+(f'_{i}' if i else ''),[q,f'schedule function base:{name}_{i+1} {gap}t' if i+1<len(R) else then])
+def main(out,per=600,gap=2):
+    t0=time.time(); v,s,b,p,tb,_,ts=exp.load(); B=exp.blocks(); BE=p['BE']; ENT=p['ENT']; UPD=p.get('UPD',[]); FC=functional(v,s,BE);  T,rock=exp.targets(v,s,b,B,BE,tb); n=len(s)
     P=json.load(open(BASE+'/private.json')); ox,oz=P['ox'],P['oz']; X=edges(TX); Z=edges(TZ); late=np.array([bool(LATE.match(q)) for q in s])[v]; T[late]=-3; LC=[tuple(int(c) for c in q) for q in np.argwhere(late)]
     lost=[k for k in BE if not (B.get(s[v[k[1]-Y0,k[2]+HZ,k[0]+HX]].split('[')[0]) or {}).get('be')]
     if lost: print('data without its block',len(lost),[(k,s[v[k[1]-Y0,k[2]+HZ,k[0]+HX]]) for k in lost[:4]])
@@ -65,7 +82,8 @@ def main(out,per=4000):
                 L.append((f'setblock ~{a[0]} ~{a[1]} ~{a[2]} ' if a[:3]==a[3:] else f'fill ~{a[0]} ~{a[1]} ~{a[2]} ~{a[3]} ~{a[4]} ~{a[5]} ')+short[r[0]]+' strict')
         inside=lambda x,z:x0<=x+HX<x1 and z0<=z+HZ<z1
         for (x,y,z),nb in new.items():
-            if inside(x,z): L.append(f'setblock ~{x} ~{y} ~{z} {short[v[y-Y0,z+HZ,x+HX]]}{nb} strict')
+            if inside(x,z):     # a machine that has ticked without its contents may keep what it saw then (RFTools' environmental controller stays off for good): remove it and put it back together with its data
+                q_=short[v[y-Y0,z+HZ,x+HX]]; L+=([f'setblock ~{x} ~{y} ~{z} air strict'] if ':' in q_.split('[')[0] else [])+[f'setblock ~{x} ~{y} ~{z} {q_}{nb} strict']
         for x,y,z in UPD:
             if inside(x,z): L+= [f'setblock ~{x} ~{y} ~{z} air strict',f'setblock ~{x} ~{y} ~{z} {short[v[y-Y0,z+HZ,x+HX]]}']
         E=[e for e in ENT if inside(e[1],e[3])]; L.append(f'kill @e[tag=dcb{k}]')   # its own tag: a box would also catch entities of the next tile that stand close to the border
@@ -88,22 +106,23 @@ def main(out,per=4000):
             q=np.argwhere(t_==n_); e_=IN_[:,(wz0-oz+HZ)//4:(wz1-oz+HZ+1)//4,(wx0-ox+HX)//4:(wx1-ox+HX+1)//4]; q_=np.argwhere((t_==n_)&e_); q=q_ if len(q_) else q      # the game blurs the borders: only places with the same climate all around
             for y,z,x in q[rnd.choice(len(q),min(6,len(q)),replace=False)]: CK.append(f'execute unless biome {x*4+wx0+1} {y*4+Y0+1} {z*4+wz0+1} {CL.ZONE[int(n_)][0]} run data modify storage base:v noent append value {1000+int(n_)}')
         box=np.zeros(v.shape,bool); box[:,wz0-oz+HZ:wz1-oz+HZ+1,wx0-ox+HX:wx1-ox+HX+1]=True; w(f't/{k}v',CK+look(sample(v,b,s,box&~late&(sim==v),rnd,500))+[f'execute unless entity @e[tag=dcb{k}] run data modify storage base:v noent append value {k}' for _ in (0,) if any(q.startswith('summon') for q in L)])     # sim==v: not the cells that stay as they are because they are hidden in the rock
-        ch=[(cx*16+8,cz*16+8) for cx in range(wx0>>4,(wx1>>4)+1) for cz in range(wz0>>4,(wz1>>4)+1)]; nxt=f'base:t/{K[a+1][0]}' if a+1<len(K) else 'base:end'; N=(len(L)+per-1)//per
-        w(f't/{k}',[f'forceload add {wx0} {wz0} {wx1} {wz1}',f'schedule function base:t/{k}w 2s'])
-        w(f't/{k}w',[f'execute unless loaded {x} 64 {z} run return run schedule function base:t/{k}w 1s' for x,z in ch]+[f'say BASE tile {a+1}/{len(K)}',f'schedule function base:t/{k}s0 1t'])
-        for m in range(N):
-            w(f't/{k}p{m}',L[m*per:(m+1)*per]); size+=sum(len(q)+1 for q in L[m*per:(m+1)*per]); parts+=1
-            w(f't/{k}s{m}',[f'execute positioned {ox}.0 0 {oz}.0 run function base:t/{k}p{m}',f'schedule function base:t/{k}s{m+1} 4t' if m+1<N else f'schedule function base:t/{k}e 20t'])
+        ch=[(cx*16+8,cz*16+8) for cx in range(wx0>>4,(wx1>>4)+1) for cz in range(wz0>>4,(wz1>>4)+1)]; nxt=f'base:t/{K[a+1][0]}' if a+1<len(K) else 'base:end'; M=cut(L,per); N=len(M)
+        force(w,f't/{k}',[(wx0,wz0,wx1,wz1)],f'schedule function base:t/{k}w 10t')
+        w(f't/{k}w',[f'execute unless loaded {x} 64 {z} run return run schedule function base:t/{k}w 1s' for x,z in ch]+note('v',f'tile {a+1}/{len(K)}')+[f'data merge storage base:v {{t:{k},m:0,c:{N}}}','schedule function base:next 1t'])
+        for m,q in enumerate(M): w(f't/{k}p{m}',q); size+=sum(len(r)+1 for r in q); parts+=1
         w(f't/{k}e',[f'function base:t/{k}v',f'forceload remove {wx0} {wz0} {wx1} {wz1}',f'function {nxt}'])
-    w('go',['data modify storage base:v bad set value []','data modify storage base:v noent set value []','data modify storage base:v done set value 0b',f'function base:t/{K[0][0]}']); force_=lambda c,C_: [f'forceload {c} {a*16-HX+ox} {b*16-HZ+oz} {c_*16-HX+ox} {e*16-HZ+oz}' for a,b,c_,e in rects(C_)]
+    # one part after the other with a pause between them, so that the server goes on ticking; the last one is followed by the look at the tile
+    w('next',['function base:step with storage base:v']); w('step',[f'$execute positioned {ox}.0 0 {oz}.0 run function base:t/$(t)p$(m)','execute store result score #m base.v run data get storage base:v m','execute store result score #c base.v run data get storage base:v c',
+        'scoreboard players add #m base.v 1','execute store result storage base:v m int 1 run scoreboard players get #m base.v',f'execute if score #m base.v < #c base.v run return run schedule function base:next {gap}t','$schedule function base:t/$(t)e 20t'])
+    w('go',['scoreboard objectives add base.v dummy','data modify storage base:v bad set value []','data modify storage base:v noent set value []','data modify storage base:v done set value 0b',f'function base:t/{K[0][0]}']); force_=lambda c,C_: [f'forceload {c} {a*16-HX+ox} {b*16-HZ+oz} {c_*16-HX+ox} {e*16-HZ+oz}' for a,b,c_,e in rects(C_)]
     CC=sorted({(x//16,z//16) for y,z,x in LC}|set(map(tuple,FC))); more=[c for c in CC if c not in set(map(tuple,FC))]; print('chunks that stay loaded',len(FC),'in',len(force_('add',FC)),'rectangles, chunks with cables',len(CC),'late cells',len(LC))     # all cables are laid in one tick, so all their chunks are loaded for that moment
-    w('end',force_('add',CC)+['schedule function base:endw 2s']); w('endw',[f'execute unless loaded {a*16-HX+ox+8} 64 {b*16-HZ+oz+8} run return run schedule function base:endw 1s' for a,b in CC]+['say BASE networks','schedule function base:late 5t'])
-    LL=[f'setblock ~{x-HX} ~{y+Y0} ~{z-HZ} {short[v[y,z,x]]}{BE.get((x-HX,y+Y0,z-HZ),"")} strict' for y,z,x in LC]; N=(len(LL)+per-1)//per
+    force(w,'end',[(a*16-HX+ox,b*16-HZ+oz,c_*16-HX+ox+15,e*16-HZ+oz+15) for a,b,c_,e in rects(CC)],'schedule function base:endw 1s'); w('endw',[f'execute unless loaded {a*16-HX+ox+8} 64 {b*16-HZ+oz+8} run return run schedule function base:endw 1s' for a,b in CC]+note('v','networks')+['schedule function base:late 5t'])
+    LL=[f'setblock ~{x-HX} ~{y+Y0} ~{z-HZ} {short[v[y,z,x]]}{BE.get((x-HX,y+Y0,z-HZ),"")} strict' for y,z,x in LC]; per=4000; N=(len(LL)+per-1)//per
     for m in range(N): w(f'late{m}',LL[m*per:(m+1)*per])
     w('late',[f'execute positioned {ox}.0 0 {oz}.0 run function base:late{m}' for m in range(N)]+['schedule function base:check 40t']); sim[late]=v[late]
     w('check',look(np.array(LC)[rnd.choice(len(LC),min(400,len(LC)),replace=False)])+['execute store result storage base:v n int 1 run data get storage base:v bad','execute store result storage base:v e int 1 run data get storage base:v noent','data modify storage base:v done set value 1b']+force_('remove',more)+['function base:rep with storage base:v'])
-    w('rep',[f'$say BASE DONE, {len(LOOK)} blocks looked at, wrong $(n), areas without figures $(e)']); json.dump(LOOK,open(out+'/../'+os.path.basename(out)+'.look.json','w'))
+    w('rep',['scoreboard objectives remove base.v',*note('v',f'DONE, {len(LOOK)} blocks looked at, wrong $(n), areas without figures $(e)',True)]); json.dump(LOOK,open(out+'/../'+os.path.basename(out)+'.look.json','w'))
     hid=(T==-2)|(T==-3); wrong=(sim!=v)&~hid&~((v==b))|((sim!=v)&(v==b)&~hid&~base_unknown)
     rk_=np.concatenate([rock,[True]]); hb=hid&(sim!=v)&~(rk_[np.minimum(sim,n)]); print('commands',total,'parts',parts,'MB',round(size/1e6,2),'tiles',len(K),'| simulated: wrong',int(wrong.sum()),'hidden not rock',int(hb.sum()),'|',round(time.time()-t0,1),'s')
     return sim
-if __name__=='__main__': main(sys.argv[1],int(sys.argv[sys.argv.index('--per')+1]) if '--per' in sys.argv else 4000)
+if __name__=='__main__': main(sys.argv[1],int(sys.argv[sys.argv.index('--per')+1]) if '--per' in sys.argv else 600)

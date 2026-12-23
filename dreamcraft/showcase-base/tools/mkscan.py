@@ -7,6 +7,7 @@ import json, os, sys
 import numpy as np
 import exp
 from exp import BASE
+from mkbase import force, note
 RX,RZ=15360,15360     # corner of the copies in raft:raftdim: regions 30,30 and 30,32, copies of unexpected boxes 32,30.  The game makes ~10 rings of half finished chunks around them, 4 KiB each: in the corner of a region they spread over four files, and the panel reads files only up to 4 MiB
 AREAS=((RX,RZ,96),(RX,RZ+1024,96),(RX+1024,RZ,192))
 Y0,NJ,NC,NH=104,4,24,96     # the copies hang above the sea (its surface is at y 99): four boxes per column, 4x6 columns, places for unexpected boxes
@@ -41,14 +42,15 @@ def main(out):
     for a,b in enumerate(E): tiles.setdefault(((b[0]+272)//136,(b[2]+248)//128),[]).append((b,a,None))
     for b in C: tiles.setdefault(((b[0]+272)//136,(b[2]+248)//128),[]).append((b,None,pos[b]))
     K=sorted(tiles); W=lambda b:(b[0]+ox,b[1],b[2]+oz,b[3]+ox,b[4],b[5]+oz)
-    w('scan',['scoreboard objectives add base.scan dummy','scoreboard players set #h base.scan 0','data modify storage base:scan hits set value []','data modify storage base:scan done set value 0b',*[f'execute in raft:raftdim run forceload add {X} {Z} {X+127} {Z+n-1}' for X,Z,n in AREAS],f'schedule function base:s/wait 2s'])
+    w('scan',['scoreboard objectives add base.scan dummy','scoreboard players set #h base.scan 0','data modify storage base:scan hits set value []','data modify storage base:scan done set value 0b','function base:s/far'])
+    force(w,'s/far',[(X,Z,X+127,Z+n-1) for X,Z,n in AREAS],'schedule function base:s/wait 10t','execute in raft:raftdim run ',2)
     w('s/wait',[f'execute in raft:raftdim unless loaded {X+8+16*a} 64 {Z+8+16*b} run return run schedule function base:s/wait 1s' for X,Z,n in AREAS for a in range(8) for b in range(n//16)]+['function base:s/0'])
     # a box that should be empty but is not: copied to the next free place behind the others, its number is kept in the storage base:scan
-    w('s/hit',['$say SCAN HIT $(a)','$data modify storage base:scan hits append value $(a)']+[f'$execute if score #h base.scan matches {k} run clone from minecraft:overworld $(s) to raft:raftdim {" ".join(map(str,slot(k)))} strict' for k in range(NH)]+['scoreboard players add #h base.scan 1'])
+    w('s/hit',['$data modify storage base:scan hits append value $(a)']+[f'$execute if score #h base.scan matches {k} run clone from minecraft:overworld $(s) to raft:raftdim {" ".join(map(str,slot(k)))} strict' for k in range(NH)]+['scoreboard players add #h base.scan 1'])
     for i,k in enumerate(K):
         L=tiles[k]; x0,z0=min(b[0] for b,_,_ in L),min(b[2] for b,_,_ in L); x1,z1=max(b[3] for b,_,_ in L),max(b[5] for b,_,_ in L); X0,_,Z0,X1,_,Z1=W((x0,0,z0,x1,0,z1))
-        w(f's/{i}',[f'forceload add {X0} {Z0} {X1} {Z1}',f'schedule function base:s/{i}w 2s'])
-        w(f's/{i}w',[f'execute unless loaded {cx*16+8} 64 {cz*16+8} run return run schedule function base:s/{i}w 1s' for cx in range(X0>>4,(X1>>4)+1) for cz in range(Z0>>4,(Z1>>4)+1)]+[f'schedule function base:s/{i}r 1t'])
+        force(w,f's/{i}',[(X0,Z0,X1,Z1)],f'schedule function base:s/{i}w 10t')
+        w(f's/{i}w',[f'execute unless loaded {cx*16+8} 64 {cz*16+8} run return run schedule function base:s/{i}w 1s' for cx in range(X0>>4,(X1>>4)+1) for cz in range(Z0>>4,(Z1>>4)+1)]+note('scan',f'tile {i+1}/{len(K)}')+[f'schedule function base:s/{i}r 1t'])
         R=[]
         for b,a,p in L:
             q=W(b); s=' '.join(map(str,q))
@@ -57,7 +59,7 @@ def main(out):
                 nx=q[0]+32 if b[0]+63<=x1 else q[0]-32; ry=288 if b[1]!=288 else 256
                 R.append(f'execute unless blocks {s} {nx} {ry} {q[2]} masked run function base:s/hit {{a:{a},s:"{s}"}}')
             else: R.append(f'clone from minecraft:overworld {s} to raft:raftdim {p[0]} {p[1]} {p[2]} strict')
-        w(f's/{i}r',R+[f'forceload remove {X0} {Z0} {X1} {Z1}',f'schedule function base:s/{i+1} 2t' if i+1<len(K) else 'data modify storage base:scan done set value 1b\nsay SCAN DONE'])
-    w('unscan',[f'execute in raft:raftdim run fill {p[0]} {p[1]} {p[2]} {p[0]+31} {p[1]+31} {p[2]+31} air strict' for p in list(pos.values())+[slot(k) for k in range(NH)]]+[*[f'execute in raft:raftdim run forceload remove {X} {Z} {X+127} {Z+n-1}' for X,Z,n in AREAS],'data remove storage base:scan hits','scoreboard objectives remove base.scan','say SCAN CLEARED'])
+        w(f's/{i}r',R+[f'forceload remove {X0} {Z0} {X1} {Z1}',f'schedule function base:s/{i+1} 2t' if i+1<len(K) else '\n'.join(['data modify storage base:scan done set value 1b']+note('scan','DONE'))])
+    w('unscan',[f'execute in raft:raftdim run fill {p[0]} {p[1]} {p[2]} {p[0]+31} {p[1]+31} {p[2]+31} air strict' for p in list(pos.values())+[slot(k) for k in range(NH)]]+[*[f'execute in raft:raftdim run forceload remove {X} {Z} {X+127} {Z+n-1}' for X,Z,n in AREAS],'data remove storage base:scan hits','scoreboard objectives remove base.scan',*note('scan','CLEARED')])
     json.dump(dict(E=E,C=[(b,pos[b]) for b in C]),open(BASE+'/scan.json','w')); print('empty boxes',len(E),'copied boxes',len(C),'columns',cols,'square',n,'tiles',len(K))
 if __name__=='__main__': main(sys.argv[1])

@@ -8,6 +8,14 @@ from exp import BASE
 from scanread import read, val, RX, RZ
 from mkscan import slot
 AIRS=('air','cave_air','void_air')
+# the ground itself: trees, moss, ore veins, crystal caves and the cracks in old bricks come out a little different in every world, so a difference between two of these is no building either
+# (outside the owner's own island, where everything stays as it is; bricks only below the sea, where the old ruins lie; logs only on the wild isle)
+GROUND=re.compile(r'^(minecraft:|techreborn:|mythicupgrades:|betterarcheology:)?(stone|deepslate|granite|diorite|andesite|tuff|calcite|smooth_basalt|moss_block|dirt|coarse_dirt|rooted_dirt|podzol|grass_block|mud|packed_mud|clay|sand|sandstone|gravel|magma_block|obsidian|water|lava|air|.*_ore|raw_.*_block|cave_vines.*|.*crystal.*|amethyst_.*|budding_.*|pointed_dripstone|dripstone_block|spore_blossom|hanging_roots|.*dripleaf.*|.*azalea.*|cocoa|melon|glow_lichen|short_grass|.*flowers?|dandelion|kelp|kelp_plant|seagrass|tall_seagrass)$')
+RUIN=re.compile(r'^(minecraft:)?((mossy_|cracked_|infested_|chiseled_)*stone_bricks?(_stairs|_slab|_wall)?|infested_.*|cobblestone|mossy_cobblestone|fire|wall_torch|torch|cobweb|iron_bars|.*prismarine.*|sea_lantern|iron_chain|chain)$')
+WOOD=re.compile(r'^(minecraft:)?((jungle|acacia|azalea|oak)_(log|wood|leaves)|vine|bee_nest|bamboo)$')
+def ground(x,y,z,q):
+    if -104<=x<=-58 and -60<=z<=-14 and 110<=y<=175: return False
+    return bool(GROUND.match(q) or y<64 and RUIN.match(q) or x<=-116 and z>=30 and WOOD.match(q))
 # what grows, falls or flows by itself: a difference here is no building
 NAT=re.compile(r'(^|_)(leaves|grass|fern|wildflowers|flowers?|petals|vine|vines|lichen|roots|sapling|seagrass|kelp|kelp_plant|bush|bubble_column|snow|ice|mushroom|cane|bamboo|bamboo_sapling|cactus|coral|coral_fan|pickle|dripstone|amethyst_bud|cluster|moss_carpet|litter|propagule|cocoa|melon|pumpkin|azalea|dripleaf|dripleaf_stem|blossom|egg|starfish|seashell|shell|pebble|pebbles|twig|twigs|stick|sticks|berry_bush|tulip|orchid|allium|bluet|daisy|poppy|dandelion|sunflower|lilac|peony|cornflower|lily|lily_pad|rose|rosebush|plant|clover|firefly_bush|cobweb|spawner)$')
 SOFT=('minecraft:water','minecraft:lava','minecraft:dirt','minecraft:grass_block','minecraft:sand','minecraft:gravel')
@@ -55,6 +63,7 @@ def main(region,region2,region3,storage=None):
         new,old=nn[L[y,z,x]],nn[T[y,z,x]]; R[(old,new)]+=1
         natural=(new=='air' or NAT.search(new.split(':')[-1])) and (old=='air' or NAT.search(old.split(':')[-1]) or old in SOFT) or new in SOFT and old in SOFT
         if new in('minecraft:water','minecraft:lava') and (old=='air' or NAT.search(old.split(':')[-1]) or old=='rocks:seashell'): natural=True      # flowing, or a water plant that has gone
+        if not natural and ground(int(x)-272,int(y)+32,int(z)-248,new) and ground(int(x)-272,int(y)+32,int(z)-248,old): natural=True
         if old=='minecraft:chest' and new=='lootr:chest' or old=='minecraft:barrel' and new=='lootr:barrel': LO.append((int(x)-272,int(y)+32,int(z)-248))      # natural chests the pack has turned into loot chests: kept too
         if not natural: keep.append([int(x)-272,int(y)+32,int(z)-248,names[L[y,z,x]] or 'minecraft:air',names[T[y,z,x]] or 'minecraft:air'])
     print('boxes read',len(B),'of them unexpected',len(H),'| cells that differ',len(D),'| not natural',len(keep),'(natural loot chests',len(LO),')','| block entities',len(bepos)); [print('  ',c,k) for k,c in R.most_common(30)]

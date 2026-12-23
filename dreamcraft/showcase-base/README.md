@@ -44,6 +44,12 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `tools/force.py` | sucht die kleinste Menge dauerhaft geladener Chunks, mit der alle Farmen und das Lager weiterlaufen, und die besten Stellen für die Brücken zwischen den Lagernetzen |
 | `tools/tomnets.py`, `trnets.py`, `machlist.py`, `bein.py`, `chunkcost.py`, `costplan.py` | Lagernetze, Stromnetze, Maschinen und Rechenzeit nach Insel und Chunk |
 | `tools/sprint.py`, `tickq.py` | Rechenzeit des echten Servers: leer im Zeitraffer / dreimal `tick query` |
+| `tools/shut.py`, `empty.py`, `burn.py`, `keepcheck.py`, `look3.py` | überdachte Räume ohne Zugang, leere Räume, Brandgefahr durch Lava und Feuer, geschützte Blöcke von Spielern, Grundrisse als Text |
+| `tools/wardpick.py`, `wardcheck.py`, `wardmove.py`, `gaps.py`, `wardask.py`, `wardlive.py`, `pool.py` | Schutzfelder gegen Monster: Standorte suchen, Lücken finden, Zustand auf dem Test- und dem Live-Server, gemeinsamer Energievorrat |
+| `tools/where.py`, `labels.py`, `ways.py`, `modnames.py`, `mklang.py`, `design/overmap.py`, `pageshot.js` | Zutaten der Übersichtsseite: welche Mod wo steht, Schilder, Wege, Namen, Karte |
+| `tools/online.py`, `online2.py`, `biglog.py`, `logscan.py`, `flq.py` | Live-Server beobachten (nur lesend): Spielerzahl mit und ohne Log, Warnungen nach Art, geladene Chunks |
+| `tools/flightplan.py` | Flugtest: 45 Sekunden über der Basis fliegen und zählen, wie oft der Flug von selbst endet |
+| `tools/live_design.sh`, `rehearse2.sh` | Entwurf auf dem echten Gelände rechnen und prüfen / Generalprobe des ganzen Einbaus |
 | `tools/lim.sh` | führt eine Nebenrechnung mit Speichergrenze aus, wenn Server und Client laufen |
 | `helper/` | kleine Mod nur für den Testserver: Volumen speichern, Haltbarkeit prüfen, Monster zählen |
 
@@ -57,7 +63,7 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 4. Rundgang mit dem echten Client (Portale, Flugzonen, Hallen, Aufzüge, Terminals, Händler, Bilder bei Tag und Nacht).
 5. Einbau: Sicherung, `function base:scan` (kopiert das Gelände des Grundstücks in eine leere Ecke der Endlosen See),
    Dateien lesen, `merge.py`, Entwurf mit `BASE_TERRAIN=live` neu bauen (von Spielern Gebautes bleibt stehen),
-   Datenpaket schreiben, `/reload` bei leerem Server, `function base:go`, warten auf `BASE DONE`, Dateien entfernen.
+   Datenpaket schreiben, `/reload` (2 Sekunden Aussetzer, geht auch mit Spielern nach einer Warnung), `function base:go`, warten auf `BASE DONE`, Dateien entfernen.
 
 ## Was dabei gelernt wurde
 
@@ -103,4 +109,10 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 - **Klima je Insel:** `/fillbiome` rundet auf Zellen von 4 × 4 × 4 Blöcken und nimmt höchstens 32 × 32 × 32 Blöcke je Befehl.
   Das Spiel verwischt die Grenzen, Prüfpunkte (`execute unless biome`) deshalb nur dort setzen, wo ringsum dasselbe Biom
   liegt. Himmel, Nebel, Musik, Gras und Laub wechseln mit; Schnee fällt nur bei weniger als Lichtstufe 10.
+- **Maschinen mit Gedächtnis:** Der Umweltcontroller liest seine Module nur beim ersten Tick. Wird er erst gesetzt und einen Tick
+  später gefüllt, bleibt er für immer leer. Mod-Blöcke deshalb mit ihren Daten in einem Befehl setzen (`setblock block{…} strict`).
+- **Essential Commands und Flugfelder:** PlayerAbilityLib beendet jeden Flug, sobald ein Feld sich erneuert (alle 180 Ticks je
+  Controller). Behoben in Quest Icons 1.3.15 (`flight_cut_off`). Der Rundgang hatte nur geprüft, ob Fliegen erlaubt ist.
+- **Live-Server beobachten:** Über 4 MiB liest das Panel das Log nicht mehr, und ein gepacktes Log ist nicht kleiner (Zip ohne
+  Kompression). Dann zeigen Netzwerkverkehr und das Alter der Spielerdateien, ob jemand da ist (`online2.py`).
 - **Laternen** stehen nicht auf Stufen oder unteren halben Stufen, hängen aber unter ihnen.

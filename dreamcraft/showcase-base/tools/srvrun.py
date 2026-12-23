@@ -1,13 +1,13 @@
 """srvrun.py NAME SCRIPT [xmx]: one session of the local test server ($SP/srv). SCRIPT lines are console commands;
 @wait N = seconds, @until TIMEOUT REGEX = wait for a log line after the last command, @sh COMMAND = a shell command. The output goes to
-$SP/base/out/NAME.log. Run it under the build lock."""
+$SP/base/out/NAME.log. Run it under the build lock. SRV_JAVA = more java options (for example another time zone)."""
 import os, re, subprocess, sys, threading, time
 SP = '/tmp/claude-0/s/227496826151/scratchpad/'
 name, script = sys.argv[1], open(sys.argv[2]).read().splitlines()
 xmx = sys.argv[3] if len(sys.argv) > 3 else '5G'
 os.makedirs(SP + 'base/out', exist_ok=True)
 log = open(SP + f'base/out/{name}.log', 'w')
-p = subprocess.Popen(['/opt/jdk25/jdk-25.0.5.1+2/bin/java', '-Xmx' + xmx, '-jar', 'fabric-server-launch.jar', 'nogui'],
+p = subprocess.Popen(['/opt/jdk25/jdk-25.0.5.1+2/bin/java', '-Xmx' + xmx, *os.environ.get('SRV_JAVA', '').split(), '-jar', 'fabric-server-launch.jar', 'nogui'],
                      cwd=SP + os.environ.get('DCSRV', 'srv'), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
 lines, cond = [], threading.Condition()
 

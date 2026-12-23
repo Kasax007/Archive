@@ -40,6 +40,48 @@ public class NewMods {
         log("CHECK {}: {} {}: {}", mod, name, ok ? "PASS" : "FAIL", details);
     }
 
+    /** the nearest creature with this name that the client knows */
+    static net.minecraft.world.entity.Entity named(net.minecraft.client.Minecraft mc, String who) {
+        net.minecraft.world.entity.Entity best = null;
+        if (mc.level == null || mc.player == null) return null;
+        for (var e : mc.level.entitiesForRendering())
+            if (e != mc.player && e.getName().getString().equals(who) && (best == null || e.distanceToSqr(mc.player) < best.distanceToSqr(mc.player))) best = e;
+        return best;
+    }
+
+    /** a free place to stand beside a creature with nothing between the two (another one every turn), or null */
+    static double[] beside(net.minecraft.client.Minecraft mc, net.minecraft.world.entity.Entity e, int turn) {
+        if (e == null) return null;
+        List<double[]> out = new ArrayList<>();
+        for (double r : new double[]{1.7, 2.2, 1.3}) for (int k = 0; k < 8; k++) for (double up : new double[]{0, .5, -.5, 1, -1}) {
+            double x = e.getX() + Math.sin(k * Math.PI / 4) * r, y = Math.round((e.getY() + up) * 16) / 16.0, z = e.getZ() + Math.cos(k * Math.PI / 4) * r;
+            var box = mc.player.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(x, y + .01, z);
+            if (!mc.level.noCollision(mc.player, box) || mc.level.noCollision(mc.player, box.move(0, -.3, 0))) continue;
+            var eye = new net.minecraft.world.phys.Vec3(x, y + 1.62, z);
+            var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(eye, e.getBoundingBox().getCenter(),
+                    net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) { out.add(new double[]{Math.round(x * 100) / 100.0, y, Math.round(z * 100) / 100.0}); break; }
+        }
+        return out.isEmpty() ? null : out.get(turn % out.size());
+    }
+
+    /** points on a block that the player can see from where they stand (checked with the game's own ray) */
+    static List<net.minecraft.world.phys.Vec3> aimPoints(net.minecraft.client.Minecraft mc, net.minecraft.core.BlockPos pos) {
+        List<net.minecraft.world.phys.Vec3> out = new ArrayList<>();
+        if (mc.player == null || mc.level == null) return out;
+        var eye = mc.player.getEyePosition();
+        double[] part = {.5, .8, .2};
+        for (var b : mc.level.getBlockState(pos).getShape(mc.level, pos, net.minecraft.world.phys.shapes.CollisionContext.of(mc.player)).toAabbs())
+            for (double fy : part) for (double fx : part) for (double fz : part) {
+                var p = new net.minecraft.world.phys.Vec3(pos.getX() + b.minX + (b.maxX - b.minX) * fx, pos.getY() + b.minY + (b.maxY - b.minY) * fy, pos.getZ() + b.minZ + (b.maxZ - b.minZ) * fz);
+                if (p.distanceTo(eye) > mc.player.blockInteractionRange() - .1) continue;
+                var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(p.subtract(eye).scale(1.05)),
+                        net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+                if (hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hit.getBlockPos().equals(pos)) out.add(p);
+            }
+        return out;
+    }
+
     static List<String> console(ClientGameTestContext ctx, TestServerContext srv, String command, int ticks) {
         if (srv == null) return player(ctx, command, ticks);   // -Pserver: the test player (an operator there) types it
         int n = CONSOLE.size();
@@ -403,6 +445,60 @@ public class NewMods {
             check(st.has("name") ? st.get("name").getAsString() : "distance", high && d >= a.get(2).getAsDouble() && d <= a.get(3).getAsDouble(),
                 String.format("at %.1f %.1f %.1f, %.0f blocks from %s %s%s", p[0], p[1], p[2], d, a.get(0), a.get(1),
                     square ? " (the larger of x and z)" : ""));
+        } else if (st.has("meet")) {
+            // finds the creature with this name on the client, goes to a free place beside it and looks at it until the crosshair is on it
+            String who = st.get("meet").getAsString();
+            boolean ok = false;
+            String seen = "nobody of this name near";
+            for (int n = 0; n < 6 && !ok; n++) {
+                int turn = n;
+                double[] p = ctx.computeOnClient(mc -> beside(mc, named(mc, who), turn));
+                if (p == null) { ctx.waitTicks(15); continue; }
+                console(ctx, srv, "tp @p " + p[0] + " " + p[1] + " " + p[2], 8);
+                for (int i = 0; i < 4 && !ok; i++) {
+                    ctx.runOnClient(mc -> {
+                        var e = named(mc, who);
+                        if (e == null) return;
+                        var d = e.getBoundingBox().getCenter().add(0, e.getBbHeight() * .2, 0).subtract(mc.player.getEyePosition());
+                        mc.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+                        mc.player.setXRot((float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z))));
+                    });
+                    ctx.waitTicks(2);
+                    ok = ctx.computeOnClient(mc -> mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult h && h.getEntity() == named(mc, who));
+                    seen = ctx.computeOnClient(mc -> mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult h ? h.getEntity().getName().getString()
+                            : mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult b ? mc.level.getBlockState(b.getBlockPos()).getBlock().toString() : "nothing");
+                }
+            }
+            check(st.has("name") ? st.get("name").getAsString() : "meet " + who, ok, "the crosshair is on " + seen);
+        } else if (st.has("aimat")) {
+            // goes to one standing place after the other and turns until the crosshair really is on the wanted block (nothing and nobody in between)
+            JsonArray q = st.getAsJsonArray("aimat");
+            var pos = new net.minecraft.core.BlockPos(q.get(0).getAsInt(), q.get(1).getAsInt(), q.get(2).getAsInt());
+            boolean ok = false;
+            String seen = "";
+            int tries = 0;
+            for (JsonElement e : st.getAsJsonArray("stands")) {
+                JsonArray p = e.getAsJsonArray();
+                console(ctx, srv, "tp @p " + p.get(0).getAsDouble() + " " + p.get(1).getAsDouble() + " " + p.get(2).getAsDouble(), 14);
+                int n = Math.min(5, ctx.computeOnClient(mc -> aimPoints(mc, pos).size()));
+                for (int i = 0; i < n && !ok; i++) {
+                    int k = i;
+                    tries++;
+                    ctx.runOnClient(mc -> {
+                        var l = aimPoints(mc, pos);
+                        if (k >= l.size()) return;
+                        var d = l.get(k).subtract(mc.player.getEyePosition());
+                        mc.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+                        mc.player.setXRot((float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z))));
+                    });
+                    ctx.waitTicks(4);
+                    seen = ctx.computeOnClient(mc -> mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult b ? mc.level.getBlockState(b.getBlockPos()).getBlock().toString() : String.valueOf(mc.hitResult == null ? null : mc.hitResult.getType()));
+                    ok = ctx.computeOnClient(mc -> mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult b
+                            && b.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && b.getBlockPos().equals(pos));
+                }
+                if (ok) break;
+            }
+            check(st.has("name") ? st.get("name").getAsString() : "aim at " + pos.toShortString(), ok, tries + " tries, the crosshair is on " + seen);
         } else if (st.has("clientbe")) {
             // what the client itself knows about block entities: their data, whether the culling mod hides them and whether they would be drawn
             JsonArray a = st.getAsJsonArray("clientbe");

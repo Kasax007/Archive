@@ -2497,6 +2497,7 @@ Release-Check (Abschnitt V1.6.12).
   (und `Properties`). Mit dem alten Namen bleibt der Block unsichtbar, und im Log steht nur „Serialization errors“. 15 Teile der
   Einrichtung (zwei Paar Ski, Fernrohr und Planeten der Sternwarte) waren so betroffen und sind seit 12:45 UTC berichtigt. Nach jedem
   Einspielen im Log nach „Failed to decode“ suchen.
+  Betroffen waren 15 Blöcke der Basis (Planeten und Teleskop der Sternwarte, Ski der Hütte); live korrigiert und im Bild geprüft.
 
 ### Schaubasis auf dem Community-Server (23.12.2026)
 

@@ -2495,9 +2495,8 @@ Release-Check (Abschnitt V1.6.12).
   neuen Spieler: 88 von 93, danach mit den Korrekturen 20 von 20 Prüfungen bestanden.
 - **Anzeigeblöcke in 26.3:** Bei `block_display` heißt der Schlüssel in `block_state` jetzt `id` (und `properties`), nicht mehr `Name`
   (und `Properties`). Mit dem alten Namen bleibt der Block unsichtbar, und im Log steht nur „Serialization errors“. 15 Teile der
-  Einrichtung (zwei Paar Ski, Fernrohr und Planeten der Sternwarte) waren so betroffen und sind seit 12:45 UTC berichtigt. Nach jedem
+  Einrichtung (zwei Paar Ski, Fernrohr und Planeten der Sternwarte) waren so betroffen, sind seit 12:45 UTC berichtigt und im Bild geprüft. Nach jedem
   Einspielen im Log nach „Failed to decode“ suchen.
-  Betroffen waren 15 Blöcke der Basis (Planeten und Teleskop der Sternwarte, Ski der Hütte); live korrigiert und im Bild geprüft.
 
 ### Schaubasis auf dem Community-Server (23.12.2026)
 

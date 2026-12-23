@@ -177,7 +177,11 @@ def build():
     herd('wild','ecologics:squirrel',-160,75,20,3,190,200,12,['Variant:"red"','Variant:"gray"','Variant:"brown"'],('grass','moss')); herd('wild','naturalist:bird',-160,80,20,3,190,200,14,var('bird',3),up=2); herd('wild','naturalist:butterfly',-172,125,12,2,188,197,12,var('butterfly',2),up=1.5)
     herd('aviary','parrot',-147,170,9,4,193,194,10,['Variant:%d'%k for k in(0,1,3,4)],up=2); herd('aviary','naturalist:bird',-147,170,9,3,193,194,10,var('bird',3),up=2); herd('aviary','naturalist:butterfly',-147,170,9,4,193,194,10,var('butterfly',4),up=1)
     herd('paddock','naturalist:capybara',-170,146,6,3,193,195,6); herd('paddock','naturalist:zebra',-171,184,6,2,191,193,6,gap=4)
-    for k,p in enumerate(('desert_dragon','jungle_dragon','tide_dragon','void_kitten','pebble_golem','sculk_wisp','mimic','ember_pup')): herd('sanctuary','tamacraft:'+p,-194+0*k,165,8,1,194,195,9,gap=0)
+    import stuff; NAME=dict(stuff.PORT.values())     # the names under the portraits on the wall
+    for k,p in enumerate(('desert_dragon','jungle_dragon','tide_dragon','void_kitten','pebble_golem','sculk_wisp','mimic','ember_pup')): herd('sanctuary','tamacraft:'+p,-194+0*k,165,8,1,194,195,9,nm_(NAME[p]),gap=0)
+    # winged pets take off for a short flight now and then and do not mind their home circle: the tide dragon ended up in the sea (lf3). So the three dragons sit in their beds.
+    for p,z,yaw in(('tide_dragon',158,270),('desert_dragon',166,262),('jungle_dragon',170,278)):
+        i=[k for k,e in enumerate(kit.ENT) if e[0]=='tamacraft:'+p and e[1]<-150]; assert len(i)==1; kit.ENT.pop(i[0]); put_('tamacraft:'+p,-200.5,195.4,z+.5,0,'Sitting:1b,'+nm_(NAME[p]),yaw=yaw)
     # ------------------------------------------------ Harvest Isle
     coffee()
     herd('harvest','naturalist:duck',27,186,12,3,144,147,8,NOEGG,('grass','moss','path')); herd('harvest','cat',60,150,10,1,145,148,9,'variant:"minecraft:red"'); stand('harvest','wolf',75,147,172,0,OWN+',variant:"minecraft:chestnut",CollarColor:4b,'+nm_('Biscuit'),0); person('harvest','cook',33,147,149,'Innkeeper Marla',4,0,'plains',1)

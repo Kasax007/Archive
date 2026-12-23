@@ -51,11 +51,14 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `tools/flightplan.py` | Flugtest: 45 Sekunden über der Basis fliegen und zählen, wie oft der Flug von selbst endet |
 | `tools/live_design.sh`, `rehearse2.sh` | Entwurf auf dem echten Gelände rechnen und prüfen / Generalprobe des ganzen Einbaus |
 | `tools/lim.sh` | führt eine Nebenrechnung mit Speichergrenze aus, wenn Server und Client laufen |
-| `design/addon.py`, `d_bounce.py`, `d_life.py`, `d_home.py` | Nachträge zur stehenden Basis: Jeder ist ein eigenes Modul und bekommt den eingebauten Stand als Grundlage. Bounce Bay (Schleim-Schießstand), 156 Tiere und Bewohner, Einrichtung von Taverne, Winterhäusern, Turm, Baumhäusern |
+| `design/addon.py`, `d_bounce.py`, `d_life.py`, `d_home.py` | Nachträge zur stehenden Basis: Jeder ist ein eigenes Modul und bekommt den eingebauten Stand als Grundlage. Bounce Bay (Schleim-Schießstand), 156 Tiere und Bewohner, Einrichtung von Taverne, Winterhäusern, Turm, Baumhäusern und den vier runden Kellerräumen unter der Zitadelle (Weinkeller, Spielzimmer, Kristallgrotte, Expeditionsraum) |
 | `design/homeplan.py`, `catalog.py`, `cat2.py`, `tools/towerplan.py`, `roommap.py`, `bsprops.py` | Hilfen fürs Einrichten: Grundrisse als Text, Bildtafeln der Möbelblöcke mit Blickrichtung, Eigenschaften eines Blocks |
+| `design/stuff.py` | Inhalte der Behälter: Welcher Ort bekommt welchen Vorrat (Küche, Werkstatt, Kajüte, Labor …), dazu Briefe und Notizen der Bewohner, kleine Bücher für die Regale, Namen für die Tierporträts. Fester Zufallswert je Position, damit jeder Bau gleich ausfällt |
+| `tools/proto/ct1.gen.py`, `ct1b.gen.py`, `ct1eval.py`, `ctx*.py`, `stackask.py`, `nodata.py` | Vorarbeit dazu: Welche Blöcke des Packs sind wirklich Behälter, wie viele Fächer haben sie, in welcher Form speichern sie, wie hoch stapelt jedes Item, welche Behälter der Basis sind noch leer |
+| `tools/proto/st1.gen.py`, `run_st1.sh`, `be1eval.py` | Test dazu: jede Behälterart im Spiel öffnen, Bücher aus dem Regal nehmen, Notizen lesen, danach jeden Inhalt vom Server zurücklesen und mit dem Plan vergleichen |
 | `tools/addpack.py`, `golive181.py`, `diffstate.py`, `guardtest.py`, `rehearse4.sh` | Nachtrag als kleines Datenpaket (`NAME:go`, `NAME:undo`), Einbau mit Warnung und Prüfung, Vergleich Welt gegen Plan, Probe, dass Verändertes unangetastet bleibt |
-| `tools/homewalk.py`, `treewalk.py`, `roomcheck.py`, `emptyareas.py`, `topmap.py` | Ist jede Etage zu Fuß erreichbar? Wo ist es noch leer? |
-| `tools/entcount.py`, `lifeeval.py`, `lifewho.py`, `near.py`, `whocell.py`, `design/lifeprobe*.py` | Tiere und Bewohner: Zählung, Dauertest über mehrere Tage, Lebensraum, wer steht in welchem Block |
+| `tools/homewalk.py`, `treewalk.py`, `roomcheck.py`, `emptyareas.py`, `empty_all.sh`, `topmap.py`, `oldcells.py` | Ist jede Etage zu Fuß erreichbar? Wo ist es noch leer? Welche Zellen eines Nachtrags stehen wieder im alten Zustand? |
+| `tools/entcount.py`, `lifeeval.py`, `lf4eval.py`, `lf4path.py`, `lifewho.py`, `near.py`, `whocell.py`, `design/lifeprobe*.py` | Tiere und Bewohner: Zählung, Dauertest über mehrere Tage, Weg eines einzelnen Tiers, Lebensraum, wer steht in welchem Block |
 | `tools/bounce_test.py`, `shotsheet.sh`, `sayq.py`, `chain_*.sh` | Funktionstest am Schießstand, Kontaktbogen aus dem laufenden Test, Befehle an den Testserver, Abläufe |
 | `client/` | Szenen des Test-Clients dazu (`NewMods`: Rundgang, Schritte, Bilder; `CullCheck`: fehlende Blockseiten suchen); der Client selbst liegt im Modpack-Repo unter `tools/dctest` |
 | `helper/` | kleine Mod nur für den Testserver: Volumen speichern, Haltbarkeit prüfen, Monster zählen |
@@ -82,6 +85,10 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 
 ## Was dabei gelernt wurde
 
+- **Geflügelte TamaCraft-Tiere** (drei Drachen) heben ab und zu für einen kurzen Flug ab und achten dabei nicht auf `home_radius`. Im
+  Dauertest landete einer im Meer. Wilde Drachen deshalb sitzen lassen (`Sitting:1b`) oder in einen geschlossenen Raum setzen.
+- **Schachfiguren in Textanzeigen:** Die Zeichen kommen aus der Unicode-Schrift und sind nur 4 Pixel breit. Mit einem Leerzeichen
+  dazwischen (8 Pixel) und x-Maßstab × 9/8 steht jede Figur auf ihrem Feld.
 - **Ledger** protokolliert jeden Block von `/setblock` und `/fill`. Vor einem Großbau in `config/ledger.toml`
   `sourceBlacklist = ["command"]` setzen, danach zurück.
 - `execute positioned X 0 Z` mit ganzen Zahlen zentriert auf den Block (+0,5). Figuren deshalb mit `X.0 0 Z.0` setzen.
@@ -140,4 +147,12 @@ Leuchtfeuer für das kabellose Terminal verbunden.
   Etagen höher. Arbeitsblöcke also dorthin stellen, wo man die Figur sehen will.
 - **Möwen und Krähen** haben ihr eigenes Zuhause (den Ort, an dem sie entstanden sind). Vogelscheuchen halten Möwen von den Feldern fern.
 - **Blickrichtung von Deko:** Je Mod zeigt `facing` in den Raum, zur Wand oder an ihr entlang. Vor dem Einrichten je ein Stück im Spiel ansehen.
+- **Nicht alles, was nach Schrank aussieht, ist einer.** Von 315 möbelartigen Blöcken des Packs haben 117 Fächer. Bücherregale von Minecraft,
+  Schreibtische, Körbe zur Deko, Geschenke und das Treibholzregal haben keine. Deshalb erst messen (`item replace block … container.0`),
+  dann füllen.
+- **Behälter speichern verschieden:** Minecraft-Form `Items:[…]`; Cooking for Blockheads `ItemHandler:{Items:[…]}`; Schneidebrett und Kochtopf
+  `Inventory:{…}`; Servierplatte `food`; Ton-Krug `item`. DecoCraft legt den Inhalt weltweit nach Position ab, dort hilft nur
+  `item replace block`. Falsche Schlüssel nimmt das Spiel ohne Meldung an, der Behälter bleibt leer. Also immer zurücklesen.
+- **Behälter nur füllen, wenn sie noch leer sind** (`execute unless items block … container.* *`), und ein Pult nur, wenn noch kein Buch liegt.
+- **Bücher:** Eine Seite fasst 14 Zeilen zu 114 Pixeln, ein Titel 32 Zeichen. Zeilenumbrüche vorher mit den echten Zeichenbreiten rechnen.
 - **Einrichten heißt nicht zustellen:** Nach jedem Raum prüfen, ob noch jede Ecke zu Fuß erreichbar ist (`homewalk.py`).

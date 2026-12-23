@@ -55,6 +55,9 @@ def place(*names):
         note = run(n); c, e = want(n); m = re.search(r'DONE, (\d+) blocks, wrong (\d+), entities (\d+) of (\d+)', note); good = bool(m) and (int(m[1]), int(m[2]), int(m[3]), int(m[4])) == (c, 0, e, e); ok &= good
         if n == 'home' and m and int(m[2]):
             log('home:', m[2], 'cells were kept as they are (somebody has changed them since the design)')
+        q = re.search(r'filled (\d+), still empty (\d+)', note)
+        if q:
+            log(n + ':', int(q[1]) - int(q[2]), 'of', q[1], 'containers hold their contents')
         log(n, 'as planned' if good else f'NOT as planned ({c} blocks, {e} entities)')
     if deploy.players():
         deploy.say(('Done - thank you for your patience!', 'yellow'))

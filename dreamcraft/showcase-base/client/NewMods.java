@@ -403,6 +403,38 @@ public class NewMods {
             check(st.has("name") ? st.get("name").getAsString() : "distance", high && d >= a.get(2).getAsDouble() && d <= a.get(3).getAsDouble(),
                 String.format("at %.1f %.1f %.1f, %.0f blocks from %s %s%s", p[0], p[1], p[2], d, a.get(0), a.get(1),
                     square ? " (the larger of x and z)" : ""));
+        } else if (st.has("clientbe")) {
+            // what the client itself knows about block entities: their data, whether the culling mod hides them and whether they would be drawn
+            JsonArray a = st.getAsJsonArray("clientbe");
+            for (JsonElement e : a) {
+                JsonArray q = e.getAsJsonArray();
+                var pos = new net.minecraft.core.BlockPos(q.get(0).getAsInt(), q.get(1).getAsInt(), q.get(2).getAsInt());
+                String r = ctx.computeOnClient(mc -> {
+                    var be = mc.level.getBlockEntity(pos);
+                    if (be == null) return "no block entity, block " + mc.level.getBlockState(pos);
+                    StringBuilder b = new StringBuilder(be.saveCustomOnly(mc.level.registryAccess()).toString());
+                    for (String m : List.of("isCulled", "isForcedVisible", "isOutOfCamera")) try {
+                        b.append(' ').append(m).append('=').append(be.getClass().getMethod(m).invoke(be));
+                    } catch (Throwable t) { b.append(' ').append(m).append(": ").append(t.getClass().getSimpleName()); }
+                    var rd = mc.getBlockEntityRenderDispatcher().getRenderer(be);
+                    b.append(" renderer=").append(rd == null ? "none" : rd.getClass().getSimpleName());
+                    if (rd != null) b.append(" shouldRender=").append(rd.shouldRender(be, mc.gameRenderer.mainCamera().position())).append(" distance=").append(String.format("%.1f", Math.sqrt(pos.distToCenterSqr(mc.gameRenderer.mainCamera().position()))));
+                    return b.toString();
+                });
+                log("clientbe {}: {}", pos.toShortString(), r);
+            }
+        } else if (st.has("slots")) {
+            // the open container shows at least "slots" different items (the player's own slots do not count), among them those of "has"
+            List<String> want = new ArrayList<>();
+            if (st.has("has")) for (JsonElement e : st.getAsJsonArray("has")) want.add(e.getAsString());
+            List<String> ids = ctx.computeOnClient(mc -> {
+                List<String> l = new ArrayList<>();
+                for (var q : mc.player.containerMenu.slots) if (!(q.container instanceof net.minecraft.world.entity.player.Inventory) && q.hasItem())
+                    l.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(q.getItem().getItem()).toString());
+                return l;
+            });
+            List<String> miss = want.stream().filter(w -> !ids.contains(w)).toList();
+            check(st.has("name") ? st.get("name").getAsString() : "slots", ids.size() >= st.get("slots").getAsInt() && miss.isEmpty(), ids.size() + " filled slots " + ids + ", missing " + miss);
         } else if (st.has("terminal")) {
             // Tom's Storage: the open terminal lists at least "terminal" different items, among them those of "has"
             List<String> want = new ArrayList<>();

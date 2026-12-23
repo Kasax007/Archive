@@ -546,11 +546,100 @@ def treehouses():
     T.circle(cx,cz,3.4,y,lambda q,x,z:('magenta' if (x+z)%2 else 'purple')+'_carpet',skip={(-167,97),(-170,94)})
     for x,z in((-172,95),(-168,99)): drop(T,x,z,y,PL,3)
     T.text(-170,y+2.45,91,'north',"The Dreamers’ Nest",'#ff9ff3',.7); T.text(-164,y+2.45,97,'east',"The Dreamers’ Nest",'#ff9ff3',.7)
+# ------------------------------------------------------------------------------------------------ the four round cellars below the towers of the Citadel
+def kit_(name_,L):
+    """contents of a barrel with a name; an entry is (item, count) or (potion:kind, bottles)"""
+    out=[]
+    for i,c in L:
+        if i.startswith('potion:'): out+=['id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:%s"}}'%i[7:]]*c
+        else: out.append('id:"%s",count:%d'%(i if ':' in i else 'minecraft:'+i,c))
+    assert len(out)<=27,(name_,len(out)); return '{CustomName:"%s",Items:[%s]}'%(name_,','.join('{Slot:%db,%s}'%(k,q) for k,q in enumerate(out)))
+def flat(x,y,z,look,comps,sx,sy):
+    """text that lies on a table; look = where somebody who reads it looks"""
+    yaw={'north':0,'east':90,'south':180,'west':270}[look]
+    ent('minecraft:text_display',x,y,z,'{Tags:["dcbase"],billboard:"fixed",background:0,line_width:400,brightness:{sky:15,block:15},Rotation:[%df,0f],transformation:{left_rotation:[-0.7071f,0f,0f,0.7071f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%.3ff,%.3ff,1f]},text:{text:"",extra:[%s]}}'%(yaw,sx,sy,comps))
+def cellars():
+    """below the four towers: where the passages of the vault end at the elevators. All four look the same seen from the passage (in front on the left)"""
+    def lob(k,f,label): return Home(CX_+24*(1 if 'E' in k else -1),140,CZ_+24*(1 if 'S' in k else -1),f,label)
+    CX_,CZ_=60,-30; LAN='lantern[hanging=true,waterlogged=false]'
+    # ---- south-east, below the pet parlour: wine, cider and cheese
+    H=lob('SE','west','wine cellar'); s,d=H.s,H.d
+    for v,i in((1,'wine'),(2,'beer'),(3,'mead')): s(-1,v,4,'barrel[facing={f},open=false]',kit_(i.capitalize(),[('croptopia:'+i,64)]*3))
+    for v,i in((1,'grape_juice'),(2,'apple_juice'),(3,'cheese')): s(2,v,4,'barrel[facing={f},open=false]',kit_(i.replace('_',' ').capitalize(),[('croptopia:'+i,64)]*2))
+    for u in(0,1): d(u,1,4,'f','wine_cabinet_1_spruce'); d(u,2,4,'f','wine_cabinet_2_spruce')
+    s(0,3,4,RA+'rum_bottles[bottles=3,facing={f}]'); s(1,3,4,BY+'lamp_candelabra_red[facing={f},hanging=false,on=true]')
+    for w in(2,1,0,-1):
+        for v in(1,2): s(4,v,w,'barrel[facing={l},open=false]')
+    for w in(1,0): s(4,3,w,'barrel[facing={l},open=false]')
+    s(4,3,2,'lantern[hanging=false]'); s(4,3,-1,'cobweb')
+    s(-3,1,2,CF+'spruce_table'); s(-3,2,2,RA+'rum_bottles[bottles=2,facing={r}]'); chair(H,-3,1,3,'f'); chair(H,-3,1,1,'b'); chair(H,-2,1,2,'l'); s(-2,1,3,'barrel[facing=up,open=false]'); s(-2,2,3,T_+'sake_bottle')
+    s(-4,1,1,CR+'apple_crate'); s(-4,1,0,CR+'berry_crate'); s(-4,2,1,CR+'glowberry_crate')
+    s(3,1,-3,CR+'potato_crate'); s(3,2,-3,FD+'onion_crate'); s(3,1,-2,FD+'tomato_crate'); s(2,1,-3,CR+'cocoabeans_bag'); s(1,1,-4,CR+'sugar_bag'); s(0,1,-4,'barrel[facing=up,open=false]'); s(0,2,-4,'lantern[hanging=false]')
+    for u,w,x in((-3,3,'f'),(3,3,'f'),(-4,0,'r')): s(u,3,w,MV+'hanging_herbal_bundles[facing={%s}]'%x)
+    for u,w in((-2,1),(2,1),(1,-3)): H.lamp(u,4,w)
+    for q in((-3,5,3),(3,5,3),(3,5,-3)): s(*q,'cobweb')
+    s(3,1,3,RA+'wooden_crate[facing={f},open=false]'); s(3,2,3,FD+'cabbage_crate')
+    H.text(.0,4.25,4,'f','The Wine Cellar','#ffd76a',.8)
+    # ---- north-west, below the lounge: the game room
+    H=lob('NW','east','game room'); s,d=H.s,H.d
+    for u,k in((-1,'drawer'),(0,'double_drawer'),(1,'double_drawer'),(2,'drawer')): H.mf(u,1,4,'dark_oak',k,'f')
+    d(0,3,4,'f','tv_wall_large_sports_flipbook'); s(-1,2,4,TC+'mimic_plush'); s(2,2,4,CF+'potted_pothos[facing={f}]')
+    for u,c in((-1,'cyan'),(2,'pink')):
+        for v in(3,4): s(u,v,4,RA+f'neon_tube_{c}[axis=y]')
+    d(-1,1,2,'b','armchair_blue'); d(1,1,2,'b','armchair_blue'); H.rug(-1,1,2,1,3,'blue_carpet')
+    H.mf(-3,1,3,'dark_oak','drawer','f'); d(-3,2,3,'f','crt_tv_game_2_flipbook'); s(-3,1,1,RA+'cushion_blue'); s(-4,1,1,RA+'cushion_yellow'); s(-2,1,3,TC+'toy_box'); s(-4,1,0,'note_block')
+    for u,v,w,x,i in((-4,3,1,'r','immersive_melodies:lute'),(-4,3,0,'r','immersive_melodies:trumpet'),(-3,4,3,'f','immersive_melodies:handpan'),(4,3,2,'l','music_disc_pigstep'),(4,3,1,'l','music_disc_cat'),(4,3,0,'l','music_disc_creator'),(0,3,-4,'b','croptopia:popcorn')): H.frame(u,v,w,x,i)
+    chair(H,4,1,2,'f','dark_oak'); s(4,1,1,CF+'dark_oak_table'); chair(H,4,1,0,'b','dark_oak')
+    X=H.F.p(4,2,1); L=['{text:"\u2588",color:"%s"}'%('#ecd8b4' if (i+j)%2==0 else '#8a5a3a') for j in range(8) for i in range(8)]; look=H.dir('b'); o=D4[look]
+    BO=','.join(q if (k+1)%8 or k==63 else q.replace('\u2588"','\u2588\\n"') for k,q in enumerate(L)); h=.40
+    flat(X[0]+.5-o[0]*h,X[1]+.012,X[2]+.5-o[1]*h,look,BO,.43,.40)
+    W_=' '.join('\u265c\u265e\u265d\u265b\u265a\u265d\u265e\u265c'); P_=' '.join('\u265f'*8)      # a piece and a space are 8 px wide, a square of the board is 9: hence the wider scale (.43*9/8)
+    flat(X[0]+.5-o[0]*h,X[1]+.022,X[2]+.5-o[1]*h,look,'{text:"%s\\n%s\\n\\n\\n\\n\\n",color:"#141014"},{text:"%s\\n%s",color:"#ffffff"}'%(W_,P_,P_,W_),.484,.40)
+    H.x(3,2,-4,'target',only=('deepslate','tiles_medium')); s(4,1,-1,'barrel[facing=up,open=false]',kit_('Darts',[('snowball',16)]*4+[('bow',1),('arrow',64)])); H.text(3,3.1,-3,'b','Bullseye!','#ff9a6a',.42,off=.47)
+    d(1,1,-4,'b','fridge_small_blue'); H.mf(0,1,-4,'dark_oak','counter','b'); d(0,2,-4,'b','blender_blue')
+    s(3,1,3,SD+'dark_oak_drawer_with_books[facing={f},open=false]'); s(3,2,3,'red_candle[candles=3,lit=true]')
+    H.text(.5,5.15,4,'f','The Game Room','#8fd8ff',.7)
+    # ---- north-east, below the alchemist: a grotto of crystals in the colours of the rainbow
+    H=lob('NE','south','crystal grotto'); s,d=H.s,H.d
+    def cr(u,v,w,n,face='floor',look='f'):
+        q=B.get(MV+n)
+        if q is None: HIT.append((H.n,(u,v,w),'NO SUCH BLOCK',n)); return
+        k=','.join(a for a in('face='+face if 'face' in q['p'] else '','facing={%s}'%look if 'facing' in q['p'] else '','waterlogged=false' if 'waterlogged' in q['p'] else '') if a); s(u,v,w,MV+n+('[%s]'%k if k else ''))
+    RING=((-4,0,'r','rubellite',1),(-4,1,'r','rubellite',2),(-3,2,'r','ametrine',0),(-3,3,'f','ametrine',2),(-2,3,'f','citrine',0),(-1,4,'f','citrine',2),(0,4,'f','emerald',1),(1,4,'f','emerald',2),(2,4,'f','aquamarine',1),(3,3,'f','aquamarine',2),(3,2,'l','diamond',0),(4,2,'l','diamond',2),(4,1,'l','lapis',1),(4,0,'l','lapis',2),(4,-1,'l','ender_amethyst',1),(3,-2,'l','ender_amethyst',0),(3,-3,'b','ender_amethyst',2),(2,-3,'b','quartz',0),(1,-4,'b','quartz',2),(0,-4,'b','quartz',1))
+    CRY=dict(lapis='lapis_lazuli_crystal',quartz='clear_quartz_crystal'); BLO=dict(ender_amethyst='ender_amethyst_block',aquamarine='aquamarine_crystal_block'); COLU=dict(citrine='citrine_columns',emerald='emerald_columns',ender_amethyst='ender_amethyst_columns',quartz='quartz_columns')
+    for u,w,x,c,n in RING:
+        blo=BLO.get(c,c+'_crystal_block'); cry=CRY.get(c,c+'_crystal')
+        for v in range(1,n+1): cr(u,v,w,blo if v<n or n==1 else c+'_crystal_lamp',look=x)
+        cr(u,n+1,w,cry if n else COLU.get(c,c+'_crystal_columns'),look=x)
+        if n==2 and get(*H.F.p(u,4,w))==0:
+            o={'f':(0,1),'b':(0,-1),'l':(1,0),'r':(-1,0)}[x]
+            if B[name(H.F.get(u+o[0],4,w+o[1]) or 'air')]['full']: cr(u,4,w,{'lapis':'lapis_lazuli_druse'}.get(c,c+'_druse'),'wall',x)
+    s(-2,1,2,CF+'dark_oak_table'); s(-2,2,2,MV+'crystal_ball[facing={f}]'); d(2,1,2,'l','armchair_purple')
+    for u,w,c in((-2,0,'rubellite_star_ball'),(0,2,'emerald_crystal_star_ball'),(2,0,'diamond_crystal_star_ball'),(0,-2,'ender_amethyst_star_ball')): cr(u,6,w,c)
+    H.text(.5,5.1,4,'f','The Crystal Grotto','#e3b0ff',.7)
+    # ---- south-west, below the workshop: four outfits with a packed barrel each
+    H=lob('SW','north','expedition room'); s,d=H.s,H.d
+    def out(u,w,x,armor,main,off,bu,bw,title,c,L):
+        X=H.F.p(u,1,w)
+        if get(*X): HIT.append((H.n,(u,1,w),name(get(*X)),'armour stand'))
+        stand(*X,H.dir(x),armor,main,off); s(bu,1,bw,'barrel[facing={%s},open=false]'%x,kit_(title+' kit',L)); H.text((u+bu)/2,3.25,(w+bw)/2,x,title,c,.55)
+    M='minecraft:'
+    out(-4,1,'r',['raft:diving_helmet','raft:wetsuit',None,'raft:flippers'],'raft:harpoon_gun',None,-4,0,'The Sea','#7fd4ff',[('potion:long_water_breathing',3),('potion:long_night_vision',2),('raft:oxygen_tank',1),('raft:harpoon',16),('cooked_cod',32),('sponge',4),('torch',32),('raft:rope',16)])
+    out(-3,3,'f',[M+'iron_helmet',M+'chainmail_chestplate',M+'iron_leggings',M+'iron_boots'],M+'diamond_pickaxe',M+'lantern',-2,3,'The Deep','#c9c2ff',[('torch',64),('torch',64),('ladder',64),('cobbled_deepslate',64),('iron_pickaxe',1),('iron_pickaxe',1),('water_bucket',1),('cooked_beef',32),('potion:long_night_vision',2),('waystones:warp_scroll',1)])
+    out(0,4,'f',[M+'golden_helmet',M+'netherite_chestplate',M+'netherite_leggings',M+'netherite_boots'],M+'crossbow',M+'shield',-1,4,'The Nether','#ff9a5a',[('obsidian',14),('flint_and_steel',1),('potion:long_fire_resistance',4),('gold_ingot',32),('golden_carrot',32),('cobblestone',64),('arrow',64),('ender_pearl',16),('bucket',1)])
+    out(2,4,'f',[M+'carved_pumpkin',M+'elytra',M+'diamond_leggings',M+'diamond_boots'],M+'bow',M+'ender_pearl',1,4,'The End','#e8dfa0',[('ender_eye',12),('ender_pearl',16),('ender_pearl',16),('potion:long_slow_falling',4),('arrow',64),('arrow',64),('cobblestone',64),('golden_apple',4),('glass_bottle',16),('firework_rocket',32),('water_bucket',1)])
+    s(3,1,3,'cartography_table'); s(4,1,2,RA+'chart_table[facing={l}]'); s(4,1,1,CF+'spruce_table'); s(4,2,1,RA+'expedition_radio[facing={l}]'); s(4,1,0,SD+'spruce_drawer_with_books[facing={l},open=false]'); s(4,2,0,'lantern[hanging=false]'); chair(H,3,1,1,'r')
+    for w,i in((2,'map'),(1,'compass'),(0,'spyglass')): H.frame(4,3,w,'l',i)
+    d(4,1,-1,'l','coat_stand_spruce'); s(3,1,-2,'travelersbackpack:standard[facing={l}]'); s(3,1,-3,'travelersbackpack:nether[facing={b}]'); s(2,1,-3,'travelersbackpack:end[facing={b}]'); s(1,1,-4,RA+'wooden_crate[facing={b},open=false]'); s(1,2,-4,RA+'rope_coil'); s(0,1,-4,'barrel[facing=up,open=false]'); s(0,2,-4,RA+'hurricane_lantern[hanging=false,lit=true]')
+    s(3,2,3,'red_candle[candles=2,lit=true]'); s(-2,2,3,MV+'small_book_pile[facing={f}]')
+    for u,w in((-2,1),(2,1),(1,-3)): H.lamp(u,4,w,RA+'hurricane_lantern[hanging=true,lit=true]')
+    H.text(.5,4.35,4,'f','The Expedition Room','#ffd76a',.7); H.text(.5,4.08,4,'f','Pack your bags','#ffffff',.42,bold=False)
 def build(tav=True):
     global NEW
     NEW=kit.V.copy()     # as it stands now
     tavern()
-    for f in(bakery,knits,frost,candlemaker,lodge,toymaker,icefisher,tower,citadel,seaside,treehouses): f()
-    for b in((20,140,140,50,162,170),(40,170,-222,116,196,-156),(-58,186,74,-36,232,94)):     # only what is new gets connected; panes and fences that stood there stay as they are
+    for f in(bakery,knits,frost,candlemaker,lodge,toymaker,icefisher,tower,citadel,cellars,seaside,treehouses): f()
+    for b in((20,140,140,50,162,170),(40,170,-222,116,196,-156),(-58,186,74,-36,232,94),(28,139,-62,92,148,2)):     # only what is new gets connected; panes and fences that stood there stay as they are
         c=kit.V[b[1]-32:b[4]-31,b[2]+248:b[5]+249,b[0]+272:b[3]+273]; mine=NEW[b[1]-32:b[4]-31,b[2]+248:b[5]+249,b[0]+272:b[3]+273]; a=c.copy(); connect(b); m=(a!=c)&(mine==a); c[m]=a[m]
+    import stuff; stuff.fill()     # what lies in the barrels, cupboards and shelves of the whole base
     print('in the way:',len(HIT)); [print('  ',*h) for h in HIT[:80]]; print('taken away:',dict(GONE))

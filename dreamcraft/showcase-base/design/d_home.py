@@ -292,7 +292,7 @@ def lodge():
     # two pairs of skis beside the door
     for k,(u,c) in enumerate(((1.62,'red_concrete'),(1.86,'red_concrete'),(-1.62,'light_blue_concrete'),(-1.86,'light_blue_concrete'))):
         X=H.F.p(0,0,1); r=RIGHT[H.f]; o=D4[H.f]; x=X[0]+.5+r[0]*u+o[0]*.36; z=X[2]+.5+r[1]*u+o[1]*.36; a=(.12,1.9,.05) if o[0]==0 else (.05,1.9,.12)
-        ent('minecraft:block_display',x,H.F.y+1,z,'{Tags:["dcbase"],block_state:{Name:"minecraft:%s"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[%.3ff,0f,%.3ff],scale:[%.2ff,%.2ff,%.2ff]}}'%(c,-a[0]/2,-a[2]/2,*a))
+        ent('minecraft:block_display',x,H.F.y+1,z,'{Tags:["dcbase"],block_state:{id:"minecraft:%s"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[%.3ff,0f,%.3ff],scale:[%.2ff,%.2ff,%.2ff]}}'%(c,-a[0]/2,-a[2]/2,*a))
     garland(H,4,1,'f',-4,4,'garland'); garland(H,4,9,'b',-3,3,'garland')
     rail_(H,hw,D,6); bedroom(H,hw,D,'brown_carpet',ward=6,edge=None); H.mf(5,6,7,'spruce','large_drawer','l'); s(5,7,7,'candle[candles=3,lit=true]')
     d(-1,6,10,'f','bunk_bed_spruce_green'); d(1,6,10,'f','bunk_bed_spruce_blue'); s(0,6,10,CF+'spruce_nightstand[facing={f},open=false,has_concrete=false,concrete_color=white]'); nightlamp(H,0,7,10)
@@ -377,8 +377,8 @@ def block_show(x,y,z,state,sx,sy,sz,q=(0,0,0,1),glow=True):
     """a block of any size, middle at x,y,z, turned by the quaternion q"""
     X,Y,Z,W=q; vx,vy,vz=-sx/2,-sy/2,-sz/2      # turn the corner with it, so that it turns about its middle
     tx,ty,tz=2*(Y*vz-Z*vy),2*(Z*vx-X*vz),2*(X*vy-Y*vx); rx=vx+W*tx+Y*tz-Z*ty; ry=vy+W*ty+Z*tx-X*tz; rz=vz+W*tz+X*ty-Y*tx
-    n,_,pr=state.partition('['); pr=',Properties:{%s}'%','.join('%s:"%s"'%tuple(k.split('=')) for k in pr[:-1].split(',')) if pr else ''
-    ent('minecraft:block_display',x,y,z,'{Tags:["dcbase"],block_state:{Name:"%s"%s},%stransformation:{left_rotation:[%.4ff,%.4ff,%.4ff,%.4ff],right_rotation:[0f,0f,0f,1f],translation:[%.4ff,%.4ff,%.4ff],scale:[%.3ff,%.3ff,%.3ff]}}'%(n if ':' in n else 'minecraft:'+n,pr,'brightness:{sky:15,block:15},' if glow else '',X,Y,Z,W,rx,ry,rz,sx,sy,sz))
+    n,_,pr=state.partition('['); pr=',properties:{%s}'%','.join('%s:"%s"'%tuple(k.split('=')) for k in pr[:-1].split(',')) if pr else ''
+    ent('minecraft:block_display',x,y,z,'{Tags:["dcbase"],block_state:{id:"%s"%s},%stransformation:{left_rotation:[%.4ff,%.4ff,%.4ff,%.4ff],right_rotation:[0f,0f,0f,1f],translation:[%.4ff,%.4ff,%.4ff],scale:[%.3ff,%.3ff,%.3ff]}}'%(n if ':' in n else 'minecraft:'+n,pr,'brightness:{sky:15,block:15},' if glow else '',X,Y,Z,W,rx,ry,rz,sx,sy,sz))
 def book_(title,author,pages): return '{Book:{id:"minecraft:written_book",count:1,components:{"minecraft:written_book_content":{title:"%s",author:"%s",pages:[%s]}}},Page:0}'%(title,author,','.join('{raw:"%s"}'%p.replace('\n','\\n') for p in pages))
 def quat(axis,deg):
     a=math.radians(deg)/2; k=math.sin(a); return axis[0]*k,axis[1]*k,axis[2]*k,math.cos(a)

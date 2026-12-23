@@ -7,7 +7,9 @@ import json, os, re, sys, time
 import deploy
 from deploy import log
 SP = deploy.SP
-MOD = dict(bounce='d_bounce', life='d_life', home='d_home')
+MOD = dict(bounce='d_bounce', life='d_life', home='d_home', spawn='d_spawn')
+TEXT = dict(base='Heads-up: a few new things are about to be placed at the showcase base. The server may lag for a moment. No restart - you can keep playing.',
+            spawn='Heads-up: the new spawn is about to be built. The server may lag for a moment. No restart - you can keep playing. If you stand at the spawn you are brought to a safe place first.')
 
 
 def want(name):
@@ -43,7 +45,7 @@ def run(name, what='go', limit=600):
 
 def place(*names):
     if deploy.guard():
-        deploy.say(('Heads-up: a few new things are about to be placed at the showcase base. The server may lag for a moment. No restart - you can keep playing.', 'yellow')); end = time.time() + 30
+        deploy.say((TEXT['spawn' if 'spawn' in names else 'base'], 'yellow')); end = time.time() + 30
         for q in (30, 20, 10, 5, 4, 3, 2, 1):
             while time.time() < end - q:
                 time.sleep(.05)
@@ -53,8 +55,8 @@ def place(*names):
     ok = True
     for n in names:
         note = run(n); c, e = want(n); m = re.search(r'DONE, (\d+) blocks, wrong (\d+), entities (\d+) of (\d+)', note); good = bool(m) and (int(m[1]), int(m[2]), int(m[3]), int(m[4])) == (c, 0, e, e); ok &= good
-        if n == 'home' and m and int(m[2]):
-            log('home:', m[2], 'cells were kept as they are (somebody has changed them since the design)')
+        if n in ('home', 'spawn') and m and int(m[2]):
+            log(n + ':', m[2], 'cells were kept as they are (somebody has changed them since the design)')
         q = re.search(r'filled (\d+), still empty (\d+)', note)
         if q:
             log(n + ':', int(q[1]) - int(q[2]), 'of', q[1], 'containers hold their contents')
@@ -76,6 +78,7 @@ def probe():
 
 
 def clean(*names):
+    assert 'spawn' not in names, 'the spawn pack stays: its functions run the gate, the welcome and the upkeep'
     S = deploy.S; have = [n for n in names if n in S.ls('/world/datapacks')]
     if have:
         S.delete('/world/datapacks', have)

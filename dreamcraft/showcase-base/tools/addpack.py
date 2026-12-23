@@ -3,7 +3,7 @@ PRIVATE: contains world coordinates, never commit OUTDIR.  The chunks are kept l
 Contents for a block that stands there already (old and new block are the same) only go into a container that is still empty.
 Progress: `data get storage NAME:v say`.  GUARD=1: a cell is only changed while the block of the plan (`old`) still stands there, so that nothing somebody has built meanwhile gets lost."""
 import sys, os, json, re, shutil, collections
-name,out=sys.argv[1:3]; BASE=os.path.dirname(os.path.abspath(__file__)); P=json.load(open(BASE+'/private.json')); ox,oz=P['ox'],P['oz']; D=json.load(open(f'{BASE}/out/{name}.diff.json')); NS=name.replace('d_','')
+name,out=sys.argv[1:3]; BASE=os.path.dirname(os.path.abspath(__file__)); P=json.load(open(BASE+'/private.json')); ox,oz=map(int,os.environ['ORIGIN'].split(',')) if os.environ.get('ORIGIN') else (P['ox'],P['oz']); D=json.load(open(f'{BASE}/out/{name}.diff.json')); NS=name.replace('d_','')
 W=lambda x,y,z:f'{x+ox} {y} {z+oz}'
 def world(nb):
     """@X(n) and @Z(n) in the data of a creature become world coordinates, @OWNER@ the owner of the claim"""
@@ -75,7 +75,7 @@ def w(n,lines): open(f'{d}/{n}.mcfunction','w').write('\n'.join(lines)+'\n')
 say=lambda t:f'data modify storage {NS}:v say set value "{t}"'
 w('go',[f'scoreboard objectives add {NS}.v dummy',f'data modify storage {NS}:v bad set value []',f'data modify storage {NS}:v empty set value []',say('loading')]+[f'execute store result score #{i} {NS}.v run forceload query {cx*16} {cz*16}' for i,(cx,cz) in enumerate(C)]+[f'forceload add {cx*16} {cz*16}' for cx,cz in C]+[f'schedule function {NS}:wait 10t'])
 w('wait',[f'execute unless loaded {cx*16+8} 64 {cz*16+8} run return run schedule function {NS}:wait 10t' for cx,cz in C]+[say('building'),f'schedule function {NS}:p0 1t'])
-PER=350; parts=[first+rest[:max(0,PER-len(first))]]; r=rest[max(0,PER-len(first)):]; parts+=[r[i:i+PER] for i in range(0,len(r),PER)]
+PER=int(os.environ.get('PER','350')); parts=[first+rest[:max(0,PER-len(first))]]; r=rest[max(0,PER-len(first)):]; parts+=[r[i:i+PER] for i in range(0,len(r),PER)]
 for i,q in enumerate(parts): w(f'p{i}',q+[f'schedule function {NS}:'+(f'p{i+1}' if i+1<len(parts) else 'ents')+' 2t'])
 U=boxes({k:o for k,o in OLD.items() if o!=B[k][0]});      # contents stay
 w('undo',[f'kill @e[tag=dc{NS}]',f'data modify storage {NS}:v say set value "undoing"']+[f'forceload add {cx*16} {cz*16}' for cx,cz in C]+[f'schedule function {NS}:undo1 20t'])      # the way back; chunks that were forced by others have to be forced again afterwards

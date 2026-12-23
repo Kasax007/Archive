@@ -149,6 +149,11 @@ public class NewMods {
             console(ctx, srv, c, ticks);
         } else if (st.has("use")) {
             for (int i = 0; i < st.get("use").getAsInt(); i++) { ctx.getInput().pressKey(o -> o.keyUse); ctx.waitTicks(ticks); }
+        } else if (st.has("holduse")) {
+            ctx.getInput().holdKey(o -> o.keyUse);
+            ctx.waitTicks(st.get("holduse").getAsInt());
+            ctx.getInput().releaseKey(o -> o.keyUse);
+            ctx.waitTicks(5);
         } else if (st.has("attack")) {
             ctx.getInput().holdKey(o -> o.keyAttack);
             ctx.waitTicks(st.get("attack").getAsInt());

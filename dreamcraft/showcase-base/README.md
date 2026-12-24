@@ -32,6 +32,8 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `design/land.py`, `arch.py`, `props.py`, `house.py`, `sculpt.py`, `rooms.py` | Inseln, Bäume, Wege / Dächer, Türme, Brücken / Gartenmöbel / Häuser / Figuren / Räume |
 | `design/tech.py`, `farms.py`, `supply.py`, `stock.py` | Maschinen mit Inhalt, Kabel, Lagerregale, Farmreihen |
 | `design/d_*.py` | die einzelnen Bereiche; `d_settle`, `d_glow` (Gebäude, die nachts leuchten), `d_lamp`, `d_night`, `d_signs`, `d_clime` (Klima je Insel) sind Durchgänge über das fertige Bild |
+| `design/fixkit.py`, `fixrun.py`, `d_fix.py`, `d_feed.py`, `d_dock.py`, `d_caps.py` | Änderungen an der fertigen Basis: jede Zelle mit dem erwarteten alten und dem neuen Zustand, dazu das Datenpaket mit Probelauf, Bau und Rücknahme |
+| `design/d_auto.py`, `d_forge.py`, `d_fg*.py` | Fabrikinsel „Autoforge“: Insel und Halle, Maschinen mit Rezepten und Schubladen, 32 Mob-Farmen im Keller |
 | `design/main.py` | baut alles (~2 min) und schreibt `full.npz` (Blöcke), `full.pkl` (Block-Daten, Figuren, Schilder) und `full.clime.npz` (Biome in Zellen von 4 × 4 × 4) |
 | `design/vin.py`, `rc.py`, `camfr.py` | Bilder aus Kameras, Räume von innen |
 | `tools/mkbase.py` | schreibt das Datenpaket (nur Funktionen), das die Basis in die Welt malt |

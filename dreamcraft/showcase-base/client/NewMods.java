@@ -524,6 +524,17 @@ public class NewMods {
                 });
                 log("clientbe {}: {}", pos.toShortString(), r);
             }
+        } else if (st.has("click")) {
+            // a left click on the open screen, in gui units from the middle of the window
+            JsonArray a = st.getAsJsonArray("click");
+            double[] b = ctx.computeOnClient(mc -> new double[]{mc.getWindow().getGuiScaledWidth() / 2.0, mc.getWindow().getGuiScaledHeight() / 2.0, mc.getWindow().getGuiScale()});
+            ctx.getInput().setCursorPos((b[0] + a.get(0).getAsDouble()) * b[2], (b[1] + a.get(1).getAsDouble()) * b[2]);
+            ctx.waitTicks(3);
+            ctx.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            ctx.waitTicks(ticks);
+        } else if (st.has("type")) {
+            ctx.getInput().typeChars(st.get("type").getAsString());
+            ctx.waitTicks(ticks);
         } else if (st.has("slots")) {
             // the open container shows at least "slots" different items (the player's own slots do not count), among them those of "has"
             List<String> want = new ArrayList<>();

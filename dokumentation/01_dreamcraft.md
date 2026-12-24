@@ -2796,7 +2796,7 @@ Generalprobe des Einbaus mit denselben Paketen. Live 83.261 Zellen, keine falsch
 - **19:49 UTC, Rest der alten 1.20.1-Installation gelöscht** (nach dem Ja des Nutzers): Mods, Einstellungen, Logs, Todes-Sicherungen und
   Bauplan-Dateien, rund 0,7 GB.
 - **20:17 UTC, der Rest von V1.9.1:** Versionsanzeige für die Serverliste, korrigierter Quest-Text und README liegen auf dem Server. Sie gelten ab
-  dem nächsten Neustart. Der läuft von selbst, sobald niemand spielt.
+  dem nächsten Neustart. Bis 22:10 UTC war durchgehend jemand online, deshalb gab es dafür keinen eigenen Neustart.
 
 ### Insel „The Mystic Fields“ auf dem Community-Server (24.12.2026)
 

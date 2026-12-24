@@ -1249,6 +1249,10 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (wf_13ec618f-111), F W5 Far Lantern (wf_e30cb2cf-d79), G W9 The Pop-Up Kingdom (wf_a53cf3a9-605), H ROOMS1B-Prüfungen
     (wf_2c1041b7-7de). Die Skripte schreibt `briefs/lead-tools/go.py` aus den Vorlagen in `briefs/` (A:
     `crawl-fightvox-a14-r17.js`). Neu: `golden.sh` läuft nur noch zentral bei der Leitung, nicht mehr in jeder Spur.
+- **24.12. 15:55 UTC:** Woche 0,82, Fenster 0,43 (0,57 je Stunde mit acht Spuren; Verhältnis Fenster zu Woche etwa 7,3).
+    Fenster wäre um 16:55 voll, Reset erst 17:40. **Plan:** bei Fenster 0,93–0,95 anhalten (am liebsten an Phasen-Enden, die
+    sind gespeichert), in der Lücke golden.sh auf dem gemeinsamen Stand, um 17:40 alle Spuren fortsetzen. Engpass ist
+    weiter die Bausperre (fünf Läufe warten). Werkzeug für den Überblick: `briefs/lead-tools/lanes.py`.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

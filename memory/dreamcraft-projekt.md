@@ -1953,7 +1953,7 @@ und Werkzeuge bis zur Quantum-Stufe automatisch bauen, Strom und Lager auch unte
 `dokumentation/01_dreamcraft.md`, Abschnitt „Schaubasis, zweiter Teil“. Entwurf und Werkzeuge: `dreamcraft/showcase-base/`.
 
 - **Etappe 1 (23.12., 19:14 UTC):** 2.739 Blöcke. Fischerei, Pflanzenkammern, Hochofen, Solarpanels, Ladestation und 36 verborgene
-  Ladepunkte, Moos gegen gleich aussehende Blöcke, Diagonalzäune, Kisten der kleinen Insel im großen Lager.
+  Ladepunkte, Moos vor dem Schleichen geschützt (Sperrliste von Squat Grow, nicht ersetzt), Diagonalzäune, Kisten der kleinen Insel im großen Lager.
 - **Etappe 2 (24.12., 04:13–04:18 UTC, zwei Spieler online):** vier Datenpakete, ein `/reload`, 83.261 Zellen, 0 falsch, längste
   Verzögerung 0 s, niemand flog raus, kein Neustart. Danach vier Minuten live beobachtet: alle Maschinen haben Strom, alle Farmen liefern.
 - **Ablauf, der sich bewährt hat:** Paket hochladen (wirkungslos) → `dry` (Plan mit der Welt vergleichen, ändert nichts) → `build` →
@@ -1975,9 +1975,9 @@ und Werkzeuge bis zur Quantum-Stufe automatisch bauen, Strom und Lager auch unte
 - **Vorrangschaltung:** Ein `level_emitter` schaltet die Leitungen zu den alten Hallen ab, solange zu wenig Materie da ist. Die Fabrik
   bedient dadurch zuerst sich selbst.
 - **Easy Mob Farm:** vier Verbesserungsplätze. Dreimal Beute bringt dreimal so viel wie dreimal Tempo. Beute, die einen Spieler
-  verlangt (Blaze Rods, Wither-Schädel), fällt nur mit der Schwert-Verbesserung; Phantome und der Drache brauchen keine.
+  verlangt (Blaze und Breeze Rods, Smaragde der Evoker, Wither-Schädel), fällt nur mit der Schwert-Verbesserung; Phantome und der Drache brauchen keine.
 - **Tesserakt:** kein Puffer, beide Seiten müssen geladen sein. Kanäle stehen in Dateien, die nur beim Weltstart gelesen werden, also
-  im Menü des Blocks anlegen. Einstellungen im Blockspeicher unter `data:{…}`. Das Dock steht im immer geladenen Lagerkeller.
+  im Menü des Blocks anlegen (Knöpfe „Create“ und „Activate“). Einstellungen im Blockspeicher unter `data:{…}`. Das Dock steht im immer geladenen Lagerkeller.
 - **QuarryPlus** schiebt Items und Flüssigkeiten selbst in Nachbarblöcke und lädt beim Arbeiten den eigenen Chunk. Ein Tesserakt im
   *selben* Chunk reicht also, ohne dass jemand da ist. Per Befehl gesetzt braucht der Block `maxEnergy`.
 - **Energized Power:** Einstellungen im Blockspeicher sind flache Schlüssel mit Punkt (`"recipe.id"`). **Hochöfen von Tech Reborn:** sich
@@ -1990,6 +1990,7 @@ und Werkzeuge bis zur Quantum-Stufe automatisch bauen, Strom und Lager auch unte
   Harvest Isle entladen (vom 23.12., 19:17 bis 24.12., 02:32 UTC); seither liest nur noch ein Werkzeug, das die Liste vorher und
   nachher vergleicht.
 - **`pause-when-empty-seconds=60`:** Ist niemand da, steht die Spielzeit, und Funktionen mit `schedule` laufen nicht weiter.
+- **Anleitungen:** Namen von Knöpfen vorher in der Sprachdatei des Mods nachsehen. „Add“ und „Set“ standen nur im Kopf, nicht im Spiel.
 - **Panel:** nur Textdateien, unter 1 MB je Datei. Die Endless Sea reicht nur von y 0 bis 255.
 - **Eigene Hilfsspieler** (Testserver): Forge Config API Port erwartet einen Eintrag, der nur beim echten Anmelden entsteht; der Testspieler
   darf die Kanäle `*:config_file` nicht melden.

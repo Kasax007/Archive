@@ -2555,12 +2555,12 @@ muss etwas nachlegen, und die Basis baut selbst die besten Sachen. Beides ist li
 
 **Etappe 1, Reparaturen (2.739 Blöcke):** Die Fischerei steht jetzt am Wasser (720 Fänge je Stunde und Station), die Pflanzenkammern haben
 Wasser, der Hochofen der Ember Forge hat genug Strom, die Solarpanels der Villa hängen am Netz, vier Panels liegen nicht mehr im Meer.
-Moosblöcke sind durch gleich aussehende ersetzt, damit Schleichen sie nicht mehr ausbreitet. Diagonalzäune und Scheiben verbinden sich.
-Die Kisten der kleinen Starter-Insel gehören zum großen Lager. Eine leere Quantum-Rüstung lädt an der Station in rund einer Minute, überall
-sonst in der Basis in etwa vier Minuten.
+Schleichen breitet auf dem ganzen Server kein Moos mehr aus (Sperrliste von Squat Grow); die Moosblöcke stehen noch, nur das Gewucherte ist
+zurückgesetzt. Diagonalzäune und Scheiben verbinden sich. Die Kisten der kleinen Starter-Insel gehören zum großen Lager. Eine leere
+Quantum-Rüstung lädt an der Station in rund einer Minute, an 36 verborgenen Ladepunkten (je 13 Blöcke Reichweite) in etwa vier Minuten.
 
 **Etappe 2, die Fabrik:** eine eigene Insel nördlich der Tech Isle mit 211 Maschinen, 452 Schubladen und 32 Mob-Farmen im Keller. Sie macht aus
-endlosem Wasser rund 2.800 Einheiten UU-Materie je Stunde (gemessen), daraus Stein, Holz, Erze und Metalle, und baut daraus Nano- und
+endlosem Wasser rund 2.700 Einheiten UU-Materie je Stunde (gemessen), daraus Stein, Holz, Erze und Metalle, und baut daraus Nano- und
 Quantum-Rüstung, Werkzeuge, Quantum Solar Panels, Tesserakte und Interdimensional SUs. Redstone, Diamanten, Gold, Smaragde, Glowstone und
 Schleim liefern die Mob-Farmen.
 
@@ -2622,9 +2622,9 @@ Schleim liefern die Mob-Farmen.
 | Obsidian, TNT, Ender Pearl, Sea Lantern | 500 bis 700 | Fabrik: direkt aus Materie |
 | Raw Uranium, Ruby Ore, Sapphire Ore | bis 420 | Materie-Galerie unter der Fabrik |
 | Netherite Scrap, Ancient Debris | rund 150 und 80 | Piglin Beast, Blackstone Golem und Enderwarthog |
-| Nether Star | rund 15 bis 25 | Wither-Farm |
+| Nether Star | rund 15 bis 20 | Wither-Farm |
 | Dragon’s Breath | rund 75 | Ender-Dragon-Farm, selten auch Elytra und Dragon Egg |
-| Bottle o’ Enchanting | rund 15 | Phantom-Farm |
+| Bottle o’ Enchanting | rund 9 | Phantom-Farm |
 | Wither Skeleton Skull | rund 80 | Soul-Reaper-Farm |
 | Totem of Undying | rund 125 | zwei Evoker-Farmen |
 | Breeze Rod | rund 100 | Breeze-Farm |
@@ -2648,8 +2648,8 @@ Schleim liefern die Mob-Farmen.
 - **Sägewerk:** bekommt Holz aus der Fabrik statt aus dem Startvorrat
 - **Erzmühle:** bekommt Redstone Ore aus der Fabrik
 - **Voltage Hall:** bekommt Gold, Kupfer, Zinn, Eisen, Sand, Holz und Amethyst
-- **Generatoren:** bekommen Coal, Charcoal, Lava, Hydrogen und Helium-Plasma. Nur Diesel und Oil sind Vorrat, der reicht bei
-  Dauerbetrieb über ein Jahr.
+- **Generatoren:** bekommen Coal, Charcoal, Lava, Hydrogen und Helium-Plasma. Diesel und Oil sind Vorrat, der reicht bei
+  Dauerbetrieb über ein Jahr. Die Lava-Vorführung in den Pipe Works hat Netherrack für rund 15 Betriebsstunden.
 - **Fusionsreaktor:** bekommt Deuterium und Tritium aus der Fabrik. Der Vorrat allein reicht schon rund 155 Tage.
 - **Implosion Compressor:** bekommt TNT, Packed Ice und Diamond Dust
 
@@ -2663,15 +2663,16 @@ Schleim liefern die Mob-Farmen.
 - Korallen, Myzel, Podzol, Milch, Äpfel, Schallplatten: nur Startbestand
 
 **Unterwegs:** Für Strom genügt eine Interdimensional SU, sie gehört nur dem Besitzer. Für Lager, Strom und Tanks zusammen steht im Lagerkeller das
-„Tesseract Dock“. Im Test bekam ein Steinbruch weit draußen darüber Strom und schickte rund 4.000 Blöcke und 1.900 Eimer Wasser ins
-Lager, ohne dass jemand dort war. Der Tesserakt muss im selben Chunk stehen wie der Steinbruch.
+„Tesseract Dock“. Im Test bekam ein Steinbruch weit draußen darüber Strom und schickte rund 4.000 Blöcke ins
+Lager und 1.900 Eimer Wasser in die Tanks am Dock, ohne dass jemand dort war. Der Tesserakt muss im selben Chunk stehen wie der Steinbruch.
 
 **Ehrlich dazugesagt**
 
 - Der erste Vorrat stammt nicht aus den Maschinen: Fertigteile (acht je Rüstungsteil und Werkzeug, je 64 Solar Panels, Tesserakte und SUs) und
   24 Vorratsschubladen wurden beim Einbau einmal gefüllt. Ab dann füllt sich alles selbst.
 - Die Fabrik arbeitet, solange jemand in der Nähe ist; das spart Rechenzeit. Mit vollen Lagern kostet sie rund 2 ms je Tick.
-- Holt man sehr viel auf einmal, bestimmt die Materie das Tempo. Rüstung und Werkzeuge kommen dann vor den Interdimensional SUs dran.
+- Holt man sehr viel auf einmal, bestimmt die Materie das Tempo; bei vielen Rüstungen hintereinander sind es die Smaragde (85 je Rüstung bei
+  rund 65 je Stunde). Rüstung und Werkzeuge sind vor den Interdimensional SUs eingeordnet; bei leerem Teilelager gemessen ist das nicht.
 
 **Prüfungen:** acht Testläufe auf einer Kopie der Welt, zwei Rundgänge mit dem echten Spiel-Client (auch nach einem Neustart), eine
 Generalprobe des Einbaus mit denselben Paketen. Live 83.261 Zellen, keine falsch, 24 bis 27 ms je Tick mit zwei Spielern.

@@ -27,8 +27,8 @@ damit sie exakt stimmen. Wo sich etwas nicht prüfen ließ, steht „unklar“.
 
 | Projekt | Version | Datei-ID |
 | --- | --- | --- |
-| Dreamcraft (545167) | V1.9.0 | 10578385, Server-Pack 10578390 |
-| Quest Icons (690531) | 1.3.16 | 10574086 |
+| Dreamcraft (545167) | V1.9.1 | 10584971, Server-Pack 10584972 |
+| Quest Icons (690531) | 1.3.17 | 10584833 |
 | Beach Craft (1010922) | 3.4.17 | 10574087 |
 | Tamacraft (1758309) | 1.3.8 | 10574089 |
 | Challenge Craft (1508454) | 1.1.9 | 10218930 |

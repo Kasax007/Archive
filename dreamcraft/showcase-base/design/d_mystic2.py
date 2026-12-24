@@ -96,7 +96,7 @@ def stations():
     # 2 the grotto
     board(0,LP+1,-30,'south',2,'ORE GROTTO','The Mystic Fields, Prosperity Shards, Soulium','Left (west): Inferium Ore. Behind this board (north): Prosperity Ore. Right (east): Soulium Ore. For the start take 64 Inferium Ore and 40 Prosperity Shards (about 16 ores); the whole chapter needs some 230 shards. The quest Soulium opens after Tertium and Through the Fire.',box(2),M+'inferium_ore')
     # 3 the pavilion
-    board(-24,LG+1,27,'east',3,'CRYSTAL TABLE','A Crystal of Power, Prudentium, Tertium, Imperium, Supremium, Insanium, The Master Crystal','Craft all crystals and essences right here: the terminal on the left shows your whole storage. Make the Master Infusion Crystal from your first four Insanium Essences: it never wears out.',box(3),'matc:inferium_crystal',sides=False)
+    board(-24,LG+1,27,'east',3,'CRYSTAL TABLE','A Crystal of Power, Prudentium to Insanium, The Master Crystal','Craft crystals and essences here, the terminal shows your storage. The first four Insanium make the Master Crystal, it never wears out.',box(3),'matc:inferium_crystal',sides=False)
     # 4 the altar place
     board(-5,LP+1,4,'east',4,'INFUSION ALTAR','The Infusion Altar, Grow Anything, A Field of Iron, Fields of Gold, Diamonds on a Stem','Seed base on the altar, the eight other things on the pedestals, then right-click the altar with your wand. The chest has the parts for your own altar and wand (plus one Inferium Essence) and the things for Air, Dirt, Iron, Copper, Gold and Diamond Seeds.',box(4),M+'infusion_altar',sides=False)
     # 9 and 10 on the summit, left and right of the dragon

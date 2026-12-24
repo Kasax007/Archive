@@ -632,3 +632,13 @@ Cucumber. Jede steht hinter einem Schalter in `pack_options.json` und greift nur
 - **Hochgeladen:** CurseForge **10574086** „Quest Icons 1.3.16 (Minecraft 26.3)“. Branch `release/1.3.16`, `26.3` nachgezogen.
 - **Nicht dabei** (Kandidaten): der Speicherbedarf von Tom's Storage, die Rechenzeit der Tech-Reborn-Kabel, lose Stücke in
   Verdichter-Schubladen, übrig gebliebene Boni beim direkten Tausch zweier Rucksäcke.
+
+## 21. Quest Icons 1.3.17 (24.12.2026, nur Fabric 26.3)
+
+- **Eine neue Pack-Korrektur, Schalter `nameless_trinkets_server`, nur auf dem Server nötig:** Eine Klasse von Nameless Trinkets nennt einen Typ, den
+  es nur im Client gibt. Ein reiner Server konnte sie deshalb nicht laden und hielt an. Quest Icons ersetzt dort die eine Methode, die ein
+  Server nie braucht. Einzelspieler war nie betroffen.
+- **Geprüft:** 126 Unit-Tests. Der Testserver blieb mit 1.3.16 genauso stehen wie der echte, mit 1.3.17 bestand er 9 von 9 Prüfungen. Seit dem
+  24.12., 16:48 UTC, läuft die Fassung auf dem Community-Server.
+- **Verträglich in beide Richtungen:** Spieler mit 1.3.16 können auf einen Server mit 1.3.17 und umgekehrt.
+- **Hochgeladen:** CurseForge **10584833** „Quest Icons 1.3.17 (Minecraft 26.3)“. Branch `release/1.3.17`, `26.3` nachgezogen.

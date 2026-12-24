@@ -2107,8 +2107,8 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 
 - **Absturz auf dem Server:** Ein Mod hatte eine Klasse, die ein reiner Server nicht laden kann, weil eine Methode darin nur für den Client
   gedacht ist. Behoben mit Quest Icons 1.3.17 (Schalter `nameless_trinkets_server`, nur auf dem Server nötig). Spieler mit 1.3.16 können
-  beitreten. Auf dem Community-Server seit dem 24.12., 16:48 UTC. **CurseForge-Upload (Quest Icons 1.3.17 und Dreamcraft V1.9.1) erst mit
-  Freigabe des Nutzers.** Vorbereitet: `docs/curseforge/changelog-26.3-V1.9.1.md` im Pack-Repo.
+  beitreten. Auf dem Community-Server seit dem 24.12., 16:48 UTC. Hochgeladen mit Freigabe des Nutzers (24.12., 20:48 Uhr MEZ): Quest Icons
+  1.3.17 = 10584833, Dreamcraft V1.9.1 = 10584971, Server-Pack 10584972.
 - **Solche Klassen findet man vorher:** Alle Klassen der Server-Mods durchgehen und fragen: Nennt eine Methode einen Client-Typ, der beim Prüfen
   der Klasse geladen werden muss? Und führt ein Weg vom Server dorthin? Der eigene Prüfer dafür (Java, `java.lang.classfile`) fand in den
   272 Server-Mods 336 solche Wege, 78 davon ohne Client-Code dazwischen. Dazu kam ein
@@ -2134,5 +2134,12 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 - **Insel live seit dem 24.12., 18:11 UTC:** 155.875 Blöcke in 18 Sekunden, keiner falsch, keine spürbare Verzögerung, danach kein Neustart nötig.
 - **Tesserakte wirklich ausprobieren:** Zehn Maschinen auf der Insel achtmal per Befehl geleert, jedes Mal nach zwei Sekunden wieder voll. Ein voller
   Speicher allein beweist nichts, denn den hatte der Bauplan so gesetzt.
+- **Einen Server im Test so verlassen wie ein Spieler:** `Minecraft.disconnectFromWorld(...)`, nicht `Minecraft.disconnect(screen, false)`. Der zweite
+  Aufruf lässt die Verbindung offen. Der Server beendet sie zwei Minuten später, und mitten in der nächsten Welt werden deren Einstellungen
+  entladen. Das sah wie ein Absturz des Packs aus, war aber der Test (`PackTest.leaveServer` im Testprogramm).
+- **4 GB reichen dem Pack nicht,** wenn man von einem Server in eine eigene Welt wechselt: Der Test-Client war zu 99,9 % voll und räumte fast nur
+  noch auf (118-mal in sieben Minuten, zusammen fünf Minuten Stillstand). Mit 5 GB lief dieselbe Prüfung durch. Die Welt des Servers bleibt
+  dabei im Speicher (zwei `ClientLevel` statt einem). Spricht für `"recommendedRam": 8192` im Manifest (Entscheidung des Nutzers).
+- **Text auf Tafeln immer im Bild prüfen,** nicht nur im Entwurf: Ein Block davor kann eine Zeile verdecken.
 - **Quests zählen nur, was man bei sich trägt,** und nur, wenn die Quest offen ist. Vorbereitete Blöcke auf der Insel zählen nicht. Deshalb liegen
   in den Kisten die Zutaten für eigene Geräte, aber nie das Quest-Item selbst.

@@ -1,18 +1,16 @@
 # 08 – Offen und zu testen (Checkliste)
 
 **Stand 24.12.2026 (abends).** Der Community-Server läuft mit V1.9.0 und Quest Icons 1.3.17. Der Absturz vom Nachmittag ist behoben. Die
-Insel „The Mystic Fields“ steht (Einzelheiten in `01_dreamcraft.md`). Die alte 1.20.1-Welt ist gelöscht.
+Insel „The Mystic Fields“ steht (Einzelheiten in `01_dreamcraft.md`). Die alte 1.20.1-Installation ist ganz gelöscht. Quest Icons 1.3.17 (10584833)
+und Dreamcraft V1.9.1 (Client 10584971, Server-Pack 10584972) sind hochgeladen.
 **Für dich offen:**
-- **Freigabe für den Upload:** Quest Icons 1.3.17 und Dreamcraft V1.9.1 (Client und Server-Pack). Ohne sie haben alle anderen Server mit V1.8.0
-  bis V1.9.0 denselben Fehler.
-- Den Server-Pack 10578390 auf CurseForge von Hand als „Server Pack“ markieren (geht nicht per Skript).
-- Beschreibung für V1.9.0 auf CurseForge einfügen (Übergabeseite „CurseForge Beschreibungen“).
-- Reste in `/alte-welt-1.20.1` auf dem Server (alte Mods, Einstellungen, Bauplan-Dateien, Logs, rund 0,7 GB): löschen oder behalten?
+- Den Server-Pack 10584972 auf CurseForge von Hand als „Server Pack“ markieren (geht nicht per Skript).
+- Beschreibung auf CurseForge einfügen (Übergabeseite „CurseForge Beschreibungen“). Für V1.9.0 und V1.9.1 ist sie dieselbe.
 - Soll die Fabrik der Schaubasis rund um die Uhr laufen? Dafür müssten 4 bis 6 weitere Chunks dauerhaft geladen bleiben, das kostet
   rund 5 ms je Tick. Heute läuft sie, solange jemand in der Nähe ist.
 - Der Server-Pack ist rund 499 von 500 MB groß. Vor dem nächsten großen Mod muss etwas weichen oder kleiner werden.
 - Ohne Eile: Quest Icons und Beach Craft auf Modrinth, Mod-Vorschlag „Best in Pack“ (Issue #122) testen, `"recommendedRam": 8192` im
-  Manifest.
+  Manifest. Dafür spricht eine Messung vom 24.12.: Mit 4 GB blieb der Test-Client fast stehen, als er von einem Server in eine eigene Welt wechselte.
 
 **Stand 23.12.2026 (12:26 UTC, Community-Server auf V1.8.1).** V1.8.1 ist veröffentlicht (Client 10548119, Server-Pack
 10548121) und läuft seit 12:26 UTC auf dem Community-Server. Die Showcase-Basis steht seit dem 23.12., 03:02 UTC; dazu kamen

@@ -2025,6 +2025,24 @@ ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repa
   Alle 165 geprüften Maschinen haben Strom, alle 19 Farmarten liefern, die Last ist gleich (24 bis 27 ms je Tick). Der Vergleich Block für
   Block über 1.120 Chunks zeigt nur, was von selbst wächst oder gerade arbeitet. Es ist nichts verschwunden.
 
+## V1.9.1 (24.12.2026, hochgeladen: Client 10584971, Server-Pack 10584972): Korrektur für reine Server
+
+- **Quest Icons 1.3.17 (10584833):** Ein reiner Server konnte eine Klasse von Nameless Trinkets nicht laden und hielt an. Betroffen waren V1.8.0 bis V1.9.0,
+  Einzelspieler nie. Schalter `nameless_trinkets_server`, im Pack an.
+- **Quest „Bottled Souls“:** Der Text nennt jetzt, wie viele volle Gläser die Samen eines Tieres brauchen (vier Gläser desselben Tieres, ein Soulium
+  Seed Base, vier Essences).
+- Alle anderen Mods sind dieselben wie in V1.9.0. **Wer V1.9.0 schon auf dem Server hat, tauscht nur zwei Dateien aus** (Schritte im Changelog).
+- **Beitreten geht in beide Richtungen:** V1.9.0 und V1.9.1 spielen auf demselben Server zusammen.
+- **Geprüft:** Release-Check 98 von 98, Dateien und neue Welt auf den fertigen Paketen 38 von 38, Rezepte, Kochen, Kisten und Tasten 42 von 42,
+  Server-Update von V1.9.0 auf V1.9.1 23 von 23, neuer Client auf einem Server mit V1.9.0 4 von 4 (auch danach in der eigenen Welt).
+  Auf den fertigen Paketen noch einmal 50 von 50: Verlassen und Wiederbeitreten im Einzelspieler und auf einem Server, eine Serverwelt von
+  V1.9.0 und Werkbank-Rezepte auf dem Server. Die Dateien, die CurseForge ausliefert, sind Byte für Byte die geprüften.
+- **Fehlalarm im Test:** Nach der Prüfung „neuer Client auf altem Server“ stürzte der Test-Client in seiner eigenen Welt ab. Grund war das
+  Testprogramm: Es verließ den Server, ohne die Verbindung zu schließen. Der Server gab den Spieler erst nach zwei Minuten auf, und dieses
+  späte Ende räumte die Einstellungen der inzwischen geöffneten Welt weg. Der Knopf „Verbindung trennen“ im Spiel schließt die Verbindung
+  sofort. Das Testprogramm macht es jetzt genauso, die Wiederholung lief ohne Absturz. Alle 334 Client-Mods durchgesehen: Keiner verlässt einen
+  Server auf die falsche Art, keiner greift in den Knopf ein.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.
@@ -2767,14 +2785,18 @@ Generalprobe des Einbaus mit denselben Paketen. Live 83.261 Zellen, keine falsch
 
 - **15:32 bis 15:38 UTC, V1.9.0:** 272 Mods, 636 Quests in 23 Kapiteln, keine neuen Fehler im Log. Vorher wurde die ganze Welt auf dem Server
   gesichert (16,3 GB). Die alten Mods liegen in `/alte-mods-vor-V1.9.0`. Alle Spieler brauchen jetzt V1.9.0.
-- **Alte 1.20.1-Welt gelöscht** (nach dem Ja des Nutzers). Mods, Einstellungen und Bauplan-Dateien von damals liegen noch daneben.
+- **Alte 1.20.1-Welt gelöscht** (nach dem Ja des Nutzers).
 - **Private Tesseract-Kanäle angelegt:** „Storage“ (Gegenstände), „Power“ (Energie) und „Fluids“ (Flüssigkeiten). Die beiden Tesserakte am Dock
   im Lagerkeller sind eingestellt. An einem neuen Tesserakt wählt der Besitzer die Kanäle nur noch aus der Liste.
 - **Fabrik auf dem Server geprüft:** 209 von 211 Maschinen antworteten beim Lesen, keine ohne Strom. Alle 452 Schubladen gelesen, alle fertigen
   Teile auf ihrem Zielbestand, alle 24 Vorratsschubladen der älteren Hallen voll oder fast voll.
 - **16:48 UTC, Quest Icons 1.3.17:** Zwischen 16:02 und 16:22 UTC war der Server achtmal abgestürzt. Eine Klasse von Nameless Trinkets ließ sich
   auf einem reinen Server nicht laden. Die Korrektur liegt als Schalter `nameless_trinkets_server` in Quest Icons (nur auf dem Server
-  nötig), im Test mit Gegenprobe bestätigt. Neustart in 64 Sekunden. Für andere Server kommt sie mit V1.9.1.
+  nötig), im Test mit Gegenprobe bestätigt. Neustart in 64 Sekunden. Für andere Server steckt sie in V1.9.1.
+- **19:49 UTC, Rest der alten 1.20.1-Installation gelöscht** (nach dem Ja des Nutzers): Mods, Einstellungen, Logs, Todes-Sicherungen und
+  Bauplan-Dateien, rund 0,7 GB.
+- **20:17 UTC, der Rest von V1.9.1:** Versionsanzeige für die Serverliste, korrigierter Quest-Text und README liegen auf dem Server. Sie gelten ab
+  dem nächsten Neustart. Der läuft von selbst, sobald niemand spielt.
 
 ### Insel „The Mystic Fields“ auf dem Community-Server (24.12.2026)
 
@@ -2797,6 +2819,11 @@ nichts vorweggenommen: Die Felder sind leer, und in keiner Kiste liegt ein Quest
 - **Live seit 18:11 UTC:** 155.875 Blöcke, 119 Figuren und Schilder, keiner falsch, kein Neustart, niemand flog raus. Danach auf dem Server geprüft:
   Strom kommt über den Kanal „Power“ (zehn Maschinen achtmal geleert, jedes Mal sofort wieder voll), Gegenstände gehen aus der Sendekiste
   ins Lager.
+- **Nachgeprüft am Abend:**
+  - Alle Tafeln und alle Buchseiten im echten Spiel-Client im Bild gelesen. An Station 3 verdeckte das Terminal eine Zeile. Der Text ist jetzt
+    kürzer, die beiden Tafeln sind seit 18:44 UTC auch auf dem Server geändert.
+  - Kanal „Fluids“ in einer Kopie der Basis ausprobiert: 25 Eimer Lava verschickt, alle 25 kamen im Tank am Dock an.
+  - Die Insel liegt vollständig im geschützten Gebiet des Besitzers.
 - **Läuft nur, wenn jemand in der Nähe ist.** Die Insel ist nicht dauerhaft geladen. Ist niemand da, ruhen Felder und Maschinen.
 - **Das Kapitel ist am Anfang gesperrt,** bis die Quest „Settled In“ geschafft ist. Ein Admin kann sie mit
   `/quests complete 70AE548090DE3D9A` abhaken.

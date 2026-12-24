@@ -192,7 +192,7 @@ def snow(x,z,f,h=None):
     """water from a kitchen sink, frozen to snowballs, recycled to scrap: matter from nothing.  h = height of its scrap drawer if that one stands already"""
     own=h is None; h=F+1 if own else h
     EPM=lambda s,k:'{Slot:%db,id:"energizedpower:%s_upgrade_module_%d",count:1}'%(k,s,8)
-    ep(x,h+2,z,f,'fluid_freezer',4000,(),'"recipe.id":"energizedpower:fluid_freezer/snowball",upgrade_module_inventory:{Items:[%s,%s]}'%(EPM('speed',0),EPM('energy_capacity',2))); GROUP[(x,h+2,z)]='machine'
+    ep(x,h+2,z,f,'fluid_freezer',4000,(),'"recipe.id":"energizedpower:fluid_freezer/snowball",upgrade_module_inventory:{Items:[%s,%s,%s]}'%(EPM('speed',0),EPM('energy_efficiency',1),EPM('energy_capacity',2))); GROUP[(x,h+2,z)]='machine'
     c=C['scrap']; m(c._replace(id='snow'),x,h+1,z,f,'recycler',3,{0:('up','minecraft:snowball')},{1:('down',)},{1:('techreborn:scrap',64)} if VAR=='full' else {},energy=1000); MACH[-1]['four']=1; kit.BE[(x,h+1,z)]=kit.BE[(x,h+1,z)].replace(ups(3),ups(4)); dr(x,h,z,f,['techreborn:scrap'],'iron') if own else None
     put1(x,h+3,z,'energizedpower:steel_fluid_pipe[up=extract,down=connected]' if B['energizedpower:steel_fluid_pipe']['p'] else 'energizedpower:steel_fluid_pipe'); GROUP[(x,h+3,z)]='pipe'; sink(x,h+4,z,f); return [(x,h+1),(x,h+2)]
 IMPORT=['minecraft:redstone','minecraft:glowstone_dust','minecraft:gold_ingot','minecraft:diamond','minecraft:emerald','minecraft:iron_ingot','minecraft:slime_ball','minecraft:blaze_rod','minecraft:bone']      # what the creature farms below the hall bring

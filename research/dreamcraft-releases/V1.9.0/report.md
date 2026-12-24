@@ -162,7 +162,7 @@
 ## Log
 
 ```
-11:50:49 V1.9.0: last release V1.8.1 (/tmp/claude-0/s/227496826151/scratchpad/arc/research/dreamcraft-releases/V1.8.1)
+11:50:49 V1.9.0: last release V1.8.1 (research/dreamcraft-releases/V1.8.1)
 11:50:49 release files: PASS client and server pack have the same version - client 'V1.9.0', server folder 'Dreamcraft 26.3 V1.9.0 Server'
 11:50:49 release files: PASS client and server pack carry the same quest book - 23 chapters, 636 quests
 11:50:49 release files: PASS config files in both packs are the same - 117 shared files
@@ -172,7 +172,7 @@
 11:50:49 continuity: PASS claimed rewards of V1.8.1 stay claimed (no reward id gone) - 716 rewards before
 11:50:49 continuity: PASS no mod of V1.8.1 is gone (client pack) - 330 mods before, 335 now
 11:50:49 continuity: PASS no mod of V1.8.1 is gone (server pack) - 269 mods before, 272 now
-11:50:49 waiting for the lock /tmp/claude-0/s/227496826151/scratchpad/ref/build.lock
+11:50:49 waiting for the lock ref/build.lock
 11:57:13 lock taken
 11:57:16 client: 330 jars (335 manifest files), 159 override files, own mods: ['QuestIcons-1.3.16+26.3.jar', 'raft-3.4.17+26.3.jar', 'tamacraft-1.3.8.jar'], missing jars: []
 11:57:17 release files: PASS client and server pack have the same version of every shared mod - 264 shared mods
@@ -256,7 +256,7 @@
 12:37:03 server list: PASS the pack's servers are in the multiplayer list once, where the pack wants them - list: Dreamcraft Community Server (209.102.254.137), My Server (my-server.example.invalid), Friends (friends.example.invalid:25570)
 12:37:03 server list: PASS the player's own servers stay, in their order - before: [('My Server', 'my-server.example.invalid'), ('Friends', 'friends.example.invalid:25570')]; after: [('My Server', 'my-server.example.invalid'), ('Friend
 12:37:03 server list: PASS the journal names every default server (a deleted one is not added again) - journal: ['dreamcraft-community-server']
-12:37:06 server: unpacked to /tmp/claude-0/s/227496826151/scratchpad/rel190/rc_final/server/Dreamcraft 26.3 V1.9.0 Server
+12:37:06 server: unpacked to rel190/rc_final/server/Dreamcraft 26.3 V1.9.0 Server
 12:38:55 server: PASS server pack starts and creates its world - 1 ERROR lines in the boot log
 12:38:55 server: PASS no unknown ERROR in the boot log (1_new_world) - 1 known
 12:39:07 continuity: PASS the server knows every block and item of the test client (but those in continuity_allow.json client_only) - 42356 ids probed, 15 unknown to the server, 15 of them allowed

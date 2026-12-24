@@ -1,5 +1,22 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 24.12.2026 (V1.9.0 hochgeladen).** V1.9.0 ist veröffentlicht (Client 10578385, Server-Pack 10578390), dazu Quest Icons
+1.3.16 (10574086), Beach Craft 3.4.17 (10574087) und TamaCraft 1.3.8 (10574089). Neu sind Mystical Agriculture mit eigenem Quest-Kapitel,
+das Aquarium und mehrere Korrekturen (Einzelheiten in `01_dreamcraft.md`). Die Wunschliste zur Schaubasis vom 23.12. ist erledigt: Seit
+dem 24.12., 04:14 UTC baut die Fabrik „Autoforge“ Rüstung und Werkzeuge bis zur Quantum-Stufe selbst. Der Community-Server läuft
+noch mit V1.8.1.
+**Für dich offen:**
+- Den Server-Pack 10578390 auf CurseForge von Hand als „Server Pack“ markieren (geht nicht per Skript).
+- Community-Server auf V1.9.0 bringen? Vorschlag: wenn niemand drauf ist, sonst mit 30 Minuten Ankündigung. Der Probelauf gegen den
+  Live-Server lief ohne Fehler (9 neue Mods; Einstellungen des Servers bleiben).
+- Beschreibung für V1.9.0 auf CurseForge einfügen (Übergabeseite „CurseForge Beschreibungen“).
+- Die alte 1.20.1-Welt auf dem Server (31 GB) löschen? Nur nach ausdrücklichem Ja.
+- Soll die Fabrik der Schaubasis rund um die Uhr laufen? Dafür müssten 4 bis 6 weitere Chunks dauerhaft geladen bleiben, das kostet
+  rund 5 ms je Tick. Heute läuft sie, solange jemand in der Nähe ist.
+- Der Server-Pack ist rund 499 von 500 MB groß. Vor dem nächsten großen Mod muss etwas weichen oder kleiner werden.
+- Ohne Eile: Quest Icons und Beach Craft auf Modrinth, Mod-Vorschlag „Best in Pack“ (Issue #122) testen, `"recommendedRam": 8192` im
+  Manifest.
+
 **Stand 23.12.2026 (12:26 UTC, Community-Server auf V1.8.1).** V1.8.1 ist veröffentlicht (Client 10548119, Server-Pack
 10548121) und läuft seit 12:26 UTC auf dem Community-Server. Die Showcase-Basis steht seit dem 23.12., 03:02 UTC; dazu kamen
 heute die Bounce Bay, die Tiere und Bewohner und viele eingerichtete Räume. Der Spawn ist seit 12:27 UTC neu gebaut und geschützt

@@ -1946,6 +1946,85 @@ ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repa
   Version. Die Schritte sind auf einem echten Server nachgespielt: neuer Ordner und gleicher Ordner, 23 von 23 Prüfungen.
 - **Geprüft:** Release-Check gegen V1.8.0: 135 von 135 Prüfungen bestanden (23.12., 12:34–13:38 UTC, mit den hochgeladenen Dateien). Vergleichsbasis: `research/dreamcraft-releases/V1.8.1`.
 
+## V1.9.0 (24.12.2026, hochgeladen: Client 10578385, Server-Pack 10578390): Mystical Agriculture, Aquarium, Korrekturen
+
+- **Neu im Pack:** Mystical Agriculture mit Mystical Agradditions, Mystical Customization, Tiered Crystals und der Bibliothek
+  Cucumber (Fabric-Ports von TylerJM). Der Client hat 333 Mods und 2 Shader, der Server-Pack 272 Mods.
+- **Quests: 636 in 23 Kapiteln.**
+  - Neues Kapitel „8. The Mystic Fields“ mit 35 Quests, 17 davon auf der Hauptlinie: vom ersten Prosperity Shard über die sechs
+    Stufen bis Insanium und zur Dracheneier-Pflanze.
+  - Der Dream Star braucht jetzt neun Schätze. Neu ist der Insanium Gemstone. Ein schon gebauter Dream Star bleibt gültig.
+- **Beach Craft 3.4.17 (10574087):** Das Aquarium nimmt Fische aus Eimern und Dekoration auf, benachbarte Becken verbinden sich,
+  jeder Block bringt weitere Fächer.
+- **TamaCraft 1.3.8 (10574089):** kein Flackern mehr an Tieren, Möbeln und Items; Plüschtiere stehen als Item richtig herum.
+- **Quest Icons 1.3.16 (10574086):** sechzehn neue Pack-Korrekturen. Eine betrifft Storage Drawers (Balanced Fill Upgrade), fünfzehn
+  betreffen Mystical Agriculture und Cucumber. Alle sind im Pack eingeschaltet.
+- **Weitere Korrekturen:**
+  - Die Schmiedevorlage „Superior Armor Upgrade“ der RPG Series liegt wieder in den Kisten der End-Städte. Sie fehlte seit
+    V1.7.0, weil beim Herausnehmen der Rüstungen eine ganze Gruppe entfernt wurde, ohne ihren Inhalt anzusehen.
+  - Tesseract 1.0.41: Kanäle gehen bei einem Absturz nicht mehr verloren, der graue Knopf „Activate“ trennt nichts mehr.
+  - Squat Grow: Ducken verbreitet kein Moos, Gras und keine Blumen mehr. Die Pflanzen von Mystical Agriculture sind
+    ausgenommen, sie brauchen die Gießkanne.
+  - Gedüngter Ackerboden (Farming for Blockheads) lässt Pflanzen jetzt wirklich schneller wachsen. Bisher war er langsamer als
+    normaler Boden, und beim Düngen sprangen Kürbis- und Melonenranken ab. Ursache: Der Mod trägt seine fünf Böden nicht in die
+    Block-Tags `grows_crops` und `supports_crops` ein. Behoben in `wover-packs/dreamcraft-fixes`.
+
+    | Stufen in derselben Zeit | normaler Boden | healthy | rich | stable |
+    | --- | --- | --- | --- | --- |
+    | Weizen, vorher | 1,9 | 1,1 | 0,3 | 0,2 |
+    | Weizen, jetzt | 2,2 | 5,8 | 2,2 | 2,2 |
+    | Eisenpflanze, vorher | 2,1 | 0,7 | 0,2 | 0,2 |
+    | Eisenpflanze, jetzt | 1,9 | 5,7 | 2,2 | 1,9 |
+- **Neues Pack auf altem Server:** Ein Spieler mit V1.9.0 kann auf einem Server mit V1.8.1 weiterspielen. Alle 886 geprüften Blöcke aus
+  100 Mods sehen dort richtig aus. Umgekehrt lässt ein Server mit V1.9.0 niemanden mit dem alten Pack hinein.
+
+### Mystical Agriculture: Prüfung vor der Aufnahme (23. und 24.12.2026)
+
+- **Ergebnis: aufgenommen mit Änderungen.** Ohne Änderung öffnet das Pack mit diesen Mods keine Welt, und im Spieltest fielen
+  mehrere Fehler auf. Alle bekannten sind im Pack oder in Quest Icons behoben.
+- **Im Pack geändert:**
+  - `config/mysticalcustomization/configure-crops.json`: Sechs Pflanzen sind aus, weil ihr Rohstoff im Pack fehlt (Limestone,
+    Marble, Basalt, Apatite, Graphite, Constantan). 76 Pflanzen sind baubar.
+  - `config/cucumber-tags.json`: Zinn und Stahl kommen als Barren von Tech Reborn heraus, Silizium von Energized Power.
+  - Datenpaket `wover-packs/dreamcraft-fixes`: Gummi und Uran passen zu Tech Reborn, Soul Glass lässt sich abbauen.
+  - `config/inventoryprofilesnext/integrationHints/mysticalagriculture.json`: Der Sortierknopf von Inventory Profiles Next lag bei
+    drei Maschinen über dem Fach für das Upgrade. Er erscheint dort jetzt nur noch auf der Seite des Spielers.
+- **In Quest Icons 1.3.16 behoben (Schalter in `pack_options.json`):** `cucumber_energy_insert`, `cucumber_slot_saved`,
+  `cucumber_tool_order`, `cucumber_sync_rate`, `cucumber_big_slots`, `cucumber_take_out`, `cucumber_unknown_items`, `mystical_altars`,
+  `mystical_duplicates`, `mystical_claims`, `mystical_enchanter`, `mystical_augments`, `mystical_soul_jars`, `mystical_fuel`,
+  `mystical_overlay`. Was jeder Schalter macht, steht im Changelog von Quest Icons.
+- **Gemessen:**
+  - Erze je neuem Chunk in der Oberwelt: 77 Inferium, 54 Prosperity (zum Vergleich: 73 Eisen, 25 Diamant). Alte Chunks bekommen
+    keine, dort hilft die Mining-Dimension.
+  - Last: 800 Pflanzen, 1.000 Beschleuniger, vier große Erntemaschinen und 50 Maschinen kosten zusammen rund 2 ms je Tick.
+  - Alle 130 Infusionen, 20 Erweckungen, 36 Maschinen-Rezepte und 43 Verzauberungen funktionieren.
+  - Aufwand im Überlebensmodus, mit echten Klicks durchgespielt: rund 4.800 Inferium Essence, 10 Diamanten und 22 Gold bis zum
+    Insanium Gemstone, rund 13.000 (und etwa 60 Prosperity Ores) für alle Pflicht-Quests bis zur Dracheneier-Pflanze, rund 25.000
+    zusammen mit Master Crystal und Netherstern-Pflanze.
+  - Dauerlauf: 800 Pflanzen und 44 Maschinen arbeiten einen ganzen Spieltag lang ohne Verlust, der Speicher wächst nicht.
+  - Arbeitsspeicher im Einzelspieler: 4.015 MB ohne, 4.059 MB mit den fünf neuen Mods.
+  - Shader: Complementary mit Euphoria Patches und BSL zeigen alles. Iris lässt die durchsichtigen Geister-Podeste der Altäre
+    aus; Quest Icons zeichnet sie dann wie einen bewegten Block, halb so groß.
+- **Gut zu wissen:**
+  - Der Port ist inoffiziell. Der Autor lädt neue Fassungen nur noch für Minecraft 26.4 hoch.
+  - Wer die Mods später wieder entfernt, verliert ihre Blöcke und Items. Die Welt lädt trotzdem (geprüft).
+  - Bessere Maschinen-Upgrades brauchen viel mehr Energie: das beste 96-mal so viel. Kohle reicht dann nicht mehr.
+  - Ein Schlag mit der Sense oder mit der Erweiterung „Attack AOE“ trifft auch eigene Haustiere und Dorfbewohner neben dem Ziel. Beide
+    Quests warnen davor.
+  - Ein Altar, der gerade arbeitet, wenn der Server stoppt, wartet danach auf einen neuen Klick mit dem Stab. Seine Items bleiben.
+  - Knochenmehl wirkt auf diese Pflanzen nicht, die Gießkanne und Mystical Fertilizer schon.
+  - Jedes fünfte getötete Wesen lässt eine Inferium Essence fallen, auch in automatischen Mob-Farmen mit echten Wesen. Eine
+    Sortieranlage braucht dafür einen Platz oder einen Überlauf. Easy Mob Farm ist nicht betroffen (dort stirbt kein Wesen).
+  - Der Spawn-Schutz von Minecraft (`spawn-protection`) hält Flächenwerkzeuge und Erntemaschinen nicht auf, auch nicht die Hämmer, die
+    schon vorher im Pack waren. Ein Claim schützt den Spawn (auf dem Community-Server ist das so).
+  - Eine Erntemaschine von Mystical Agriculture kennt ihren Besitzer nicht. Sie arbeitet für den, dem das Land unter ihr gehört. Steht
+    sie auf freiem Land, lässt sie auch den Claim des eigenen Besitzers in Ruhe (steht so in der Quest).
+- **Geprüft:** Release-Check 137 von 137, neues Pack auf altem Server 5 von 5, Update-Schritte für Server 23 von 23. Alles lief mit genau
+  den Dateien, die hochgeladen sind. Vergleichsbasis: `research/dreamcraft-releases/V1.9.0`.
+- **Probe mit der Schaubasis:** Eine Kopie der fertigen Basis lief nacheinander auf V1.8.1 und auf V1.9.0, beide Male mit demselben Ablauf.
+  Alle 165 geprüften Maschinen haben Strom, alle 19 Farmarten liefern, die Last ist gleich (24 bis 27 ms je Tick). Der Vergleich Block für
+  Block über 1.120 Chunks zeigt nur, was von selbst wächst oder gerade arbeitet. Es ist nichts verschwunden.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.
@@ -1970,6 +2049,8 @@ Ein einziges FAIL heißt: kein Upload. Ein voller Lauf dauert etwa eine Stunde u
 | Tasten | Neue Installation ohne `options.txt`: Jede Tasten-Migration des Packs (Quest Icons, `key_migrations` in `pack_options.json`) läuft genau einmal, die verlegten Tasten liegen im Spiel und in `options.txt` dort, wo das Pack sie haben will, und keine Taste ist doppelt belegt, die es in der letzten Version nicht war. Update: Mit der `options.txt` und dem Tasten-Journal der letzten Version bleiben alle anderen Belegungen des Spielers erhalten, eine verlegte Taste landet nur dann am neuen Platz, wenn der Spieler sie nie geändert hat, und das Update erzeugt keine neue Doppelbelegung. Erlaubte Doppel stehen mit Grund nach Bindungsnamen in `continuity_allow.json` unter `keys` (zum Beispiel JEI-Tasten, die nur mit Zusatztaste in JEI-Fenstern wirken). Die Tasten jeder Version liegen mit in der Vergleichsbasis (`keys.json`, `options.txt`). |
 | Server | Erster Start mit neuer Welt und Neustart. Die Datenpakete des Packs sind aktiv, und das Questbuch ist mit allen Kapiteln und Quests geladen. Chunky erzeugt in allen vier Dimensionen Chunks ohne Fehler. Der Testclient tritt bei, bekommt das ganze Questbuch, öffnet es mit J und craftet auf dem Server. Die Befehle, die Spieler brauchen (Essential Commands: `/home`, `/tpa`, `/back`, `/spawn`, `/warp`; Open Parties and Claims: `/opac`), gibt es, die abgeschalteten (zum Beispiel `/fly`, `/heal`, `/workbench`) nicht; Liste in `tools/dctest/server_commands.json`, gelesen aus einer einzigen `help`-Liste der Konsole. |
 | Kontinuität (Welt) | Auf dem Server wird eine Vergleichswelt gebaut: jeder Block des Spiels einmal und ein Item jeder Art in Truhen, dazu die erste Quest jedes Kapitels als erledigt. Sie wird als Vergleichsbasis dieser Version gespeichert. Die nächste Version startet die Welt der letzten mit dem neuen Server-Pack: Kein Block und kein Item darf fehlen (Blöcke, die schon in der gespeicherten Welt der letzten Version Luft sind, zählen nicht: Pflanzen, Sand und Ähnliches fallen oder brechen nach dem Bau), der Client tritt bei, und die erledigten Quests sind noch erledigt. |
+| Neues Pack auf dem Server der letzten Version (seit 24.12.) | `old_server.py`: Der neue Client tritt einem Server mit dem letzten Server-Pack bei. Jeder geprüfte Block muss dort richtig aussehen, das Questbuch muss aufgehen, danach läuft eine eigene Welt. Findet verschobene Block-Nummern, die Fabric nicht meldet. |
+| Anleitung für Server (seit 23.12.) | `update_steps.py` spielt die Schritte aus dem README auf einem echten Server nach, im neuen und im selben Ordner. Falle bei V1.9.0: Mit nur den neuen `mods`, ohne `config` und `wover-packs`, startet der Server nicht. |
 | Logs | Kein unbekannter ERROR in Client- und Server-Logs. Bekannte, harmlose Meldungen stehen mit Grund in `tools/dctest/known_errors.json`. |
 
 - **Nach dem Upload:** `release_check.py --promote OUT` legt die Version als Vergleichsbasis ins Archiv
@@ -2560,9 +2641,13 @@ zurückgesetzt. Diagonalzäune und Scheiben verbinden sich. Die Kisten der klein
 Quantum-Rüstung lädt an der Station in rund einer Minute, an 36 verborgenen Ladepunkten (je 13 Blöcke Reichweite) in etwa vier Minuten.
 
 **Etappe 2, die Fabrik:** eine eigene Insel nördlich der Tech Isle mit 211 Maschinen, 452 Schubladen und 32 Mob-Farmen im Keller. Sie macht aus
-endlosem Wasser rund 2.700 Einheiten UU-Materie je Stunde (gemessen), daraus Stein, Holz, Erze und Metalle, und baut daraus Nano- und
+endlosem Wasser rund 2.800 Einheiten UU-Materie je Stunde (gemessen), daraus Stein, Holz, Erze und Metalle, und baut daraus Nano- und
 Quantum-Rüstung, Werkzeuge, Quantum Solar Panels, Tesserakte und Interdimensional SUs. Redstone, Diamanten, Gold, Smaragde, Glowstone und
 Schleim liefern die Mob-Farmen.
+
+Nachgebessert am 24.12., 14:13 UTC: Die 14 Frostmaschinen brauchten fast den ganzen Strom ihrer Leitung. Arbeiteten andere Maschinen daran
+mit, kamen nur 2.220 bis 2.400 Einheiten je Stunde heraus. Jetzt steckt in jeder ein Effizienz-Modul: 2.760 bis 2.940, und ihre
+Speicher bleiben voll (in einer Kopie der Basis gemessen).
 
 **Dreizehn Schritte bis zur Quantum-Rüstung**
 

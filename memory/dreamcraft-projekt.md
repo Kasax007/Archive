@@ -1964,6 +1964,9 @@ und Werkzeuge bis zur Quantum-Stufe automatisch bauen, Strom und Lager auch unte
 
 - **Raten messen, nicht ausrechnen:** Der Recycler von Tech Reborn braucht zwei Ticks je Stück (Fortschritt und Abschluss), nicht einen.
   Die Fabrik machte deshalb 1.400 statt 2.800 Einheiten Materie pro Stunde. Zweite Reihe gebaut, gemessen 2.580 bis 2.820.
+- **Zu jedem Tempo-Modul ein Effizienz-Modul (Energized Power):** Tempo 8 macht eine Maschine 40-mal so schnell, kostet aber 80-mal so viel
+  Strom (Frostmaschine: 10.240 E je Tick). Das Effizienz-Modul 8 senkt das auf 256 E. Ohne es fielen die Frostmaschinen der Fabrik auf 2.220 bis
+  2.400 Einheiten je Stunde, sobald andere Maschinen mitarbeiteten; mit ihm sind es 2.760 bis 2.940 (`d_forge.snow`).
 - **Tom's Storage, Gedächtnis:** Ein Kabelnetz merkt sich seine Kabel vom ersten Blick. Teile in noch nicht geladenen Chunks fehlen, bis
   dort ein Verbinder selbst sucht. In jeden solchen Chunk gehört ein Verbinder (`fixkit.pulse()`). Je Netz nur ein `inventory_connector`.
 - **Tom's Storage, Reihenfolge:** höchste Priorität zuerst, innerhalb einer Stufe zufällig je Serverstart. Schubladen mit Void-Upgrade
@@ -2001,3 +2004,98 @@ und Werkzeuge bis zur Quantum-Stufe automatisch bauen, Strom und Lager auch unte
   enthält aber gar keine Rüstung, sondern die Schmiedevorlage und acht Kristalle. Korrigiert in ff986c6 (Modpack), Test: 17 Vorlagen in 300
   End-City-Kisten. **Merke:** vor dem Entfernen den Inhalt eines Tags ansehen; zu jedem Quest-Gegenstand gehört ein Test, dass man ihn
   bekommt. `rpg_series/tag_cache.json` muss im Pack liegen, sonst löst der erste Start einer neuen Installation keine Beutegruppe auf.
+
+## Stand 24.12.2026 – Dreamcraft V1.9.0: Mystical Agriculture, Aquarium, Plüschtiere
+
+Auftrag des Nutzers (24.12., 00:35 Uhr MEZ): die inoffiziellen Fabric-Ports von Mystical Agriculture (TylerJM) prüfen und, wenn sie gut sind,
+mit Pflicht-Quests für den Dream Star aufnehmen. Ergebnis: **aufgenommen mit Änderungen**. Beschreibung und Messwerte:
+`dokumentation/01_dreamcraft.md`, Abschnitt „V1.9.0“.
+
+- **Was ohne Änderung passiert wäre:** Keine Welt lässt sich öffnen, weil zwei Meißel-Rezepte Blöcke nennen, die unser Chisel nicht hat.
+  Abhilfe doppelt: Pflanzen aus (`config/mysticalcustomization/configure-crops.json`) *und* Rezepte im Datenpaket `dreamcraft-fixes`.
+  **Merke:** Ein Rezept mit unbekanntem Ergebnis verhindert auf 26.3 den Weltstart. Nach jedem Mod-Update zuerst eine Welt öffnen.
+- **Fehler der Ports** stehen als fünfzehn Schalter in Quest Icons 1.3.16 (`pack_fixes` in `pack_options.json`). Vor einem Update der Ports
+  jeden Schalter prüfen: Gibt es die Methode noch? Die Mixins sind mit `defaultRequire 0` still, wenn nicht. Der Autor lädt nur noch für
+  Minecraft 26.4 hoch, für 26.3 kommt also voraussichtlich nichts mehr.
+- **Quests:** `tools/dc_quests_mystical.py` (35 Quests, 17 Hauptlinie). Jede Stufe der Hauptlinie wurde im Überlebensmodus mit echten Klicks
+  durchgespielt: rund 4.800 Inferium Essence bis zum Insanium Gemstone, rund 13.000 für alle Pflicht-Quests, 25.000 mit allem.
+- **Prüfstand:** Server mit allen Pack-Mods und Hilfsspielern (Tests als Java-Klassen, die im Spiel laufen) plus echter Client mit
+  Drehbuch. Jeder Fehler wurde mit und ohne Korrektur gezeigt.
+
+**Lehren aus der Prüfung**
+
+- **Welche Dateien liefen in dem Lauf?** Zwei rote Ergebnisse stammten aus Sitzungen mit alten Dateien, drei aus dem Test selbst. Erst Lauf
+  und Code lesen, dann von einem Fehler sprechen.
+- **Schleichen im Test:** Mods fragen teils die Taste (`isShiftKeyDown`), teils die Haltung (`isCrouching`). Die Haltung folgt erst im
+  nächsten Tick. Taste setzen, ein paar Ticks warten, dann klicken.
+- **Bilder genau lesen:** Die Zahlen am Awakening Altar waren im ersten Bild sichtbar, aber falsch. „Es wird etwas gezeichnet“ reicht nicht.
+- **Attribute und Fähigkeiten nach dem Sterben, dem Weg aus dem End und dem Neuanmelden prüfen:** Der Server baut dabei eine neue
+  Spielfigur. Mods, die sich die alte merken, verlieren oder vergessen Boni. Im Test `handleClientCommand(PERFORM_RESPAWN)` benutzen.
+- **Mit Shader noch einmal hinsehen:** Iris lässt Zeichnungen weg, deren Pipeline es nicht kennt (Logzeile „Skipping … draw: no Iris shader
+  mapping for pipeline …“). So waren die Geister-Podeste der Altäre mit Shader unsichtbar. Quest Icons zeichnet sie dann als kleinen
+  beweglichen Block von Minecraft (Teil von `mystical_overlay`).
+- **Zwei Spieler am selben Block** und **Abbauen, während es arbeitet,** gehören zu jedem Test von Maschinen und Altären.
+- **Aufräumen im Test:** Erst die gefüllten Test-Blöcke entfernen, dann den Boden leeren. Sonst zählt die nächste Runde den Inhalt der
+  vorigen mit und meldet verdoppelte Items. Test-Plattformen am Himmel brauchen einen unzerstörbaren Boden, sonst fällt alles ins Leere.
+- **Was deckt eine Zahl ab?** „4.800 Essence“ galt nur bis zum Insanium Gemstone, nicht für alle Pflicht-Quests (rund 13.000). Vor dem
+  Zitieren nachsehen, wo die Messung aufhört.
+- **Klick, Wurf und Rohr sind drei Wege aus einem Fach:** Ein Mod kann dieselbe Regel („Rohre dürfen hier nichts herausnehmen“) aus Versehen
+  auch auf den normalen Klick anwenden. Jeden Maschinen-Test mit Klick, Umschalt-Klick, Zifferntaste und Q machen.
+- **Pflicht-Quests gegenprüfen:** Zu jeder Pflicht-Quest gehört ein Weg zur letzten Quest. `Book` (Prüfstand) fand eine, die niemand brauchte.
+- **Items, die nur zum Teil lesbar sind:** `Codec.orElse(…)` wirft auch weg, was noch lesbar war, und ruft seinen Fehler-Empfänger nicht auf.
+  Erst `promotePartial(…)`, dann `orElse(…)`. Test `Part` (Prüfstand): eine Spitzhacke mit einer Verzauberung aus einem entfernten Mod muss in
+  jeder Maschine so übrig bleiben wie in einer Truhe.
+- **Claims fragen, ohne andere Mods zu stören:** Wer wissen will, ob ein Spieler etwas darf, soll nicht das Ereignis „Block wird abgebaut“ von
+  Fabric auslösen. Das hören alle Mods, und manche handeln schon beim Zuhören. Open Parties and Claims hat eine eigene Schnittstelle dafür
+  (`IChunkProtectionAPI`), Quest Icons fragt sie direkt (`packfix/OpenClaims`). Immer mit dem echten Spieler fragen: Mit einem erfundenen
+  Namen merkt sich der Claim-Mod den falschen Namen, und der Admin-Modus zählt nicht. `rftools_claims` (seit 1.3.14) fragt noch auf die alte
+  Art, das kann mit der nächsten Fassung umgestellt werden.
+- **Drache zurückholen:** Das Portal auf der End-Insel stammt von BetterEnd und ist größer als das von Minecraft. End-Kristalle wirken 4 oder
+  5 Blöcke von der Mitte, also auf dem erhöhten Rand direkt am Portal, nicht auf dem äußersten Block. So steht es jetzt in der Quest.
+- **Visual Workbench lässt Items in der Werkbank liegen,** wenn man das Fenster schließt. Im Test nicht als Verlust zählen.
+- **Genau die geprüften Dateien hochladen:** `weekly_upload.py … --built` nimmt die Zips des letzten Probelaufs und vergleicht ihre
+  Prüfsummen. Ohne den Schalter baut das Skript sie neu (gut zehn Minuten, andere Bytes).
+- **Neue Erze auf dem Community-Server:** nur außerhalb des vorberechneten Gebiets oder in neuen Teilen der Mining-Dimension. Eine Weltgrenze
+  gibt es nicht (24.12. abgefragt).
+- **Server-Pack:** rund 499 von 500 MB (Grenze von CurseForge). `zipsqueeze.py` holt noch wenige MB heraus. Der nächste große Mod braucht
+  zuerst Platz.
+- **Plüschtiere in Rahmen:** Seit TamaCraft 1.3.8 stehen Plüschtiere als Item aufrecht. In Rahmen, die jemand vorher zum Ausgleich gedreht
+  hat, stehen sie jetzt kopfüber und müssen zurückgedreht werden.
+- **Blockzustände zählen mit:** Bekommt ein Block mehr oder weniger Zustände (das Aquarium hat seit Beach Craft 3.4.17 zwölf neue Ja/Nein-
+  Eigenschaften), verschieben sich die Nummern aller Blöcke dahinter. Fabric vergleicht nur die Namen, nicht die Anzahl. Ein neuer Client auf
+  einem alten Server zeigt dann falsche Mod-Blöcke, ohne Meldung (im Spiel nachgestellt). Beach Craft 3.4.17 fängt das ab: Kennt der Server
+  das Fenster des Aquariums nicht, zählt der Client das Aquarium wie früher als einen Zustand (`OlderServer`, `OlderServerMixin`). Die
+  Liste des Servers muss man sich dafür *vor* dem Umordnen merken: Fabric trägt dabei alles, was nur der Client kennt, in dieselbe Liste
+  ein (die erste Fassung sah deshalb nie einen alten Server). **Regel:**
+  Ändert ein eigener Mod die Eigenschaften eines Blocks, vor dem Upload `tools/dctest/old_server.py` laufen lassen (neues Pack auf dem
+  Server-Pack der letzten Version). Fremde Mods können das jederzeit auch auslösen.
+- **Test-Client und Pack müssen dieselbe Fabric API haben:** Der Test-Client lief noch mit 0.169.4, das Pack bringt 0.170.0 mit (kein Fehler
+  dadurch gefunden, angeglichen am 24.12.). `release_check.py` vergleicht beides jetzt. Neue Fassung laden: einmal `./gradlew classes` *mit* den
+  Umgebungsvariablen der Sitzung laufen lassen (`JAVA_TOOL_OPTIONS` enthält die Zertifikate des Proxys).
+- **Arbeitsspeicher:** Das ganze Pack belegt in einer frischen Einzelspieler-Welt rund 3,9 GB (nach dem Aufräumen gemessen, ohne Shader). Mit
+  4,3 GB Heap endet das Einschalten eines Shaders in „Out of memory“. Größte Posten: Block-Modelle von Minecraft (588 MB), die geladene Welt
+  (342 MB, 1,156 Millionen Blockzustände im Pack), Fusion (279 MB), DataFixer (232 MB), WorldEdit (148 MB). Die fünf Mods von Mystical
+  Agriculture machen nur rund 44 MB aus (4.015 MB ohne, 4.059 MB mit ihnen, dieselbe Messung).
+- **Offen, schon länger so:** Verlässt man eine Einzelspieler-Welt und öffnet eine andere, bleibt die vorige im Arbeitsspeicher (rund 190 MB,
+  mit und ohne die neuen Mods gemessen). Es wird nicht mehr: In der dritten Welt liegt wieder nur eine alte im Speicher. Welcher Mod sie
+  festhält, ist noch nicht gesucht.
+- **CurseForge und Speicher:** Im `manifest.json` eines Packs kann `"recommendedRam"` (in MB, im Block `minecraft`) stehen, andere Packs tun das.
+  Unseres hat den Wert nicht. Vorschlag an den Nutzer: 8192.
+- **Rezept-Prüfung und fremde Rezeptarten:** Die Rezepte von Cucumber geben ihr Muster nicht heraus. Die Prüfung legte die Zutaten deshalb
+  falsch ins Raster und meldete 101 Rezepte als fehlend. Sie nimmt jetzt die Anordnung des Rezeptbuchs und prüft auch, dass etwas herauskommt.
+- **Neue Block-Tags in 26.3:** Ob eine Pflanze auf einem Boden steht und wie schnell sie wächst, fragt Minecraft jetzt über die Block-Tags
+  `minecraft:supports_crops` und `minecraft:grows_crops` ab. Mods mit eigenem Ackerboden, die sie nicht füllen, bremsen das Wachstum. So war
+  es bei Farming for Blockheads (behoben in `dreamcraft-fixes`). Bei jedem neuen Mod mit eigenem Boden nachsehen.
+- **Inventory Profiles Next und fremde Maschinen:** Liegt der Sortierknopf über einem Fach, hilft eine Datei in
+  `config/inventoryprofilesnext/integrationHints/` mit `"playerSideOnly": true` je Fenster-Klasse.
+- **Zwei Versionen fair vergleichen:** gleicher Ablauf, gleiche Weltkopie, gleiche geladene Chunks, gleiche Tageszeit, gleicher Vorlauf. Eine
+  Mob-Farm ohne Tempo-Upgrade braucht 6.000 Ticks je Durchgang. Wer kürzer misst, meldet „liefert nicht“, obwohl alles stimmt.
+- **Community-Server:** läuft noch mit V1.8.1. Das Update auf V1.9.0 wartet auf das Ja des Nutzers (`server_update.py`, vorher `--dry`; 272 statt
+  269 Mods, zwei unbenutzte Bibliotheken fallen weg). Danach auf der Übersichtsseite der Basis zwei Hinweise streichen: „keine Upgrades an
+  den Schubladen tauschen“ und das graue „Activate“ am Tesseract.
+- **Test-Clients nach einem Zeitlimit prüfen:** `timeout` beendet nur Gradle, das Spiel selbst kann mit 7 GB weiterlaufen. Vor dem nächsten
+  Lauf `pgrep -x java -a` ansehen und den Rest über seine Prozessnummer beenden.
+  - Der Spawn-Schutz von Minecraft (`spawn-protection`) hält Flächenwerkzeuge und Erntemaschinen nicht auf, auch nicht die Hämmer, die
+    schon vorher im Pack waren. Ein Claim schützt den Spawn (auf dem Community-Server ist das so).
+  - Eine Erntemaschine von Mystical Agriculture kennt ihren Besitzer nicht. Sie arbeitet für den, dem das Land unter ihr gehört. Steht
+    sie auf freiem Land, lässt sie auch den Claim des eigenen Besitzers in Ruhe (steht so in der Quest).

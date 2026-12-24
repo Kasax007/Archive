@@ -1286,6 +1286,15 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Montag nutzen (rund 7,3 Fenster zu 37 Mio. Einheiten). Alle neun Staffeln laufen seit 17:27 UTC (Laufnummern in
     `lead-tools/runs.json`), H (ROOMS1B) noch in der alten Art bis zum Ende seines Bau-Schritts. Der zweite Testplatz bleibt aus:
     Warten kostet jetzt fast nichts, die Frage an den Nutzer ist damit erledigt.
+- **24.12. 17:30–17:40 UTC:** ROOMS1B gebaut (Spur H, fertig gemeldet, zwei Prüfer laufen gleichzeitig). Offen daraus: zwei von fünf
+    Belohnungen (Abkürzung durch eine geöffnete Tür; die gerettete Person kämpft mit), Rettungen im eigenen Kleid jedes Ortes,
+    Seilanker außerhalb des Studios. **Messung:** Ein aktiver Ingenieur braucht rund 6 Mio. Einheiten je Stunde (Lesen, Schreiben,
+    Ausgabe je ein Drittel; Grundtext 73.000 Token je Aufruf). Die Woche (270 Mio.) reicht also für rund 45 aktive
+    Agentenstunden: **Das Limit ist der Engpass, nicht die Zeit.** Deshalb Übergabe schon nach rund 70 Aufrufen, eine Bremse
+    (`/home/user/ref/brake`: Wartende warten weiter, keine neue Etappe beginnt) und der Wächter `lead-tools/guard.py`
+    (Bremse bei 0,70 des Fensters, weckt die Leitung bei 0,90). Schlanker Agententyp `crawl-engineer` liegt in
+    `/root/.claude/agents` und im Archiv; er gilt erst nach einem Neustart der Sitzung (dann `agentType` testen).
+    **Vorbereitet: Spur K, LOOK1** (`briefs/LOOK1.txt`: jedes Bild der Tour ansehen, das Spiel verbessern, Tour als ein Befehl).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

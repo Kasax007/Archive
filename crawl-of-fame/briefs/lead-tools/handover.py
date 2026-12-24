@@ -35,3 +35,4 @@ NEW=N("Your lane is new (24.12.): the worktree stands at the head of the shared 
 B='/home/user/Archive/crawl-of-fame/briefs/'
 make(B+'crawl-rooms2a-a13.js','i-relay.js','i',note=NEW%'i',swap='a')
 make(B+'crawl-builds1b-h2.js','j-relay.js','j',note=NEW%'j',swap='h')
+make(B+'crawl-look1-k1.js','k-relay.js','k',note=NEW%'k')

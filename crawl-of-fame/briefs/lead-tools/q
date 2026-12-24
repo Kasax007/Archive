@@ -8,3 +8,4 @@ rm -f "$D/$N.done" "$D/$N.pid"
 printf '%s in %s: %s\n' "$(date -u '+%d.%m. %H:%M:%S')" "$PWD" "$*" > "$D/$N.cmd"
 setsid nohup sh -c 'n=$0; echo $$ > "$n.pid"; "$@" > "$n.log" 2>&1; echo "exit $? at $(date -u +%H:%M:%S)" > "$n.done"' "$D/$N" "$@" > /dev/null 2>&1 < /dev/null &
 echo "queued $N; log $D/$N.log"
+echo "(the lead, 17:35 UTC: hand over after about 70 tool calls in a leg, not 150: your context is paid for again with every call, a fresh engineer with a good hand-over costs a third)"

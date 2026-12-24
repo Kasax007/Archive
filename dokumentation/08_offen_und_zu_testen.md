@@ -1,16 +1,13 @@
 # 08 – Offen und zu testen (Checkliste)
 
-**Stand 24.12.2026 (V1.9.0 hochgeladen).** V1.9.0 ist veröffentlicht (Client 10578385, Server-Pack 10578390), dazu Quest Icons
-1.3.16 (10574086), Beach Craft 3.4.17 (10574087) und TamaCraft 1.3.8 (10574089). Neu sind Mystical Agriculture mit eigenem Quest-Kapitel,
-das Aquarium und mehrere Korrekturen (Einzelheiten in `01_dreamcraft.md`). Die Wunschliste zur Schaubasis vom 23.12. ist erledigt: Seit
-dem 24.12., 04:14 UTC baut die Fabrik „Autoforge“ Rüstung und Werkzeuge bis zur Quantum-Stufe selbst. Der Community-Server läuft
-noch mit V1.8.1.
+**Stand 24.12.2026 (abends).** Der Community-Server läuft mit V1.9.0 und Quest Icons 1.3.17. Der Absturz vom Nachmittag ist behoben. Die
+Insel „The Mystic Fields“ steht (Einzelheiten in `01_dreamcraft.md`). Die alte 1.20.1-Welt ist gelöscht.
 **Für dich offen:**
+- **Freigabe für den Upload:** Quest Icons 1.3.17 und Dreamcraft V1.9.1 (Client und Server-Pack). Ohne sie haben alle anderen Server mit V1.8.0
+  bis V1.9.0 denselben Fehler.
 - Den Server-Pack 10578390 auf CurseForge von Hand als „Server Pack“ markieren (geht nicht per Skript).
-- Community-Server auf V1.9.0 bringen? Vorschlag: wenn niemand drauf ist, sonst mit 30 Minuten Ankündigung. Der Probelauf gegen den
-  Live-Server lief ohne Fehler (9 neue Mods; Einstellungen des Servers bleiben).
 - Beschreibung für V1.9.0 auf CurseForge einfügen (Übergabeseite „CurseForge Beschreibungen“).
-- Die alte 1.20.1-Welt auf dem Server (31 GB) löschen? Nur nach ausdrücklichem Ja.
+- Reste in `/alte-welt-1.20.1` auf dem Server (alte Mods, Einstellungen, Bauplan-Dateien, Logs, rund 0,7 GB): löschen oder behalten?
 - Soll die Fabrik der Schaubasis rund um die Uhr laufen? Dafür müssten 4 bis 6 weitere Chunks dauerhaft geladen bleiben, das kostet
   rund 5 ms je Tick. Heute läuft sie, solange jemand in der Nähe ist.
 - Der Server-Pack ist rund 499 von 500 MB groß. Vor dem nächsten großen Mod muss etwas weichen oder kleiner werden.

@@ -2090,12 +2090,49 @@ mit Pflicht-Quests für den Dream Star aufnehmen. Ergebnis: **aufgenommen mit Ä
   `config/inventoryprofilesnext/integrationHints/` mit `"playerSideOnly": true` je Fenster-Klasse.
 - **Zwei Versionen fair vergleichen:** gleicher Ablauf, gleiche Weltkopie, gleiche geladene Chunks, gleiche Tageszeit, gleicher Vorlauf. Eine
   Mob-Farm ohne Tempo-Upgrade braucht 6.000 Ticks je Durchgang. Wer kürzer misst, meldet „liefert nicht“, obwohl alles stimmt.
-- **Community-Server:** läuft noch mit V1.8.1. Das Update auf V1.9.0 wartet auf das Ja des Nutzers (`server_update.py`, vorher `--dry`; 272 statt
-  269 Mods, zwei unbenutzte Bibliotheken fallen weg). Danach auf der Übersichtsseite der Basis zwei Hinweise streichen: „keine Upgrades an
-  den Schubladen tauschen“ und das graue „Activate“ am Tesseract.
+- **Community-Server:** läuft seit dem 24.12., 15:38 UTC mit V1.9.0 (nächster Abschnitt).
 - **Test-Clients nach einem Zeitlimit prüfen:** `timeout` beendet nur Gradle, das Spiel selbst kann mit 7 GB weiterlaufen. Vor dem nächsten
   Lauf `pgrep -x java -a` ansehen und den Rest über seine Prozessnummer beenden.
   - Der Spawn-Schutz von Minecraft (`spawn-protection`) hält Flächenwerkzeuge und Erntemaschinen nicht auf, auch nicht die Hämmer, die
     schon vorher im Pack waren. Ein Claim schützt den Spawn (auf dem Community-Server ist das so).
   - Eine Erntemaschine von Mystical Agriculture kennt ihren Besitzer nicht. Sie arbeitet für den, dem das Land unter ihr gehört. Steht
     sie auf freiem Land, lässt sie auch den Claim des eigenen Besitzers in Ruhe (steht so in der Quest).
+
+
+## Stand 24.12.2026 (abends) – Community-Server auf V1.9.0, Absturz behoben (Quest Icons 1.3.17), Insel „The Mystic Fields“
+
+Auftrag des Nutzers (24.12., 15:59 Uhr MEZ): alte 1.20.1-Welt löschen, Server sofort updaten, Tesseract-Netzwerke anlegen, Fabrik auf dem
+Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mystic Fields“ bauen. Alles erledigt, Einzelheiten in
+`dokumentation/01_dreamcraft.md` (Abschnitte „Update auf V1.9.0“ und „Insel The Mystic Fields“).
+
+- **Absturz auf dem Server:** Ein Mod hatte eine Klasse, die ein reiner Server nicht laden kann, weil eine Methode darin nur für den Client
+  gedacht ist. Behoben mit Quest Icons 1.3.17 (Schalter `nameless_trinkets_server`, nur auf dem Server nötig). Spieler mit 1.3.16 können
+  beitreten. Auf dem Community-Server seit dem 24.12., 16:48 UTC. **CurseForge-Upload (Quest Icons 1.3.17 und Dreamcraft V1.9.1) erst mit
+  Freigabe des Nutzers.** Vorbereitet: `docs/curseforge/changelog-26.3-V1.9.1.md` im Pack-Repo.
+- **Solche Klassen findet man vorher:** Alle Klassen der Server-Mods durchgehen und fragen: Nennt eine Methode einen Client-Typ, der beim Prüfen
+  der Klasse geladen werden muss? Und führt ein Weg vom Server dorthin? Der eigene Prüfer dafür (Java, `java.lang.classfile`) fand in den
+  272 Server-Mods 336 solche Wege, 78 davon ohne Client-Code dazwischen. Dazu kam ein
+  zweiter Durchgang Methode für Methode (231 Stellen). Von Hand nachgesehen blieb genau ein echter Fehler übrig.
+  **Bei jedem neuen Mod wiederholen**, der Fehler zeigt sich sonst erst im Spiel.
+- **Neue Prüfung beim Hochladen:** `weekly_upload.py` vergleicht jetzt jedes Paket mit der zuletzt veröffentlichten Fassung und bricht ab, wenn eine
+  Datei oder eine Einstellung fehlt (`tools/weekly/lost_settings.py`, gewollte Ausnahmen stehen als `lost_ok` im Plan).
+- **Erst Gegenprobe, dann Korrektur glauben:** Der erste Test ging grün durch, hatte aber nichts bewiesen, weil die Voraussetzung für den Fehler
+  gar nicht erfüllt war. Erst als der Testserver mit der alten Fassung genauso abstürzte wie der echte, zählte das Ergebnis mit der neuen.
+- **Wie viele Spieler sind da?** Nur dem Befehl `list` glauben. Mein schnelles Auszählen des Logs meldete null, es waren vier.
+- **Dateien auf den Bisect-Server bringen:** Kleine Binärdateien (einige KB) gehen als Formular über die Schnittstelle zum Schreiben. Das
+  Panel schneidet dabei Leerzeichen am Anfang und Ende ab, deshalb als `tar` mit einem Schlusswort verpacken und auf dem Server entpacken.
+  Ein Jar mit 1,35 MB lehnte die Schnittstelle mit 403 ab. Weg dafür: Datei ins öffentliche Archiv legen und der Server holt sie selbst
+  (`files/pull`).
+- **Tesseract-Kanäle ohne Menü anlegen:** Der Mod liest seine Dateien (`world/tesseract/…`) nur beim Start. Kanal und Zuordnung vor dem Start
+  schreiben, dann wirken auch Einträge für Tesserakte, die erst später gesetzt werden.
+- **Insel in einem Zug planen und prüfen:** Entwurf → Bau in einer Kopie der Basis → zwei unabhängige Prüfer (Mechanik und Texte) → ein dritter
+  prüft deren Befunde → echter Spiel-Client. Die Prüfer fanden 42 Punkte, der dritte bestätigte 40 und fand noch sieben, darunter eine
+  echte Falle in der Reihenfolge der Quests. Ein vierter las am Schluss jede
+  Tafel und jede Buchseite gegen die Spieldaten: 191 Aussagen, sechs kleine Fehler. Ein fünfter prüfte diese sechs nach, spielte das Kapitel in
+  Gedanken durch und fand noch fünf Lücken, vor allem fehlende Mengenangaben. Der Aufwand lohnt sich bei allem, was ein Spieler Schritt
+  für Schritt nachmacht.
+- **Insel live seit dem 24.12., 18:11 UTC:** 155.875 Blöcke in 18 Sekunden, keiner falsch, keine spürbare Verzögerung, danach kein Neustart nötig.
+- **Tesserakte wirklich ausprobieren:** Zehn Maschinen auf der Insel achtmal per Befehl geleert, jedes Mal nach zwei Sekunden wieder voll. Ein voller
+  Speicher allein beweist nichts, denn den hatte der Bauplan so gesetzt.
+- **Quests zählen nur, was man bei sich trägt,** und nur, wenn die Quest offen ist. Vorbereitete Blöcke auf der Insel zählen nicht. Deshalb liegen
+  in den Kisten die Zutaten für eigene Geräte, aber nie das Quest-Item selbst.

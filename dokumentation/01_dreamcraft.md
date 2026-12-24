@@ -2761,3 +2761,42 @@ Lager und 1.900 Eimer Wasser in die Tanks am Dock, ohne dass jemand dort war. De
 
 **Prüfungen:** acht Testläufe auf einer Kopie der Welt, zwei Rundgänge mit dem echten Spiel-Client (auch nach einem Neustart), eine
 Generalprobe des Einbaus mit denselben Paketen. Live 83.261 Zellen, keine falsch, 24 bis 27 ms je Tick mit zwei Spielern.
+
+
+### Update auf V1.9.0 und Quest Icons 1.3.17 (24.12.2026)
+
+- **15:32 bis 15:38 UTC, V1.9.0:** 272 Mods, 636 Quests in 23 Kapiteln, keine neuen Fehler im Log. Vorher wurde die ganze Welt auf dem Server
+  gesichert (16,3 GB). Die alten Mods liegen in `/alte-mods-vor-V1.9.0`. Alle Spieler brauchen jetzt V1.9.0.
+- **Alte 1.20.1-Welt gelöscht** (nach dem Ja des Nutzers). Mods, Einstellungen und Bauplan-Dateien von damals liegen noch daneben.
+- **Private Tesseract-Kanäle angelegt:** „Storage“ (Gegenstände), „Power“ (Energie) und „Fluids“ (Flüssigkeiten). Die beiden Tesserakte am Dock
+  im Lagerkeller sind eingestellt. An einem neuen Tesserakt wählt der Besitzer die Kanäle nur noch aus der Liste.
+- **Fabrik auf dem Server geprüft:** 209 von 211 Maschinen antworteten beim Lesen, keine ohne Strom. Alle 452 Schubladen gelesen, alle fertigen
+  Teile auf ihrem Zielbestand, alle 24 Vorratsschubladen der älteren Hallen voll oder fast voll.
+- **16:48 UTC, Quest Icons 1.3.17:** Zwischen 16:02 und 16:22 UTC war der Server achtmal abgestürzt. Eine Klasse von Nameless Trinkets ließ sich
+  auf einem reinen Server nicht laden. Die Korrektur liegt als Schalter `nameless_trinkets_server` in Quest Icons (nur auf dem Server
+  nötig), im Test mit Gegenprobe bestätigt. Neustart in 64 Sekunden. Für andere Server kommt sie mit V1.9.1.
+
+### Insel „The Mystic Fields“ auf dem Community-Server (24.12.2026)
+
+Eine eigene schwebende Insel, auf der der Nutzer das Quest-Kapitel „The Mystic Fields“ selbst durchspielen kann. Alles ist vorbereitet, aber
+nichts vorweggenommen: Die Felder sind leer, und in keiner Kiste liegt ein Quest-Item oder Essence.
+
+- **Aufbau:** drei Terrassen mit sechs Feldern (je eine Stufe besserer Boden, 80 Pflanzplätze, Wasser in der Mitte), dazwischen der Altarplatz
+  vor einem Wasserfall, oben der Gipfel mit einem Drachen. Zwei Gewächshäuser: „Workshop“ im Westen, „Soul House“ im Osten. Brücke zur
+  Hauptinsel, Pavillon, Brunnen, Bäume in den Farben der sechs Stufen, darüber ein Luftschiff.
+- **Zwölf Stationen mit Nummern:** Jede hat eine Tafel mit den passenden Quests, eine Kiste mit den Zutaten und, wo nötig, eine Werkbank. Am Tor
+  liegt ein Büchlein, das der Reihe nach durch das Kapitel führt.
+- **Rohstoffe:** Hinter dem Wasserfall liegt eine Grotte mit Inferium-, Prosperity- und Soulium-Erz (rund 380, 460 und 340 Blöcke). Auf dem Server
+  gäbe es diese Erze sonst nur in neuen Gebieten.
+- **Maschinen:** Growth Accelerators unter allen Feldern (zehn je Pflanze auf den beiden unteren, vier auf den anderen, neun unter den
+  beiden Crux-Beeten), sechs Harvester mit Hebel, Furnace, Seed
+  Reprocessor, Ore Infuser und Soul Extractor mit Strom. Ein Tesserakt holt Strom und verbindet das Lager.
+- **Lager:** Vier Terminals zeigen das ganze große Lager. Die Harvester füllen einen eigenen „Essence Store“ aus Schubladen.
+- **Gemessen im Test:** Alle sechs Harvester zusammen brachten in 200 Sekunden rund 1.500 Inferium Essence. Die Insel kostet keine spürbare
+  Rechenzeit: Der Testserver brauchte mit der ganzen Basis und laufenden Feldern 17,7 von 50 ms je Tick.
+- **Live seit 18:11 UTC:** 155.875 Blöcke, 119 Figuren und Schilder, keiner falsch, kein Neustart, niemand flog raus. Danach auf dem Server geprüft:
+  Strom kommt über den Kanal „Power“ (zehn Maschinen achtmal geleert, jedes Mal sofort wieder voll), Gegenstände gehen aus der Sendekiste
+  ins Lager.
+- **Läuft nur, wenn jemand in der Nähe ist.** Die Insel ist nicht dauerhaft geladen. Ist niemand da, ruhen Felder und Maschinen.
+- **Das Kapitel ist am Anfang gesperrt,** bis die Quest „Settled In“ geschafft ist. Ein Admin kann sie mit
+  `/quests complete 70AE548090DE3D9A` abhaken.

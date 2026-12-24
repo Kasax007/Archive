@@ -1,3 +1,16 @@
+# Server hotfix: Quest Icons 1.3.17 on the community server (24.12.2026)
+
+`QuestIcons-1.3.17-26.3.jar` is Quest Icons 1.3.17+26.3 (branch `release/1.3.17`), for the Dreamcraft community server
+**before** its CurseForge release. The server fetches it from here itself.
+
+- **Why:** a dedicated server could not load one class of Nameless Trinkets 1.3.2 and stopped (in the pack since V1.8.0).
+- **Fix:** pack fix `nameless_trinkets_server` (switch in `config/questsicons/pack_options.json`, `"pack_fixes"`), needed on
+  the server only; players keep Quest Icons 1.3.16 of V1.9.0.
+- **On the server:** this jar in `/mods` (1.3.16 moved to `/alte-mods-vor-1.3.17`), the switch on.
+- **Next modpack update:** Quest Icons 1.3.17 goes to CurseForge with it and the switch into the pack's `pack_options.json`.
+
+SHA-1 `29dae15c4bb5ba9346b9822be4bb41ca1dc8a522`, 1340195 bytes.
+
 # Server hotfix: Quest Icons 1.3.11 on the community server (20.12.2026)
 
 `QuestIcons-1.3.11-26.3.jar` is Quest Icons 1.3.11+26.3, built from commit 469a4ed (branch 26.3), for the Dreamcraft

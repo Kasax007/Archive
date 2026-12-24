@@ -2,7 +2,7 @@ export const meta = {
   name: 'crawl-toychest-fix-c6',
   description: 'Lane C: The Toy Chest, the fixes of the 14 review findings (resumed after the pause)',
   phases: [
-    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },
+    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence' },
   ],
 }
 
@@ -168,5 +168,5 @@ const findings = [
 ]
 
 phase('Fix')
-const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', ''), { label: "W4 fixes", phase: 'Fix', model: 'opus', effort: 'high', schema: FIXED })
+const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', ''), { label: "W4 fixes", phase: 'Fix', effort: 'high', schema: FIXED })
 return { findings, fixed }

@@ -2,8 +2,8 @@ export const meta = {
   name: "crawl-floors-b3",
   description: "Floors, lane B, third: floor 7 Cold Storage (continue), then floor 9 Dead Air",
   phases: [
-    { title: "F7 Cold Storage", detail: "continue: dressing and looks, three factions with bosses and zone boss, the Cold rule", model: 'opus' },
-    { title: "F9 Dead Air", detail: "dressing and looks, three factions with bosses and zone boss, the Signal rule", model: 'opus' },
+    { title: "F7 Cold Storage", detail: "continue: dressing and looks, three factions with bosses and zone boss, the Cold rule" },
+    { title: "F9 Dead Air", detail: "dressing and looks, three factions with bosses and zone boss, the Signal rule" },
   ],
 }
 
@@ -28,7 +28,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

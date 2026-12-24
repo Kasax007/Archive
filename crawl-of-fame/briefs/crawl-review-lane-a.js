@@ -2,9 +2,9 @@ export const meta = {
   name: "crawl-review-lane-a",
   description: "Review round, lane A: independent reviews of run and show, of magic and npc, and of mob: prove defects, fix them",
   phases: [
-    { title: "R1 run and show", detail: "review, proofs, fixes", model: 'opus' },
-    { title: "R2 magic and npc", detail: "review, proofs, fixes", model: 'opus' },
-    { title: "R3 mob", detail: "review, proofs, fixes", model: 'opus' },
+    { title: "R1 run and show", detail: "review, proofs, fixes" },
+    { title: "R2 magic and npc", detail: "review, proofs, fixes" },
+    { title: "R3 mob", detail: "review, proofs, fixes" },
   ],
 }
 
@@ -30,7 +30,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

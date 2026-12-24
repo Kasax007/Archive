@@ -2,7 +2,7 @@ export const meta = {
   name: "crawl-side-b5",
   description: "Lane B: sidekicks (continue from the local commit)",
   phases: [
-    { title: "Sidekicks", detail: "continue: species, the Pet Carrier, following and fighting, Beast Handling, HUD and tab, tests", model: 'opus' },
+    { title: "Sidekicks", detail: "continue: species, the Pet Carrier, following and fighting, Beast Handling, HUD and tab, tests" },
   ],
 }
 
@@ -26,7 +26,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

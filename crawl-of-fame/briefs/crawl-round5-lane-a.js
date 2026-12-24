@@ -2,8 +2,8 @@ export const meta = {
   name: "crawl-round5-lane-a",
   description: "Round 5, lane A: the people of the show (Gaffer and tutorial, vendors, inhabitants, dialogue, quests), then sponsors, interviews, green room monitors, trophy and Hall of Fame",
   phases: [
-    { title: "A8 npc", detail: "Gaffer and tutorial, vendors, inhabitants, dialogue, quests", model: 'opus' },
-    { title: "A9 sponsors", detail: "sponsors, interviews, monitors, fan letters, trophy, Hall of Fame board", model: 'opus' },
+    { title: "A8 npc", detail: "Gaffer and tutorial, vendors, inhabitants, dialogue, quests" },
+    { title: "A9 sponsors", detail: "sponsors, interviews, monitors, fan letters, trophy, Hall of Fame board" },
   ],
 }
 
@@ -28,7 +28,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

@@ -2,8 +2,8 @@ export const meta = {
   name: "crawl-floors-a2",
   description: "Floors, lane A, second: floor 6 The Overgrowth, then floor 8 The High Roller Hall",
   phases: [
-    { title: "F6 Overgrowth", detail: "dressing and looks, three factions with bosses and zone boss, the Spores rule", model: 'opus' },
-    { title: "F8 High Roller Hall", detail: "dressing and looks, three factions with bosses and zone boss, the Wheel rule", model: 'opus' },
+    { title: "F6 Overgrowth", detail: "dressing and looks, three factions with bosses and zone boss, the Spores rule" },
+    { title: "F8 High Roller Hall", detail: "dressing and looks, three factions with bosses and zone boss, the Wheel rule" },
   ],
 }
 
@@ -28,7 +28,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

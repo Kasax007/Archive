@@ -2,7 +2,7 @@
 
 Stand 12.11.2026. Auftrag des Nutzers: ein großer Fabric-26.3-Mod im Genre „Dungeon-Crawl als Gameshow“ (Inspiration:
 LitRPG-Romane), integrierbar in Modpacks, serverfähig, mit vielen eigenen Kreaturen, Items, Klassen, UI, Sounds.
-Eigenständig durcharbeiten bis „publish-ready“; höchstens 2 Subagenten (Opus, high), die Hauptsitzung plant und macht
+Eigenständig durcharbeiten bis „publish-ready“; höchstens 2 Subagenten (effort high), die Hauptsitzung plant und macht
 das Schwierigste. Effizient arbeiten (Wochenlimit).
 
 ## Repo und Name
@@ -54,7 +54,7 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 
 ## Arbeitsweise mit den Agenten
 
-- Zwei Spuren (A und B), je ein Workflow mit einer Kette von zwei Aufgaben (Opus, effort high). Pro Aufgabe etwa
+- Zwei Spuren (A und B), je ein Workflow mit einer Kette von zwei Aufgaben (effort high). Pro Aufgabe etwa
   0,4 Mio. Agenten-Tokens und 35–45 Minuten. Jede Aufgabe liefert einen Bericht `docs/reports/<Aufgabe>.md`.
 - Bilder für die Abnahme legen die Agenten nach `/home/user/shots/<Aufgabe>/` (nicht ins Repo). Die Hauptsitzung
   sieht sie an und gibt die Grafik-Richtung für die nächste Aufgabe vor.
@@ -65,7 +65,7 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
 - **Seit 13.11. abends: Aufgaben per Agent-Werkzeug statt Workflow starten.** Der Workflow gibt jedem Agenten nur
   die *letzte* Nutzer-Nachricht als Auftrag mit; ist die eng (z. B. „Im Inventar scrollen“), lehnt der Agent einen
   größeren Auftrag ab. Vorgehen: `python3 briefs/brief.py <ID> <Datei> <a|b>` schreibt den ganzen Auftrag nach
-  `wf/out/<ID>.brief.txt`; dann Agent (model opus, Hintergrund) mit kurzem Text „Auftrag der Leitung steht in dieser
+  `wf/out/<ID>.brief.txt`; dann Agent (Hintergrund) mit kurzem Text „Auftrag der Leitung steht in dieser
   Datei“ und dem Bezug auf den Wunsch des Nutzers. Ein Agent pro Spur.
 - Platte: frei halten (Agenten-Läufe brauchen mehrere GB). `tools/crawltest/run.sh` und `tools/dev/gametest.sh`
   löschen ihre Welten jetzt selbst; das Archiv ist als Sparse-Checkout eingerichtet (`memory`, `crawl-of-fame`,

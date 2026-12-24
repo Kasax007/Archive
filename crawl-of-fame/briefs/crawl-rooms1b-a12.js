@@ -2,9 +2,9 @@ export const meta = {
   name: "crawl-rooms1b-a12",
   description: "Lane A: things to do 1b: people in trouble, gadgets and bounties in every place (build, 2 independent reviews, fixes)",
   phases: [
-    { title: 'Build', detail: "things to do 1b: people in trouble, gadgets and bounties in every place", model: 'opus' },
-    { title: 'Review', detail: "independent reviews: rescues, gadgets and bounties, played by people who want more than their share, are these things a player tells a friend about", model: 'opus' },
-    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },
+    { title: 'Build', detail: "things to do 1b: people in trouble, gadgets and bounties in every place" },
+    { title: 'Review', detail: "independent reviews: rescues, gadgets and bounties, played by people who want more than their share, are these things a player tells a friend about" },
+    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence' },
   ],
 }
 
@@ -60,7 +60,7 @@ const FIX = "You are an engineer on the Minecraft mod \"Crawl of Fame\" (Fabric,
 const LENSES = [{"key": "exploits", "title": "rescues, gadgets and bounties, played by people who want more than their share", "look": "Try to cheat and to break it: a rescue's reward taken twice (a relog, a server restart, a death and a new run at the same door, two crawlers finishing the same hold in one tick, a cast member who was on another floor), a person in trouble killed or pushed by the room's pieces, by a spell, by a sidekick or by a monster's area effect, a person who never reaches the green room (blocked path, closed gate, the floor's set struck) or blocks a doorway, a countdown that runs while nobody is on the floor or stops when the room is left, a shortcut that opens a way past a boss, a locked objective or the stairs' gate, a rescue that fails silently when its key carrier dies to a trap or falls out of the world; every gadget against every boss of three places (does a decoy, a flash, marbles or a clapperboard skip an act, hold a boss for ever, or break an introduction), against other crawlers, people, sidekicks and vendors, in green rooms and the Rehearsal Wing, thrown through walls and gates, used fifty times in a second, duplicated by a relog while thrown; the rope and hook as a way out of the cell, into a closed boss arena, a vault or a secret, or onto a ledge with no way down; the bounty paid twice, spawned inside a boss arena or on the stairs, lost when its district's chunks unload, alive after the floor's set is struck, marked for a crawler who never read the poster; state in statics; packets trusted without checks. Then the numbers: what a floor pays with every rescue and the bounty done against the budget of part 1 (docs/BALANCE.md). Write scratch game tests under /tmp and report what fails."}, {"key": "stories", "title": "are these things a player tells a friend about", "look": "The bar of the task: no rescue is a lever beside a cage, no gadget is a stat potion, no bounty is a monster with more health. Play four places in survival (a studio department, Hollowmere Manor, Arcade Zero and the Toy Chest; 960x540 GUI 2 and a GUI of 480x270) and judge each as a player: does a newcomer see and hear from the door that somebody needs help and what to do about it; is there tension (the pack alive, the countdown) and a moment of relief; is the person somebody (a face, a body, a voice line that fits the fix and the place: read the lines aloud; none may repeat another's joke), do they walk off properly and can they be thanked; is each reward felt. For every gadget: does its item card say what it does in one line, does using it look and sound like using a thing (the clip, frame by frame in a strip), does it open a play that was not there before (try each together with a piece of the room), is any of them useless or always the best. The bounty: does the poster make a player want to go, is the quarry recognisable in a crowd, is the fight different from its kind's. The board and the poster against the kit (docs/UI.md) at every size. Report what is flat, unclear, repetitive or ugly, with the picture."}]
 
 phase('Build')
-const built = await agent(BUILD, { label: "ROOMS1B build", phase: 'Build', model: 'opus', effort: 'high', schema: REPORT })
+const built = await agent(BUILD, { label: "ROOMS1B build", phase: 'Build', effort: 'high', schema: REPORT })
 log(`build: ${built && built.done ? 'done' : 'NOT done'}`)
 if (!built) return { built, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 
@@ -69,7 +69,7 @@ const reviews = []
 for (const lens of LENSES) {
   const prompt = REVIEW.replace('__LENS__', lens.title + '. ' + lens.look)
     .replace('__DELIVERED__', 'Summary of the engineer: ' + built.summary + ' Commits: ' + built.commits + '. Tests they ran: ' + built.tests + ' Open points they named: ' + built.open_points)
-  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', effort: 'high', schema: FINDINGS })
   reviews.push({ lens: lens.key, result: r })
   log(`review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -78,6 +78,6 @@ if (!findings.length && built.done) return { built, reviews, fixed: null, pre: t
 
 phase('Fix')
 const openNote = built.done ? '' : "THE BUILD'S OPEN POINTS (the engineer did not count the build done; settle each like a finding, with a line in the Review section: finish it, or say exactly why it cannot be done in this task): " + built.open_points + "\n\n"
-const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "ROOMS1B fixes", phase: 'Fix', model: 'opus', effort: 'high', schema: FIXED })
+const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "ROOMS1B fixes", phase: 'Fix', effort: 'high', schema: FIXED })
 log(`fixes: ${fixed && fixed.done ? 'done' : 'NOT done'}`)
 return { built, findings, fixed, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }

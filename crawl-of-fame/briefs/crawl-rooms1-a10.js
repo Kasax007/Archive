@@ -2,11 +2,11 @@ export const meta = {
   name: "crawl-rooms1-a10",
   description: "Lane A: things to do, part 1: loot in the room and the room as a weapon (build, 2 independent reviews, fixes)",
   phases: [
-    { title: 'Review of TEXTS', detail: "independent reviews of the delivered task: every text and every spoken line read for what was borrowed, every text read as a copy editor reads, and as a new player reads", model: 'opus' },
-    { title: 'Fix TEXTS', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },
-    { title: 'Build', detail: "things to do, part 1: loot in the room and the room as a weapon", model: 'opus' },
-    { title: 'Review', detail: "independent reviews: loot and the room as a weapon, played by people who want more than their share, does a player see what can be done in a room, and is it worth doing", model: 'opus' },
-    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },
+    { title: 'Review of TEXTS', detail: "independent reviews of the delivered task: every text and every spoken line read for what was borrowed, every text read as a copy editor reads, and as a new player reads" },
+    { title: 'Fix TEXTS', detail: 'every finding reproduced and fixed, or refuted with evidence' },
+    { title: 'Build', detail: "things to do, part 1: loot in the room and the room as a weapon" },
+    { title: 'Review', detail: "independent reviews: loot and the room as a weapon, played by people who want more than their share, does a player see what can be done in a room, and is it worth doing" },
+    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence' },
   ],
 }
 
@@ -67,7 +67,7 @@ phase('Review of ' + PRE.id)
 const preReviews = []
 for (const lens of PRE.lenses) {
   const prompt = PRE.review.replace('__LENS__', lens.title + '. ' + lens.look).replace('__DELIVERED__', PRE.delivered)
-  const r = await agent(prompt, { label: PRE.id + ' review: ' + lens.key, phase: 'Review of ' + PRE.id, model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: PRE.id + ' review: ' + lens.key, phase: 'Review of ' + PRE.id, effort: 'high', schema: FINDINGS })
   preReviews.push({ lens: lens.key, result: r })
   log(`${PRE.id} review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -75,12 +75,12 @@ const preFindings = preReviews.filter(x => x.result).flatMap(x => x.result.findi
 let preFixed = null
 if (preFindings.length) {
   phase('Fix ' + PRE.id)
-  preFixed = await agent(PRE.fix.replace('__FINDINGS__', JSON.stringify(preFindings, null, 1)), { label: PRE.id + ' fixes', phase: 'Fix ' + PRE.id, model: 'opus', effort: 'high', schema: FIXED })
+  preFixed = await agent(PRE.fix.replace('__FINDINGS__', JSON.stringify(preFindings, null, 1)), { label: PRE.id + ' fixes', phase: 'Fix ' + PRE.id, effort: 'high', schema: FIXED })
   log(`${PRE.id} fixes: ${preFixed && preFixed.done ? 'done' : 'NOT done'}`)
 }
 
 phase('Build')
-const built = await agent(BUILD, { label: "ROOMS1 build", phase: 'Build', model: 'opus', effort: 'high', schema: REPORT })
+const built = await agent(BUILD, { label: "ROOMS1 build", phase: 'Build', effort: 'high', schema: REPORT })
 log(`build: ${built && built.done ? 'done' : 'NOT done'}`)
 if (!built) return { built, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 
@@ -89,7 +89,7 @@ const reviews = []
 for (const lens of LENSES) {
   const prompt = REVIEW.replace('__LENS__', lens.title + '. ' + lens.look)
     .replace('__DELIVERED__', 'Summary of the engineer: ' + built.summary + ' Commits: ' + built.commits + '. Tests they ran: ' + built.tests + ' Open points they named: ' + built.open_points)
-  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', effort: 'high', schema: FINDINGS })
   reviews.push({ lens: lens.key, result: r })
   log(`review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -97,6 +97,6 @@ const findings = reviews.filter(x => x.result).flatMap(x => x.result.findings.ma
 if (!findings.length) return { built, reviews, fixed: null, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 
 phase('Fix')
-const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)), { label: "ROOMS1 fixes", phase: 'Fix', model: 'opus', effort: 'high', schema: FIXED })
+const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)), { label: "ROOMS1 fixes", phase: 'Fix', effort: 'high', schema: FIXED })
 log(`fixes: ${fixed && fixed.done ? 'done' : 'NOT done'}`)
 return { built, findings, fixed, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }

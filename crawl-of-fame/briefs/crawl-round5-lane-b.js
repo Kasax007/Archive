@@ -2,8 +2,8 @@ export const meta = {
   name: "crawl-round5-lane-b",
   description: "Round 5, lane B: rules of the floors with traps, shrines and objectives, then the sound of the show",
   phases: [
-    { title: "B9 rules", detail: "floor rule framework, traps, shrines, secrets, objectives", model: 'opus' },
-    { title: "AUDIO", detail: "synthesised sounds, music system, wiring, credits", model: 'opus' },
+    { title: "B9 rules", detail: "floor rule framework, traps, shrines, secrets, objectives" },
+    { title: "AUDIO", detail: "synthesised sounds, music system, wiring, credits" },
   ],
 }
 
@@ -28,7 +28,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

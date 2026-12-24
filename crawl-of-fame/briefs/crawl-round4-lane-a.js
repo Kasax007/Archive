@@ -2,8 +2,8 @@ export const meta = {
   name: "crawl-round4-lane-a",
   description: "Round 4, lane A: spells (continued after restarts), then roles and makeovers with the Casting Office",
   phases: [
-    { title: "A6 magic", detail: "spells of six schools, tomes, scrolls, spell bar, foci, summons", model: 'opus' },
-    { title: "A7 roles", detail: "roles, makeovers, offers, Casting Desk and Makeover Chair, Role tab", model: 'opus' },
+    { title: "A6 magic", detail: "spells of six schools, tomes, scrolls, spell bar, foci, summons" },
+    { title: "A7 roles", detail: "roles, makeovers, offers, Casting Desk and Makeover Chair, Role tab" },
   ],
 }
 
@@ -28,7 +28,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

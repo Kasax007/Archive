@@ -2,8 +2,8 @@ export const meta = {
   name: "crawl-floors-a3",
   description: "Floors, lane A, third: floor 8 The High Roller Hall (continue), then floor 10 The Final Curtain with the finale",
   phases: [
-    { title: "F8 High Roller Hall", detail: "continue: dressing and looks, three factions with bosses and zone boss, the Wheel rule", model: 'opus' },
-    { title: "F10 Final Curtain", detail: "three champions, the Executive Producer in four acts, the win sequence and the end credits", model: 'opus' },
+    { title: "F8 High Roller Hall", detail: "continue: dressing and looks, three factions with bosses and zone boss, the Wheel rule" },
+    { title: "F10 Final Curtain", detail: "three champions, the Executive Producer in four acts, the win sequence and the end credits" },
   ],
 }
 
@@ -28,7 +28,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

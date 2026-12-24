@@ -39,11 +39,11 @@ if 'PRE' in extra:
     pre = {'id': pid, 'lenses': pl, 'review': sub(r('review2.txt')), 'fix': sub(r('fix2.txt')), 'delivered': r(pdel)}
 s = 'export const meta = {\n  name: %s,\n  description: %s,\n  phases: [\n' % (json.dumps(name), json.dumps('Lane %s: %s (build, %d independent reviews, fixes)' % (lane.upper(), title, len(lenses))))
 if pre:
-    s += "    { title: 'Review of %s', detail: %s, model: 'opus' },\n" % (pre['id'], json.dumps('independent reviews of the delivered task: ' + ', '.join(l['title'] for l in pre['lenses'])))
-    s += "    { title: 'Fix %s', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },\n" % pre['id']
-s += "    { title: 'Build', detail: %s, model: 'opus' },\n" % json.dumps(title)
-s += "    { title: 'Review', detail: %s, model: 'opus' },\n" % json.dumps('independent reviews: ' + ', '.join(l['title'] for l in lenses))
-s += "    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },\n  ],\n}\n\n"
+    s += "    { title: 'Review of %s', detail: %s },\n" % (pre['id'], json.dumps('independent reviews of the delivered task: ' + ', '.join(l['title'] for l in pre['lenses'])))
+    s += "    { title: 'Fix %s', detail: 'every finding reproduced and fixed, or refuted with evidence' },\n" % pre['id']
+s += "    { title: 'Build', detail: %s },\n" % json.dumps(title)
+s += "    { title: 'Review', detail: %s },\n" % json.dumps('independent reviews: ' + ', '.join(l['title'] for l in lenses))
+s += "    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence' },\n  ],\n}\n\n"
 s += '''const REPORT = {
   type: 'object',
   properties: {
@@ -98,7 +98,7 @@ if pre:
 const preReviews = []
 for (const lens of PRE.lenses) {
   const prompt = PRE.review.replace('__LENS__', lens.title + '. ' + lens.look).replace('__DELIVERED__', PRE.delivered)
-  const r = await agent(prompt, { label: PRE.id + ' review: ' + lens.key, phase: 'Review of ' + PRE.id, model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: PRE.id + ' review: ' + lens.key, phase: 'Review of ' + PRE.id, effort: 'high', schema: FINDINGS })
   preReviews.push({ lens: lens.key, result: r })
   log(`${PRE.id} review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -106,13 +106,13 @@ const preFindings = preReviews.filter(x => x.result).flatMap(x => x.result.findi
 let preFixed = null
 if (preFindings.length) {
   phase('Fix ' + PRE.id)
-  preFixed = await agent(PRE.fix.replace('__FINDINGS__', JSON.stringify(preFindings, null, 1)).replace('__OPEN__', ''), { label: PRE.id + ' fixes', phase: 'Fix ' + PRE.id, model: 'opus', effort: 'high', schema: FIXED })
+  preFixed = await agent(PRE.fix.replace('__FINDINGS__', JSON.stringify(preFindings, null, 1)).replace('__OPEN__', ''), { label: PRE.id + ' fixes', phase: 'Fix ' + PRE.id, effort: 'high', schema: FIXED })
   log(`${PRE.id} fixes: ${preFixed && preFixed.done ? 'done' : 'NOT done'}`)
 }
 
 '''
 s += '''phase('Build')
-const built = await agent(BUILD, { label: %s, phase: 'Build', model: 'opus', effort: 'high', schema: REPORT })
+const built = await agent(BUILD, { label: %s, phase: 'Build', effort: 'high', schema: REPORT })
 log(`build: ${built && built.done ? 'done' : 'NOT done'}`)
 if (!built) return { built, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 
@@ -121,7 +121,7 @@ const reviews = []
 for (const lens of LENSES) {
   const prompt = REVIEW.replace('__LENS__', lens.title + '. ' + lens.look)
     .replace('__DELIVERED__', 'Summary of the engineer: ' + built.summary + ' Commits: ' + built.commits + '. Tests they ran: ' + built.tests + ' Open points they named: ' + built.open_points)
-  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', effort: 'high', schema: FINDINGS })
   reviews.push({ lens: lens.key, result: r })
   log(`review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -130,7 +130,7 @@ if (!findings.length && built.done) return { built, reviews, fixed: null, pre: t
 
 phase('Fix')
 const openNote = built.done ? '' : "THE BUILD'S OPEN POINTS (the engineer did not count the build done; settle each like a finding, with a line in the Review section: finish it, or say exactly why it cannot be done in this task): " + built.open_points + "\\n\\n"
-const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: %s, phase: 'Fix', model: 'opus', effort: 'high', schema: FIXED })
+const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: %s, phase: 'Fix', effort: 'high', schema: FIXED })
 log(`fixes: ${fixed && fixed.done ? 'done' : 'NOT done'}`)
 return { built, findings, fixed, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 ''' % (json.dumps(tid + ' build'), json.dumps(tid + ' fixes'))

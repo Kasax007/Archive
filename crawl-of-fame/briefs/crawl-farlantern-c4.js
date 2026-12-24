@@ -2,9 +2,9 @@ export const meta = {
   name: "crawl-farlantern-c4",
   description: "Lane C: a new place: Far Lantern (build, 2 independent reviews, fixes)",
   phases: [
-    { title: 'Build', detail: "a new place: Far Lantern", model: 'opus' },
-    { title: 'Review', detail: "independent reviews: is this unmistakably another world, and as good as the best we have, the place at every depth and in every season", model: 'opus' },
-    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },
+    { title: 'Build', detail: "a new place: Far Lantern" },
+    { title: 'Review', detail: "independent reviews: is this unmistakably another world, and as good as the best we have, the place at every depth and in every season" },
+    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence' },
   ],
 }
 
@@ -60,7 +60,7 @@ const FIX = "You are an engineer on the Minecraft mod \"Crawl of Fame\" (Fabric,
 const LENSES = [{"key": "elsewhere", "title": "is this unmistakably another world, and as good as the best we have", "look": "The owner complained that everything looked like the show. This place must not. Take the tour sheets in /home/user/shots/W5/ and your own pictures (use the place's tour script; 1280x720, GUI 2, default brightness) and put them next to /home/user/shots/W3/ (Arcade Zero) and /home/user/shots/W4/ (The Toy Chest). Judge as somebody who has never seen the mod: within three seconds of leaving the stairwell, is it clear that this is somewhere else (materials, light, sky or ceiling, sound bed, what lives here), or is it a studio set in another colour? Are the two or three characters of the place really different rooms? Does any room look empty, flat, noisy, too dark to read at default brightness, or built from one block? Are props repeated in a way that shows the generator? Then the cast: every kind from the front and the side and in its attack: its own silhouette (not a recoloured kind of another place), a face or a focus the eye finds, movement that reads (walks, tells, hits), textures to the standard of docs/CREATURES.md if that exists; every boss at its stage with its introduction and each act. Then the rule: can a player see what to do before it hurts, in the world and on the card, and is there something to do in most rooms? Every text of the place (card, rule, names, descriptions, the Emcee's lines, the two people): our own, in the show's voice, nothing that names or echoes a book, film, game or show. Then the lessons: the brief lists what the earlier places got wrong (its LESSONS sections); look for each of them again in this place and report every one that is found again, with its picture or number. Report each weakness with its picture."}, {"key": "breaks", "title": "the place at every depth and in every season", "look": "Try to break the place: generate it at depths 1, 2, 5 and 9 in every size class for twenty seeds each and check connection (every room reachable on foot from the floor's entry, through the boss gates and into the stairwells, never by teleport; stairs up and down, the rule's special rooms present and reachable, light on the main walkways); force it into seasons at each depth (the THEMES1 report says how) and walk in from another place and out again; the rule over a relog, a server restart, a death, a cast of one and of eight, and softened at depths 1 and 2 (the card must say so); every boss: the fight starts, changes acts, ends with the gates open, and resets when the cast leaves or dies; a boss or a rule piece that can be cheesed from outside its room; every new ability once against a blocking, a fleeing and a standing crawler (a hit without a tell is a finding); monsters that leave their room, fall out of the world or get stuck in the place's props; the balance table at depths 1, 5 and 9 against the bands of docs/BALANCE.md (run tools/dev/balance.sh yourself); the server's cost with tools/dev/load.sh 4; the time per chunk of the generator; state kept in statics; packets trusted without checks; the place removed by a data pack while a season holds it. Then the lessons: the brief lists what the earlier places got wrong (its LESSONS sections); check each one about play again here (reached on foot, states kept over a reload, moving things over an unload, a hidden boss out of the way, the balance bands, the softening) and report every one found again. Write scratch game tests under /tmp for what has no test and report what fails."}]
 
 phase('Build')
-const built = await agent(BUILD, { label: "W5 build", phase: 'Build', model: 'opus', effort: 'high', schema: REPORT })
+const built = await agent(BUILD, { label: "W5 build", phase: 'Build', effort: 'high', schema: REPORT })
 log(`build: ${built && built.done ? 'done' : 'NOT done'}`)
 if (!built) return { built, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 
@@ -69,7 +69,7 @@ const reviews = []
 for (const lens of LENSES) {
   const prompt = REVIEW.replace('__LENS__', lens.title + '. ' + lens.look)
     .replace('__DELIVERED__', 'Summary of the engineer: ' + built.summary + ' Commits: ' + built.commits + '. Tests they ran: ' + built.tests + ' Open points they named: ' + built.open_points)
-  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', effort: 'high', schema: FINDINGS })
   reviews.push({ lens: lens.key, result: r })
   log(`review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -78,6 +78,6 @@ if (!findings.length && built.done) return { built, reviews, fixed: null, pre: t
 
 phase('Fix')
 const openNote = built.done ? '' : "THE BUILD'S OPEN POINTS (the engineer did not count the build done; settle each like a finding, with a line in the Review section: finish it, or say exactly why it cannot be done in this task): " + built.open_points + "\n\n"
-const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "W5 fixes", phase: 'Fix', model: 'opus', effort: 'high', schema: FIXED })
+const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "W5 fixes", phase: 'Fix', effort: 'high', schema: FIXED })
 log(`fixes: ${fixed && fixed.done ? 'done' : 'NOT done'}`)
 return { built, findings, fixed, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }

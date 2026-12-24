@@ -59,7 +59,7 @@ note = ("RESUMED (the lead, 13.12.): a first run of this fix step was stopped on
   "is right, then settle the rest. " + MACHINE)
 script = ("export const meta = {\n  name: 'crawl-toychest-fix-c6',\n  description: 'Lane C: The Toy Chest, the fixes of the 14 "
   "review findings (resumed after the pause)',\n  phases: [\n    { title: 'Fix', detail: 'every finding reproduced and fixed, or "
-  "refuted with evidence', model: 'opus' },\n  ],\n}\n\n" + consts + "const FIX = " + json.dumps(note + '\n\n' + fixtext) +
+  "refuted with evidence' },\n  ],\n}\n\n" + consts + "const FIX = " + json.dumps(note + '\n\n' + fixtext) +
   "\nconst findings = " + json.dumps(findings, indent=1) + "\n\nphase('Fix')\nconst fixed = await agent(FIX.replace('__FINDINGS__', "
   "JSON.stringify(findings, null, 1)).replace('__OPEN__', ''), {" + opts + "})\nreturn { findings, fixed }\n")
 open(f'{OUT}/crawl-toychest-fix-c6.js', 'w', encoding='utf-8').write(script)

@@ -2,9 +2,9 @@ export const meta = {
   name: "crawl-origin1-a11",
   description: "Lane A: the show's own rules and words: casting after the first boss, crates anywhere, own boss ranks, terms (build, 2 independent reviews, fixes)",
   phases: [
-    { title: 'Build', detail: "the show's own rules and words: casting after the first boss, crates anywhere, own boss ranks, terms", model: 'opus' },
-    { title: 'Review', detail: "independent reviews: does the game still read as one particular work's skeleton, the new moments in a real game", model: 'opus' },
-    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },
+    { title: 'Build', detail: "the show's own rules and words: casting after the first boss, crates anywhere, own boss ranks, terms" },
+    { title: 'Review', detail: "independent reviews: does the game still read as one particular work's skeleton, the new moments in a real game" },
+    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence' },
   ],
 }
 
@@ -60,7 +60,7 @@ const FIX = "You are an engineer on the Minecraft mod \"Crawl of Fame\" (Fabric,
 const LENSES = [{"key": "echoes", "title": "does the game still read as one particular work's skeleton", "look": "Read docs/DESIGN.md and the game's texts as someone who knows the well-known works of the genre (a deadly dungeon crawl as a television show; LitRPG with classes, races, loot boxes, an audience and a host) and play the first three floors and a boss: after this task, is there still a rule or a sequence of rules that a reader of one particular work would recognise as that work's (a class and race chosen at a fixed moment, boxes that only open in one kind of room, a ladder of bosses by area, a talk show at fixed points, names of ranks or boxes)? For each, show it on screen with a picture or the text, name the work and the rule, and propose the smallest change of our own. Also check that every text, card, line and test that described the old rules now describes the new ones: grep for \"floor 3\", \"depth 3\", \"green room\" with crates, \"district boss\", \"zone boss\", \"floor boss\" in what players see and hear."}, {"key": "breaks", "title": "the new moments in a real game", "look": "Play the changed rules in survival as a player would, with sound (CT_AUDIO=1 and tools/crawltest/listen.py), alone and with two crawlers, and try to break them: the first district boss down on depth 1, on depth 4, by a mate while you are elsewhere, by you after a death and a new run, with the boss killed during a relog; the stairs after it with and without a role; the Casting Office in a green room before and after; a crate opened in a corridor, on stairs, in water, in a boss arena, during a sidekick fight, with a full bag, with the ten seconds cut by a step and by a hit, two crates at once, a relog mid-countdown; the Topiary Beast under the lights, without them, with the lights switching mid-fight, over a reload. Report every case that misbehaves with the picture or the log, a game test that fails on it, and the smallest fix."}]
 
 phase('Build')
-const built = await agent(BUILD, { label: "ORIGIN1 build", phase: 'Build', model: 'opus', effort: 'high', schema: REPORT })
+const built = await agent(BUILD, { label: "ORIGIN1 build", phase: 'Build', effort: 'high', schema: REPORT })
 log(`build: ${built && built.done ? 'done' : 'NOT done'}`)
 if (!built) return { built, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 
@@ -69,7 +69,7 @@ const reviews = []
 for (const lens of LENSES) {
   const prompt = REVIEW.replace('__LENS__', lens.title + '. ' + lens.look)
     .replace('__DELIVERED__', 'Summary of the engineer: ' + built.summary + ' Commits: ' + built.commits + '. Tests they ran: ' + built.tests + ' Open points they named: ' + built.open_points)
-  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', effort: 'high', schema: FINDINGS })
   reviews.push({ lens: lens.key, result: r })
   log(`review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -78,6 +78,6 @@ if (!findings.length && built.done) return { built, reviews, fixed: null, pre: t
 
 phase('Fix')
 const openNote = built.done ? '' : "THE BUILD'S OPEN POINTS (the engineer did not count the build done; settle each like a finding, with a line in the Review section: finish it, or say exactly why it cannot be done in this task): " + built.open_points + "\n\n"
-const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "ORIGIN1 fixes", phase: 'Fix', model: 'opus', effort: 'high', schema: FIXED })
+const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "ORIGIN1 fixes", phase: 'Fix', effort: 'high', schema: FIXED })
 log(`fixes: ${fixed && fixed.done ? 'done' : 'NOT done'}`)
 return { built, findings, fixed, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }

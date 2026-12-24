@@ -2,7 +2,7 @@ export const meta = {
   name: "crawl-creatures-b6",
   description: "Lane B: creatures, part 1: animation system, models and textures; floors 1 to 3 as the standard",
   phases: [
-    { title: "Creatures, part 1", detail: "keyframed clips, wind-ups, deaths, models with character, repainted textures, bosses of floors 1 to 3", model: 'opus' },
+    { title: "Creatures, part 1", detail: "keyframed clips, wind-ups, deaths, models with character, repainted textures, bosses of floors 1 to 3" },
   ],
 }
 
@@ -26,7 +26,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

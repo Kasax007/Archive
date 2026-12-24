@@ -17,7 +17,7 @@ for spec in sys.argv[5:]:
     tasks.append((tid, title, detail, prompt))
 s = 'export const meta = {\n  name: %s,\n  description: %s,\n  phases: [\n' % (json.dumps(name), json.dumps(desc))
 for tid, title, detail, _ in tasks:
-    s += "    { title: %s, detail: %s, model: 'opus' },\n" % (json.dumps(title), json.dumps(detail))
+    s += "    { title: %s, detail: %s },\n" % (json.dumps(title), json.dumps(detail))
 s += '''  ],
 }
 
@@ -43,7 +43,7 @@ s += '''];
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

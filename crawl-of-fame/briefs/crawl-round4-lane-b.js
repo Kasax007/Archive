@@ -2,9 +2,9 @@ export const meta = {
   name: "crawl-round4-lane-b",
   description: "Round 4, lane B: map (continued after restarts), then the Stage Door structure with named places, then the second art pass for floors 1 to 3",
   phases: [
-    { title: "B6 map", detail: "explored tiles, sync, minimap HUD, map screen, reveals", model: 'opus' },
-    { title: "B8 stage door", detail: "Overworld structure, Casting Call, advancements, Spots and Stations", model: 'opus' },
-    { title: "B7 art pass 2", detail: "volume, structure, light and colour for floor 1; own dressing for floors 2 and 3", model: 'opus' },
+    { title: "B6 map", detail: "explored tiles, sync, minimap HUD, map screen, reveals" },
+    { title: "B8 stage door", detail: "Overworld structure, Casting Call, advancements, Spots and Stations" },
+    { title: "B7 art pass 2", detail: "volume, structure, light and colour for floor 1; own dressing for floors 2 and 3" },
   ],
 }
 
@@ -30,7 +30,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

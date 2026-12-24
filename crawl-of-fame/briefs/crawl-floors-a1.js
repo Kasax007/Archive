@@ -2,7 +2,7 @@ export const meta = {
   name: "crawl-floors-a1",
   description: "Floors, lane A, first: floor 4 The Boiler Room complete (look, cast, rule)",
   phases: [
-    { title: "F4 Boiler Room", detail: "dressing and looks, three factions with bosses and zone boss, the Pressure rule", model: 'opus' },
+    { title: "F4 Boiler Room", detail: "dressing and looks, three factions with bosses and zone boss, the Pressure rule" },
   ],
 }
 
@@ -26,7 +26,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

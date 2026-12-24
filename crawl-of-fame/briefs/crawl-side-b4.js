@@ -2,8 +2,8 @@ export const meta = {
   name: "crawl-side-b4",
   description: "Lane B, fourth: sidekicks (an animal of the studio at every crawler's side), then the pictures of the mod page",
   phases: [
-    { title: "Sidekicks", detail: "new module: five or six species, the Pet Carrier, following and fighting, Beast Handling, HUD and tab, tests", model: 'opus' },
-    { title: "Page pictures", detail: "screenshots of every floor and feature, banner, page text with real numbers", model: 'opus' },
+    { title: "Sidekicks", detail: "new module: five or six species, the Pet Carrier, following and fighting, Beast Handling, HUD and tab, tests" },
+    { title: "Page pictures", detail: "screenshots of every floor and feature, banner, page text with real numbers" },
   ],
 }
 
@@ -28,7 +28,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

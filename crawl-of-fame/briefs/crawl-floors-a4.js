@@ -2,7 +2,7 @@ export const meta = {
   name: "crawl-floors-a4",
   description: "Lane A: floor 10 The Final Curtain with the finale (continue from the local commits)",
   phases: [
-    { title: "F10 Final Curtain", detail: "continue: balance, load, pictures of the acts and the win, credits, report, push", model: 'opus' },
+    { title: "F10 Final Curtain", detail: "continue: balance, load, pictures of the acts and the win, credits, report, push" },
   ],
 }
 
@@ -26,7 +26,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

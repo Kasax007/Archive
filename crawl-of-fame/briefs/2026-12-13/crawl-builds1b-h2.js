@@ -2,9 +2,9 @@ export const meta = {
   name: "crawl-builds1b-h2",
   description: "Lane H: builds, part 1b: hits that set up other hits, two weapon sets, ranged builds (build, 2 independent reviews, fixes)",
   phases: [
-    { title: 'Build', detail: "builds, part 1b: hits that set up other hits, two weapon sets, ranged builds", model: 'opus' },
-    { title: 'Review', detail: "independent reviews: states, combinations and two weapon sets, played by people who want more than their share, can a player plan a combination from what is on screen", model: 'opus' },
-    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence', model: 'opus' },
+    { title: 'Build', detail: "builds, part 1b: hits that set up other hits, two weapon sets, ranged builds" },
+    { title: 'Review', detail: "independent reviews: states, combinations and two weapon sets, played by people who want more than their share, can a player plan a combination from what is on screen" },
+    { title: 'Fix', detail: 'every finding reproduced and fixed, or refuted with evidence' },
   ],
 }
 
@@ -60,7 +60,7 @@ const FIX = "You are an engineer on the Minecraft mod \"Crawl of Fame\" (Fabric,
 const LENSES = [{"key": "exploits", "title": "states, combinations and two weapon sets, played by people who want more than their share", "look": "Find what is too strong or broken: states that stack past their cap, never expire, survive a death, a floor change or a set strike, or are lost by an unload in mid fight; a combination that triggers itself or another without end (wet and shock in a crowd of fifty: measure a server tick with tools/dev/load.sh); states on bosses (a freeze, a stagger or armour break that skips an act, interrupts an introduction, locks a boss for a whole fight, or ignores the resistance data: every boss of three places); states put on crawlers, sidekicks, people and vendors by a crawler's own hits or by a mate's; the room's oil and water (if ROOMS1 exists) and the spells' effects: is there really one system, or do two disagree; the set swap (items duplicated or lost by swapping during a death, a relog, a trunk screen, a drop, a full bag; a technique's cooldown skipped by swapping; the off hand's block kept while a two-hander is up; swapping faster than the stated cooldown by packet); ranged crits and attack speed (a bow that fires faster than its animation, a crossbow reloaded by swapping, thrown weapons doubled); monster traits that make a pack unbeatable for a build (a ranged crawler against a shielded swarm in a corridor); Power, the comparison and the upgrade arrow with two sets; packets trusted without checks. Then the numbers: tools/dev/balance.sh per preset at depths 1, 5 and 9 against docs/BALANCE.md. Write scratch game tests under /tmp and report what fails."}, {"key": "clarity", "title": "can a player plan a combination from what is on screen", "look": "Play three places in survival (960x540 GUI 2, 854x480 GUI 2 and a GUI of 480x270, default brightness): for every state, is its icon readable over a monster at five and at fifteen blocks, in a crowd, on the boss bar, in candlelight; does the monster itself show it; is each combination's burst unmistakable and different from the others (strips, frame by frame; a listening run for their sounds); does the Emcee's first-time line help or repeat; is the row of icons ever wider than the name plate or over another panel (tools/crawltest/scripts/hud_layers.txt); the set swap: one key, a motion that reads in first and third person, the HUD showing what is up and what waits; the Gear tab with two sets and the comparison of a sword while a bow is held: is it obvious which set a new weapon would join; the dummy's \"primed\" mode: can a player try a combination in a green room without a manual; the monster traits: does the icon on the plate tell a newcomer which tool to take. Report what a player would miss, misread or ignore, with the picture."}]
 
 phase('Build')
-const built = await agent(BUILD, { label: "BUILDS1B build", phase: 'Build', model: 'opus', effort: 'high', schema: REPORT })
+const built = await agent(BUILD, { label: "BUILDS1B build", phase: 'Build', effort: 'high', schema: REPORT })
 log(`build: ${built && built.done ? 'done' : 'NOT done'}`)
 if (!built) return { built, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }
 
@@ -69,7 +69,7 @@ const reviews = []
 for (const lens of LENSES) {
   const prompt = REVIEW.replace('__LENS__', lens.title + '. ' + lens.look)
     .replace('__DELIVERED__', 'Summary of the engineer: ' + built.summary + ' Commits: ' + built.commits + '. Tests they ran: ' + built.tests + ' Open points they named: ' + built.open_points)
-  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', model: 'opus', effort: 'high', schema: FINDINGS })
+  const r = await agent(prompt, { label: 'review: ' + lens.key, phase: 'Review', effort: 'high', schema: FINDINGS })
   reviews.push({ lens: lens.key, result: r })
   log(`review ${lens.key}: ${r ? r.findings.length + ' findings' : 'no result'}`)
 }
@@ -78,6 +78,6 @@ if (!findings.length && built.done) return { built, reviews, fixed: null, pre: t
 
 phase('Fix')
 const openNote = built.done ? '' : "THE BUILD'S OPEN POINTS (the engineer did not count the build done; settle each like a finding, with a line in the Review section: finish it, or say exactly why it cannot be done in this task): " + built.open_points + "\n\n"
-const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "BUILDS1B fixes", phase: 'Fix', model: 'opus', effort: 'high', schema: FIXED })
+const fixed = await agent(FIX.replace('__FINDINGS__', JSON.stringify(findings, null, 1)).replace('__OPEN__', openNote), { label: "BUILDS1B fixes", phase: 'Fix', effort: 'high', schema: FIXED })
 log(`fixes: ${fixed && fixed.done ? 'done' : 'NOT done'}`)
 return { built, findings, fixed, pre: typeof preFindings === 'undefined' ? null : { findings: preFindings, fixed: preFixed } }

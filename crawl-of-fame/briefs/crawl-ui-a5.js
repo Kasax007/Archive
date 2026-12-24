@@ -2,7 +2,7 @@ export const meta = {
   name: "crawl-ui-a5",
   description: "Lane A: the user interface, part 1: a modern, clean UI kit and the reference screens",
   phases: [
-    { title: "UI kit and reference screens", detail: "kit, crawler screen, HUD, shop, stash, combat numbers, old-next-to-new sheets", model: 'opus' },
+    { title: "UI kit and reference screens", detail: "kit, crawler screen, HUD, shop, stash, combat numbers, old-next-to-new sheets" },
   ],
 }
 
@@ -26,7 +26,7 @@ const TASKS = [
 const results = {}
 for (const t of TASKS) {
   phase(t.title)
-  const r = await agent(t.prompt, { label: t.title, phase: t.title, model: 'opus', effort: 'high', schema: REPORT })
+  const r = await agent(t.prompt, { label: t.title, phase: t.title, effort: 'high', schema: REPORT })
   results[t.key] = r
   log(`${t.title}: ${r && r.done ? 'done' : 'NOT done'}`)
   if (!r || !r.done) break

@@ -22,8 +22,8 @@ def make(src,dst,build=None,extra_fix=None,review=True):
             t=REV+'\n\n'+t
         else: t=GO+'\n\n'+(extra_fix+'\n\n' if extra_fix else '')+t
         L[i]='const '+n+' = '+json.dumps(t); done.add(n)
-    s='\n'.join(L); s=s.replace("model: 'opus', ","").replace(", model: 'opus'","")
-    open(O+dst,'w',encoding='utf-8').write(s); print(dst,sorted(done),'opus' in s.lower())
+    s='\n'.join(L); s=re.sub(r"model: '[^']*', ",'',s); s=re.sub(r", model: '[^']*'",'',s)
+    open(O+dst,'w',encoding='utf-8').write(s); print(dst,sorted(done),'model:' in s)
 if __name__=='__main__':
     make('/tmp/claude-0/s/559050386847/scratchpad/wf13/crawl-fightvox-a14-r16.js','a-fightvox.js',None,
       "ALSO YOURS (the lead): find out why crate_game_tests_trunks_at_the_feet_are_the_winners fails in the full set (\"trunks at the feet: 0 on tick 10\", seen 14.12.) but passes alone: something other tests do at the same time, or a fault of the crate code. Fix the cause (no retry, no longer wait).")

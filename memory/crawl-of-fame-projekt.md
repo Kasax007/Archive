@@ -1239,6 +1239,16 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     dem Kampf, Gaffer-Hinweis 83 %). Um 06:21 FIGHTVOX in den Prüfungen angehalten (`TaskStop wkma25yls`), keine
     Restprozesse, Bausperre frei. Stillstand-Bündel fertig: `crawl-of-fame/pause-2026-12-14/README.md` (Spuren,
     Entscheidungen, Fortsetzen; FIGHTVOX mit `-r16.js` und `resumeFromRunId wf_76b1c5d6-051`). Check-in-Trigger aus.
+- **24.12. 15:25 UTC: GO, volle Kraft bis Montag.** Nutzer (englisch): „Please continue on highest speed and efficiency you
+    can get. I have a free limit reset I need to use today and then we need to use the full limit until monday“. Stand beim
+    Start: Woche 0,78 (Reset Mo 28.12. 13:00 UTC), Fenster 0,13. Der kostenlose Reset geht nur in den Einstellungen auf
+    claude.ai (Usage, „Reset for free“), auch vor dem Erreichen des Limits; die Woche behält ihren Montags-Termin
+    (Hilfeseite 17007452). Ziel: Woche vor dem Reset fast leer machen, bei 100 % stehen alle Agenten.
+    **Acht Spuren gleichzeitig seit 15:28** (Bau, 2 Prüfungen, Behebungen): A FIGHTVOX (wf_76b1c5d6-051, Bau aus dem
+    Speicher), B UI2B (wf_956c41a7-7ce), C W7 The Sugar Works (wf_b694e9ca-e5f), D CREATURES1D (wf_76361c9d-31c), E BROADCAST1
+    (wf_13ec618f-111), F W5 Far Lantern (wf_e30cb2cf-d79), G W9 The Pop-Up Kingdom (wf_a53cf3a9-605), H ROOMS1B-Prüfungen
+    (wf_2c1041b7-7de). Die Skripte schreibt `briefs/lead-tools/go.py` aus den Vorlagen in `briefs/` (A:
+    `crawl-fightvox-a14-r17.js`). Neu: `golden.sh` läuft nur noch zentral bei der Leitung, nicht mehr in jeder Spur.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

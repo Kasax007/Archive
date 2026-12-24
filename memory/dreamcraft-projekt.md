@@ -1945,3 +1945,58 @@ Beschreibung der Basis: `dokumentation/01_dreamcraft.md`, Abschnitt „Schaubasi
   Server-Packs. `weekly_upload.py` bricht ab, wenn der Abschnitt fehlt. `tools/dctest/update_steps.py` spielt die Schritte auf
   einem echten Server nach (neuer Ordner und gleicher Ordner): V1.8.0 → V1.8.1 23 von 23 Prüfungen bestanden.
 - **Community-Server:** seit 12:26 UTC auf V1.8.1. Eingespielt mit `server_update.py … byhand`, ohne auf Bisects Katalog zu warten: 30 Minuten Countdown (6 Spieler online), 3 Mods getauscht, 9 Konfigurationsdateien und 5 Einstellungen geschrieben. 29 von 30 Prüfungen bestanden; der Rest waren zwei Fehlermeldungen eines eigenen Befehls, der dabei noch lief. 269 Mods, 600 Quests, 11 Korrekturen aktiv. 14 arbeiten wieder, 6 haben Spieler inzwischen selbst abgebaut. 2.576 Blöcke und 69 Figuren, 0 falsch. 156 Tiere und Bewohner, 0 falsch. 2.974 Blöcke, 0 falsch; 916 Behälter gefüllt, dazu 34 Notizen und 12 Büchlein. Neuer, geschützter Spawn seit 12:27 UTC (siehe `dokumentation/01_dreamcraft.md`).
+
+## Stand 24.12.2026 (04:30 UTC) – Schaubasis Etappe 1 und 2 live: Reparaturen, Fabrik „Autoforge“, Dauerversorgung, Tesserakt-Dock
+
+Auftrag des Nutzers vom 23.12., 17 Uhr MEZ (lange Wunschliste): Fehler der Basis beheben, alles ohne Nachlegen laufen lassen, Rüstung
+und Werkzeuge bis zur Quantum-Stufe automatisch bauen, Strom und Lager auch unterwegs. Beschreibung:
+`dokumentation/01_dreamcraft.md`, Abschnitt „Schaubasis, zweiter Teil“. Entwurf und Werkzeuge: `dreamcraft/showcase-base/`.
+
+- **Etappe 1 (23.12., 19:14 UTC):** 2.739 Blöcke. Fischerei, Pflanzenkammern, Hochofen, Solarpanels, Ladestation und 36 verborgene
+  Ladepunkte, Moos gegen gleich aussehende Blöcke, Diagonalzäune, Kisten der kleinen Insel im großen Lager.
+- **Etappe 2 (24.12., 04:13–04:18 UTC, zwei Spieler online):** vier Datenpakete, ein `/reload`, 83.261 Zellen, 0 falsch, längste
+  Verzögerung 0 s, niemand flog raus, kein Neustart. Danach vier Minuten live beobachtet: alle Maschinen haben Strom, alle Farmen liefern.
+- **Ablauf, der sich bewährt hat:** Paket hochladen (wirkungslos) → `dry` (Plan mit der Welt vergleichen, ändert nichts) → `build` →
+  nachlesen → Paketordner entfernen. Jeder Block wird nur geändert, wenn dort genau das Erwartete steht. Vorher dieselben Befehle
+  mit denselben Paketen auf einer Kopie der Welt.
+
+**Lehren (Automatisierung)**
+
+- **Raten messen, nicht ausrechnen:** Der Recycler von Tech Reborn braucht zwei Ticks je Stück (Fortschritt und Abschluss), nicht einen.
+  Die Fabrik machte deshalb 1.400 statt 2.800 Einheiten Materie pro Stunde. Zweite Reihe gebaut, gemessen 2.580 bis 2.820.
+- **Tom's Storage, Gedächtnis:** Ein Kabelnetz merkt sich seine Kabel vom ersten Blick. Teile in noch nicht geladenen Chunks fehlen, bis
+  dort ein Verbinder selbst sucht. In jeden solchen Chunk gehört ein Verbinder (`fixkit.pulse()`). Je Netz nur ein `inventory_connector`.
+- **Tom's Storage, Reihenfolge:** höchste Priorität zuerst, innerhalb einer Stufe zufällig je Serverstart. Schubladen mit Void-Upgrade
+  vernichten Überschuss; was das Lager behalten soll, braucht deshalb die höhere Priorität. `filing_cabinet` fasst nur *eine* Sorte.
+  Terminals schauen mit `facing` zum Kabel. Neue Kabel ohne `strict` und alle in einem Tick setzen.
+- **Storage Drawers:** Bei gleichem Rang entscheidet die Position (erst y, dann z, dann x), wer zuerst bekommt. So kommen in der Fabrik
+  Rüstung und Werkzeuge vor den Interdimensional SUs an die Reihe, ganz ohne Redstone. `Lock:3b` = Fächer behalten ihre Sorte, leere
+  nehmen nichts Neues. Zum Balanced Fill Upgrade gibt es eine Korrektur in Quest Icons 1.3.16 (`drawer_balance_loop`).
+- **Vorrangschaltung:** Ein `level_emitter` schaltet die Leitungen zu den alten Hallen ab, solange zu wenig Materie da ist. Die Fabrik
+  bedient dadurch zuerst sich selbst.
+- **Easy Mob Farm:** vier Verbesserungsplätze. Dreimal Beute bringt dreimal so viel wie dreimal Tempo. Beute, die einen Spieler
+  verlangt (Blaze Rods, Wither-Schädel), fällt nur mit der Schwert-Verbesserung; Phantome und der Drache brauchen keine.
+- **Tesserakt:** kein Puffer, beide Seiten müssen geladen sein. Kanäle stehen in Dateien, die nur beim Weltstart gelesen werden, also
+  im Menü des Blocks anlegen. Einstellungen im Blockspeicher unter `data:{…}`. Das Dock steht im immer geladenen Lagerkeller.
+- **QuarryPlus** schiebt Items und Flüssigkeiten selbst in Nachbarblöcke und lädt beim Arbeiten den eigenen Chunk. Ein Tesserakt im
+  *selben* Chunk reicht also, ohne dass jemand da ist. Per Befehl gesetzt braucht der Block `maxEnergy`.
+- **Energized Power:** Einstellungen im Blockspeicher sind flache Schlüssel mit Punkt (`"recipe.id"`). **Hochöfen von Tech Reborn:** sich
+  berührende Gehäuse zählen als *ein* Körper, eine Lücke lassen.
+- **Ledger** protokolliert `fill` und `setblock`, nicht `clone`. Zählungen mit `fill … air` hatten 4,4 Millionen Einträge erzeugt; sie sind
+  gelöscht, und Einträge älter als 30 Tage verfallen ab dem nächsten Neustart.
+- **Block-Tags in Datenpaketen** dürfen keine IDs der Mods Diagonal Fences/Windows/Walls, Visual Workbench, Easy Anvils und Easy Magic
+  enthalten: Diese Mods tauschen Blöcke beim Laden, der Tag wird ungültig.
+- **Dauerhaft geladene Chunks nie mit `forceload remove` anfassen**, ohne die Liste vorher zu sichern. Ein Lesewerkzeug hatte einen Chunk der
+  Harvest Isle entladen (vom 23.12., 19:17 bis 24.12., 02:32 UTC); seither liest nur noch ein Werkzeug, das die Liste vorher und
+  nachher vergleicht.
+- **`pause-when-empty-seconds=60`:** Ist niemand da, steht die Spielzeit, und Funktionen mit `schedule` laufen nicht weiter.
+- **Panel:** nur Textdateien, unter 1 MB je Datei. Die Endless Sea reicht nur von y 0 bis 255.
+- **Eigene Hilfsspieler** (Testserver): Forge Config API Port erwartet einen Eintrag, der nur beim echten Anmelden entsteht; der Testspieler
+  darf die Kanäle `*:config_file` nicht melden.
+
+**Herkunft von Fehlern, die ich selbst gemacht habe**
+
+- **Superior-Armor-Vorlage fehlte seit V1.7.0:** Beim Entfernen der RPG-Rüstung aus den Kisten flog die Gruppe `tier_5_armors` heraus. Sie
+  enthält aber gar keine Rüstung, sondern die Schmiedevorlage und acht Kristalle. Korrigiert in ff986c6 (Modpack), Test: 17 Vorlagen in 300
+  End-City-Kisten. **Merke:** vor dem Entfernen den Inhalt eines Tags ansehen; zu jedem Quest-Gegenstand gehört ein Test, dass man ihn
+  bekommt. `rpg_series/tag_cache.json` muss im Pack liegen, sonst löst der erste Start einer neuen Installation keine Beutegruppe auf.

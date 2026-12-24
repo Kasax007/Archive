@@ -2546,3 +2546,132 @@ Servers gelesen, damit nichts von Spielern überbaut wird. Die betroffenen Weltd
   Sekunden Countdown, 124 Sekunden Bauzeit, längster Aussetzer 2,1 Sekunden, niemand flog vom Server, kein Neustart. 8.400 Blöcke
   nachgelesen, keiner falsch. Tickzeit davor 30–36 ms, danach 31–33 ms. Ledger war für die Dauer des Baus stumm geschaltet
   (sonst stünde jeder gesetzte Block in seiner Datenbank).
+
+### Schaubasis, zweiter Teil: Reparaturen und die Fabrik „Autoforge“ (23. und 24.12.2026)
+
+Nach dem Einbau hat der Nutzer die Basis durchgesehen und eine lange Wunschliste geschickt. Ziel: alles läuft von allein, niemand
+muss etwas nachlegen, und die Basis baut selbst die besten Sachen. Beides ist live: Etappe 1 (Reparaturen) seit dem 23.12.,
+19:14 UTC, Etappe 2 (Fabrik und Versorgung) seit dem 24.12., 04:18 UTC. Beide Male bei laufendem Betrieb, ohne Neustart.
+
+**Etappe 1, Reparaturen (2.739 Blöcke):** Die Fischerei steht jetzt am Wasser (720 Fänge je Stunde und Station), die Pflanzenkammern haben
+Wasser, der Hochofen der Ember Forge hat genug Strom, die Solarpanels der Villa hängen am Netz, vier Panels liegen nicht mehr im Meer.
+Moosblöcke sind durch gleich aussehende ersetzt, damit Schleichen sie nicht mehr ausbreitet. Diagonalzäune und Scheiben verbinden sich.
+Die Kisten der kleinen Starter-Insel gehören zum großen Lager. Eine leere Quantum-Rüstung lädt an der Station in rund einer Minute, überall
+sonst in der Basis in etwa vier Minuten.
+
+**Etappe 2, die Fabrik:** eine eigene Insel nördlich der Tech Isle mit 211 Maschinen, 452 Schubladen und 32 Mob-Farmen im Keller. Sie macht aus
+endlosem Wasser rund 2.800 Einheiten UU-Materie je Stunde (gemessen), daraus Stein, Holz, Erze und Metalle, und baut daraus Nano- und
+Quantum-Rüstung, Werkzeuge, Quantum Solar Panels, Tesserakte und Interdimensional SUs. Redstone, Diamanten, Gold, Smaragde, Glowstone und
+Schleim liefern die Mob-Farmen.
+
+**Dreizehn Schritte bis zur Quantum-Rüstung**
+
+1. **Wasser wird Materie:** Frostmaschinen machen aus endlosem Wasser Schneebälle, Recycler daraus Schrott. 30 Schrott ergeben im
+   Matter Fabricator eine UU-Materie. Nebenan entstehen Diamond Dust, Emerald Dust und Synthetic Redstone Crystals.
+2. **Materie wird Rohstoff:** Werkbänke machen aus Materie Stein, Clay, TNT, Titanium Dust, Platinum Dust und Raw Tungsten.
+   Zentrifuge und Elektrolyseur holen Helium aus Glowstone und Beryllium aus Smaragdstaub.
+3. **Erze ohne Mine:** Materie und Stein ergeben Erz: Eisen, Zinn, Silber, Kupfer, Kohle, Lapis, Iridium. Die ersten Barren sind
+   Platinum, Tungsten und Titanium.
+4. **Mahlen:** Grinder verdoppeln die Erze. Der Industrial Grinder holt Raw Iridium heraus, der Assembler baut Energy Crystals.
+5. **Schmelzen:** Eisen, Zinn, Silber, Kupfer und Iridium werden Barren. Aus Clay entsteht Silizium, aus Lapis Lazurite Dust, aus
+   Kohle Coal Dust.
+6. **Legierungen und Platten:** Electrum aus Gold und Silber, dazu Bronze und Refined Iron. Pressen machen Platten, aus Zinn werden
+   leere Zellen, mit Helium werden sie zu Coolant Cells.
+7. **Einfache Bauteile:** Electronic Circuit, Electrum Plate, Neutron Reflector, Mixed Metal Ingot und Steel.
+8. **Bessere Bauteile:** Advanced Circuit, Data Storage Core, Thick Neutron Reflector, Advanced Alloy und glühender Tungstensteel.
+9. **Industriestufe:** Industrial Circuit und Iridium Neutron Reflector. Der Vacuum Freezer kühlt den Tungstensteel ab.
+10. **Speicherkristalle:** Lapotron Crystal, Data Storage Chip, Tungstensteel Plate und Iridium Alloy Ingot.
+11. **Pressen mit TNT:** Der Implosion Compressor macht die Iridium Alloy Plate. Dazu kommt der Energy Flow Chip.
+12. **Supraleiter:** Aus Coolant Cells, Tungsten, Iridium Alloy Plate und Energy Flow Chip wird der Superconductor.
+13. **Die Rüstung:** Vier Werkbänke setzen Quantum Helmet, Chestplate, Leggings und Boots zusammen und legen sie in die Schublade.
+
+**Was ein Stück kostet** (UU-Materie, dazu Beute der Mob-Farmen)
+
+| Fertiges Teil | UU-Materie | Dazu |
+| --- | ---: | --- |
+| Ganze Quantum-Rüstung | 1.331 | 24 Diamanten, 85 Smaragde, 36 Gold, 656 Redstone, 96 Glowstone Dust |
+| Ganze Nano-Rüstung | 247 | 12 Diamanten, 2 Gold, 384 Redstone |
+| Omni Tool | 93 | 8 Diamanten, 1 Schleimball |
+| Industrial Drill, Chainsaw oder Jackhammer | 195 | 6 Diamanten, 3 Gold, 48 Glowstone Dust, 42 Redstone |
+| Nanosaber | 59 | 4 Diamanten, 2 Gold, 64 Redstone |
+| Quantum Solar Panel | 527 | 24 Diamanten, 16 Gold |
+| Tesseract | 28 | 9 Diamanten |
+| Interdimensional SU | 11.334 | 556 Diamanten, 512 Gold, 16.640 Redstone |
+
+**Was dauerhaft entsteht** (Fabrik: Höchstwert, wenn nur das gebaut wird; Mob-Farmen: Durchschnitt)
+
+| Was | Je Stunde | Woher |
+| --- | --- | --- |
+| Iron, Copper, Tin, Silver, Lead Ingot | je bis 1.400 | Fabrik: Materie und Stein werden Erz, gemahlen und geschmolzen |
+| Iron Ingot (zusätzlich) | rund 1.500 | Golem-Farmen auf Tech Isle und im Fabrikkeller |
+| Gold Ingot | rund 240 | Piglin-Beast-Farmen und Zombified Piglins |
+| Diamond | rund 300 | vier Summoner-Farmen |
+| Emerald | rund 65 | zwei Evoker-Farmen |
+| Redstone | rund 1.700 | acht Hexen-Farmen |
+| Redstone Ore | bis 500 | Fabrik: Materie und Stein, versorgt die Erzmühle |
+| Lapis Lazuli, Coal | über 1.000 | Fabrik: Erz aus Materie, gemahlen |
+| Chromium Ingot | bis 350 | Fabrik: Chrome Dust aus Materie, dann Blast Furnace |
+| Nickel, Invar Ingot | 64 und 190 | Fabrik: Nickel aus Raw Iron in der Zentrifuge, Invar mit Eisen |
+| Platinum Ingot | bis 420 | Fabrik: Platinum Dust aus Materie |
+| Iridium Ingot | bis 300 | Fabrik: Iridium-Erz aus Materie, Industrial Grinder |
+| Titanium, Tungsten, Aluminum Ingot | 350 bis 520 | Fabrik: aus Materie, dann Blast Furnace |
+| Steel, Tungstensteel, Electrum, Bronze | 150 bis 1.400 | Fabrik: Legierungsöfen und Blast Furnaces |
+| Holz in neun Sorten: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Crimson, Warped | bis 1.800 | Fabrik: Materie und Sägespäne |
+| Bretter, Stöcke, Holzkohle | laufend | Sägewerk und Öfen auf Tech Isle, gefüttert aus der Fabrik |
+| Cobblestone, Stone, Gravel, Sand, Flint, Glass, Clay | bis 2.000 | Fabrik: Stein aus Materie, dann Brecher |
+| Obsidian, TNT, Ender Pearl, Sea Lantern | 500 bis 700 | Fabrik: direkt aus Materie |
+| Raw Uranium, Ruby Ore, Sapphire Ore | bis 420 | Materie-Galerie unter der Fabrik |
+| Netherite Scrap, Ancient Debris | rund 150 und 80 | Piglin Beast, Blackstone Golem und Enderwarthog |
+| Nether Star | rund 15 bis 25 | Wither-Farm |
+| Dragon’s Breath | rund 75 | Ender-Dragon-Farm, selten auch Elytra und Dragon Egg |
+| Bottle o’ Enchanting | rund 15 | Phantom-Farm |
+| Wither Skeleton Skull | rund 80 | Soul-Reaper-Farm |
+| Totem of Undying | rund 125 | zwei Evoker-Farmen |
+| Breeze Rod | rund 100 | Breeze-Farm |
+| Glowstone Dust, Sugar, Glass Bottle | je rund 200 | acht Hexen-Farmen |
+| Books | rund 300 | vier Summoner-Farmen |
+| Amethyst Shard, Tuff | rund 80 und 150 | Golem-Farmen im Fabrikkeller |
+| Froglights | rund 25 | Magma-Cube-Farm mit Froschkatalysatoren |
+| Prismarine, Sponge, Trident Shard | rund 150, 60 und 20 | Elder-Guardian- und Guardian-Farmen |
+| Arcane, Fire, Frost, Healing Runes | aus Vorrat, füllt nach | Materie-Galerie: Cobblestone mit Perle, Blaze Powder, Eis oder Gold Nugget |
+| Bones, Leather, Wool, Fleisch, Federn, Schleim, Perlen | je 50 bis 500 | dreißig ältere Mob-Farmen |
+| Ghast Tear, Shulker Shell, Phantom Membrane | 50 bis 90 | ältere Mob-Farmen und Phantom-Farm |
+| Fisch und Angelfunde | 720 Fänge je Station | drei Fishing Stations |
+| Weizen, Gemüse, Beeren, Baumwolle | laufend | Felder auf Harvest Isle, Greenhouse Controller erntet |
+| Melonen, Kürbis, Zuckerrohr, Kaktus, Kelp, Pilze, Chorus Fruit, Nether Wart, Blumen | je 50 bis 150 | Growth Chambers in der Fabrik und auf Harvest Isle |
+| Ice, Packed Ice, Blue Ice | bis 1.200 | Wasser und Frostmaschinen, Blue Ice im Vacuum Freezer auf Tech Isle |
+| Deuterium, Tritium, Helium-3, Helium-Plasma | deckt den Verbrauch | Fabrik und Fusion II, Brennstoff für beide Reaktoren |
+| Lava, Hydrogen, Coal, Charcoal für Generatoren | deckt den Verbrauch | Fabrik |
+
+**So hängen die älteren Hallen daran**
+
+- **Sägewerk:** bekommt Holz aus der Fabrik statt aus dem Startvorrat
+- **Erzmühle:** bekommt Redstone Ore aus der Fabrik
+- **Voltage Hall:** bekommt Gold, Kupfer, Zinn, Eisen, Sand, Holz und Amethyst
+- **Generatoren:** bekommen Coal, Charcoal, Lava, Hydrogen und Helium-Plasma. Nur Diesel und Oil sind Vorrat, der reicht bei
+  Dauerbetrieb über ein Jahr.
+- **Fusionsreaktor:** bekommt Deuterium und Tritium aus der Fabrik. Der Vorrat allein reicht schon rund 155 Tage.
+- **Implosion Compressor:** bekommt TNT, Packed Ice und Diamond Dust
+
+**Was es nicht endlos gibt** (davon liegt nur ein Startvorrat im Lager)
+
+- Echo Shards, Trial Keys, Ominous Trial Keys: gibt es nur in Kisten und Vaults
+- Mob-Köpfe außer Wither Skeleton: lassen sich nicht farmen
+- Lightning Runes und Soul Runes: haben kein Rezept
+- Quartz, Netherrack, End Stone, Basalt, Red Sand: hier lohnt sich ein Steinbruch
+- Holzstämme mit Rinde und Blätter, Cherry und Pale Oak: die Fabrik macht Wood-Blöcke, keine Logs
+- Korallen, Myzel, Podzol, Milch, Äpfel, Schallplatten: nur Startbestand
+
+**Unterwegs:** Für Strom genügt eine Interdimensional SU, sie gehört nur dem Besitzer. Für Lager, Strom und Tanks zusammen steht im Lagerkeller das
+„Tesseract Dock“. Im Test bekam ein Steinbruch weit draußen darüber Strom und schickte rund 4.000 Blöcke und 1.900 Eimer Wasser ins
+Lager, ohne dass jemand dort war. Der Tesserakt muss im selben Chunk stehen wie der Steinbruch.
+
+**Ehrlich dazugesagt**
+
+- Der erste Vorrat stammt nicht aus den Maschinen: Fertigteile (acht je Rüstungsteil und Werkzeug, je 64 Solar Panels, Tesserakte und SUs) und
+  24 Vorratsschubladen wurden beim Einbau einmal gefüllt. Ab dann füllt sich alles selbst.
+- Die Fabrik arbeitet, solange jemand in der Nähe ist; das spart Rechenzeit. Mit vollen Lagern kostet sie rund 2 ms je Tick.
+- Holt man sehr viel auf einmal, bestimmt die Materie das Tempo. Rüstung und Werkzeuge kommen dann vor den Interdimensional SUs dran.
+
+**Prüfungen:** acht Testläufe auf einer Kopie der Welt, zwei Rundgänge mit dem echten Spiel-Client (auch nach einem Neustart), eine
+Generalprobe des Einbaus mit denselben Paketen. Live 83.261 Zellen, keine falsch, 24 bis 27 ms je Tick mit zwei Spielern.

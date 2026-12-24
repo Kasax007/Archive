@@ -1,0 +1,6 @@
+#!/bin/sh
+# qadopt <lane> <name> <pid> <log or output folder>: let qwait know a run that was started without q
+D=/home/user/ref/runs/$1; mkdir -p "$D"; rm -f "$D/$2.done"; echo "$3" > "$D/$2.pid"
+printf 'adopted %s: %s (output: %s)\n' "$(date -u +%H:%M:%S)" "$(tr '\0' ' ' < /proc/$3/cmdline | cut -c1-300)" "$4" > "$D/$2.cmd"
+setsid nohup sh -c 'tail --pid="$1" -f /dev/null; echo "ended at $(date -u +%H:%M:%S)" > "$0.done"' "$D/$2" "$3" > /dev/null 2>&1 < /dev/null &
+echo "adopted $2"

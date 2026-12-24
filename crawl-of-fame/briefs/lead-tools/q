@@ -1,0 +1,10 @@
+#!/bin/sh
+# q <lane> <name> <command...>: start a run that outlives you, from your checkout; variables in front of q are passed on.
+# Output: /home/user/ref/runs/<lane>/<name>.log; at its end <name>.done holds the exit code and the time.
+[ $# -ge 3 ] || { sed -n 2,3p "$0"; exit 1; }
+D=/home/user/ref/runs/$1; N=$2; shift 2; mkdir -p "$D"
+[ -e "$D/$N.pid" ] && [ ! -e "$D/$N.done" ] && kill -0 "$(cat "$D/$N.pid")" 2>/dev/null && { echo "$N is still queued or running: take another name"; exit 1; }
+rm -f "$D/$N.done" "$D/$N.pid"
+printf '%s in %s: %s\n' "$(date -u '+%d.%m. %H:%M:%S')" "$PWD" "$*" > "$D/$N.cmd"
+setsid nohup sh -c 'n=$0; echo $$ > "$n.pid"; "$@" > "$n.log" 2>&1; echo "exit $? at $(date -u +%H:%M:%S)" > "$n.done"' "$D/$N" "$@" > /dev/null 2>&1 < /dev/null &
+echo "queued $N; log $D/$N.log"

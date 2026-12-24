@@ -1270,6 +1270,17 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Zwei-Spieler-Tests allein). Spur G hat ihn auch vorgeschlagen; ein Agent kann das nicht freigeben. **Entscheidung:** nach
     dem Reset mit einem Platz nur 4–5 Spuren gleichzeitig (das Limit, nicht die Zeit begrenzt bis Montag); volle Spieltests
     und golden.sh nur noch zentral bei der Leitung.
+- **24.12. 17:08–17:25 UTC: Umbau auf Staffel-Betrieb.** Fenster 0,96 bei Woche 0,89; ein Fenster sind heute rund 37 Mio.
+    Einheiten (nicht 47,5). Rund 70 % davon war Warten: Jedes Aufwachen nach fünf Minuten lädt 150.000–250.000 Token neu.
+    Deshalb A, B, C, D, E, F, G angehalten (alles eingecheckt, H läuft weiter) und die Skripte umgebaut
+    (`lead-tools/relay.py`): Ein Ingenieur arbeitet in **Etappen**, startet Läufe mit `/home/user/ref/q` (abgekoppelt, Ausgabe in
+    `/home/user/ref/runs/<spur>/`), schreibt eine Übergabe (`BUILD.md`, `FIX.md`, `REVIEW-<linse>.md` dort) und hört auf; ein
+    winziger Agent wartet mit `qwait`; dann macht ein frischer weiter. Beide Prüfer lesen gleichzeitig. Volle Spieltests und
+    golden.sh nur noch zentral. `sim.js` prüft ein Skript mit Attrappen, `watch.py` schätzt das Fenster aus den Protokollen.
+    **Kniff:** Läufe überleben das Anhalten einer Spur, wenn man vorher die Hüll-Shell beendet (`kill -9` der Shell, der Lauf
+    hängt dann an Prozess 1); mit `qadopt` kennt `qwait` sie trotzdem.
+    **Neue Spuren I (ROOMS2A, Bonusrunden) und J (BUILDS1B, Treffer-Kombinationen)** in `/home/user/wt/i` und `/j`. Start aller
+    neun Staffeln um 17:40 UTC (neues Fenster).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

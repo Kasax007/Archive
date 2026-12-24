@@ -1,0 +1,13 @@
+#!/bin/bash
+# qwait <lane> [name...]: waits up to ten minutes for these runs (without names: all of the lane's); QWAIT=0 only asks
+D=/home/user/ref/runs/$1; shift; names=("$@")
+[ ${#names[@]} -gt 0 ] || names=($(ls "$D" 2>/dev/null | sed -n 's/\.cmd$//p'))
+end=$((SECONDS + ${QWAIT:-590}))
+state() { [ -e "$D/$1.done" ] && return 0; [ -e "$D/$1.cmd" ] || return 0; kill -0 "$(cat "$D/$1.pid" 2>/dev/null)" 2>/dev/null && return 1; sleep 2; [ -e "$D/$1.done" ] || echo "died without an end at $(date -u +%H:%M:%S)" > "$D/$1.done"; }
+while :; do
+	open=(); for n in "${names[@]}"; do state "$n" || open+=("$n"); done
+	[ ${#open[@]} = 0 ] || [ $SECONDS -ge $end ] && break
+	sleep 5
+done
+for n in "${names[@]}"; do echo "$n: $(cat "$D/$n.done" 2>/dev/null || { [ -e "$D/$n.cmd" ] && echo "not done yet"; } || echo "no such run")"; done
+[ ${#open[@]} = 0 ] && echo "ALL DONE" || echo "STILL WAITING for ${open[*]} ($(pgrep -xc flock) runs in the lock's queue, $(date -u +%H:%M))"

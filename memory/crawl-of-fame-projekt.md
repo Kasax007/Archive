@@ -1281,6 +1281,11 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     hängt dann an Prozess 1); mit `qadopt` kennt `qwait` sie trotzdem.
     **Neue Spuren I (ROOMS2A, Bonusrunden) und J (BUILDS1B, Treffer-Kombinationen)** in `/home/user/wt/i` und `/j`. Start aller
     neun Staffeln um 17:40 UTC (neues Fenster).
+- **24.12. 17:26 UTC: Der Nutzer hat den kostenlosen Reset genutzt** („Limit was reached but now reset please continue“). Woche und
+    Fenster stehen auf 0; die Woche endet weiter am Mo 28.12. 13:00 UTC, das Fenster um 22:20 UTC. Ziel: das ganze Limit bis
+    Montag nutzen (rund 7,3 Fenster zu 37 Mio. Einheiten). Alle neun Staffeln laufen seit 17:27 UTC (Laufnummern in
+    `lead-tools/runs.json`), H (ROOMS1B) noch in der alten Art bis zum Ende seines Bau-Schritts. Der zweite Testplatz bleibt aus:
+    Warten kostet jetzt fast nichts, die Frage an den Nutzer ist damit erledigt.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

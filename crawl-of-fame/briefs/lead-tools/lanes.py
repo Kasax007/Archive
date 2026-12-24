@@ -1,35 +1,31 @@
-# one line per running lane agent: context, output, last text, last tool; then git state of the lanes
-import json,glob,os,subprocess,time
+# lanes.py: every lane's running agents (label, age of the last entry, context, output so far) and its git state
+import json,glob,os,time,subprocess
 J='/root/.claude/projects/-home-user/e2686f39-d632-56d3-aa9e-a2a2f832009c/subagents/workflows/'
-R={'A':'wf_76b1c5d6-051','B':'wf_956c41a7-7ce','C':'wf_b694e9ca-e5f','D':'wf_76361c9d-31c','E':'wf_13ec618f-111','F':'wf_e30cb2cf-d79','G':'wf_a53cf3a9-605','H':'wf_2c1041b7-7de'}
-try: R.update(json.load(open(os.path.dirname(os.path.abspath(__file__))+'/runs.json')))
-except FileNotFoundError: pass
-now=time.time()
-for k,r in sorted(R.items()):
-    d=J+r+'/'; res=0
-    if os.path.exists(d+'journal.jsonl'): res=sum('"type":"result"' in l for l in open(d+'journal.jsonl'))
-    for n in sorted(glob.glob(d+'agent-*.jsonl'),key=os.path.getmtime):
-        age=now-os.path.getmtime(n)
-        if age>1500: continue
-        out=0;last=None;txt='';tool='';lab=''
-        try: lab=json.load(open(n.replace('.jsonl','.meta.json'))).get('description','')
-        except Exception: pass
-        for l in open(n):
+R=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/runs.json')); now=time.time()
+sh=lambda c: subprocess.run(c,shell=True,capture_output=True,text=True).stdout.strip()
+print(time.strftime('%H:%M:%S',time.gmtime()))
+for lane,run in sorted(R.items()):
+    started,done={},set(); order=[]
+    try: L=[json.loads(l) for l in open(J+run+'/journal.jsonl')]
+    except Exception: L=[]
+    for e in L:
+        if e.get('type')=='started': started[e['agentId']]=(e.get('label') or '','')
+        elif e.get('type')=='result': done.add(e.get('agentId'))
+    live=[a for a in started if a not in done]; w='/home/user/wt/'+lane.lower()
+    g=sh(f"git -C {w} rev-list --left-right --count origin/claude/determined-edison-xwiksi...HEAD").split() or ['?','?']
+    print(f"{lane} results {len(done)} | git ahead {g[1]} behind {g[0]} dirty {sh(f'git -C {w} status --short | wc -l')} | {sh(f'git -C {w} log -1 --format=%h\\ %cd\\ %s --date=format:%H:%M')[:90]}")
+    for a in live[-3:]:
+        p=J+run+'/agent-'+a+'.jsonl'
+        if not os.path.exists(p): continue
+        ctx=out=calls=0; txt=''
+        for l in open(p):
             try: j=json.loads(l)
             except Exception: continue
             m=j.get('message') or {}
-            if not isinstance(m,dict): continue
-            u=m.get('usage')
-            if u: last=u; out+=u.get('output_tokens',0)
-            if isinstance(m.get('content'),list) and j.get('type')=='assistant':
+            u=m.get('usage') if isinstance(m,dict) else None
+            if u: ctx=u.get('input_tokens',0)+u.get('cache_read_input_tokens',0)+u.get('cache_creation_input_tokens',0); out+=u.get('output_tokens',0)
+            if j.get('type')=='assistant' and isinstance(m.get('content'),list):
                 for b in m['content']:
-                    if b.get('type')=='text': txt=b['text']
-                    if b.get('type')=='tool_use': tool=(b['input'].get('description') or b['input'].get('file_path') or b['name'])
-        ctx=sum((last or {}).get(x,0) for x in('input_tokens','cache_read_input_tokens','cache_creation_input_tokens'))
-        print('%s res=%d %s age=%ds ctx=%dk out=%dk | %s | TOOL %s'%(k,res,lab[:22],age,ctx/1000,out/1000,txt[-170:].replace('\n',' '),str(tool)[:80]))
-def g(l,*a): return subprocess.run(['git','-C','/home/user/wt/'+l,*a],capture_output=True,text=True).stdout.strip()
-subprocess.run(['git','-C','/home/user/dungeon-crawler-steve','fetch','-q','origin','claude/determined-edison-xwiksi'])
-O='origin/claude/determined-edison-xwiksi'
-print('origin',g('a','log','-1','--format=%h %cd %s','--date=format:%H:%M',O)[:110])
-for l in 'abcdefgh':
-    print(l,'ahead',g(l,'rev-list','--count',O+'..HEAD'),'behind',g(l,'rev-list','--count','HEAD..'+O),'dirty',len(g(l,'status','--short').split('\n')) if g(l,'status','--short') else 0,'|',g(l,'log','-1','--format=%h %cd %s','--date=format:%d.%m. %H:%M')[:95])
+                    if b.get('type')=='text' and b['text'].strip(): txt=b['text'].strip().replace('\n',' ')
+                    calls+=b.get('type')=='tool_use'
+        print(f"    {started[a][0]:32.32} age {now-os.path.getmtime(p):4.0f}s ctx {ctx//1000}k out {out//1000}k calls {calls} | {txt[:110]}")

@@ -2,7 +2,7 @@
 import json,glob,sys,time,os,datetime
 N=float(sys.argv[1]) if len(sys.argv)>1 else 25
 P='/root/.claude/projects/-home-user/e2686f39-d632-56d3-aa9e-a2a2f832009c'
-R={'wf_76b1c5d6-051':'A','wf_956c41a7-7ce':'B','wf_b694e9ca-e5f':'C','wf_76361c9d-31c':'D','wf_13ec618f-111':'E','wf_e30cb2cf-d79':'F','wf_a53cf3a9-605':'G','wf_2c1041b7-7de':'H'}
+R={v:k for k,v in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/runs.json')).items()}
 now=time.time(); rows=[]
 def scan(p,name):
     seen={}

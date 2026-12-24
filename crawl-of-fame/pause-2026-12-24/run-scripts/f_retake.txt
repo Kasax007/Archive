@@ -1,0 +1,270 @@
+# W5: one run for all pictures of the Far Lantern: tour, stages at eye height, props, person in trouble, board, rule in play
+# Run: CT_TIMEOUT=2400 tools/crawltest/run.sh tools/crawltest/scripts/all_w5.txt <out>
+world crawlw5
+wait 40
+cmd gamemode survival @p
+pcmd crawl start
+settle 20
+pcmd crawl season set 5 far_lantern
+pcmd crawl floor 5
+settle 20
+wait 25 render
+shot w5_card
+cmd gamemode spectator @p
+hud off
+wait 20
+pcmd crawl look corridor 2
+settle 10
+wait 20 render
+shot w5_corridor
+pcmd crawl look combat 0 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look00
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look00b
+pcmd crawl look combat 1 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look01
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look01b
+pcmd crawl look combat 2 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look02
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look02b
+pcmd crawl look combat 3 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look03
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look03b
+pcmd crawl look combat 4 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look04
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look04b
+pcmd crawl look combat 5 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look05
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look05b
+pcmd crawl look combat 6 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look06
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look06b
+pcmd crawl look combat 7 1
+pcmd tp @s ~ ~2 ~ ~ 18
+settle 10
+wait 20 render
+shot w5_look07
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^1 ^9 ~ 12
+wait 12 render
+shot w5_look07b
+pcmd crawl look room boss 1
+pcmd tp @s ~ ~3 ~ ~ 20
+settle 10
+wait 20 render
+shot w5_boss1
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^0 ^11 ~ 12
+wait 12 render
+shot w5_boss1b
+cmd execute as Crawler at @s run tp @s ~ ~4 ~ ~ 25
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_boss1_t45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~-90 25
+wait 12 render
+shot w5_boss1_t-45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_boss1_t90
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^2 ^14 ~ 0
+wait 12 render
+shot w5_boss1_c
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~90 0
+wait 12 render
+shot w5_boss1_d
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~180 0
+wait 12 render
+shot w5_boss1_e
+pcmd crawl look room boss 2
+pcmd tp @s ~ ~3 ~ ~ 20
+settle 10
+wait 20 render
+shot w5_boss2
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^0 ^11 ~ 12
+wait 12 render
+shot w5_boss2b
+cmd execute as Crawler at @s run tp @s ~ ~4 ~ ~ 25
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_boss2_t45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~-90 25
+wait 12 render
+shot w5_boss2_t-45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_boss2_t90
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^2 ^14 ~ 0
+wait 12 render
+shot w5_boss2_c
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~90 0
+wait 12 render
+shot w5_boss2_d
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~180 0
+wait 12 render
+shot w5_boss2_e
+pcmd crawl look room boss 3
+pcmd tp @s ~ ~3 ~ ~ 20
+settle 10
+wait 20 render
+shot w5_boss3
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^0 ^11 ~ 12
+wait 12 render
+shot w5_boss3b
+cmd execute as Crawler at @s run tp @s ~ ~4 ~ ~ 25
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_boss3_t45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~-90 25
+wait 12 render
+shot w5_boss3_t-45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_boss3_t90
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^2 ^14 ~ 0
+wait 12 render
+shot w5_boss3_c
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~90 0
+wait 12 render
+shot w5_boss3_d
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~180 0
+wait 12 render
+shot w5_boss3_e
+pcmd crawl look room zone_boss 1
+pcmd tp @s ~ ~3 ~ ~ 20
+settle 10
+wait 20 render
+shot w5_zone
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^0 ^11 ~ 12
+wait 12 render
+shot w5_zoneb
+cmd execute as Crawler at @s run tp @s ~ ~4 ~ ~ 25
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_zone_t45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~-90 25
+wait 12 render
+shot w5_zone_t-45
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^ ^0 ~45 25
+wait 12 render
+shot w5_zone_t90
+cmd execute as Crawler at @s rotated ~ 0 run tp @s ^ ^2 ^14 ~ 0
+wait 12 render
+shot w5_zone_c
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~90 0
+wait 12 render
+shot w5_zone_d
+cmd execute as Crawler at @s run tp @s ~ ~ ~ ~180 0
+wait 12 render
+shot w5_zone_e
+world crawlw5play
+size 960 540
+gui 2
+wait 40
+cmd gamemode survival @p
+pcmd crawl start
+settle 20
+pcmd crawl season set 5 far_lantern
+pcmd crawl floor 5
+settle 5
+pace 60 250
+cmd effect give @p minecraft:resistance 900 4 true
+cmd effect give @p minecraft:regeneration 900 4 true
+pcmd crawl spot lantern_console 2
+settle 10
+pace 40 250
+pcmd kill @e[type=!minecraft:player,distance=..60]
+pcmd crawl spot lantern_console 2
+pace 10 250
+cmd execute as Crawler at @s run tp @s ^3 ^ ^4 ~ 6
+pcmd summon crawloffame:cargo_loader ^1 ^ ^7
+pcmd summon crawloffame:deck_scrubber ^-2 ^ ^6
+pcmd summon crawloffame:deck_scrubber ^3 ^ ^6
+pace 5 250
+cmd execute as @e[type=!minecraft:player,distance=..12] run data merge entity @s {NoAI:1b}
+pcmd crawl lantern gravity normal
+pace 40 250
+shot w5_play_normal
+pcmd crawl lantern gravity low
+pace 60 250
+shot w5_play_low
+pcmd crawl lantern gravity off
+cmd execute as @e[type=!minecraft:player,distance=..14] run data merge entity @s {NoAI:0b}
+pace 60 250
+shot w5_play_off
+pace 40 250
+shot w5_play_off2
+pcmd kill @e[type=!minecraft:player,distance=..60]
+pcmd crawl lantern gravity normal
+size 1280 720
+hud off
+cmd clear @p
+pcmd crawl setpiece go tool_pod
+settle 3
+pcmd kill @e[type=!minecraft:player,distance=..40]
+wait 20 render
+shot w5_prop_tool_pod
+pcmd crawl setpiece go sample_fridge
+settle 3
+pcmd kill @e[type=!minecraft:player,distance=..40]
+wait 20 render
+shot w5_prop_sample_fridge
+pcmd crawl setpiece go ration_dispenser
+settle 3
+pcmd kill @e[type=!minecraft:player,distance=..40]
+wait 20 render
+shot w5_prop_ration_dispenser
+pcmd crawl setpiece go mag_locker
+settle 3
+pcmd kill @e[type=!minecraft:player,distance=..40]
+wait 20 render
+shot w5_prop_mag_locker
+pcmd crawl setpiece rescue go 0
+settle 5
+wait 40
+pcmd crawl setpiece rescue go 0
+settle 3
+pcmd kill @e[type=!minecraft:player,type=!crawloffame:captive,type=!minecraft:item_display,distance=..40]
+wait 30 render
+shot w5_rescue_before
+pcmd crawl setpiece rescue free 0
+wait 6 render
+shot w5_rescue_freed
+wait 60 render
+shot w5_rescue_leaving
+pcmd crawl setpiece bounty board
+settle 3
+wait 20 render
+shot w5_board

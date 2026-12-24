@@ -1,0 +1,6 @@
+src/client/java/net/kasax/crawl/client/item/DrawProperty.java
+src/gametest/java/net/kasax/crawl/test/RangedGameTests.java
+src/main/java/net/kasax/crawl/item/Shots.java
+src/main/java/net/kasax/crawl/item/mixin/CrossbowItemMixin.java
+tools/crawltest/scripts/builds1b_boss.txt
+tools/crawltest/scripts/builds1b_states.txt

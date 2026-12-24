@@ -1,0 +1,8 @@
+ff878f30 24.12. 17:07 W5: one picture script instead of six
+917df198 24.12. 17:07 Far Lantern: the long window clears its pilasters, helm and light square on the bridge, light tubes and one-way lanes in engineering, lighter gunmetal, brighter ways into the coolant hold
+51af7d13 24.12. 17:07 W5 report: props, person, board, looks
+6d3d0b1a 24.12. 17:07 Far Lantern: vacuum has its own damage type (the dish softens it), kinds without eyes or ears, places doc
+8038d4e3 24.12. 17:07 WIP: one picture script, the Captain's surname is her own (a camera operator is a Marsh)
+2d4bb7a8 24.12. 17:07 WIP: Far Lantern: calmer decks, the view with the ringed world, cryo bay, fuller looks and stages, own props, a person in trouble, a board
+45e76299 24.12. 17:07 Far Lantern: a new place (look, cast, rule Gravity, people, uniques, dishes, achievements, tests)
+334cd467 24.12. 17:07 Arcade Zero: a dark score board shows its dim lamps in the district's colour (no black squares in Player One's title screen)

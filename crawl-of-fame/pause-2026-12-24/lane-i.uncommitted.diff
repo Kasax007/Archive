@@ -1,0 +1,232 @@
+diff --git a/src/main/java/net/kasax/crawl/run/FloorState.java b/src/main/java/net/kasax/crawl/run/FloorState.java
+index 7f6454eb..23fd05fe 100644
+--- a/src/main/java/net/kasax/crawl/run/FloorState.java
++++ b/src/main/java/net/kasax/crawl/run/FloorState.java
+@@ -47,6 +47,11 @@ public final class FloorState {
+ 	 * whose blocks exist; null for older saves.
+ 	 */
+ 	public @Nullable Boolean casting;
++	/**
++	 * The games of the floor's bonus rounds as drawn when it opened (ids of {@code world.BonusRooms}), saved because the
++	 * plan is built with them; empty for floors saved before bonus rounds existed (their blocks have none).
++	 */
++	public final java.util.List<String> bonus = new java.util.ArrayList<>();
+ 
+ 	public FloorState(int number, int total) {
+ 		this.number = number;
+@@ -81,6 +86,7 @@ public final class FloorState {
+ 		if (!extra.isEmpty()) t.put("extra", extra.copy());
+ 		if (place != null) Places.Place.CODEC.encodeStart(NbtOps.INSTANCE, place).result().ifPresent(p -> t.put("place", p));
+ 		if (casting != null) t.putBoolean("casting", casting);
++		if (!bonus.isEmpty()) t.putString("bonus", String.join(",", bonus));
+ 		return t;
+ 	}
+ 
+@@ -99,6 +105,7 @@ public final class FloorState {
+ 		t.getCompound("extra").ifPresent(e -> f.extra.merge(e));
+ 		if (t.get("place") != null) f.place = Places.Place.CODEC.parse(NbtOps.INSTANCE, t.get("place")).result().orElse(null);
+ 		if (t.contains("casting")) f.casting = t.getBooleanOr("casting", false);
++		for (String id : t.getStringOr("bonus", "").split(",")) if (!id.isEmpty()) f.bonus.add(id);
+ 		return f;
+ 	}
+ }
+diff --git a/src/main/java/net/kasax/crawl/run/RunConfig.java b/src/main/java/net/kasax/crawl/run/RunConfig.java
+index cd217a19..658bcb7e 100644
+--- a/src/main/java/net/kasax/crawl/run/RunConfig.java
++++ b/src/main/java/net/kasax/crawl/run/RunConfig.java
+@@ -64,6 +64,10 @@ public final class RunConfig {
+ 	public boolean sidekicks = true;
+ 	/** The first floor on which the Pet Carrier hands out sidekicks (module sidekick). */
+ 	public int sidekickFromFloor = 2;
++	/** Bonus rounds (module games): rooms where the show plays a game. False: floors opened from now on have none. */
++	public boolean bonusRounds = true;
++	/** Bonus rounds on a small floor (depth 1), a medium one (depth 2) and a large one (from depth 3). */
++	public int bonusRoundsSmall = 2, bonusRoundsMedium = 3, bonusRoundsLarge = 4;
+ 	/** Module canteen: green rooms of two tiles or more are canteens with a cook from this depth on (0: never). */
+ 	public int canteenFromFloor = 2;
+ 	/**
+@@ -118,6 +122,9 @@ public final class RunConfig {
+ 		cashOutFromFloor = Math.max(1, cashOutFromFloor);
+ 		sponsorsFromFloor = Math.max(1, sponsorsFromFloor);
+ 		sponsorFans = Math.max(0, sponsorFans);
++		bonusRoundsSmall = Math.clamp(bonusRoundsSmall, 0, 4);
++		bonusRoundsMedium = Math.clamp(bonusRoundsMedium, 0, 5);
++		bonusRoundsLarge = Math.clamp(bonusRoundsLarge, 0, 6);
+ 		interviewFansPerFloor = Math.max(0, interviewFansPerFloor);
+ 		if (seasonOrder == null || seasonOrder.isBlank()) seasonOrder = "random";
+ 		stashSlots = Math.clamp((stashSlots + 8) / 9 * 9, 54, 1080);
+diff --git a/src/main/java/net/kasax/crawl/run/RunFlow.java b/src/main/java/net/kasax/crawl/run/RunFlow.java
+index ea2c52ea..7d396ef5 100644
+--- a/src/main/java/net/kasax/crawl/run/RunFlow.java
++++ b/src/main/java/net/kasax/crawl/run/RunFlow.java
+@@ -111,7 +111,7 @@ public final class RunFlow {
+ 		// a floor built with the old Casting Office room (before ORIGIN1): its stairs keep holding unsigned crawlers
+ 		if (Boolean.TRUE.equals(f.casting) && (run.castingFrom == 0 || run.castingFrom > f.number)) run.castingFrom = f.number;
+ 		if (f.place == null) f.place = Places.get(run.place(f.number));
+-		Plans.open(run.slot, f.number, run.floorSeed(f.number), f.place, f.casting);
++		Plans.open(run.slot, f.number, run.floorSeed(f.number), f.place, f.casting, f.bonus);
+ 	}
+ 
+ 	/** Deletes the region, entity and poi files of every cell of a slot (region x = STRIDE * slot). */
+@@ -275,7 +275,8 @@ public final class RunFlow {
+ 		f.place = place;
+ 		// the Casting Office is no room of a plan any more: it opens in the green rooms after the first district boss
+ 		f.casting = false;
+-		Plans.open(run.slot, floor, run.floorSeed(floor), place, false);
++		f.bonus.addAll(net.kasax.crawl.world.BonusRooms.DRAW.draw(run.seed, floor, place.finale()));
++		Plans.open(run.slot, floor, run.floorSeed(floor), place, false, f.bonus);
+ 		run.floors.put(floor, f);
+ 		return true;
+ 	}
+diff --git a/src/main/java/net/kasax/crawl/world/Plans.java b/src/main/java/net/kasax/crawl/world/Plans.java
+index da4c9f86..678dd180 100644
+--- a/src/main/java/net/kasax/crawl/world/Plans.java
++++ b/src/main/java/net/kasax/crawl/world/Plans.java
+@@ -53,9 +53,26 @@ public final class Plans {
+ 		open(slot, floor, seed, place, place == null ? "" : place.id(), casting);
+ 	}
+ 
++	/** {@link #open(int, int, long, Places.Place, boolean)} with the floor's bonus rounds (ids of {@link BonusRooms}). */
++	public static void open(int slot, int floor, long seed, Places.@org.jetbrains.annotations.Nullable Place place, boolean casting,
++							java.util.List<String> bonus) {
++		open(slot, floor, seed, place, place == null ? "" : place.id(), casting, bonus);
++	}
++
+ 	private static void open(int slot, int floor, long seed, Places.@org.jetbrains.annotations.Nullable Place place, String id, boolean casting) {
++		open(slot, floor, seed, place, id, casting, java.util.List.of());
++	}
++
++	private static void open(int slot, int floor, long seed, Places.@org.jetbrains.annotations.Nullable Place place, String id, boolean casting,
++							 java.util.List<String> bonus) {
+ 		PLANS.compute(key(slot, floor), (k, old) -> old != null && old.seed == seed && old.id.equals(id) && old.casting == casting
+-				&& (old.place == null) == (place == null) ? old : new Entry(floor, seed, place, id, casting));
++				&& old.bonus.equals(bonus) && (old.place == null) == (place == null) ? old : new Entry(floor, seed, place, id, casting, bonus));
++	}
++
++	/** The games of a floor's bonus rounds (a bonus room's {@code bonus} is the index). */
++	public static java.util.List<String> bonus(int slot, int floor) {
++		Entry e = PLANS.get(key(slot, floor));
++		return e == null ? java.util.List.of() : e.bonus;
+ 	}
+ 
+ 	/** The place of a floor instance (its plan must be open), or null. */
+@@ -97,21 +114,28 @@ public final class Plans {
+ 		final Places.@org.jetbrains.annotations.Nullable Place place;
+ 		final String id;
+ 		final boolean casting;
++		final java.util.List<String> bonus;
+ 		private volatile FloorLayout layout;
+ 
+-		Entry(int floor, long seed, Places.@org.jetbrains.annotations.Nullable Place place, String id, boolean casting) {
++		Entry(int floor, long seed, Places.@org.jetbrains.annotations.Nullable Place place, String id, boolean casting,
++			  java.util.List<String> bonus) {
+ 			this.floor = floor;
+ 			this.seed = seed;
+ 			this.place = place;
+ 			this.id = id;
+ 			this.casting = casting;
++			this.bonus = java.util.List.copyOf(bonus);
+ 		}
+ 
+ 		FloorLayout layout() {
+ 			FloorLayout l = layout;
+ 			if (l != null || place == null) return l;
+ 			synchronized (this) {
+-				if (layout == null) layout = LayoutGenerator.generate(seed, Places.params(place, floor, casting ? floor : -1));
++				if (layout == null) {
++					net.kasax.crawl.layout.LayoutParams p = Places.params(place, floor, casting ? floor : -1);
++					p.bonus = BonusRooms.footprints(bonus);
++					layout = LayoutGenerator.generate(seed, p);
++				}
+ 				return layout;
+ 			}
+ 		}
+diff --git a/src/main/java/net/kasax/crawl/world/paint/Painters.java b/src/main/java/net/kasax/crawl/world/paint/Painters.java
+index 9faff9ab..5d511943 100644
+--- a/src/main/java/net/kasax/crawl/world/paint/Painters.java
++++ b/src/main/java/net/kasax/crawl/world/paint/Painters.java
+@@ -34,6 +34,7 @@ public final class Painters {
+ 		register(RoomType.NPC, RoomPainters::inhabitant);
+ 		register(RoomType.OBJECTIVE, RoomPainters::objective);
+ 		register(RoomType.EXIT, RoomPainters::exit);
++		register(RoomType.BONUS, net.kasax.crawl.world.BonusRooms::paint);
+ 	}
+ 
+ 	private Painters() {
+@@ -49,7 +50,31 @@ public final class Painters {
+ 	}
+ 
+ 	public static RoomPainter get(RoomType type) {
+-		return PAINTERS.get(type);
++		return BARE.get() ? NOTHING : PAINTERS.get(type);
++	}
++
++	private static final RoomPainter NOTHING = (ctx, c) -> {
++	};
++	/** Set while a place dresses a bare room: the general painters its painter calls first draw nothing. */
++	private static final ThreadLocal<Boolean> BARE = ThreadLocal.withInitial(() -> false);
++
++	/**
++	 * Dresses a bonus round's room as the place's own: the places that restyle their rooms do it in the painters they
++	 * register for the small special rooms ({@link #registerThemed}: the general painter first, then the restyle), so the
++	 * painter of the shrine (else the vault's, the inhabitant's) runs here with the general part drawing nothing. A place
++	 * may register a painter for {@link RoomType#BONUS} itself instead; then only that one runs.
++	 */
++	private static void dressBare(Map<RoomType, RoomPainter> themed, RoomContext ctx, Canvas canvas) {
++		if (themed == null) return;
++		RoomPainter own = themed.get(RoomType.BONUS);
++		for (RoomType t : new RoomType[]{RoomType.SHRINE, RoomType.VAULT, RoomType.NPC}) if (own == null) own = themed.get(t);
++		if (own == null) return;
++		BARE.set(true);
++		try {
++			own.paint(ctx, canvas);
++		} finally {
++			BARE.set(false);
++		}
+ 	}
+ 
+ 	/**
+@@ -63,6 +88,7 @@ public final class Painters {
+ 			case ZONE_BOSS, FLOOR_BOSS -> 13;
+ 			case COMBAT -> t <= 1 ? base : t == 2 ? base + 2 + (int) (room.seed & 1) : t <= 4 ? base + 4 : t <= 6 ? base + 5 : base + 6;
+ 			case SECRET, SHRINE -> base;
++			case BONUS -> base + 2;
+ 			default -> t <= 1 ? base : t <= 2 ? base + 1 : base + 2;
+ 		};
+ 	}
+@@ -71,6 +97,12 @@ public final class Painters {
+ 	public static void paint(RoomContext ctx, Canvas canvas) {
+ 		Shell.room(ctx, canvas);
+ 		Map<RoomType, RoomPainter> themed = THEMED.get(ctx.theme.id());
++		if (ctx.room.type == RoomType.BONUS) {
++			// the place's room first, then the show's set carried into it
++			dressBare(themed, ctx, canvas);
++			PAINTERS.get(RoomType.BONUS).paint(ctx, canvas);
++			return;
++		}
+ 		RoomPainter painter = themed != null && themed.containsKey(ctx.room.type) ? themed.get(ctx.room.type) : PAINTERS.get(ctx.room.type);
+ 		if (painter != null) painter.paint(ctx, canvas);
+ 		TrapSites.room(ctx, canvas);
+diff --git a/src/main/java/net/kasax/crawl/world/paint/Shell.java b/src/main/java/net/kasax/crawl/world/paint/Shell.java
+index 3b9dc9de..c492315d 100644
+--- a/src/main/java/net/kasax/crawl/world/paint/Shell.java
++++ b/src/main/java/net/kasax/crawl/world/paint/Shell.java
+@@ -67,7 +67,8 @@ public final class Shell {
+ 
+ 	/** Combat rooms light themselves (pools on what matters, see {@link Hall}); the shell lights the others. */
+ 	public static boolean lightsByPainter(RoomContext ctx) {
+-		return ctx.room.type == net.kasax.crawl.layout.RoomType.COMBAT || ctx.room.type.isBoss();
++		return ctx.room.type == net.kasax.crawl.layout.RoomType.COMBAT || ctx.room.type.isBoss()
++				|| ctx.room.type == net.kasax.crawl.layout.RoomType.BONUS;
+ 	}
+ 
+ 	/** A lamp on a chain: the lamp at y, the chain up to (not including) the ceiling at ceilY. */
+@@ -219,7 +220,7 @@ public final class Shell {
+ 				c.fill(x, walk, z, x, top, z, d.pilaster());
+ 				int fx = f.x(u, 1), fz = f.z(u, 1);
+ 				// halls light their pilasters sparingly (every third), so walls have darker stretches
+-				boolean lamp = !dim(ctx) && (!lightsByPainter(ctx) || Math.floorMod(u, 3) == 0);
++				boolean lamp = !dim(ctx) && (!lightsByPainter(ctx) || Math.floorMod(u, 3) == 0 || ctx.room.type == net.kasax.crawl.layout.RoomType.BONUS);
+ 				if (lamp) c.set(fx, walk + 3, fz, d.lamp().setValue(FixtureBlock.FACING, f.forward()));
+ 			}
+ 		}

@@ -1,0 +1,11 @@
+387e316a 24.12. 16:27 Broadcast: a running order is cut to its weight on the wire; the tests build a real cast of two
+4c756891 24.12. 16:04 Broadcast: the lang file loses what the tables no longer have
+a723164f 24.12. 16:04 Broadcast: drawn emblems for the cards without a monster, the report
+f4e39d1f 24.12. 15:56 Broadcast: portraits with a clock and an id of their own, card and board layouts, frame measurement
+9191acfc 24.12. 15:51 Broadcast: the anchor at her desk, the cold open in two shots, the picture painted in call order, the screen opens the monitor's page
+e04be197 24.12. 15:44 Broadcast: rescues and bounties as moments, the board counts fans, kills and damage in turn, long captions turn pages, the ticker crawls
+b1900407 24.12. 15:32 Broadcast: commands for looking (go, extra, on/off), crawltest scripts, sheets, listening checks, docs (WIP)
+7d4e26c1 24.12. 15:32 Broadcast: game tests; a run's end takes its rooms off air by slot (WIP)
+a69ff342 24.12. 15:30 Broadcast: the screen's model and pictures, its idents, its texts and the anchor's script (WIP)
+a3bce0ac 24.12. 15:30 Broadcast: the big screen's picture, its sound and its option (client, WIP)
+56ee96d1 24.12. 15:30 Broadcast: the record of a run, the running order and the green rooms on air (server)

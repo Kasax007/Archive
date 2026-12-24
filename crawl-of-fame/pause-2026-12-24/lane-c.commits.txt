@@ -1,0 +1,7 @@
+5ea8134e 24.12. 17:31 W7: own icons for the Shift Whistle, the Gold Molar and the two meters
+1317a0f8 24.12. 17:30 W7: Gumdrops throw up whoever comes down on them
+98b1352e 24.12. 17:27 W7 wip: report, scripts, spawn spots
+858d4665 24.12. 17:27 W7 wip: screen haze of rush and crash, tells, sim counters, rule damage tag
+b0415974 24.12. 17:27 W7 wip: Sugar Works content (uniques, people, achievements, dishes, props, rescue, bounty board, voice scripts), game tests, crawltest scripts
+fd465f4e 24.12. 17:27 W7 wip: Sugar Works cast (Java, art, clips), rule Rush and Crash, sounds, texts
+bcb0cf50 24.12. 17:27 W7 wip: Sugar Works blocks, art, theme, painters, looks, stages, place, biome

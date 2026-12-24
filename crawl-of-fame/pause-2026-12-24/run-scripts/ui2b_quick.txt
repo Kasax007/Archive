@@ -1,0 +1,853 @@
+# UI2B: the last screens on the UI kit at six sizes (written by tools/crawltest/gen_ui2b_tour.py: edit that).
+# a = 1280x720 GUI 2, b = 1280x720 GUI 3, c = 1920x1080 GUI 3, d = 854x480 GUI 2, e = 1280x720 GUI 4,
+# f = 2560x1440 with the automatic GUI scale.
+world crawlui2b
+wait 40
+cmd gamemode survival @p
+cmd gamerule immediate_respawn true
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+# ---- part 2B: the last screens on the kit
+# third person in tight places: walking backwards into a gate, then to the end of a corridor
+pcmd effect give @s minecraft:night_vision 6000 0 true
+pcmd item replace entity @s armor.chest with minecraft:iron_chestplate
+pcmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+pcmd tp @s ~ 120 ~ 180 8
+pcmd execute align xyz run fill ~-3 119 ~-9 ~3 126 ~5 minecraft:air
+pcmd execute align xyz run fill ~-3 119 ~-9 ~3 119 ~5 minecraft:stone_bricks
+pcmd execute align xyz run fill ~-2 120 ~5 ~2 124 ~5 crawloffame:set_gate
+pcmd execute align xyz run tp @s ~0.5 120 ~0.5 180 8
+wait 20 render
+third on
+wait 5 render
+press back
+strip third_gate 14 2
+release back
+wait 10 render
+shot third_gate_end
+hold forward 14
+wait 6 render
+shot third_gate_free_again
+third off
+pcmd tp @s ~ 120 ~ 180 8
+pcmd execute align xyz run fill ~-3 119 ~-9 ~3 126 ~5 minecraft:air
+pcmd execute align xyz run fill ~-3 119 ~-9 ~3 119 ~5 minecraft:stone_bricks
+pcmd execute align xyz run fill ~-2 120 ~5 ~2 124 ~5 minecraft:stone_bricks
+pcmd execute align xyz run fill ~-2 120 ~-9 ~-2 122 ~5 minecraft:stone_bricks
+pcmd execute align xyz run fill ~2 120 ~-9 ~2 122 ~5 minecraft:stone_bricks
+pcmd execute align xyz run fill ~-2 123 ~-9 ~2 123 ~5 minecraft:stone_bricks
+pcmd execute align xyz run tp @s ~0.5 120 ~0.5 180 8
+wait 20 render
+third on
+wait 5 render
+press back
+strip third_corridor 14 2
+release back
+wait 10 render
+shot third_corridor_end
+hold forward 14
+wait 6 render
+shot third_corridor_free_again
+third off
+pcmd clear @s
+# an earlier season for the board and the credits
+pcmd crawl start
+settle 10
+pcmd crawl show fans 2600
+pcmd crawl leave
+wait 120 render
+esc
+wait 20
+esc
+pcmd crawl start
+settle 10
+pcmd crawl floor 4
+settle 10
+wait 160 render
+pcmd effect give @s minecraft:resistance 6000 4 true
+pcmd crawltest train two_handed 3000
+pcmd crawltest train one_handed 1500
+pcmd crawl show stat style.melee 60
+pcmd crawl show stat style.bomb 30
+pcmd crawl show stat style.ranged 14
+pcmd crawl show stat applause 30
+pcmd crawl show fans 1200
+check in a run | execute if entity @p[gamemode=adventure]
+# the Casting Desk and the Makeover Chair
+pcmd crawl casting open role force
+wait 30 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_role_cards
+uihover sign[0]
+wait 6 render
+shot a_role_hover
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_role_cards
+uihover sign[0]
+wait 6 render
+shot d_role_hover
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+uifield sign[0]
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_role_confirm
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_role_confirm
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+esc
+pcmd crawl casting sign role stunt_double
+settle 3
+pcmd crawl casting open role force
+wait 20 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_role_signed
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_role_signed
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 5
+pcmd crawl casting open makeover force
+wait 30 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_makeover_cards
+uihover sign[0]
+wait 6 render
+shot a_makeover_hover
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_makeover_cards
+uihover sign[0]
+wait 6 render
+shot d_makeover_hover
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+uifield sign[0]
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_makeover_confirm
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_makeover_confirm
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+esc
+pcmd crawl casting sign makeover foam_giant
+settle 3
+pcmd crawl casting open makeover force
+wait 20 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_makeover_signed
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_makeover_signed
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 5
+# the sidekick: the offers, the question, the HUD line, the tab
+pcmd crawl spot pet.carrier
+settle 5
+pcmd crawl sidekick offers
+wait 30 render
+ui card(1)
+wait 10 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_sidekick_offers
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_sidekick_offers
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+uifield take
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_sidekick_confirm
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_sidekick_confirm
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+esc
+wait 4
+pcmd crawl sidekick take cue_card_crow Cameo
+wait 160 render
+# spells, quests, a sponsor: the tabs
+pcmd crawl magic learn flash_in_the_pan 3
+pcmd crawl magic learn freeze_frame 2
+pcmd crawl magic learn arc_light 4
+pcmd crawl magic learn intermission 1
+pcmd crawl magic learn body_double 2
+pcmd crawl npc quest pip_paparazzi start
+pcmd crawl npc quest barnaby_set start
+pcmd crawl npc quest rosalind_popcorn start
+pcmd crawl show sponsor offers
+wait 20 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_sponsor_offers
+uihover sign[0]
+wait 6 render
+shot a_sponsor_hover
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_sponsor_offers
+uihover sign[0]
+wait 6 render
+shot d_sponsor_hover
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+uifield sign[0]
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_sponsor_confirm
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_sponsor_confirm
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+esc
+pcmd crawl show sponsor sign kaboodle
+wait 20
+pcmd crawl show stat style.bomb 8
+pcmd crawl show stat style.multi 3
+wait 160 render
+pcmd crawl sponsor
+wait 20 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_sponsor_contract
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_sponsor_contract
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+size 1280 720
+gui 2
+cursor 1 1
+wait 12 render
+shot a_hud_quests_sidekick
+size 854 480
+gui 2
+cursor 1 1
+wait 12 render
+shot d_hud_quests_sidekick
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+keyc c
+wait 6
+tab role
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_role
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_role
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+tab gear
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_gear
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_gear
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+tab spells
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_spells
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_spells
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+tab sidekick
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_sidekick
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_sidekick
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+tab sponsor
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_sponsor
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_sponsor
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+tab quests
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_quests
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_quests
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+tab season
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_season
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_season
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+tab credits
+wait 8 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_tab_credits
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_tab_credits
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 4
+# the map
+pcmd crawl map route 40
+settle 10
+pcmd crawl map reveal district 2
+wait 160 render
+keyc m
+wait 12 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_map
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_map
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+cursor 502 374
+scroll 1
+wait 2
+scroll 1
+wait 6 render
+shot a_map_close
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_map_hover
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_map_hover
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+uihover waypoint
+wait 6 render
+shot a_map_tool_hover
+esc
+# rules: meters, a cycle, chips, the shrine
+pcmd crawl rules meter nerves 62
+pcmd crawl rules meter cold 40
+pcmd crawl rules cycle rehearsal
+pcmd crawl rules mod spotlight
+wait 30 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 4 render
+shot a_hud_rules
+size 854 480
+gui 2
+cursor 1 1
+wait 4 render
+shot d_hud_rules
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+pcmd crawl spot shrine
+settle 5
+pcmd crawl rules use
+wait 14 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_shrine
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_shrine
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 5
+# people: a dialogue, an interview
+pcmd crawl npc place
+pcmd crawl spot vendor
+settle 5
+pcmd tp @s ~ ~ ~ ~ -3
+wait 30 render
+use
+wait 90 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_dialogue
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_dialogue
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 5
+pcmd crawl show interview
+wait 90 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_interview
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_interview
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+keyc 30
+wait 50 render
+keyc 30
+wait 50 render
+keyc 30
+wait 50 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_interview_outro
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_interview_outro
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 5
+# the monitor, a letter, the board, the credits
+pcmd crawl spot green.board
+settle 5
+use
+wait 14 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_monitor
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_monitor
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+pcmd clear @s
+pcmd crawl show letter 5
+slot 1
+pcmd tp @s ~ ~ ~ ~180 0
+wait 5
+use
+wait 14 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_letter
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_letter
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 4
+pcmd crawl fame
+wait 14 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_fame
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_fame
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+pcmd crawl credits
+wait 160 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 4 render
+shot a_credits
+size 854 480
+gui 2
+cursor 1 1
+wait 4 render
+shot d_credits
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 4
+# the unboxing show
+pcmd clear @s
+pcmd crawl item crate crawler copper
+pcmd crawl item crate boss iron
+pcmd crawl item crate award gold
+pcmd crawl item crate fan_mail diamond
+pcmd crawl item crate finale starlight 3
+pcmd tp @s ~ ~ ~ 0 25
+pcmd setblock ~ ~ ~2 crawloffame:unboxing_booth[facing=north]
+wait 20 render
+slot 9
+face block crawloffame:unboxing_booth
+use
+wait 14 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_unboxing_idle
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_unboxing_idle
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+uifield open
+wait 16 render
+shot a_unboxing_shake
+wait 6 render
+shot a_unboxing_reveal
+wait 60 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_unboxing_result
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_unboxing_result
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+uifield done
+wait 6
+uifield all
+wait 30 render
+shot a_unboxing_all_running
+uifield skip
+wait 16 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 6 render
+shot a_unboxing_all_result
+size 854 480
+gui 2
+cursor 1 1
+wait 6 render
+shot d_unboxing_all_result
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+wait 5
+# a potion on its cooldown in the hotbar
+pcmd clear @s
+pcmd give @s crawloffame:small_healing_potion 3
+pcmd damage @s 4
+slot 1
+wait 5
+hold use 45
+wait 10 render
+size 1280 720
+gui 2
+cursor 1 1
+wait 2 render
+shot a_hud_potion_cooldown
+size 854 480
+gui 2
+cursor 1 1
+wait 2 render
+shot d_hud_potion_cooldown
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+# the tooltips of the mod's other items, in the inventory (the slots of the hotbar)
+pcmd clear @s
+pcmd give @s crawloffame:small_healing_potion
+pcmd give @s crawloffame:firecracker_bundle
+pcmd give @s crawloffame:continue_token
+pcmd crawl item unique loaded_dice
+pcmd give @s crawloffame:fan_letter
+pcmd crawl item unique understory_bloom
+pcmd crawl magic scroll icebreaker 4
+pcmd crawl magic tome cue_the_pyro
+wait 10
+keyc e
+wait 10 render
+size 1280 720
+gui 2
+wait 4 render
+cursor 496 494
+wait 4 render
+shot a_tip_small_healing_potion
+cursor 532 494
+wait 4 render
+shot a_tip_firecracker_bundle
+cursor 568 494
+wait 4 render
+shot a_tip_continue_token
+cursor 604 494
+wait 4 render
+shot a_tip_dice
+cursor 640 494
+wait 4 render
+shot a_tip_fan_letter
+cursor 676 494
+wait 4 render
+shot a_tip_bloom
+cursor 712 494
+wait 4 render
+shot a_tip_scroll
+cursor 748 494
+wait 4 render
+shot a_tip_tome
+size 854 480
+gui 2
+wait 4 render
+cursor 282 374
+wait 4 render
+shot d_tip_small_healing_potion
+cursor 318 374
+wait 4 render
+shot d_tip_firecracker_bundle
+cursor 354 374
+wait 4 render
+shot d_tip_continue_token
+cursor 390 374
+wait 4 render
+shot d_tip_dice
+cursor 426 374
+wait 4 render
+shot d_tip_fan_letter
+cursor 462 374
+wait 4 render
+shot d_tip_bloom
+cursor 498 374
+wait 4 render
+shot d_tip_scroll
+cursor 534 374
+wait 4 render
+shot d_tip_tome
+size 1280 720
+gui 2
+cursor 1 1
+wait 2
+esc
+pcmd crawl leave
+wait 60 render
+esc
+wait 10
+esc
+checks

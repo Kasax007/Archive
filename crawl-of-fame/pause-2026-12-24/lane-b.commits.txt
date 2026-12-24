@@ -1,0 +1,7 @@
+f4a880b4 24.12. 17:13 UI2B wip: the text field counts whole characters
+af8bef39 24.12. 17:13 UI2B wip: quest tracker clears the effect icons, the map's legend is as wide as its words
+c1ac1899 24.12. 17:13 UI2B wip: report draft, trinkets in the tour
+8d1a7493 24.12. 17:13 UI2B wip: every named trinket has a picture of its own instead of a tinted locket or ring
+40b1c90e 24.12. 17:13 UI2B wip: fixes after the first pictures (map fits what is drawn, letter ruled under its words, credits in two columns, season scrolls)
+5cfdbd52 24.12. 17:13 UI2B wip: tour, docs, golden and pixel scripts on the new widgets
+59f05db0 24.12. 17:13 UI2B wip: the remaining screens and HUD parts on the kit, one icon language, the old profile.Ui helper and its sprites gone

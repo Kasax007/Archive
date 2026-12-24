@@ -1,0 +1,3 @@
+9f6c4990 24.12. 16:43 A faction without its wind-up cry yet cries its attack
+b2b21d4a 24.12. 16:42 FIGHTVOX review: the recording checks the crawlers' own sounds, warnings apart, pumping by the logged gains, a line's recording to its end, Voice 0 and a pause; the trunk tests give each winner a loaded home of their own
+91c48965 24.12. 16:42 FIGHTVOX review: every warning is a tell (events of their own for borrowed sounds and heavy wind-ups, checked by check.py); the fight steps back a ramp before the voice, not for a cue or a dialogue; the crawlers' own sounds -6 dB; nothing steps back at Voice 0; the voices' clock stands in a pause

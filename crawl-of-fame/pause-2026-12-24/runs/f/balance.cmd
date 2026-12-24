@@ -1,0 +1,1 @@
+adopted 17:16:38: /bin/sh tools/dev/balance.sh 1@far_lantern:3:dungeon:the_deckwarden,1@far_lantern:3:dungeon:captain_marsh,1@far_lantern:3:dungeon:the_anchorling,1@far_lantern:3:dungeon:lantern_core,5@far_lantern:19:dungeon:the_deckwarden,5@far_lantern:19:dungeon:captain_marsh,5@far_lantern:19:dungeon:the_anchorling (output: /tmp/f_bal.log)

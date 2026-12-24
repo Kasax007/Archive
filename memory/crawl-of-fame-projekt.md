@@ -1295,6 +1295,12 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     (Bremse bei 0,70 des Fensters, weckt die Leitung bei 0,90). Schlanker Agententyp `crawl-engineer` liegt in
     `/root/.claude/agents` und im Archiv; er gilt erst nach einem Neustart der Sitzung (dann `agentType` testen).
     **Vorbereitet: Spur K, LOOK1** (`briefs/LOOK1.txt`: jedes Bild der Tour ansehen, das Spiel verbessern, Tour als ein Befehl).
+- **PAUSE seit 24.12. 17:45 UTC (Wunsch des Nutzers: „Pause for now“).** Nichts von selbst wieder starten. Alle zehn Spuren sind
+    angehalten, 19 wartende Testläufe eingefroren, Wecker und Rekorder aus. Woche 3 %, Fenster 19 % (17:47 UTC). Stand jeder
+    Spur, Sicherung der lokalen Arbeit und die Schritte zum Weitermachen: `crawl-of-fame/pause-2026-12-24/README.md`.
+    Zuerst danach: die Funde der Prüfung von ROOMS1B (verlorener Rettungsschlüssel, Uhr und Angriffe bei Rettungen, Steckbrief).
+    Rechnung: Der Rest der Woche braucht rund sieben Fenster, also etwa 32–36 Stunden. Wird bis Samstagabend fortgesetzt, reicht
+    die Zeit noch, um das Limit bis Mo 28.12. 13:00 UTC zu verbrauchen.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

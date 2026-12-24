@@ -1,0 +1,17 @@
+src/main/java/net/kasax/crawl/games/BoardEntity.java
+src/main/java/net/kasax/crawl/games/CardEntity.java
+src/main/java/net/kasax/crawl/games/DeskEntity.java
+src/main/java/net/kasax/crawl/games/GalleryRound.java
+src/main/java/net/kasax/crawl/games/GameBlocks.java
+src/main/java/net/kasax/crawl/games/GameDef.java
+src/main/java/net/kasax/crawl/games/GameLog.java
+src/main/java/net/kasax/crawl/games/GameSets.java
+src/main/java/net/kasax/crawl/games/Games.java
+src/main/java/net/kasax/crawl/games/HotSeatRound.java
+src/main/java/net/kasax/crawl/games/LightsRound.java
+src/main/java/net/kasax/crawl/games/MarksRound.java
+src/main/java/net/kasax/crawl/games/PlinthEntity.java
+src/main/java/net/kasax/crawl/games/Round.java
+src/main/java/net/kasax/crawl/games/Stage.java
+src/main/java/net/kasax/crawl/games/StandRound.java
+src/main/java/net/kasax/crawl/world/BonusRooms.java

@@ -1,0 +1,23 @@
+2ccabd81 24.12. 17:10 The Second Unit Director's clapper weighs 1.3 (first fight in his own arena: 518 % at depth 4, over the zone boss band of 225-375 %)
+2b872a1c 24.12. 17:09 Backlot deaths end on the floor, not in it: the hound and the shutterbug sank out of sight, the bobblehead's head rolled under the floor; death_floor.py measures it for every kind
+a481c30a 24.12. 17:09 Shutterbug: the dish dips, comes up on its stem and swells to twice its size facing the crawler before the flash (it lay on its back and could not be seen)
+81381c2b 24.12. 17:09 Backlot: shapes of their own against the later places too (balloon, signboard, foam hand, flash dish, tour flag aloft); raised arms go up beside the head, not behind it; silhouette_overlap.py knows the tomb, the arcade, the toy chest and the Idol Steps
+f950fd59 24.12. 17:09 CREATURES1D wip: report draft
+e2bf5301 24.12. 17:09 Fight script: the background artist faces the crawler and is found out by a step into his four blocks, checked inside his fifteen-tick clip
+bbb43c83 24.12. 17:09 Mister Exclusive's camera back at 1.4: at 2.0 his fights cost the same (he keeps his distance)
+a2e16bbb 24.12. 17:09 Backlot bosses' blows weighed: Mister Exclusive's camera 2.0, Merrybolt's cane 1.2 (balance.sh at depths 1 and 4)
+a651e25f 24.12. 17:09 Shop Steward Grindle hits for 3 and his picket sign weighs 1.2 (with two helpers a wave he still ran 186-620 % of health)
+6061f24f 24.12. 17:09 Tour scripts: a disguised kind holds its disguise (not every disguise is a crate)
+ec3de733 24.12. 17:09 Mister Exclusive's camera stays on his chest when he falls
+70aed2df 24.12. 17:09 CREATURES1D wip: one client script for tour, line-up and fight
+567a5496 24.12. 17:09 BacklotCastGameTests: the flash test inside the structure, the director with a target
+d72d95a1 24.12. 17:09 Blows: a measuring switch (CRAWL_BALANCE_NOBLOWS) to weigh wind-ups against the same build
+292a341d 24.12. 17:09 Shop Steward Grindle's wave: two minions, three of his helpers alive at most (the fight is about him)
+4995a571 24.12. 17:09 Grips: 4 % less per depth (the measured rooms at depth 9 sat near the top of their bands, 7 % would push the far rooms under)
+45b5e74b 24.12. 17:09 Prop Storage's grips deal 7 % less for every depth below their classic floor (their rooms at depths 5 and 9 ran over the bands)
+322a2781 24.12. 17:09 CREATURES1D wip: the director's camera on its jib above his head
+0d2051f8 24.12. 17:09 CREATURES1D wip: tour, line-up and fight scripts for the Backlot
+ec865bd5 24.12. 17:09 CREATURES1D wip: the Backlot's clips, blows, releases and deaths; the flash at its release; ACTION and CUT clips
+9a87a7d1 24.12. 17:09 CREATURES1D wip: the Backlot's thirteen plans and painted textures (backlot.py)
+24a96c0f 24.12. 17:09 BalanceSim: CRAWL_BALANCE_FACTION fights the rooms of one faction's districts
+50fdc17e 24.12. 17:09 Foreman of his own: long legs under a chest pushed out, leaning back (0.73 -> 0.62 against the rat wrangler)

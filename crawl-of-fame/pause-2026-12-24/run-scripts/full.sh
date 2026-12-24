@@ -1,0 +1,1 @@
+cd /home/user/wt/a && CRAWL_GT_LOG=/tmp/claude-0/-home-user/e2686f39-d632-56d3-aa9e-a2a2f832009c/scratchpad/fv/full.log CRAWL_GT_TIMEOUT=2400 tools/dev/gametest.sh > /tmp/claude-0/-home-user/e2686f39-d632-56d3-aa9e-a2a2f832009c/scratchpad/fv/full.out 2>&1; echo "done $?" >> /tmp/claude-0/-home-user/e2686f39-d632-56d3-aa9e-a2a2f832009c/scratchpad/fv/full.out

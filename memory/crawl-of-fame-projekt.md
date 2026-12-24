@@ -1253,6 +1253,15 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     Fenster wäre um 16:55 voll, Reset erst 17:40. **Plan:** bei Fenster 0,93–0,95 anhalten (am liebsten an Phasen-Enden, die
     sind gespeichert), in der Lücke golden.sh auf dem gemeinsamen Stand, um 17:40 alle Spuren fortsetzen. Engpass ist
     weiter die Bausperre (fünf Läufe warten). Werkzeug für den Überblick: `briefs/lead-tools/lanes.py`.
+- **24.12. 16:20–16:35 UTC:** Woche 0,86, Fenster 0,73. Bausperre: 18 Läufe warten, der längste über 35 min. **Gefunden: der
+    Prozessor war voll** (Last 13–23 bei 4 Kernen), das laufende Spiel bekam nur einen Bruchteil. Ursache eigene Werkzeuge,
+    behoben auf dem gemeinsamen Zweig: `check_names.py` Minuten → 3 s (c0c0372b, gleiche Treffer, verglichen), `jc.sh` weniger
+    als halbe Rechenzeit, Unverändertes wird übersprungen (beb637f0); `audio/check.py` bekommt einen Zwischenspeicher
+    (Vergleich läuft). Bis zum Rebase der Spuren: Hülle um `/opt/jdk25/jdk-25.0.5+8/bin/javac` (Original `javac.real`,
+    rückgängig: `mv javac.real javac`) und `lead-tools/helpers_nice.sh` (Hilfsskripte mit niedriger Priorität, Ende über
+    `wf24/nice.stop`); `locklog.sh` schreibt mit, wer die Sperre hält, `cost.py` rechnet den Verbrauch je Spur aus.
+    Ein Spiel-Lauf braucht nur etwa einen Kern (Wartezeiten im Skript): ein zweiter Platz würde die Warteschlange fast
+    halbieren, braucht aber die Freigabe des Nutzers (Regel vom 4.11.: Spiel-Läufe nacheinander).
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

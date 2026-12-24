@@ -1262,6 +1262,14 @@ das Schwierigste. Effizient arbeiten (Wochenlimit).
     `wf24/nice.stop`); `locklog.sh` schreibt mit, wer die Sperre hält, `cost.py` rechnet den Verbrauch je Spur aus.
     Ein Spiel-Lauf braucht nur etwa einen Kern (Wartezeiten im Skript): ein zweiter Platz würde die Warteschlange fast
     halbieren, braucht aber die Freigabe des Nutzers (Regel vom 4.11.: Spiel-Läufe nacheinander).
+- **24.12. 16:50 UTC:** Woche 0,88, Fenster 0,84. Klang-Prüfung mit Zwischenspeicher (6be5ebd3: gleiche Ausgabe, 0,5 s statt
+    Minuten). Prozessor wieder frei (Last 2–3), aber 22 Läufe warten, etwa drei Stunden Tests; ein Spiel-Lauf hält die Sperre
+    12–15 min. Wartende Spuren kosten auch Verbrauch (jedes Aufwachen lädt den ganzen Kontext neu, rund 70 % der letzten
+    Viertelstunde). **Zweiter Platz in `locked.sh` vorbereitet, ausgeschaltet** (d76a5f07; einschalten nur nach Ja des
+    Nutzers: `echo 2 > /home/user/ref/slots`; nie zwei Läufe eines Checkouts, zweiter erst ab 7 GB frei, Tonaufnahmen und
+    Zwei-Spieler-Tests allein). Spur G hat ihn auch vorgeschlagen; ein Agent kann das nicht freigeben. **Entscheidung:** nach
+    dem Reset mit einem Platz nur 4–5 Spuren gleichzeitig (das Limit, nicht die Zeit begrenzt bis Montag); volle Spieltests
+    und golden.sh nur noch zentral bei der Leitung.
 - **Lehre (4.12.):** Das Löschen der Agenten-Protokolle fertiger Workflows (`subagents/workflows/*/agent-*.jsonl`,
   zusammen 1,1 GB) wurde als „Undermining Oversight“ abgelehnt. Diese Protokolle bleiben; Platz nur aus fertigen
   Arbeitsordnern und eigenen Build-Zwischenspeichern holen (`.gradle` im Haupt-Checkout und in lead2 gelöscht, 4,8 GB frei).

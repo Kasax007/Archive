@@ -1,0 +1,15 @@
+{
+ "schemaVersion": 1,
+ "id": "matest",
+ "version": "1.0.0",
+ "name": "MA test helper",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "net.kasax.matest.MaTest"
+  ]
+ },
+ "depends": {
+  "fabric-api": "*"
+ }
+}

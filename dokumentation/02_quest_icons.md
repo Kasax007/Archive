@@ -580,7 +580,7 @@ siehe Abschnitt 18).
   - Im Dreamcraft-Pack mit der Release-Jar: Loot-Kisten 0 von 12 ohne Beute (1.3.6: 12 von 12)
     (`research/dreamcraft-v1610-2026-12-16/`).
 
-## 19. Quest Icons 1.3.8 bis 1.3.14 (16. bis 22.12.2026, nur Fabric 26.3)
+## 19. Quest Icons 1.3.8 bis 1.3.15 (16. bis 23.12.2026, nur Fabric 26.3)
 
 | Version | Datei | Inhalt |
 | --- | --- | --- |
@@ -591,9 +591,44 @@ siehe Abschnitt 18).
 | 1.3.12 | 10500553 | Quest-Teams: Beitreten führt den Fortschritt zusammen, Verlassen behält eine Kopie, der Besitzer benennt um |
 | 1.3.13 | 10501224 | Auswahl beim Beitritt (combine, team, mine, fresh), `ledger_container_close`, `worldgen_read_warnings` |
 | 1.3.14 | 10524291 | Rezept- und Bauplan-Bilder im Questtext (`{grid:…}`), `vein_miner_key`, `missing_names`, `rftools_claims` |
+| 1.3.15 | 10547532 | `chunk_refresh_kick` (Rauswurf beim Respawn neben einem Plattenspieler), `techreborn_recipe_lookup` (Tech-Reborn-Maschinen suchen nicht mehr in jedem Tick alle Rezepte ab), `quarryplus_energy_overflow` (Absturz vom 22.12., siehe 01), `flight_cut_off` (Flug in den RFTools-Feldern), `other_addresses` für `default_servers` (derselbe Server steht nicht zweimal in der Liste) |
 
-- **In Arbeit: 1.3.15** mit drei weiteren Schaltern: `chunk_refresh_kick` (Rauswurf „Network Protocol Error“ beim Respawn neben
-  einem Plattenspieler), `techreborn_recipe_lookup` (Tech-Reborn-Maschinen suchen nicht mehr in jedem Tick alle Rezepte ab) und
-  `quarryplus_energy_overflow` (Absturz vom 22.12., siehe 01). Hochgeladen wird sie erst nach deiner Freigabe.
 - Die Regel dahinter: Korrekturen für andere Mods kommen in Quest Icons statt in geänderte Jars, weil ein CurseForge-Pack keine
   fremden Jars enthalten darf.
+
+## 20. Quest Icons 1.3.16 (24.12.2026, nur Fabric 26.3)
+
+Sechzehn weitere Pack-Korrekturen, eine für Storage Drawers und fünfzehn für die Fabric-Ports von Mystical Agriculture und deren Bibliothek
+Cucumber. Jede steht hinter einem Schalter in `pack_options.json` und greift nur, wenn ihr Mod da ist.
+
+| Schalter | Was er behebt | Nötig auf |
+| --- | --- | --- |
+| `drawer_balance_loop` | Das Balanced Fill Upgrade konnte in manchen Lagern den Server aufhalten und in seltenen Fällen Items verlieren | Server |
+| `cucumber_energy_insert` | Volle Maschinen antworten Kabeln nicht mehr mit einer negativen Menge | Server |
+| `cucumber_slot_saved` | Per Umschalt-Klick eingelegte Items werden mit der Welt gespeichert | Server |
+| `cucumber_tool_order` | Die Flächenwerkzeuge von Tech Reborn verlieren den mittleren Block nicht mehr | beiden |
+| `cucumber_sync_rate` | Laufende Maschinen schicken ihre Daten zweimal statt zwanzigmal pro Sekunde | Server |
+| `cucumber_big_slots` | Ein Klick nimmt höchstens einen Stapel aus Fächern mit bis zu 512 Items; Komparator und Rohre sehen die richtige Füllung | beiden |
+| `cucumber_take_out` | Ein normaler Klick holt Items auch aus den Eingangs- und Brennstoff-Fächern der Maschinen | beiden |
+| `cucumber_unknown_items` | Fehlt ein Mod, verschwindet nur sein Item aus einer Maschine, nicht der ganze Inhalt | Server |
+| `mystical_altars` | Beide Altäre richten sich nur nach dem, was gerade auf den Podesten liegt | Server |
+| `mystical_duplicates` | Verzauberer, Werkbank, Ernter und Erfahrungskapseln geben genau das zurück, was drin war | Server |
+| `mystical_claims` | Ernter und zwei Augmente halten sich an fremde Claims | beiden |
+| `mystical_enchanter` | Richtige Verträglichkeit und richtiger Preis der Verzauberungen | Server |
+| `mystical_augments` | Bonus eines Rüstungs-Augments endet mit der Rüstung; die Ethereal Wings behalten ihren Flug | beiden |
+| `mystical_soul_jars` | Mit 32 oder mehr Soul Jars im Inventar werden wieder Seelen gesammelt | Server |
+| `mystical_fuel` | Der leere Eimer bleibt nach dem Verbrennen von Lava übrig | Server |
+| `mystical_overlay` | Lesbare und richtige Zahlen am Awakening Altar; die Geister-Podeste sieht man auch mit Shadern | Client |
+
+- **Geprüft:** 125 Unit-Tests. Zur Schublade ein unabhängiger Prüfer mit 4.800 zufälligen Lagern und 116.089 Ausgleichsrechnungen: keine
+  Summe verändert, keine Schublade überfüllt. Zu Mystical Agriculture 19 eigene Spieltests, dazu 23 Läufe des ersten und zwölf des
+  zweiten Prüfers, jede Korrektur mit ausgeschaltetem Schalter als Gegenprobe.
+- **Code-Prüfung vor dem Hochladen:** Ein weiterer Prüfer hat den Code gelesen und acht Stellen gefunden, vor allem in `mystical_claims`
+  und `cucumber_unknown_items`. Alle sind behoben und im Spiel belegt: neue Fassung 49 von 49 Prüfungen, alte Fassung 10 von 20.
+- **Merksatz daraus:** Ob ein Spieler etwas darf, fragt `mystical_claims` direkt bei Open Parties and Claims an (`OpenClaims`), nicht über
+  Fabrics Ereignis „Block wird abgebaut“. Das hören auch andere Mods, und die halten die Frage für einen echten Abbau.
+- **Ghost-Podeste mit Shadern:** Iris überspringt Zeichenarten, die es nicht kennt (Zeile „Skipping TRANSLUCENT draw“ im Log). Mit einem
+  Shader zeichnet Quest Icons die Geister deshalb mit einer Zeichenart von Minecraft, dafür in halber Größe.
+- **Hochgeladen:** CurseForge **10574086** „Quest Icons 1.3.16 (Minecraft 26.3)“. Branch `release/1.3.16`, `26.3` nachgezogen.
+- **Nicht dabei** (Kandidaten): der Speicherbedarf von Tom's Storage, die Rechenzeit der Tech-Reborn-Kabel, lose Stücke in
+  Verdichter-Schubladen, übrig gebliebene Boni beim direkten Tausch zweier Rucksäcke.

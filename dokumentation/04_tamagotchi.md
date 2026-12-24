@@ -190,3 +190,18 @@ Kleines Update zum Wochenende (Auftrag: jedes Projekt einmal für 26.3 aktualisi
 - **Hochgeladen:** CurseForge 9608843 „Tamacraft 1.3.1 (Minecraft 26.3)“, freigegeben. Branch `release/1.3.1`
   = `ec3bf3a`, `26.3` nachgezogen.
 - **Nicht dabei:** Modrinth, NeoForge 26.3 und 1.21.1 stehen weiter auf 1.3.0.
+
+## 7. Tamacraft 1.3.2 bis 1.3.8 (22.11. bis 24.12.2026, nur Fabric 26.3)
+
+- **1.3.2, 1.3.4, 1.3.5, 1.3.6:** Wochen-Updates ohne neue Inhalte.
+- **1.3.3** (9762199): Fish Crackers brauchen jetzt zwei Weizen, weil Weizen und Fisch auch Pet Kibble ergab.
+- **1.3.7** (10547535): Der Block unter oder neben Drachennest, Tierhaus, Hüpfpilz und Bilderrahmen bleibt sichtbar (mit More Culling
+  verlor er seine Textur). Nachprüfung über alle 19.835 Blöcke des Packs: vorher 31 Fehler, danach 0.
+- **1.3.8** (10574089), Wunsch des Nutzers vom 23.12.:
+  - Kein Flackern (Z-Fighting) mehr an Tieren, Plüschtieren, Möbeln und ihren Items, auch dort nicht, wo Dinge ineinander ragen
+    (Laufräder nebeneinander, Block auf offener Spielzeugkiste, Ei im Brutkasten).
+  - Beim Prüfen gefunden: Plüschtiere standen als Item auf dem Kopf. Jetzt stehen sie in Fächern, Händen, Rahmen und Regalen aufrecht.
+    Wer sie in einem Rahmen von Hand gedreht hatte, muss sie einmal zurückdrehen.
+  - **Geprüft:** 148 Unit-Tests, 58 Spielprüfungen mit Bildern und ein Durchgang im ganzen Pack. Der Prüfer für gleich liegende Flächen
+    ist jetzt Teil der Tests.
+- **Branches:** `release/1.3.8`, `26.3` nachgezogen.

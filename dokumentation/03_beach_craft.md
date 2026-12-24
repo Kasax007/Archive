@@ -987,3 +987,29 @@ Compat-Mixins für BetterEnd und den Market von Farming for Blockheads.
     Schneidebrett 3.
   - **Test:** 288 von 288 Prüfungen mit den anderen Mods, 107 von 107 allein.
 - **Branches:** `release/3.4.15` = `26.3` = `2aceef3f`.
+
+## 18. Beach Craft 3.4.16 (23.12.2026, nur Fabric 26.3)
+
+- **Neu auf Wunsch des Nutzers** (früher aus anderen Mods bekannt, die es für 26.3 nicht gibt): **Slime Boots** (kein Fallschaden, man
+  hüpft), **Slime Slingshot** (schleudert einen rund 40 Blöcke weit) und das **Infinite Steak** (wächst 20 Sekunden nach dem Essen nach;
+  bewusst teuer: vier gebratene Steaks, vier Leviathan Scales und ein Heart of the Tide). Seite im Almanach, JEI-Texte, drei Quests im Pack.
+- **Behoben:** Mit More Culling verlor die Wand hinter einem Steuerrad ihre Textur.
+- **Hochgeladen:** CurseForge 10547534. Branch `release/3.4.16` = `26.3` = `34ebc95b`.
+
+## 19. Beach Craft 3.4.17 (24.12.2026, nur Fabric 26.3)
+
+- **Das Aquarium ist ein echtes Aquarium** (Wunsch des Nutzers vom 23.12.):
+  - Fische, Kaulquappen und Axolotl kommen per Eimer hinein, auch die aus anderen Mods, und schwimmen dort in ihren Farben. Beim
+    Herausnehmen ist es dasselbe Tier.
+  - Dekoration auf den Sand: Korallen, Pflanzen, Schwämme, Muscheln, Münzen, Schatztruhe, Anker und mehr.
+  - Aquarien, die sich berühren, werden ein Becken, in jeder Form bis 64 Blöcke. Jeder Block hat 3 Plätze für Tiere und 3 für Dekoration,
+    ein Fenster zeigt alle zusammen. Trichter und Komparator arbeiten damit.
+  - Leer sieht es aus wie früher. Auf einem Floß fährt der Inhalt mit; unterwegs sieht man die gemalten Fische.
+- **Behoben:** Ein Wasser- oder Fischeimer auf dem Deck eines fahrenden Floßes setzt das Deck nicht mehr unter Wasser.
+- **Neuer Client auf altem Server:** Das Aquarium hat jetzt 4.096 Zustände statt einem. Fabric vergleicht das nicht, und hinter dem
+  Aquarium sah ein neuer Client auf einem alten Server falsche Blöcke (im Test fast ein Drittel von 884). Der Mod erkennt das jetzt am fehlenden
+  Fenster und zählt das Aquarium wie früher (`OlderServer`). Umgekehrt geht es nicht: Auf einen Server mit 3.4.17 kommt man nur mit 3.4.17.
+- **Geprüft:** 274 von 274 Prüfungen (unabhängiger Prüfer), alte Welt 9 von 9, Server mit zwei Spielern; neues Pack auf dem Server-Pack der
+  letzten Version: alle 886 geprüften Blöcke aus 100 Mods richtig (vorher 596).
+- **Grenzen, bewusst so:** Ein Becken über einer Claim-Grenze zeigt die Plätze beider Seiten. Inhalte sieht man bis 48 Blöcke weit.
+- **Hochgeladen:** CurseForge **10574087** „Beach Craft 3.4.17 (Minecraft 26.3)“. Branch `release/3.4.17`, `26.3` nachgezogen.

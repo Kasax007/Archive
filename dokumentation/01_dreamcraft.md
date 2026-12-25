@@ -2795,8 +2795,51 @@ Generalprobe des Einbaus mit denselben Paketen. Live 83.261 Zellen, keine falsch
   nötig), im Test mit Gegenprobe bestätigt. Neustart in 64 Sekunden. Für andere Server steckt sie in V1.9.1.
 - **19:49 UTC, Rest der alten 1.20.1-Installation gelöscht** (nach dem Ja des Nutzers): Mods, Einstellungen, Logs, Todes-Sicherungen und
   Bauplan-Dateien, rund 0,7 GB.
-- **20:17 UTC, der Rest von V1.9.1:** Versionsanzeige für die Serverliste, korrigierter Quest-Text und README liegen auf dem Server. Sie gelten ab
-  dem nächsten Neustart. Bis 22:10 UTC war durchgehend jemand online, deshalb gab es dafür keinen eigenen Neustart.
+- **20:17 UTC, der Rest von V1.9.1:** Versionsanzeige für die Serverliste, korrigierter Quest-Text und README liegen auf dem Server. Sie gelten seit
+  dem Neustart am 25.12. (nächster Abschnitt).
+
+### V1.9.1 auf dem Community-Server, Obergrenzen der Fabrik und Quarry-Test (25.12.2026)
+
+- **Neustart um 11:42:57 UTC** nach einem Countdown von 30 Minuten im Chat (Regel des Nutzers: leerer Server sofort, sonst 30 Minuten). Nach
+  54 Sekunden wieder da: 272 von 272 Mods, alle dauerhaft geladenen Bereiche und alle Tesseract-Kanäle unverändert, kein Absturz. Das
+  Bisect-Panel zeigt weiter 1.8.0, weil V1.8.1 bis V1.9.1 von Hand eingespielt wurden. Das betrifft nur die Anzeige.
+- **Was die Fabrik ansammelt:** Jede Sorte füllt sich bis zur Obergrenze ihrer Schublade, dann wartet die Maschine, bis etwas entnommen wird.
+  - 8 Stück je Rüstungsteil und Werkzeug
+  - 64 Quantum Solar Panels, Interdimensional SUs und Tesserakte
+  - 512 je Zwischenprodukt, bei Grundstoffen mehr
+  - Beim Lesen am 25.12. standen 172 von 210 Sorten genau an der Obergrenze, alle 14 Rüstungsteile und Werkzeuge bei 8 von 8.
+- **Korrektur im Fusionslabor (11:47 UTC):** Eine Maschine verbrauchte Zinn und Helium der Fabrik für Kühlzellen, bis ihre Schublade mit
+  32.768 Plätzen voll gewesen wäre. Das Zinn der Fabrik war dadurch fast leer. Die Obergrenze liegt jetzt bei 8.192, die vorhandenen 7.065 Zellen sind
+  noch da. Vorher in einer Kopie geprüft: Sind Schublade und Ausgabeplatz voll, steht die Maschine, Zinn und Helium bleiben gleich.
+- **Obergrenze 64 statt 8 für Rüstungen und Werkzeuge, nur in der Kopie getestet:** In den 14 Schubladen je eine Aufrüstung getauscht (Eisen gegen
+  Smaragd). Die Fertigung läuft sofort weiter. Nach 14 Spielminuten lagen elf der 14 Sorten bei 57 bis 64. Solar Panels, SUs und Tesserakte blieben
+  bei 64. Auf dem Server nicht geändert, das entscheidet der Nutzer.
+- **Quarry mit drei Tesserakten, in Kopien der Basis getestet:**
+  - Aufbau: oben Energie („Power“, nur empfangen), daneben Flüssigkeiten („Fluids“, nur senden) und Gegenstände („Storage“, nur senden).
+  - Quarry Plus und Chunk Destroyer gruben eine Fläche von 13 × 13 (innen 11 × 11) bis zum Bedrock, ohne dass jemand in der Nähe war. Nach einem
+    Neustart des Servers machten beide von selbst weiter. Alle Gegenstände kamen im Lager an.
+  - Häufige Blöcke und Erze landen in der Wandschublade ihrer Sorte im Lagerkeller (Massengut bis 524.288 je Sorte). Sorten ohne eigene Schublade
+    kommen in eine Kiste des Lagers. Welche das ist, hängt davon ab, welcher Teil der Basis gerade geladen ist: Lagerkeller, Sammelkiste der End-Farmen oder
+    Fabrikkeller. Jedes Lager-Terminal zeigt alles zusammen. Flüssigkeiten gehen in die zwei Tanks am Dock, also höchstens zwei Sorten. Eine dritte bleibt in
+    der Quarry.
+  - **Fund dabei:** Ein Tank von Tech Reborn meldete seinen neuen Füllstand nicht zum Speichern an. Was über ein Rohr oder einen Tesserakt ankam, konnte nach einem
+    Neustart fehlen. In der Kopie nachgestellt: vor dem Neustart 82 Eimer Lava, danach ein leerer Tank. Behoben mit Quest Icons 1.3.18 (Schalter
+    `techreborn_tank_saved`, Kapitel 22 in `02_quest_icons.md`), noch nicht auf dem Server. Gegenstände und Strom waren nie betroffen, auf der Festplatte nachgesehen.
+  - Auch aus dem Nether und der Mining-Dimension kommen Strom, Gegenstände und Flüssigkeiten an: 7.071 Cobbled Deepslate im Lagerkeller, 1.302 Eimer Lava im
+    Tank am Dock. Das passt zu dem, was neben den Gruben noch im Boden steckt.
+  - **Große Grube, 64 × 64 (innen 62 × 62), mit dem Chunk Destroyer:** nach 31.200 Ticks fertig, das sind 26 Minuten. In der Maschine blieb nichts
+    liegen, das Loch war bis zum Bedrock leer. Nur Beutekisten lässt sie stehen. Im Lager kamen unter anderem rund 200.000 Cobbled Deepslate, 4.500 Rohkupfer,
+    2.900 Lapislazuli, 2.000 Redstone, 1.500 Kohle, 1.100 Roheisen und 369 Diamanten an.
+  - **Tempo der Quarry Plus:** unverzaubert ein Block je vier Ticks (5 pro Sekunde), mit Efficiency V rund ein Block je Tick (20 pro Sekunde, gemessen auf
+    einem Feld aus Stein). Hochgerechnet auf 64 × 64 bis zum Bedrock: rund 27 Stunden und knapp 7 Stunden. Fortune III braucht viermal so viel Strom,
+    Unbreaking III gleicht das wieder aus.
+  - **Strom:** Über das Dock kommen höchstens 16.384 E je Tick. Der Chunk Destroyer nutzt das ganz aus, für die große Grube rund 510 Millionen E. Der
+    gemeinsame Speicher (1 Milliarde E) blieb dabei am Tag voll. Ist niemand in der Nähe, macht die Basis am Tag mehr als 200.000 E je Tick Überschuss, nachts
+    deckt sie ihren Verbrauch. Auch wenn die ganze Basis geladen ist, sinkt der Speicher nachts nur um rund 900 E je Tick.
+  - **In einem Claim gräbt keine Quarry,** auch nicht im eigenen: Für den Claim-Schutz ist sie ein fremder Spieler. Steht sie selbst im Claim und liegt
+    die Grube daneben, gräbt sie normal.
+  - Die Module für Pumpe, Müllfilter und Bedrock gibt es unter Fabric nicht. Wasser und Lava räumt die Quarry selbst weg. Der Chunk Destroyer wirft
+    Erde, Stein und Cobblestone von sich aus weg. Der Quest-Text „Let the Machines Dig“ ist für die nächste Version korrigiert.
 
 ### Insel „The Mystic Fields“ auf dem Community-Server (24.12.2026)
 

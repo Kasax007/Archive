@@ -102,7 +102,7 @@ def heavy():
     z=ZC+7; f='north'; bk=z+1; y=GY+2; a,b=X1-24,X1-3; O=X1-157
     fill(X1-26,GY+1,bk,X1-1,GY+5,bk,AD); fill(X1-26,GY+1,z,X1-1,GY+4,z,W1); fill(X1-26,GY+5,z,X1-1,GY+5,z,TEAL); OC=OCT[1:] if OCT else ''; STOP='redstoneConfig:{elements:{recipe_processing:"ENABLED_ON"}}'
     D=[(154,'cell',40000,'EMPTY CELLS','emerald' if 0 else 'diamond'),(152,'water_cell',16000,'WATER','emerald'),(150,'electrolyzed_water_cell',16000,'ELECTROLYZED','emerald'),(148,'hydrogen_cell',30000,'HYDROGEN','emerald'),(146,'deuterium_cell',131000,'DEUTERIUM','diamond'),(144,'tritium_cell',131000,'TRITIUM','diamond'),
-       (142,'minecraft:cobblestone',30000,'','gold'),(140,'scrap',16000,'SCRAP','iron'),(138,'uu_matter',1900,'UU MATTER','none'),(137,'endstone_dust',12000,'END STONE DUST','gold'),(135,'helium_cell',4080,'HELIUM','iron'),(133,'helium_coolant_cell_60k',480,'COOLANT','gold')]
+       (142,'minecraft:cobblestone',30000,'','gold'),(140,'scrap',16000,'SCRAP','iron'),(138,'uu_matter',1900,'UU MATTER','none'),(137,'endstone_dust',12000,'END STONE DUST','gold'),(135,'helium_cell',4080,'HELIUM','iron'),(133,'helium_coolant_cell_60k',480,'COOLANT','copper')]
     trim(*[(x+O,GY+1,z) for x in range(133,155)])
     for x,i,c,t,u in D: shelf(x+O,y,z,f,[(i if ':' in i else TB+i,c)],u); label(x+O,y+.72,z,f,t,'','#ffffff',.17) if t else None
     E,W='east','west'; dn=lambda *q:{s:{'down':'out'} for s in q}

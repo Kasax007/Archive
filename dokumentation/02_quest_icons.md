@@ -642,3 +642,16 @@ Cucumber. Jede steht hinter einem Schalter in `pack_options.json` und greift nur
   24.12., 16:48 UTC, läuft die Fassung auf dem Community-Server.
 - **Verträglich in beide Richtungen:** Spieler mit 1.3.16 können auf einen Server mit 1.3.17 und umgekehrt.
 - **Hochgeladen:** CurseForge **10584833** „Quest Icons 1.3.17 (Minecraft 26.3)“. Branch `release/1.3.17`, `26.3` nachgezogen.
+
+## 22. Quest Icons 1.3.18 (25.12.2026, vorbereitet, noch nicht hochgeladen)
+
+- **Eine neue Pack-Korrektur, Schalter `techreborn_tank_saved`, nur auf dem Server nötig:** Ein Tank von Tech Reborn meldete seinen neuen Füllstand nicht zum
+  Speichern an, wenn ein Rohr oder ein Tesserakt ihn änderte. Angekommene Flüssigkeit konnte nach einem Neustart fehlen. Quest Icons ergänzt die Meldung,
+  für die Tanks und für alle Maschinen von Tech Reborn, die einen Tank haben.
+- **Geprüft:** 127 Unit-Tests. In einer Kopie der Basis fehlten ohne die Korrektur nach einem Neustart 82 Eimer Lava. Mit ihr standen Weltdatei und Spiel sofort auf
+  demselben Stand, und nach dem Neustart war er unverändert (8 von 8 Prüfungen). Sie greift im Tank und in allen sieben Blockarten von Tech Reborn, die einen
+  haben.
+- **Verträglich in beide Richtungen** mit 1.3.17: Es ändert sich nur, was der Server speichert.
+- **Branch `release/1.3.18`.** Der Schalter steht im Pack schon in `pack_options.json`; ältere Fassungen überlesen ihn. Hochladen erst mit Freigabe des
+  Nutzers.
+

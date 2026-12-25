@@ -1,5 +1,15 @@
 # 08 – Offen und zu testen (Checkliste)
 
+**Stand 25.12.2026 (mittags).** Der Community-Server läuft mit V1.9.1. Der Quarry-Test mit drei Tesserakten ist bestanden, die Obergrenze der Kühlzellen im
+Fusionslabor korrigiert (Einzelheiten in `01_dreamcraft.md`).
+**Für dich offen,** zusätzlich zur Liste vom 24.12.:
+- Obergrenze der Rüstungen und Werkzeuge in der Fabrik von 8 auf 64 anheben? In der Kopie getestet, auf dem Server nicht geändert.
+**Vorbereitet, noch nicht auf dem Server:**
+- Reihenfolge im Lager: Je nachdem, welcher Teil der Basis geladen ist, landet Ware ohne eigene Schublade in den Kisten für seltene Beute (Fabrikkeller,
+  End-Farmen) statt im Lagerkeller. Die Umstellung von drei Anschlüssen auf `lowest` ist in der Kopie getestet, mit und ohne geladene Fabrik. Nötig wird sie,
+  sobald die Fabrik dauerhaft geladen ist.
+- Quest Icons 1.3.18 mit der Korrektur für die Tanks von Tech Reborn (`techreborn_tank_saved`). Hochladen erst mit Freigabe des Nutzers.
+
 **Stand 24.12.2026 (abends).** Der Community-Server läuft mit V1.9.0 und Quest Icons 1.3.17. Der Absturz vom Nachmittag ist behoben. Die
 Insel „The Mystic Fields“ steht (Einzelheiten in `01_dreamcraft.md`). Die alte 1.20.1-Installation ist ganz gelöscht. Quest Icons 1.3.17 (10584833)
 und Dreamcraft V1.9.1 (Client 10584971, Server-Pack 10584972) sind hochgeladen.

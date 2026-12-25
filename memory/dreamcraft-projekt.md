@@ -2143,3 +2143,30 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 - **Text auf Tafeln immer im Bild prüfen,** nicht nur im Entwurf: Ein Block davor kann eine Zeile verdecken.
 - **Quests zählen nur, was man bei sich trägt,** und nur, wenn die Quest offen ist. Vorbereitete Blöcke auf der Insel zählen nicht. Deshalb liegen
   in den Kisten die Zutaten für eigene Geräte, aber nie das Quest-Item selbst.
+
+## 25.12.2026: V1.9.1 live, Obergrenzen, Quarry
+
+- **Community-Server auf V1.9.1** seit 11:43 UTC (54 Sekunden offline, 30-Minuten-Countdown im Chat). Einzelheiten in `dokumentation/01_dreamcraft.md`.
+- **Schubladen begrenzen die Fabrik,** nicht die Maschinen: Grundwert je Fach 32, 16 oder 8 Stapel (ein, zwei, vier Fächer), Faktor je Aufrüstung: Obsidian 2,
+  Kupfer 4, Eisen 8, Gold 16, Smaragd 64, Diamant 256. Eine Aufrüstung lässt sich im laufenden Betrieb tauschen, der Inhalt bleibt.
+- **Nach dem Einbau den Verbrauch über Stunden vergleichen,** nicht nur prüfen, ob alles läuft: Erst der Vergleich zweier Tage zeigte, dass eine ältere Maschine
+  das Zinn der Fabrik aufbrauchte. Eine Maschine ohne nahe Obergrenze ist ein Verbraucher ohne Ende.
+- **Stoppt eine Maschine wirklich?** Erst wenn auch ihr eigener Ausgabeplatz voll ist (bis 64 Stück). Vorher sieht es aus, als liefe sie trotz voller Schublade
+  weiter.
+- **QuarryPlus hält seinen Chunk über die normale `forceload`-Liste wach.** Läuft auf dem Server eine Quarry, stehen dort mehr Einträge als die eigenen.
+  Diese Liste nie blind auf den alten Stand zurücksetzen, sonst bleibt die Quarry stehen. Dasselbe passiert im Test: Ist der Chunk beim Aufstellen schon
+  eingetragen, legt die Maschine keinen eigenen Eintrag an, und ein späteres `forceload remove` hält sie an.
+- **Strom in Testkopien:** Dort steht die Uhr still (zuletzt mitten in der Nacht), und der gemeinsame Speicher ist nur teilweise gefüllt. Vor jeder Messung mit
+  Maschinen Uhrzeit und Speicherstand setzen, sonst misst man den leeren Speicher.
+- **Maschinen und Claims:** Eine Quarry gräbt in keinem Claim, auch nicht im eigenen. Ihren Fake Player nicht ungeprüft in
+  `staticFakePlayers` eintragen: Er hat keinen eigenen Standort, der Claim-Mod kann ihn also keiner Maschine zuordnen. Dann könnten auch fremde Quarrys in fremden
+  Claims graben (vermutet, nicht getestet).
+- **Lager vergleichen heißt die ganze Basis vergleichen:** Ein Blick nur in die dauerhaft geladenen Chunks fand die Ware der Quarry nicht, sie lag einen Chunk
+  weiter. Teilt man das Gebiet auf, die Chunk-Reihe an der Nahtstelle nicht doppelt zählen.
+- **Reihenfolge im Lager** (Tom's Storage): Ohne Angabe ist die Kiste zuerst dran, die das Netz zuerst findet. Steuern lässt sich das je Anschluss mit der
+  Priorität (`lowest` bis `highest`), auch im laufenden Betrieb per `data merge block`; nach wenigen Sekunden gilt sie.
+- **Nach einem Test auch die Festplatte lesen,** nicht nur den laufenden Server: Erst der Vergleich der Weltdatei (nach `save-all flush`) mit dem Stand im Spiel
+  zeigte, dass ein Tank seinen Füllstand nicht speichern ließ. Ein Test mit Neustart gehört zu jedem Lager für Flüssigkeiten und Strom.
+- **Sagen, was wirklich gemessen ist:** Bis zum Ende gegraben wurde die 64 × 64-Grube nur mit dem Chunk Destroyer. Die Quarry Plus lief in dieser Größe
+  nur für die ersten Minuten, ihre Dauer ist hochgerechnet.
+- **Angaben zu Mod-Teilen erst in der Einstellung nachsehen:** Den „Void Module“ hatte ich dem Nutzer empfohlen, unter Fabric gibt es ihn nicht.

@@ -34,6 +34,9 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 | `design/d_*.py` | die einzelnen Bereiche; `d_settle`, `d_glow` (Gebäude, die nachts leuchten), `d_lamp`, `d_night`, `d_signs`, `d_clime` (Klima je Insel) sind Durchgänge über das fertige Bild |
 | `design/fixkit.py`, `fixrun.py`, `d_fix.py`, `d_feed.py`, `d_dock.py`, `d_caps.py` | Änderungen an der fertigen Basis: jede Zelle mit dem erwarteten alten und dem neuen Zustand, dazu das Datenpaket mit Probelauf, Bau und Rücknahme |
 | `design/d_auto.py`, `d_forge.py`, `d_fg*.py` | Fabrikinsel „Autoforge“: Insel und Halle, Maschinen mit Rezepten und Schubladen, 32 Mob-Farmen im Keller |
+| `design/d_deep.py` mit `d_hoard.py`, `d_tanks.py`, `d_frost.py` | Erweiterung unter der Fabrikinsel (26.12.): Schatzkammer mit 145 Waren ohne Obergrenze samt Rotunde und Gängen, Tankhalle mit 61 Tanks und 19 Tesserakten, Frostmühle (aus Schnee wird Materie), Materie-Schmiede, Steinwerk |
+| `design/d_suite.py` | „Skylight Suite“: Schlafturm mit Glaskuppel, Brücke, Rüstkammer, das „Tor der Morgenröte“ (zieht einem die Ausrüstung an), Studierzimmer mit einem Buch über alle Lagerorte |
+| `design/d_crown.py`, `d_coal.py`, `d_limit.py` | Sonnenkrone (Stromquelle auf dem Fabrikdach), Kohle-Wächter für das Stahlwerk, Austausch der Obergrenzen von 509 Schubladen |
 | `design/main.py` | baut alles (~2 min) und schreibt `full.npz` (Blöcke), `full.pkl` (Block-Daten, Figuren, Schilder) und `full.clime.npz` (Biome in Zellen von 4 × 4 × 4) |
 | `design/vin.py`, `rc.py`, `camfr.py` | Bilder aus Kameras, Räume von innen |
 | `tools/mkbase.py` | schreibt das Datenpaket (nur Funktionen), das die Basis in die Welt malt |
@@ -159,3 +162,14 @@ Leuchtfeuer für das kabellose Terminal verbunden.
 - **Behälter nur füllen, wenn sie noch leer sind** (`execute unless items block … container.* *`), und ein Pult nur, wenn noch kein Buch liegt.
 - **Bücher:** Eine Seite fasst 14 Zeilen zu 114 Pixeln, ein Titel 32 Zeichen. Zeilenumbrüche vorher mit den echten Zeichenbreiten rechnen.
 - **Einrichten heißt nicht zustellen:** Nach jedem Raum prüfen, ob noch jede Ecke zu Fuß erreichbar ist (`homewalk.py`).
+- **Wer in ein Lagernetz baut, muss wissen, in welches.** In einer Insel liegen oft fünf getrennte Netze nebeneinander. Vor dem Anschließen das Netz vom Kabel aus
+  ablaufen und für jede neue Ware nachsehen, ob dort eine Schublade sie kennt. Zwei Leitungen landeten sonst im kleinen Vorratsnetz der Maschinen.
+- **Brücke zwischen zwei Lagernetzen in einer Richtung:** Ein Kabelanschluss von Netz A schaut auf einen Verteiler (`inventory_interface`) von Netz B. Mit einem Filter
+  gehen nur die gewünschten Waren hinüber.
+- **Tanks brauchen eine Spur ihrer Flüssigkeit.** Ein leerer Tank nimmt alles, was zuerst kommt. Mit 1 mB der richtigen Sorte (81 Einheiten) ist er festgelegt. Die
+  Menge heißt in Tech Reborn `amount:{value:81L}`; eine falsche Schreibweise nimmt das Spiel ohne Meldung an, der Tank bleibt leer.
+- **Takt statt Dauerlauf:** Eine Uhr je Regal (`rftoolsutility:timer`) gibt Rüstungen alle zwei Stunden frei und billige Waren mehrmals in der Stunde. So reicht die Materie für alles,
+  und die Stundenmenge jeder Ware ist vorher bekannt.
+- **Verbrauch je Halle lässt sich nicht addieren.** Maschinen teilen sich Vorräte und halten sich gegenseitig an. Nur der Gesamtwert über Stunden zählt.
+- **Ein Test, in dem ein Vorrat unter seiner Schwelle liegt, beweist nichts über das, was dahinter steht.** Erst mit vollen Schubladen liefen Schatzkammer und Steinwerk in der Probe.
+- **Spender ziehen Spieler an** (Minecraft 26.3): nur, wenn der Platz am Körper frei ist, sonst fällt das Teil heraus. Der Block vor dem Spender ist der, in dem man steht.

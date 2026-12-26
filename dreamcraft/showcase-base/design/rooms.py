@@ -120,7 +120,7 @@ def items(*L):
     return '{Items:[%s]}'%','.join(f'{{Slot:{s}b,id:"{i}",count:{c}}}' for s,i,c in L)
 def text(x,y,z,f,t,color='#ffd76a',scale=1.6,bold=True,bg=0,width=400):
     """floating caption, readable from the side f"""
-    yaw={'south':0,'west':90,'north':180,'east':-90}[f]
+    yaw={'south':0,'west':90,'north':180,'east':-90}[f]; t=t.replace('\\"','"').replace('"','\\"')
     ent('minecraft:text_display',x,y,z,'{Tags:["dcbase"],billboard:"fixed",background:%d,line_width:%d,shadow:1b,brightness:{sky:15,block:15},Rotation:[%df,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%.2ff,%.2ff,%.2ff]},text:{text:"%s",color:"%s"%s}}'%(bg,width,yaw,scale,scale,scale,t,color,',bold:1b' if bold else ''))
 def itemshow(x,y,z,item,scale=1.2,yaw=0,extra=''):
     """a floating item (no gravity, no pick up)"""

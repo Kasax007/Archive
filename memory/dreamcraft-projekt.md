@@ -2170,3 +2170,21 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 - **Sagen, was wirklich gemessen ist:** Bis zum Ende gegraben wurde die 64 × 64-Grube nur mit dem Chunk Destroyer. Die Quarry Plus lief in dieser Größe
   nur für die ersten Minuten, ihre Dauer ist hochgerechnet.
 - **Angaben zu Mod-Teilen erst in der Einstellung nachsehen:** Den „Void Module“ hatte ich dem Nutzer empfohlen, unter Fabric gibt es ihn nicht.
+
+## 26.12.2026: Schaubasis wächst ohne Obergrenze
+
+- **Auftrag des Nutzers:** Lager ohne Obergrenze für Rüstungen, High-End-Teile und Rohstoffe; Fabrik läuft auch ohne Spieler; viel mehr Platz für Flüssigkeiten; genug Strom durch die
+  Tesserakte; Übersicht, wo alles steht; Ausrüstungsstation neben einem großzügigen Schlafraum; ein neuer, eigener Mod (noch nicht öffentlich, Stand und Dateien nur im Chat). **Kein Update des Packs** bis auf Weiteres.
+- **Eingebaut am 26.12. gegen 08:20 UTC** nach 30 Minuten Ankündigung, 54 Sekunden offline, danach alles im laufenden Betrieb und ohne Spieler. Vorher acht Proben in einer Weltkopie, zwei
+  davon mit echtem Client. Entwürfe: `dreamcraft/showcase-base/design` (`d_deep`, `d_suite`, `d_crown`, `d_coal`, `d_limit`).
+- **Der Server hält ohne Spieler nicht mehr an** (`pause-when-empty-seconds=-1`). Vier weitere Chunks sind dauerhaft geladen. Rechenzeit danach 10 bis 14 ms je Tick.
+- **Obergrenzen:** 509 vorhandene Schubladen und alle neuen (Schatzkammer, Mühle, Rüstkammer) haben die Aufrüstung ohne Obergrenze. Sie hat kein Rezept, es gibt sie nur für Admins. Die
+  Zwischenprodukte der Fabrik behalten ihre Grenze, sonst fräße ein Schritt die Rohstoffe aller anderen.
+- **Strom:** 20 weitere Dimensionsspeicher an vier Tesserakten; gemessen kamen etwa 185.000 E je Tick an einem fernen Tesserakt an, vorher höchstens 16.384. Die Sonnenkrone liefert in der Probe
+  1,33 Millionen E je Tick am Mittag und 0,98 Millionen in der Nacht.
+- **Gefundene Verschwendung:** Ein Abfalltank verbrannte in der Fabrik stündlich Tausende Einheiten Materie. Ein kleinerer Tank hat das beendet.
+- **Tech-Reborn-Tanks:** Was ein Rohr oder Tesserakt hineinlegt, wird nicht immer gespeichert (behoben in Quest Icons 1.3.18, noch nicht veröffentlicht). In der Basis hält bis dahin eine Uhr
+  je Chunk die Tanks im Speicher aktuell.
+- **Absturzmeldung eines Spielers zu Nameless Trinkets:** betraf V1.8.0 bis V1.9.0 und ist seit V1.9.1 behoben (Quest Icons 1.3.17). Wer sie noch sieht, muss Client und Server-Pack
+  aktualisieren.
+

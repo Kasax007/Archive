@@ -2188,3 +2188,23 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 - **Absturzmeldung eines Spielers zu Nameless Trinkets:** betraf V1.8.0 bis V1.9.0 und ist seit V1.9.1 behoben (Quest Icons 1.3.17). Wer sie noch sieht, muss Client und Server-Pack
   aktualisieren.
 
+
+## 28.12.2026: Schaubasis: alles läuft immer, nichts wird mehr weggeworfen
+
+- **Regeln des Nutzers (27.12.):** Alle Farmen und Maschinen laufen immer, auch ohne Spieler. Die Serverlast wird nicht mehr gemessen, Proben prüfen nur noch, ob alles stimmt und produziert.
+  Jedes Zwischenprodukt sammelt sich im Lager und wird immer mehr. Reihenfolge: erst die Basis, dann der eigene Mod, dann Film und CurseForge-Texte. **Weiterhin kein Update des Packs ohne Freigabe.**
+- **Live seit 27./28.12.** (ohne Neustart, mit kurzer Warnung im Chat): Werkstatt unter einem Eisberg mit 70 Werkbänken und zweiter Materie-Mühle, zwei Maschinenwände (45 Maschinen, 132 Waren),
+  Trophäenwand für Boss-Beute (105 Fächer), Essenz-Glashaus (27 Waren), zwölf Erntemaschinen, Versorgungskammer der Tech-Insel, eigener Nachschub für Leuchtsteinstaub, Fächer ohne Obergrenze statt
+  der Mülleimer in Fabrikhalle und Hafen. 64 Chunks sind dauerhaft geladen.
+- **In Arbeit:** eine Halle für die Uran-Kette (Erz bis Brennstab), goldene Äpfel und Harzziegel. Rezepte und Bauplatz sind geprüft, das Bauteil ist geschrieben, aber noch nie gelaufen.
+- **Vorbereitet, nicht hochgeladen:** Quest Icons 1.3.18 (`release/1.3.18` = ca43c07: Tank-Korrektur, Rezept für die unendliche Schubladen-Erweiterung, RFTools geht mit weniger Arbeit durch ein
+  Inventar und antwortet schneller) und das nächste Pack (`dreamcraft-1.7` = 00f6cb1). Beides braucht eine Freigabe und einen Neustart des Community-Servers.
+- **Eigener Mod (noch nicht öffentlich):** 1.0.1 hat der Nutzer getestet, 1.1 ist nach seinem Feedback in Arbeit. Quelltext liegt nur lokal und nie in einem öffentlichen Repo.
+- **Wo der genaue Stand liegt:** Entwürfe, Koordinaten und Messwerte der Basis sind privat und nicht im Archiv. Der Arbeitsstand steht in `STATE.md` im Arbeitsordner der Sitzung; eine Sicherung hat
+  der Nutzer als ZIP im Chat.
+- **Gelernt:**
+  - Tech-Reborn-Maschinen verteilen jedes Produkt zu gleichen Teilen auf alle Seiten mit „Ausgang“. Ein Mülleimer an der zweiten Seite frisst deshalb die Hälfte, auch wenn das Fach noch Platz hat.
+  - Eine gesperrte Walzmaschine verteilt ihre Zutaten nur, wenn alle neun Felder belegt sind. Bei Rezepten mit Lücken füllt sich ein Feld nach dem anderen.
+  - Ein Trichter von Tom's Storage liest einen geänderten Filter erst, wenn er neu gesetzt wird. Ein Listenfilter verteilt nicht reihum: ein Trichter je Ware.
+  - Vor jedem Einbau zeigt eine Funktion „erst nur schauen“ die Abweichungen vom Plan. Weicht die Weltkopie ab, auf dem Server nachsehen: Es kann auch nur in der Kopie fehlen.
+  - Bestände immer zweimal lesen und den Zuwachs je Stunde rechnen. Ein einzelner Blick verwechselt aufgebrauchte Startvorräte mit Stillstand.

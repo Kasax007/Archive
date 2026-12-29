@@ -2215,6 +2215,8 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
   sie sofort weiterverarbeitet werden, 12 gehen leicht zurück. Lager: 15.070 Plätze, 3.774 belegt. Von jedem Teil der Nano- und Quantum-Rüstung kommt alle 40 Minuten eines dazu.
 - **Live seit dem 28./29.12.** (ohne Neustart, jeweils kurze Warnung im Chat): Halle der Uran-Kette, dritte Materie-Mühle, „Great Kitchen“ mit Kochtöpfen und Schneidebrettern, Obstgarten mit 26 Früchten,
   16 Wachstumskammern ohne Obergrenze, Lehrstücke für Nethersteine, Kelp und Farbstoffe, Nachschub für Öl, Lithium und Endstein-Staub. 69 Chunks sind dauerhaft geladen.
+- **Nachtrag 29.12. (06:24 UTC):** 1.079 von 1.182 Waren nehmen zu, keine wird mehr stetig weniger, 6,4 Millionen Teile liegen in den Schubladen. Neu seit dem Bericht: eine Kristall-Galerie, in der acht
+  Edelsteine aus Mythic Upgrades nachwachsen, eigene Zufuhr für Soulsand-Öl und Lithium, ein Elektrolyseur für Wasserstoff und ein fester Nachschub für leere Brennstäbe. Damit ist die Basis fertig.
 - **Der Bericht an den Nutzer ist geliefert.** Offen ist seine Antwort, ob Quest Icons 1.3.18 (Absturz-Korrektur für den Lager-Scanner von RFTools) hochgeladen und auf den Community-Server gebracht werden soll.
   Ohne Ja wird nichts hochgeladen.
 - **Gelernt:**
@@ -2224,4 +2226,5 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
   - Kabelanschlüsse lesen ihren Filter erst nach einer Sekunde. Immer offene Trichter erst danach öffnen.
   - Schneidebrett und Kochtopf von Farmer's Delight lassen sich mit Trichtern betreiben, Früchte von Croptopia mit Tech-Reborn-Gewächshäusern ernten. Vorher war das Gegenteil behauptet worden, ohne im
     Quelltext nachzusehen.
-- **Eigener Mod (noch nicht öffentlich):** Version 1.1 ist zusammengeführt, alle Servertests bestehen, die Prüfung im Spielfenster und durch unabhängige Prüfer läuft.
+  - Wird ein Bauteil durch ein neueres ersetzt, vorher prüfen, ob jede Maschine danach noch alle Zutaten bekommt. Ein entfernter Trichter ließ die Brennstab-Maschine fast sechs Stunden stehen.
+- **Eigener Mod (noch nicht öffentlich):** Version 1.1 ist zusammengeführt und von unabhängigen Prüfern durchgesehen, alle Funde sind behoben. Es laufen die letzten Tests im Spielfenster und im ganzen Pack.

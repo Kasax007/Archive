@@ -2199,7 +2199,7 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 - **In Arbeit:** eine Halle für die Uran-Kette (Erz bis Brennstab), goldene Äpfel und Harzziegel. Rezepte und Bauplatz sind geprüft, das Bauteil ist geschrieben, aber noch nie gelaufen.
 - **Vorbereitet, nicht hochgeladen:** Quest Icons 1.3.18 (`release/1.3.18` = ca43c07: Tank-Korrektur, Rezept für die unendliche Schubladen-Erweiterung, RFTools geht mit weniger Arbeit durch ein
   Inventar und antwortet schneller) und das nächste Pack (`dreamcraft-1.7` = 00f6cb1). Beides braucht eine Freigabe und einen Neustart des Community-Servers.
-- **Eigener Mod (noch nicht öffentlich):** 1.0.1 hat der Nutzer getestet, 1.1 ist nach seinem Feedback in Arbeit. Quelltext liegt nur lokal und nie in einem öffentlichen Repo.
+- **Eigener Mod (noch nicht öffentlich):** 1.0.1 hat der Nutzer getestet; 1.1 setzt das Feedback um und ist seit 29.12. geliefert (Stand und Dateien nur im Chat). Quelltext liegt nur lokal und nie in einem öffentlichen Repo.
 - **Wo der genaue Stand liegt:** Entwürfe, Koordinaten und Messwerte der Basis sind privat und nicht im Archiv. Der Arbeitsstand steht in `STATE.md` im Arbeitsordner der Sitzung; eine Sicherung hat
   der Nutzer als ZIP im Chat.
 - **Gelernt:**
@@ -2229,4 +2229,4 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
   - Wird ein Bauteil durch ein neueres ersetzt, vorher prüfen, ob jede Maschine danach noch alle Zutaten bekommt. Ein entfernter Trichter ließ die Brennstab-Maschine fast sechs Stunden stehen.
 - **Weihnachtsgeschenk (seit V1.9.1 im Pack):** Der Block `presents` lag bis Weihnachten nur in den fertigen Dateien. Seit dem 29.12. steht er im Pack-Repo (`dreamcraft-1.7` = `26.3` = 807afc7), damit
   ihn das nächste Update nicht verliert. Er kommt jedes Jahr am 24./25.12. wieder. Aufbau: `dokumentation/02_quest_icons.md`, Abschnitt 23.
-- **Eigener Mod (noch nicht öffentlich):** Version 1.1 ist zusammengeführt und von unabhängigen Prüfern durchgesehen, alle Funde sind behoben. Es laufen die letzten Tests im Spielfenster und im ganzen Pack.
+- **Eigener Mod (noch nicht öffentlich):** Version 1.1 ist fertig und geliefert (29.12.): alle Servertests, der Spielbeginn im ganzen Pack und Reisen in neuer und alter Welt bestanden. Offen: englischer Film und Bilder mit dem neuen Aussehen, danach entscheidet der Nutzer über die Veröffentlichung.

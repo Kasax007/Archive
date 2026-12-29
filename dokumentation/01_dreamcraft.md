@@ -2032,6 +2032,14 @@ ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repa
 - **Quest „Bottled Souls“:** Der Text nennt jetzt, wie viele volle Gläser die Samen eines Tieres brauchen (vier Gläser desselben Tieres, ein Soulium
   Seed Base, vier Essences).
 - Alle anderen Mods sind dieselben wie in V1.9.0. **Wer V1.9.0 schon auf dem Server hat, tauscht nur zwei Dateien aus** (Schritte im Changelog).
+- **Weihnachtsgeschenk (Wunsch des Nutzers, bis nach Weihnachten geheim):** Wer am 24. oder 25. Dezember in einer Welt mit dem Pack spielt, allein oder auf einem
+  Server, bekommt einmal pro Welt und Jahr eine Kiste „Christmas Present“ mit 27 Dingen: Slime Slingshot, Slime Boots und Infinite Steak aus Beach Craft, ein
+  Christbaum in vier Teilen, Lichterkette und Stiefel, Kakao und Kekse, Feuerwerk, ein Trinket, eine seltene Quest-Kiste, Erfahrungsflaschen, drei Diamanten und
+  ein Buch, das alles erklärt. Dazu ein Titel, ein paar Takte Glocken und Schneeflocken. Server geben es neun Stunden länger aus, für andere Zeitzonen.
+  - Der Block `presents` steht in `config/questsicons/pack_options.json`. Bis Weihnachten lag er nur in den fertigen Dateien, seit dem 29.12.2026 auch im
+    Pack-Repo (807afc7). Es kommt also jedes Jahr wieder, bis der Block gelöscht wird. Wie er aufgebaut ist, steht in `02_quest_icons.md`, Abschnitt 23.
+  - **Geprüft** (Einzelspieler 15 von 15, zwei Serverläufe je 3 von 3): Geschenk nach dem Beitreten, um Mitternacht für Spieler, die schon da sind, kein zweites beim
+    Wiederkommen, volles Inventar, Kreativmodus. Prüfpläne: `research/dreamcraft-releases/V1.9.1/geschenk`.
 - **Beitreten geht in beide Richtungen:** V1.9.0 und V1.9.1 spielen auf demselben Server zusammen.
 - **Geprüft:** Release-Check 98 von 98, Dateien und neue Welt auf den fertigen Paketen 38 von 38, Rezepte, Kochen, Kisten und Tasten 42 von 42,
   Server-Update von V1.9.0 auf V1.9.1 23 von 23, neuer Client auf einem Server mit V1.9.0 4 von 4 (auch danach in der eigenen Welt).

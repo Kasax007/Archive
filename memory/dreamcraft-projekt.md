@@ -2227,4 +2227,6 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
   - Schneidebrett und Kochtopf von Farmer's Delight lassen sich mit Trichtern betreiben, Früchte von Croptopia mit Tech-Reborn-Gewächshäusern ernten. Vorher war das Gegenteil behauptet worden, ohne im
     Quelltext nachzusehen.
   - Wird ein Bauteil durch ein neueres ersetzt, vorher prüfen, ob jede Maschine danach noch alle Zutaten bekommt. Ein entfernter Trichter ließ die Brennstab-Maschine fast sechs Stunden stehen.
+- **Weihnachtsgeschenk (seit V1.9.1 im Pack):** Der Block `presents` lag bis Weihnachten nur in den fertigen Dateien. Seit dem 29.12. steht er im Pack-Repo (`dreamcraft-1.7` = `26.3` = 807afc7), damit
+  ihn das nächste Update nicht verliert. Er kommt jedes Jahr am 24./25.12. wieder. Aufbau: `dokumentation/02_quest_icons.md`, Abschnitt 23.
 - **Eigener Mod (noch nicht öffentlich):** Version 1.1 ist zusammengeführt und von unabhängigen Prüfern durchgesehen, alle Funde sind behoben. Es laufen die letzten Tests im Spielfenster und im ganzen Pack.

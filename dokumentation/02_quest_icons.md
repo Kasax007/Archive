@@ -652,6 +652,31 @@ Cucumber. Jede steht hinter einem Schalter in `pack_options.json` und greift nur
   demselben Stand, und nach dem Neustart war er unverändert (8 von 8 Prüfungen). Sie greift im Tank und in allen sieben Blockarten von Tech Reborn, die einen
   haben.
 - **Verträglich in beide Richtungen** mit 1.3.17: Es ändert sich nur, was der Server speichert.
-- **Branch `release/1.3.18`.** Der Schalter steht im Pack schon in `pack_options.json`; ältere Fassungen überlesen ihn. Hochladen erst mit Freigabe des
+- **Pack-Korrektur `mcjtylib_item_views` (28.12.2026):** RFTools geht mit weniger Arbeit durch ein Inventar und antwortet schneller. Gemessen an einem sehr großen
+  Lager: 12 statt 74.570 Millisekunden. Nur auf dem Server nötig.
+- **Rezept für die unendliche Schubladen-Erweiterung (27.12.2026):** Schalter `infinite_drawer_upgrade` unter `pack_recipes` in `pack_options.json`, Standard aus, im Pack
+  an. Netherstern in der Mitte, Endertruhen an den vier Seiten, Storage Upgrades (VII) in den Ecken. Dazu im Pack die Quest „A Drawer Without a Bottom“.
+- **Branch `release/1.3.18`** (ca43c07). Die Schalter stehen im Pack schon in `pack_options.json`; ältere Fassungen überlesen sie. Hochladen erst mit Freigabe des
   Nutzers.
+
+## 23. Geschenke an bestimmten Tagen (`presents`, seit 1.3.15)
+
+Ein Pack kann an festen Tagen im Jahr allen Spielern etwas schenken, im Einzelspieler und auf Servern. Ohne den Eintrag passiert nichts. Dreamcraft nutzt es seit V1.9.1 für
+Weihnachten.
+
+| Feld in `pack_options.json` → `presents` | Bedeutung |
+| --- | --- |
+| `id` | Name des Geschenks; jeder bekommt es einmal pro Welt und Jahr |
+| `from`, `to` | erster und letzter Tag (`MM-TT`), nach der Uhr des Rechners oder Servers; `to` darf fehlen, der Jahreswechsel darf dazwischen liegen |
+| `extra_hours_on_servers` | so viele Stunden gibt ein Server es länger aus, für Spieler in anderen Zeitzonen |
+| `title`, `subtitle`, `message` | Texte auf dem Bildschirm und im Chat, alle freiwillig |
+| `wrapping` | Item mit Inventar, in dem alles liegt (zum Beispiel eine Kiste); ohne `wrapping` kommen die Dinge einzeln |
+| `contents` | bis zu 27 Items mit Menge und Komponenten |
+| `tune` | Glockenspiel: Noten 0 bis 24 wie beim Notenblock, `.` lässt die letzte klingen, ein Schritt sind 3 Ticks |
+| `snow` | Schneeflocken um den Spieler |
+
+- Das Geschenk kommt ein paar Sekunden nach dem Beitreten oder wenn der Tag beginnt. Ist das Inventar voll, liegt es vor den Füßen, gehört nur diesem Spieler und
+  verschwindet nicht nach fünf Minuten. Im Kreativmodus wartet es auf ein freies Feld.
+- **Testen:** `/quests present <id> <Spieler>` gibt es sofort (nur für Admins). Ein falscher Eintrag wird übersprungen und steht im Log.
+- **Code:** `server/Presents.java`, `progress/PresentData.java`; neun Unit-Tests in `PresentsTest`.
 

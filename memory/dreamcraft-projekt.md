@@ -2208,3 +2208,20 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
   - Ein Trichter von Tom's Storage liest einen geänderten Filter erst, wenn er neu gesetzt wird. Ein Listenfilter verteilt nicht reihum: ein Trichter je Ware.
   - Vor jedem Einbau zeigt eine Funktion „erst nur schauen“ die Abweichungen vom Plan. Weicht die Weltkopie ab, auf dem Server nachsehen: Es kann auch nur in der Kopie fehlen.
   - Bestände immer zweimal lesen und den Zuwachs je Stunde rechnen. Ein einzelner Blick verwechselt aufgebrauchte Startvorräte mit Stillstand.
+
+## 29.12.2026: Schaubasis: fast jede Ware wächst, Bericht ist beim Nutzer
+
+- **Zählung am 29.12. (alle Fächer, Kisten und Maschinen):** 1.006 von 1.182 Waren nehmen zu, zusammen rund 75.000 Stück pro Stunde. 164 stehen, weil es für sie keine automatische Quelle gibt oder weil
+  sie sofort weiterverarbeitet werden, 12 gehen leicht zurück. Lager: 15.070 Plätze, 3.774 belegt. Von jedem Teil der Nano- und Quantum-Rüstung kommt alle 40 Minuten eines dazu.
+- **Live seit dem 28./29.12.** (ohne Neustart, jeweils kurze Warnung im Chat): Halle der Uran-Kette, dritte Materie-Mühle, „Great Kitchen“ mit Kochtöpfen und Schneidebrettern, Obstgarten mit 26 Früchten,
+  16 Wachstumskammern ohne Obergrenze, Lehrstücke für Nethersteine, Kelp und Farbstoffe, Nachschub für Öl, Lithium und Endstein-Staub. 69 Chunks sind dauerhaft geladen.
+- **Der Bericht an den Nutzer ist geliefert.** Offen ist seine Antwort, ob Quest Icons 1.3.18 (Absturz-Korrektur für den Lager-Scanner von RFTools) hochgeladen und auf den Community-Server gebracht werden soll.
+  Ohne Ja wird nichts hochgeladen.
+- **Gelernt:**
+  - Vor jedem neuen Trichter nachsehen, ob das Netz die Ware überhaupt sieht: Schubladen in einer Gruppe hängen nicht automatisch am Netz.
+  - Ein Trichter von Tom's Storage vergleicht Ware **und** Zusatzdaten. Bleiben beim Umstellen alte Zusatzdaten im Filter stehen, steht er still. Deshalb ganz neu setzen statt nur den Filter zu ändern.
+  - Nach einem `/reload` erkennen Schubladen und Trichter manche Werkzeuge nicht mehr als dieselbe Ware. Ein kleines Datenpaket liest die betroffenen Fächer danach neu ein.
+  - Kabelanschlüsse lesen ihren Filter erst nach einer Sekunde. Immer offene Trichter erst danach öffnen.
+  - Schneidebrett und Kochtopf von Farmer's Delight lassen sich mit Trichtern betreiben, Früchte von Croptopia mit Tech-Reborn-Gewächshäusern ernten. Vorher war das Gegenteil behauptet worden, ohne im
+    Quelltext nachzusehen.
+- **Eigener Mod (noch nicht öffentlich):** Version 1.1 ist zusammengeführt, alle Servertests bestehen, die Prüfung im Spielfenster und durch unabhängige Prüfer läuft.

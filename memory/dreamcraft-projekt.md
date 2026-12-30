@@ -2236,6 +2236,9 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 - **Dateien:** Quest Icons 1.3.18 = 10725663, Dreamcraft V1.9.2 = 10726956, Server-Pack 10726960. Branches: Quest Icons `release/1.3.18` = `26.3`, Pack `dreamcraft-1.7` = `26.3`.
 - **Inhalt und Prüfungen:** `dokumentation/01_dreamcraft.md` (V1.9.2) und `02_quest_icons.md` (Abschnitt 22). Basislinie für das nächste Update: `research/dreamcraft-releases/V1.9.2`.
 - **Community-Server:** Läuft seit 30.12.2026, 02:39 UTC mit V1.9.2. Niemand war online, deshalb ohne Countdown, ein Neustart von 94 Sekunden. Getauscht wurden nur vier Mods und fünf Textdateien; Welt, Einstellungen und Datenpakete sind unverändert, alle 35 Korrekturen sind eingeschaltet.
+- **Rote Meldung „Access to this claim is limited“:** Sie kommt von Open Parties and Claims, sobald der Besitzer eines Claims oder der Besucher selbst mehr Chunks belegt, als `maxPlayerClaims` erlaubt (im Pack 500).
+  Dann lässt der Mod jeden Besucher nur einmal in fünf Minuten etwas benutzen. Abhilfe in der Konsole: `opac player-config for <Spieler> set claims.bonusChunkClaims <Zahl>`. Das gilt sofort, ohne Neustart;
+  `oclaims about <Spieler>` zeigt den Stand. Der Mod schreibt den Wert alle zehn Minuten auf die Platte. Auf dem Community-Server am 30.12. einmal angewandt, mit Freigabe des Nutzers.
 - **Gelernt:**
   - Wer fertig gebackene Modellteile dreht, nimmt ihnen Ort und Nachbarn. Mods mit verbundenen Texturen sehen dann nichts mehr. Die Korrektur muss außerhalb von deren Hülle sitzen, sonst laufen ihre Regeln ins Leere.
   - Vor einer eigenen Korrektur nachsehen, ob es neuere Fassungen der beteiligten Mods gibt. Hier halfen sie nur zum Teil, brachten aber andere Verbesserungen mit.

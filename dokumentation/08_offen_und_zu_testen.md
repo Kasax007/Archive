@@ -1,8 +1,22 @@
 # 08 – Offen und zu testen (Checkliste)
 
 **Stand 30.12.2026.** Dreamcraft V1.9.2 (Client 10726956, Server-Pack 10726960) und Quest Icons 1.3.18 (10725663) sind hochgeladen. Der Community-Server läuft seit 30.12.2026, 02:39 UTC mit V1.9.2. Niemand war online, deshalb ohne Countdown, ein Neustart von 94 Sekunden. Getauscht wurden nur vier Mods und fünf Textdateien; Welt, Einstellungen und Datenpakete sind unverändert, alle 35 Korrekturen sind eingeschaltet.
-**Für dich offen:**
-- Das Server-Pack 10726960 auf CurseForge von Hand als „Server Pack“ markieren (geht nicht per Skript).
+Das Server-Pack ist auf CurseForge als „Server Pack“ markiert (am 30.12. nachgesehen).
+
+**Vorgemerkt für die nächste Dreamcraft-Version (30.12.2026, Wünsche aus der Community):**
+- **Gemütliche Mods zum Kochen und Einrichten:** Kaleidoscope Cookery Refabricated (CurseForge 1394201, Datei 10711082, 5,4 MiB: Wok, Suppentopf, Dampfgarer, Teekanne, Tische,
+  Stühle) und Cluttered als inoffizieller Fabric-Port (1545340, Datei 10633649, 5,5 MiB: rund 1.000 Möbel und Dekoteile). Beide liefen am 30.12. in einer Kopie mit dem ganzen Pack V1.9.2:
+  im Spiel 8 von 8 Prüfungen, auf dem Server-Pack mit neuer Welt ohne Fehler der neuen Mods. JEI zeigt die Rezepte von Kaleidoscope Cookery; der Mod war früher nur wegen REI ausgeschieden.
+  Kleine Ergänzungen, im selben Lauf dabei: Croptopia Delight (932098, 0,1 MiB), Brewing Tea Tales (1186509, 1,9 MiB), Cultural Delights (574622, 1,2 MiB).
+  Vor der Aufnahme fehlen noch: Quests (jede neue Mod bekommt welche), alte Welt, Rezept-Überschneidungen, der ganze Release-Check.
+- **Nicht möglich:** Die Mods von Mama_Michelle (Mama's Merrymaking, Cottage Comforts, Happy Hallows, Herbs and Harvest) gibt es nur für Forge und NeoForge, die neuesten Dateien für 1.21.1, nichts für Fabric 26.3.
+- **Platz im Server-Pack:** 498,9 von 499,5 MiB sind belegt. Idee: Beach Craft trägt 22,5 MiB Musik und Klänge, die ein Server nicht braucht. Eine Server-Fassung des eigenen Jars ohne Klänge schafft genug Platz.
+- **Questbuch merkt sich, was vor dem Freischalten geschafft wurde** (noch nicht entschieden, mit Quest Icons machbar): Heute zählen `QuestServer.tick`, `onKill` und `onAction` nur Quests, deren Voraussetzungen
+  erfüllt sind (`ProgressView.canStart`). Nötig sind ein Schalter im Buch, das Zählen auch bei gesperrten Quests, der Abschluss beim Freischalten (auch mehrere hintereinander) und eine Anzeige „erledigt, wartet“.
+  Haken und Abgaben bleiben von Hand. Es betrifft vor allem die 26 Kampf-, 28 Beobachtungs- und 30 Orts-Aufgaben sowie Gegenstände, die vor dem Freischalten schon verbraucht sind.
+- **Ruhigere Fernsicht (Idee):** Zwei Texturen von Additional Lights sind 12×12 Pixel groß und senken damit die Mipmap-Stufe aller Blöcke von 4 auf 2. Dieselben Bilder in 48×48 würden das beheben. Kaleidoscope Cookery
+  bringt fünf weitere kleine Texturen (4×4) mit; an der Stufe 2 ändert das nichts, für die Behebung müssten sie mit vergrößert werden.
+- **Für die nächste Weihnachtszeit möglich:** DecorationX: Christmas (1769619, 4,6 MiB) lief im selben Test ohne Fehler. Weihnachtsdeko hat das Pack mit Macaw's Holidays schon.
 
 **Stand 25.12.2026 (mittags).** Der Community-Server läuft mit V1.9.1. Der Quarry-Test mit drei Tesserakten ist bestanden, die Obergrenze der Kühlzellen im
 Fusionslabor korrigiert (Einzelheiten in `01_dreamcraft.md`).

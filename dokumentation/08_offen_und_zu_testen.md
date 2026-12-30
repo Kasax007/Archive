@@ -11,9 +11,7 @@ Das Server-Pack ist auf CurseForge als „Server Pack“ markiert (am 30.12. nac
   Vor der Aufnahme fehlen noch: Quests (jede neue Mod bekommt welche), alte Welt, Rezept-Überschneidungen, der ganze Release-Check.
 - **Nicht möglich:** Die Mods von Mama_Michelle (Mama's Merrymaking, Cottage Comforts, Happy Hallows, Herbs and Harvest) gibt es nur für Forge und NeoForge, die neuesten Dateien für 1.21.1, nichts für Fabric 26.3.
 - **Platz im Server-Pack:** 498,9 von 499,5 MiB sind belegt. Idee: Beach Craft trägt 22,5 MiB Musik und Klänge, die ein Server nicht braucht. Eine Server-Fassung des eigenen Jars ohne Klänge schafft genug Platz.
-- **Questbuch merkt sich, was vor dem Freischalten geschafft wurde** (noch nicht entschieden, mit Quest Icons machbar): Heute zählen `QuestServer.tick`, `onKill` und `onAction` nur Quests, deren Voraussetzungen
-  erfüllt sind (`ProgressView.canStart`). Nötig sind ein Schalter im Buch, das Zählen auch bei gesperrten Quests, der Abschluss beim Freischalten (auch mehrere hintereinander) und eine Anzeige „erledigt, wartet“.
-  Haken und Abgaben bleiben von Hand. Es betrifft vor allem die 26 Kampf-, 28 Beobachtungs- und 30 Orts-Aufgaben sowie Gegenstände, die vor dem Freischalten schon verbraucht sind.
+- **Nicht gewünscht:** Das Questbuch soll sich nicht merken, was vor dem Freischalten einer Quest geschafft wurde (Entscheidung des Nutzers vom 30.12.2026). Es bleibt, wie es ist; nicht einbauen.
 - **Ruhigere Fernsicht (Idee):** Zwei Texturen von Additional Lights sind 12×12 Pixel groß und senken damit die Mipmap-Stufe aller Blöcke von 4 auf 2. Dieselben Bilder in 48×48 würden das beheben. Kaleidoscope Cookery
   bringt fünf weitere kleine Texturen (4×4) mit; an der Stufe 2 ändert das nichts, für die Behebung müssten sie mit vergrößert werden.
 - **Für die nächste Weihnachtszeit möglich:** DecorationX: Christmas (1769619, 4,6 MiB) lief im selben Test ohne Fehler. Weihnachtsdeko hat das Pack mit Macaw's Holidays schon.

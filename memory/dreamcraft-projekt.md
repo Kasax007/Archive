@@ -2245,5 +2245,5 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
   - Kleiner Test-Client nur mit den beteiligten Mods (3 GB, fünf Minuten je Lauf): Fehler nachstellen, dann mit und ohne Korrektur dieselben Bilder. Erst danach das ganze Pack.
   - Für wenige getauschte Mods reicht der kurze Weg auf dem Community-Server: neue Jars vom Server selbst in einen Nebenordner laden lassen, Textdateien schreiben, dann im kurzen Stopp umbenennen. CurseForge schreibt
     `+` in Dateinamen als `-`, deshalb Namen vergleichbar machen, bevor man das alte Jar sucht.
-- **Für die nächste Version vorgemerkt (30.12.):** zwei gemütliche Mods (Kaleidoscope Cookery Refabricated, Cluttered als Fabric-Port), dazu die Frage, ob das Questbuch Fortschritt vor dem Freischalten zählen soll.
+- **Für die nächste Version vorgemerkt (30.12.):** zwei gemütliche Mods (Kaleidoscope Cookery Refabricated, Cluttered als Fabric-Port). Nicht gewünscht ist, dass das Questbuch Fortschritt vor dem Freischalten zählt; das bleibt, wie es ist.
   Einzelheiten und Prüfstand stehen oben in `dokumentation/08_offen_und_zu_testen.md`. Vor einer Zusage an Spieler immer erst nachsehen, ob es einen Mod für Fabric 26.3 gibt.

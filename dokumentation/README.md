@@ -22,13 +22,13 @@ damit sie exakt stimmen. Wo sich etwas nicht prüfen ließ, steht „unklar“.
 
 ## Wo wir stehen (Kurzfassung)
 
-**Stand 24.12.2026 – neueste Dateien für Minecraft 26.3 (Fabric) auf CurseForge.** Die Tabellen darunter stammen vom
+**Stand 30.12.2026 – neueste Dateien für Minecraft 26.3 (Fabric) auf CurseForge.** Die Tabellen darunter stammen vom
 4.11.; die Kapitel 01 bis 05 führen die Versionen dazwischen, neueste zuletzt.
 
 | Projekt | Version | Datei-ID |
 | --- | --- | --- |
-| Dreamcraft (545167) | V1.9.1 | 10584971, Server-Pack 10584972 |
-| Quest Icons (690531) | 1.3.17 | 10584833 |
+| Dreamcraft (545167) | V1.9.2 | 10726956, Server-Pack 10726960 |
+| Quest Icons (690531) | 1.3.18 | 10725663 |
 | Beach Craft (1010922) | 3.4.17 | 10574087 |
 | Tamacraft (1758309) | 1.3.8 | 10574089 |
 | Challenge Craft (1508454) | 1.1.9 | 10218930 |

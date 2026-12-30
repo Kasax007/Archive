@@ -2051,6 +2051,22 @@ ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repa
   sofort. Das Testprogramm macht es jetzt genauso, die Wiederholung lief ohne Absturz. Alle 334 Client-Mods durchgesehen: Keiner verlässt einen
   Server auf die falsche Art, keiner greift in den Knopf ein.
 
+## V1.9.2 (30.12.2026, hochgeladen: Client 10726956, Server-Pack 10726960): diagonales Glas, endlose Schublade, zwei Korrekturen für Server
+
+- **Anlass:** Ein Spieler meldete Darstellungsfehler bei diagonalem Glas und Clear Connected Glass. Der Nutzer gab am 29.12. die neue Fassung frei, zusammen mit den
+  Korrekturen, die in Quest Icons 1.3.18 warteten.
+- **Quest Icons 1.3.18 (10725663):** Verbundenes Glas verbindet sich auch in diagonalen Wänden (Schalter `diagonal_panes`, nur beim Spieler nötig), Tech-Reborn-Tanks behalten
+  ihren Füllstand, RFTools geht mit weniger Arbeit durch ein Lager (beide nur auf dem Server nötig), Rezept für die unendliche Schubladen-Erweiterung. Einzelheiten in
+  `02_quest_icons.md`, Abschnitt 22.
+- **Connected Glass 1.1.15, Fusion 1.3.20, SuperMartijn642's Core Lib 1.1.30:** Seitenränder neben anderen Blöcken, kein Regen mehr durch Scheiben, gefärbtes Glas auf Karten.
+  Verbundenes Glas fällt jetzt nur noch mit Behutsamkeit, wie das Glas des Grundspiels (getöntes immer). Blöcke, Gegenstände und Rezepte sind dieselben.
+- **Quests:** neue optionale Quest „A Drawer Without a Bottom“ (jetzt 637), „Let the Machines Dig“ sagt jetzt, was der Steinbruch wirklich macht.
+- **Beitreten geht in beide Richtungen:** V1.9.0, V1.9.1 und V1.9.2 spielen auf demselben Server zusammen.
+- **Wer V1.9.1 schon auf dem Server hat, tauscht vier Mods und vier Dateien aus** (Schritte im Changelog; per Skript nachgegangen: danach
+  unterscheidet sich der Server nur noch in der README vom neuen Server-Pack).
+- **Geprüft:** Release-Prüfung 140 von 140 (Dateien, Register, Kontinuität, Questbuch, neue Welt, Wiederbeitritt, Server, Chunk-Erzeugung, alle Rezepte, Kochen, Beutekisten, Tastenbelegung); geprüfte und hochgeladene Dateien unterscheiden sich nur in der Dateinummer von Quest Icons im Manifest. Dazu neuer Client auf einem V1.9.1-Server (4 von 4), V1.9.1-Client auf dem neuen Server (4 von 4) und die Update-Schritte V1.9.1 → V1.9.2 (23 von 23). Was CurseForge ausliefert, ist Byte für Byte gleich. Bilder der Glaswände im ganzen Pack: ohne Shader 17 von 17 angesehen, mit Complementary + Euphoria 15 von 17 (bei den letzten zwei lief der Test in sein Zeitlimit).
+- **Community-Server:** Läuft seit 30.12.2026, 02:39 UTC mit V1.9.2. Niemand war online, deshalb ohne Countdown, ein Neustart von 94 Sekunden. Getauscht wurden nur vier Mods und fünf Textdateien; Welt, Einstellungen und Datenpakete sind unverändert, alle 35 Korrekturen sind eingeschaltet.
+
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 
 Auftrag des Nutzers: „Ich überlasse dir auch die Entscheidung, was wir immer testen müssen für die neuesten Versionen.

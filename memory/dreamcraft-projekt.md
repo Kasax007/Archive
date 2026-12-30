@@ -2217,8 +2217,7 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
   16 Wachstumskammern ohne Obergrenze, Lehrstücke für Nethersteine, Kelp und Farbstoffe, Nachschub für Öl, Lithium und Endstein-Staub. 69 Chunks sind dauerhaft geladen.
 - **Nachtrag 29.12. (06:24 UTC):** 1.079 von 1.182 Waren nehmen zu, keine wird mehr stetig weniger, 6,4 Millionen Teile liegen in den Schubladen. Neu seit dem Bericht: eine Kristall-Galerie, in der acht
   Edelsteine aus Mythic Upgrades nachwachsen, eigene Zufuhr für Soulsand-Öl und Lithium, ein Elektrolyseur für Wasserstoff und ein fester Nachschub für leere Brennstäbe. Damit ist die Basis fertig.
-- **Der Bericht an den Nutzer ist geliefert.** Offen ist seine Antwort, ob Quest Icons 1.3.18 (Absturz-Korrektur für den Lager-Scanner von RFTools) hochgeladen und auf den Community-Server gebracht werden soll.
-  Ohne Ja wird nichts hochgeladen.
+- **Der Bericht an den Nutzer ist geliefert.** Am 29.12. abends kam die Freigabe für die neue Fassung (nächster Abschnitt).
 - **Gelernt:**
   - Vor jedem neuen Trichter nachsehen, ob das Netz die Ware überhaupt sieht: Schubladen in einer Gruppe hängen nicht automatisch am Netz.
   - Ein Trichter von Tom's Storage vergleicht Ware **und** Zusatzdaten. Bleiben beim Umstellen alte Zusatzdaten im Filter stehen, steht er still. Deshalb ganz neu setzen statt nur den Filter zu ändern.
@@ -2230,3 +2229,16 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
 - **Weihnachtsgeschenk (seit V1.9.1 im Pack):** Der Block `presents` lag bis Weihnachten nur in den fertigen Dateien. Seit dem 29.12. steht er im Pack-Repo (`dreamcraft-1.7` = `26.3` = 807afc7), damit
   ihn das nächste Update nicht verliert. Er kommt jedes Jahr am 24./25.12. wieder. Aufbau: `dokumentation/02_quest_icons.md`, Abschnitt 23.
 - **Eigener Mod (noch nicht öffentlich):** Version 1.1 ist fertig und geliefert (29.12.): alle Servertests, der Spielbeginn im ganzen Pack und Reisen in neuer und alter Welt bestanden. Offen: englischer Film und Bilder mit dem neuen Aussehen, danach entscheidet der Nutzer über die Veröffentlichung.
+
+## 30.12.2026: Dreamcraft V1.9.2 und Quest Icons 1.3.18 hochgeladen
+
+- **Auftrag vom 29.12. (abends):** neueste Fassung mit den angekündigten Korrekturen hochladen; ein Spieler meldete Fehler bei diagonalem Glas und Clear Connected Glass.
+- **Dateien:** Quest Icons 1.3.18 = 10725663, Dreamcraft V1.9.2 = 10726956, Server-Pack 10726960. Branches: Quest Icons `release/1.3.18` = `26.3`, Pack `dreamcraft-1.7` = `26.3`.
+- **Inhalt und Prüfungen:** `dokumentation/01_dreamcraft.md` (V1.9.2) und `02_quest_icons.md` (Abschnitt 22). Basislinie für das nächste Update: `research/dreamcraft-releases/V1.9.2`.
+- **Community-Server:** Läuft seit 30.12.2026, 02:39 UTC mit V1.9.2. Niemand war online, deshalb ohne Countdown, ein Neustart von 94 Sekunden. Getauscht wurden nur vier Mods und fünf Textdateien; Welt, Einstellungen und Datenpakete sind unverändert, alle 35 Korrekturen sind eingeschaltet.
+- **Gelernt:**
+  - Wer fertig gebackene Modellteile dreht, nimmt ihnen Ort und Nachbarn. Mods mit verbundenen Texturen sehen dann nichts mehr. Die Korrektur muss außerhalb von deren Hülle sitzen, sonst laufen ihre Regeln ins Leere.
+  - Vor einer eigenen Korrektur nachsehen, ob es neuere Fassungen der beteiligten Mods gibt. Hier halfen sie nur zum Teil, brachten aber andere Verbesserungen mit.
+  - Kleiner Test-Client nur mit den beteiligten Mods (3 GB, fünf Minuten je Lauf): Fehler nachstellen, dann mit und ohne Korrektur dieselben Bilder. Erst danach das ganze Pack.
+  - Für wenige getauschte Mods reicht der kurze Weg auf dem Community-Server: neue Jars vom Server selbst in einen Nebenordner laden lassen, Textdateien schreiben, dann im kurzen Stopp umbenennen. CurseForge schreibt
+    `+` in Dateinamen als `-`, deshalb Namen vergleichbar machen, bevor man das alte Jar sucht.

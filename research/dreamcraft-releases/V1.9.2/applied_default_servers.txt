@@ -1,0 +1,4 @@
+# Quest Icons: the servers of the modpack (pack_options.json, "default_servers") already put into the
+# multiplayer list of this game folder. Each is added once: a server you delete stays deleted. Delete a
+# line to add that server again at the next start.
+dreamcraft-community-server

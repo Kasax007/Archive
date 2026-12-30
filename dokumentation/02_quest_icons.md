@@ -643,7 +643,7 @@ Cucumber. Jede steht hinter einem Schalter in `pack_options.json` und greift nur
 - **Verträglich in beide Richtungen:** Spieler mit 1.3.16 können auf einen Server mit 1.3.17 und umgekehrt.
 - **Hochgeladen:** CurseForge **10584833** „Quest Icons 1.3.17 (Minecraft 26.3)“. Branch `release/1.3.17`, `26.3` nachgezogen.
 
-## 22. Quest Icons 1.3.18 (25.12.2026, vorbereitet, noch nicht hochgeladen)
+## 22. Quest Icons 1.3.18 (30.12.2026, nur Fabric 26.3, hochgeladen: 10725663)
 
 - **Eine neue Pack-Korrektur, Schalter `techreborn_tank_saved`, nur auf dem Server nötig:** Ein Tank von Tech Reborn meldete seinen neuen Füllstand nicht zum
   Speichern an, wenn ein Rohr oder ein Tesserakt ihn änderte. Angekommene Flüssigkeit konnte nach einem Neustart fehlen. Quest Icons ergänzt die Meldung,
@@ -656,8 +656,17 @@ Cucumber. Jede steht hinter einem Schalter in `pack_options.json` und greift nur
   Lager: 12 statt 74.570 Millisekunden. Nur auf dem Server nötig.
 - **Rezept für die unendliche Schubladen-Erweiterung (27.12.2026):** Schalter `infinite_drawer_upgrade` unter `pack_recipes` in `pack_options.json`, Standard aus, im Pack
   an. Netherstern in der Mitte, Endertruhen an den vier Seiten, Storage Upgrades (VII) in den Ecken. Dazu im Pack die Quest „A Drawer Without a Bottom“.
-- **Branch `release/1.3.18`** (ca43c07). Die Schalter stehen im Pack schon in `pack_options.json`; ältere Fassungen überlesen sie. Hochladen erst mit Freigabe des
-  Nutzers.
+- **Diagonales Glas (29.12.2026), Schalter `diagonal_panes`, nur beim Spieler nötig, nur mit Diagonal Windows:** Verbundene Scheiben (Connected Glass mit Fusion) zeigten in
+  diagonalen Wänden um jeden Block einen Rahmen, und die geraden Scheiben daneben verloren ihre Verbindung.
+  - **Ursachen:** Diagonal Windows dreht nur fertig gebackene Modellteile und sagt ihnen nicht, wo sie stehen. Fusion erkennt Nachbarn an der Blockkennung, die diagonale
+    Scheibe ist aber ein eigener Block (`diagonalwindows:<namespace>/<pfad>`). Fusions Regel für verdeckte Kanten gilt nur für die normalen Scheiben und kennt nur gerade Seiten.
+  - **Lösung:** Jedes gedrehte Teil bekommt seine Umgebung so gezeigt, als wäre die Wand gerade (`PaneModels`, `DiagonalPanes`); normale Scheiben neben einer diagonalen sehen dort eine
+    normale. Das geschieht außerhalb der Hülle von Fusion (`ModelManager.createBlockStateToModelDispatch`), damit auch deren Regeln greifen. Enden und Kanten zwischen zwei Scheiben fallen
+    weg. Die Seiten von Pfosten und Armen bilden genau einen geschlossenen Umriss (`reachPost`, `trimPost`), sonst hat gefärbtes Glas an Knicken und Kreuzungen helle oder dunkle Streifen.
+    Gekürzt wird nur die Seite, die eine Scheibe ohne Arm zeigt (`isSideWithoutArm`); Pfosten von Gittern und Geländern bleiben ganz, man sieht sie zwischen den Stäben.
+  - **Geprüft:** Unit-Tests für Drehung, Nachbarn, Kanten und Enden, dazu der geschlossene Umriss für alle Arten von Knicken und Kreuzungen; ein Prüflauf mit den Formen aller 114 Glasscheiben und 70 Gitter, Geländer und Rahmen des Packs; im Spiel Erker, Kreuz, Raute, Achteck, gemischte Wände und Stufen aus sechs Arten von Scheiben, je ohne und mit der Korrektur, dann im
+    ganzen Pack ohne und mit Shadern.
+- **Branch `release/1.3.18`** = `26.3`. Die Schalter stehen im Pack in `pack_options.json`; ältere Fassungen überlesen sie.
 
 ## 23. Geschenke an bestimmten Tagen (`presents`, seit 1.3.15)
 

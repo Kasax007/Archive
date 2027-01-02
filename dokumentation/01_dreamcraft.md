@@ -430,7 +430,7 @@ angegebenen Datei-ID hinzu):
 | Enhanced Quarries (528338) | schreibt Rezept-JSON um (`item`→`id`) und zerstört BetterEnd/BCLib-Rezepte → der Server startet nicht |
 | MCPitanLib (682213) | wandelt Rezept-JSON global um; zerstört BetterEnd- und Farming-for-Blockheads-Daten (keine Mod braucht sie mehr) |
 | Display Case (517791) | seine 26.3-Advancements nutzen noch das 1.20-NBT-Format → Registry-Ladefehler |
-| Kaleidoscope Cookery Refabricated (1394201) | REI konnte seine Topf-/Teekannen-Rezepte nicht anzeigen (Hunderte Fehler); Farmer's Delight und Add-ons decken das Kochen ab |
+| Kaleidoscope Cookery Refabricated (1394201) | REI konnte seine Topf-/Teekannen-Rezepte nicht anzeigen (Hunderte Fehler); Farmer's Delight und Add-ons decken das Kochen ab. **Seit V1.10.0 im Pack** (JEI zeigt die Rezepte) |
 | Wakes (884267) | FancyMenu 3.9.14 erklärt sich als inkompatibel |
 | Cherished Worlds (308240) | die mitgelieferte SpectreLib lädt `ComponentSerialization` zu früh → CreativeCore-Mixin schlägt fehl, Client startet nicht |
 | ModernFix-mVUS (1367508) | lädt Chat-Klassen zu früh → Mixins von Language Reload/CreativeCore schlagen fehl |
@@ -2066,6 +2066,30 @@ ein zu großes Server-Log stoppte die Kette kurz nach dem Countdown, Skript repa
   unterscheidet sich der Server nur noch in der README vom neuen Server-Pack).
 - **Geprüft:** Release-Prüfung 140 von 140 (Dateien, Register, Kontinuität, Questbuch, neue Welt, Wiederbeitritt, Server, Chunk-Erzeugung, alle Rezepte, Kochen, Beutekisten, Tastenbelegung); geprüfte und hochgeladene Dateien unterscheiden sich nur in der Dateinummer von Quest Icons im Manifest. Dazu neuer Client auf einem V1.9.1-Server (4 von 4), V1.9.1-Client auf dem neuen Server (4 von 4) und die Update-Schritte V1.9.1 → V1.9.2 (23 von 23). Was CurseForge ausliefert, ist Byte für Byte gleich. Bilder der Glaswände im ganzen Pack: ohne Shader 17 von 17 angesehen, mit Complementary + Euphoria 15 von 17 (bei den letzten zwei lief der Test in sein Zeitlimit).
 - **Community-Server:** Läuft seit 30.12.2026, 02:39 UTC mit V1.9.2. Niemand war online, deshalb ohne Countdown, ein Neustart von 94 Sekunden. Getauscht wurden nur vier Mods und fünf Textdateien; Welt, Einstellungen und Datenpakete sind unverändert, alle 35 Korrekturen sind eingeschaltet.
+
+## V1.10.0 (02.01.2027, hochgeladen: Client 10840107, Server-Pack 10840109): Kochen, Einrichten, alle Meldungen der Woche behoben
+
+- **Anlass:** Wochen-Update vom 02.01.2027. Dazu kamen drei Meldungen aus dem Discord, ein Absturzbericht und ein Eintrag auf GitHub (#123). Zwei gemütliche Mods standen seit dem
+  30.12. auf der Liste.
+- **Neu: Kaleidoscope Cookery Refabricated 1.8.0.3** (1394201): Herd, Wok, Suppentopf, Dampfgarer, Mühlstein mit Tier, Teekanne, 118 Gerichte, Suppen und Tees. Der Mod war beim Port
+  ausgeschieden, weil REI seine Rezepte nicht zeigen konnte; JEI kann es. Eigenes Questkapitel „Kaleidoscope Cookery“ mit 16 Quests.
+- **Neu: Cluttered 3.0.3 (inoffizieller Fabric-Port 0.1.1)** (1545340): rund 1.000 Möbel und Dekoteile. Sechs Quests im Kapitel „Builder's Dream“. Die Fassung 0.1.1 kam am Tag des
+  Updates und behebt, dass man beim Aufstehen von einem Stuhl hängen blieb.
+- **Quests:** jetzt 659 in 24 Kapiteln (vorher 637 in 23).
+- **Meldungen behoben** (Einzelheiten in `02_quest_icons.md`, Abschnitt 24, und `04_tamagotchi.md`): Kuh im Milchglas auf geschütztem Land, Information Screen von RFTools, Wolf des
+  Trinkets „Eclipse Ashes“, Strom der Iron Furnaces für alle Maschinen, Ember Pup in den großen Netherfestungen, Fehlerflut von Woodwalkers im Server-Protokoll.
+- **Regen und Schnee** fallen nicht mehr durch die Blöcke der eigenen Mods (Beach Craft 3.4.18, Tamacraft 1.3.9, Quest Icons 1.3.19).
+- **Zehn Mod-Updates:** McJtyLib und die sechs RFTools-Mods (Sicherheitskorrekturen für den Mehrspieler, nur zusammen), Tesseract 1.0.41.1, AdventureZ 1.6.3, Cryonic Config 1.0.1.
+- **Nicht genommen** (neuere Fassungen vorhanden, kein Anlass): Decocraft 4.0.6, Farmer's Delight Refabricated 3.6.33, Collective 9.13, Neruina 3.3.7, Naturalist 2.1.2,
+  BetterEnd/BetterNether/BCLib/WorldWeaver 26.303.0, Nameless Trinkets 1.4.0 (Beta).
+- **Server-Pack:** 485,5 MiB von 499,5 MiB. Beach Craft liegt dort jetzt als kleine Fassung ohne Musik und Klänge (23 MB weniger); ein Server spielt keine. Gebaut wird sie vom Mod-Repo mit
+  (`raft-<version>-server.jar`) und liegt auf CurseForge als Zusatzdatei neben der normalen.
+- **Beitreten:** Erst die Spieler, dann der Server. Mit V1.10.0 kann man auf einem Server mit V1.9.2 weiterspielen, nur die neuen Sachen fehlen dort (4 von 4 Prüfungen, 908 von 908 Blöcken richtig). Mit V1.9.2 kommt man
+  nicht auf einen Server mit V1.10.0 („Received 2540 registry entries that are unknown to this client“).
+- **Geprüft:** Release-Check 143 von 143 (Dateien und neue Welt 38, Werkbank, Kochen, Wiederbetreten, Kisten und Tasten 48, Server 57). Die Welt von V1.9.2 lädt mit allen 18.656 Blöcken und 23.481 Gegenständen. Bericht und
+  Basislinie: `research/dreamcraft-releases/V1.10.0`. Der Server-Teil lief zweimal: Beim ersten Mal fiel dreimal dieselbe Zeile auf („failed to connect to mojang session server“, eine Bibliothek in StrawberryLib). Sie
+  kommt vom Testrechner, der Mojangs Anmelde-Server nicht erreicht; V1.9.2 schreibt sie dort auch.
+- **Community-Server:** Der Community-Server läuft noch mit V1.9.2. Das Update kommt nach der Regel vom 18.12.2026: Erst markiert der Nutzer das Server-Pack, dann folgt das Update bei leerem Server oder mit 30 Minuten Ansage im Chat.
 
 ## Testliste vor jedem Release (ab 16.12.2026, nach V1.6.11 erweitert, nach V1.6.12 nachgeschärft, 18.12. ergänzt)
 

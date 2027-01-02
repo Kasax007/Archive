@@ -1,20 +1,23 @@
 # 08 – Offen und zu testen (Checkliste)
 
-**Stand 30.12.2026.** Dreamcraft V1.9.2 (Client 10726956, Server-Pack 10726960) und Quest Icons 1.3.18 (10725663) sind hochgeladen. Der Community-Server läuft seit 30.12.2026, 02:39 UTC mit V1.9.2. Niemand war online, deshalb ohne Countdown, ein Neustart von 94 Sekunden. Getauscht wurden nur vier Mods und fünf Textdateien; Welt, Einstellungen und Datenpakete sind unverändert, alle 35 Korrekturen sind eingeschaltet.
-Das Server-Pack ist auf CurseForge als „Server Pack“ markiert (am 30.12. nachgesehen).
+**Stand 02.01.2027.** Wochen-Update hochgeladen: Dreamcraft V1.10.0 (Client 10840107, Server-Pack 10840109), Quest Icons 1.3.19 (10839575), Beach Craft 3.4.18 (10839576), Tamacraft 1.3.9 (10839577),
+Challenge Craft 1.1.10 (10839578), Challenge Craft Modpack v4.8 (Client 10840119, Server-Pack 10840121). Der Community-Server läuft noch mit V1.9.2. Das Update kommt nach der Regel vom 18.12.2026: Erst markiert der Nutzer das Server-Pack, dann folgt das Update bei leerem Server oder mit 30 Minuten Ansage im Chat.
 
-**Vorgemerkt für die nächste Dreamcraft-Version (30.12.2026, Wünsche aus der Community):**
-- **Gemütliche Mods zum Kochen und Einrichten:** Kaleidoscope Cookery Refabricated (CurseForge 1394201, Datei 10711082, 5,4 MiB: Wok, Suppentopf, Dampfgarer, Teekanne, Tische,
-  Stühle) und Cluttered als inoffizieller Fabric-Port (1545340, Datei 10633649, 5,5 MiB: rund 1.000 Möbel und Dekoteile). Beide liefen am 30.12. in einer Kopie mit dem ganzen Pack V1.9.2:
-  im Spiel 8 von 8 Prüfungen, auf dem Server-Pack mit neuer Welt ohne Fehler der neuen Mods. JEI zeigt die Rezepte von Kaleidoscope Cookery; der Mod war früher nur wegen REI ausgeschieden.
-  Kleine Ergänzungen, im selben Lauf dabei: Croptopia Delight (932098, 0,1 MiB), Brewing Tea Tales (1186509, 1,9 MiB), Cultural Delights (574622, 1,2 MiB).
-  Vor der Aufnahme fehlen noch: Quests (jede neue Mod bekommt welche), alte Welt, Rezept-Überschneidungen, der ganze Release-Check.
-- **Nicht möglich:** Die Mods von Mama_Michelle (Mama's Merrymaking, Cottage Comforts, Happy Hallows, Herbs and Harvest) gibt es nur für Forge und NeoForge, die neuesten Dateien für 1.21.1, nichts für Fabric 26.3.
-- **Platz im Server-Pack:** 498,9 von 499,5 MiB sind belegt. Idee: Beach Craft trägt 22,5 MiB Musik und Klänge, die ein Server nicht braucht. Eine Server-Fassung des eigenen Jars ohne Klänge schafft genug Platz.
-- **Nicht gewünscht:** Das Questbuch soll sich nicht merken, was vor dem Freischalten einer Quest geschafft wurde (Entscheidung des Nutzers vom 30.12.2026). Es bleibt, wie es ist; nicht einbauen.
-- **Ruhigere Fernsicht (Idee):** Zwei Texturen von Additional Lights sind 12×12 Pixel groß und senken damit die Mipmap-Stufe aller Blöcke von 4 auf 2. Dieselben Bilder in 48×48 würden das beheben. Kaleidoscope Cookery
-  bringt fünf weitere kleine Texturen (4×4) mit; an der Stufe 2 ändert das nichts, für die Behebung müssten sie mit vergrößert werden.
-- **Für die nächste Weihnachtszeit möglich:** DecorationX: Christmas (1769619, 4,6 MiB) lief im selben Test ohne Fehler. Weihnachtsdeko hat das Pack mit Macaw's Holidays schon.
+**Für dich offen:**
+- Die beiden Server-Packs (10840109 und 10840121) auf CurseForge von Hand als „Server Pack“ markieren.
+- Beschreibung von Dreamcraft einfügen (Übergabeseite „CurseForge Beschreibungen“): zwei neue Mods, 659 Quests, 24 Kapitel.
+- Item-Rohre: Wunsch aus GitHub #123. Heute gehen Gegenstände über Tesserakte, Förderbänder (Energized Power) und die Kabel von Tom's Storage. Für 26.3 gäbe es XNet (260912).
+
+**Ideen für eine spätere Version:**
+- **Regen durch fremde Blöcke:** Seit Minecraft 26.3 regnet es durch feste Blöcke, die nicht in einem Block-Tag stehen. Die eigenen Mods sind in Ordnung, in anderen Mods des Packs betrifft es
+  noch 8.559 Blöcke. Eine Korrektur für das ganze Pack wäre möglich.
+- Neuere Fassungen, die diesmal ausgelassen wurden: Decocraft 4.0.6, Farmer's Delight Refabricated 3.6.33, BetterEnd/BetterNether 26.303.0.
+- Kleine Küchen-Ergänzungen, am 30.12. ohne Fehler mitgelaufen: Croptopia Delight (932098), Brewing Tea Tales (1186509), Cultural Delights (574622).
+- **Ruhigere Fernsicht:** Zwei Texturen von Additional Lights sind 12×12 Pixel groß und senken damit die Mipmap-Stufe aller Blöcke von 4 auf 2. Dieselben Bilder in 48×48 würden das beheben. Kaleidoscope Cookery
+  bringt fünf weitere kleine Texturen (4×4) mit, sie müssten mit vergrößert werden.
+- **Für die nächste Weihnachtszeit:** DecorationX: Christmas (1769619) lief ohne Fehler.
+- **Nicht möglich (Stand 30.12.2026):** Die Mods von Mama_Michelle (Mama's Merrymaking, Cottage Comforts, Happy Hallows, Herbs and Harvest) gibt es nur für Forge und NeoForge, nichts für Fabric 26.3.
+- **Nicht gewünscht:** Das Questbuch soll sich nicht merken, was vor dem Freischalten einer Quest geschafft wurde (Entscheidung des Nutzers vom 30.12.2026).
 
 **Stand 25.12.2026 (mittags).** Der Community-Server läuft mit V1.9.1. Der Quarry-Test mit drei Tesserakten ist bestanden, die Obergrenze der Kühlzellen im
 Fusionslabor korrigiert (Einzelheiten in `01_dreamcraft.md`).

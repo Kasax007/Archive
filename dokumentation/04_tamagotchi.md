@@ -205,3 +205,13 @@ Kleines Update zum Wochenende (Auftrag: jedes Projekt einmal für 26.3 aktualisi
   - **Geprüft:** 148 Unit-Tests, 58 Spielprüfungen mit Bildern und ein Durchgang im ganzen Pack. Der Prüfer für gleich liegende Flächen
     ist jetzt Teil der Tests.
 - **Branches:** `release/1.3.8`, `26.3` nachgezogen.
+
+## 8. Tamacraft 1.3.9 (02.01.2027, nur Fabric 26.3)
+
+- **Meldung:** Ein Spieler hatte in sechs Mega-Festungen (Moog's Nether Structures, ersetzt die Netherfestungen) kein Ember Pup gefunden. Es lebt dort, aber nur in drei von zehn. Beim
+  Prüfen kamen zwei Fehler dazu: Eines starb, bevor jemand da war, und in Bauten mit wenigen Stockwerken fand das Tier manchmal keinen Platz.
+- **Geändert:** In Mega-Festungen jetzt 60 statt 30 Prozent (Regel `ember_pup_large`, sie muss vor der allgemeinen stehen). Normale Netherfestungen bleiben bei 30 Prozent. Der Tamacon sagt,
+  wo man sucht: auf allen Stockwerken der großen Kreuzung in der Mitte.
+- **Behoben:** Findet der Würfel keinen freien Platz, wird das ganze Gebäude abgesucht. Wilde Tiere kann nur noch ein Spieler verletzen. Regen und Schnee fallen nicht mehr durch die Möbel.
+- **Geprüft:** 34 von 34 Spielprüfungen; auf einem Server mit dem ganzen Pack saß in jeder Festung, die ein Ember Pup haben sollte, auch eines (10 von 14). Gilt für neu erzeugtes Land.
+- **Hochgeladen:** CurseForge **10839577** „Tamacraft 1.3.9 (Minecraft 26.3)“. Branch `release/1.3.9`, `26.3` nachgezogen.

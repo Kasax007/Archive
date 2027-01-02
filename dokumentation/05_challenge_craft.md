@@ -131,3 +131,11 @@ Server-Pack auf einem Fabric-Server (56 Mods, bereit nach 3 s). Changelog: `curs
 **Aufgefallen, nicht geändert:** Im Pack liegen Arbeitsdateien (`menu_art_source/` mit Python-Quellen,
 `fancymenu_data/last_world.fmdata` mit einer Server-Adresse, eine `.bak`-Datei), und das README des Server-Packs
 nennt Java 17 (26.3 braucht Java 25).
+
+## Challenge Craft 1.1.10 und Modpack v4.8 (02.01.2027)
+
+- **Challenge Craft 1.1.10** (10839578, Branch `release/1.1.10`, ohne Bob): Regen und Schnee fallen nicht mehr durch die Blöcke des Mods (Kassenhaus, Spielautomat, Roulette, Plinko, Crash,
+  Infinite Chest). Sechs von sechs Game-Tests, mit der alten Fassung fällt der neue Test durch (13 von 13 Blöcken).
+- **Modpack v4.8** (Client 10840119, Server-Pack 10840121): nur Challenge Craft 1.1.10 statt 1.1.9. Auf dem Server-Pack von v4.7 nach den Schritten des Changelogs aktualisiert: 5 von 5
+  Prüfungen (alte Welt mit allen Spieltischen, Truheninhalt, Regen, Protokoll, sauberes Ende). Changelog: `curseforge/modpack-changelog-v4.8.md`.
+- **Merken:** Spielautomat, Plinko, Crash und Roulette bestehen aus mehreren Teilen. Fehlt eines, zerfällt der Rest beim nächsten Tick; Tests müssen sie bei angehaltener Zeit setzen.

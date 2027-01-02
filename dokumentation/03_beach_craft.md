@@ -1013,3 +1013,11 @@ Compat-Mixins für BetterEnd und den Market von Farming for Blockheads.
   letzten Version: alle 886 geprüften Blöcke aus 100 Mods richtig (vorher 596).
 - **Grenzen, bewusst so:** Ein Becken über einer Claim-Grenze zeigt die Plätze beider Seiten. Inhalte sieht man bis 48 Blöcke weit.
 - **Hochgeladen:** CurseForge **10574087** „Beach Craft 3.4.17 (Minecraft 26.3)“. Branch `release/3.4.17`, `26.3` nachgezogen.
+
+## 20. Beach Craft 3.4.18 (02.01.2027, nur Fabric 26.3)
+
+- **Behoben:** Regen und Schnee fielen seit Minecraft 26.3 durch alle 130 festen Blöcke des Mods (Strohdächer, Floßböden, Beton, Container …). Das Spiel fragt jetzt das Block-Tag
+  `blocks_motion_no_leaves` ab; die Blöcke stehen nun darin. In einem Haus, das schon steht, hört der Regen auf, sobald sich in der Spalte am Dach oder darüber ein Block ändert.
+- **Kleine Fassung für Server:** Der Build legt neben die normale Datei eine ohne Musik und Klänge (`raft-<version>-server.jar`, 4,9 statt 28,6 MB). Spieler brauchen immer die normale.
+- **Geprüft:** Regentest im Spiel 7 von 7 (`tools/bctest/scripts`), ganzer Build; im Server-Pack von Dreamcraft V1.10.0 mitgeprüft.
+- **Hochgeladen:** CurseForge **10839576** „Beach Craft 3.4.18 (Minecraft 26.3)“, Server-Fassung als Zusatzdatei 10839579. Branch `release/3.4.18`, `26.3` nachgezogen.

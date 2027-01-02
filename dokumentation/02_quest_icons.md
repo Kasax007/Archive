@@ -689,3 +689,21 @@ Weihnachten.
 - **Testen:** `/quests present <id> <Spieler>` gibt es sofort (nur für Admins). Ein falscher Eintrag wird übersprungen und steht im Log.
 - **Code:** `server/Presents.java`, `progress/PresentData.java`; neun Unit-Tests in `PresentsTest`.
 
+## 24. Quest Icons 1.3.19 (02.01.2027, nur Fabric 26.3, hochgeladen: 10839575)
+
+Sechs Pack-Korrekturen (Schalter unter `pack_fixes` in `pack_options.json`, Standard aus, in Dreamcraft an) und eine eigene Korrektur. Jede ist im Spiel oder auf einem Server mit dem
+ganzen Pack nachgewiesen, mit der alten und der neuen Fassung.
+
+| Schalter | Nötig | Was war | Was jetzt gilt |
+| --- | --- | --- | --- |
+| `cow_jar_claims` | Server, Einzelspieler | Auf geschütztem Land (Open Parties and Claims) ging die Kuh nicht ins Milchglas von Cooking for Blockheads: Der Schutz nahm das Ereignis weg, auf das der Mod wartet | Der Amboss über einem Milchglas darf die Kuh treffen; der Schutz bleibt sonst unverändert |
+| `rftools_information_screen` | Spieler | Beim Abbauen oder Wegtragen eines Information Screen konnte das Spiel beim Zeichnen schließen | Der eine Moment, in dem der Block schon weg ist, wird übersprungen |
+| `nameless_trinkets_wolf` | Server, Einzelspieler | Der Wolf des Trinkets „Eclipse Ashes“ konnte beim Verschwinden einen Spieler aus der Welt werfen | Er verschwindet immer sauber |
+| `ironfurnaces_energy` | Server, Einzelspieler | Strom aus Iron Furnaces kam nur bei eigenen Blöcken des Mods an (GitHub #123) | Öfen und Wireless Energy Heater bieten die Energie von Team Reborn an (`EnergyStorage.SIDED`), 1 RF = 1 E; Seiten auf „output“ speisen das Gerät daneben |
+| `walkers_flight_log` | Server | Jeder Beitritt und jede Maschine, die wie ein Spieler arbeitet, schrieb 40 Zeilen Fehler (Walkers zusammen mit PlayerAbilityLib) | Die Abfrage wartet, bis der Spieler fertig gebaut ist |
+| `villager_gifts` | beide Seiten | More Villagers machte die Liste der Dorfbewohner-Geschenke unveränderlich. Mods, die danach etwas eintragen (Kaleidoscope Cookery), konnten den Start abbrechen, je nach Reihenfolge | Die Liste bleibt offen |
+
+- **Dream Star Pedestal:** Regen und Schnee bleiben an ihm hängen. Seit 26.3 fragt das Spiel dafür ein Block-Tag ab (`blocks_motion_no_leaves`), in das Mods ihre Blöcke selbst eintragen müssen.
+- **Zur Startreihenfolge:** Im normalen Spiel ordnet der Fabric Loader die Mods nach Namen, dann ging es zufällig gut. Nur Testumgebungen mischen sie. Nachgestellt auf einem Server mit
+  `-Dfabric.debug.loadLate=friendsandfoes`: ohne Schalter Abbruch, mit Schalter Start.
+- **Branch `release/1.3.19`** = `26.3`. 154 Unit-Tests.

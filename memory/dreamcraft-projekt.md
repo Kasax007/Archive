@@ -2247,3 +2247,19 @@ Server prüfen und eine eigene, vorbereitete Insel für das Kapitel „The Mysti
     `+` in Dateinamen als `-`, deshalb Namen vergleichbar machen, bevor man das alte Jar sucht.
 - **Für die nächste Version vorgemerkt (30.12.):** zwei gemütliche Mods (Kaleidoscope Cookery Refabricated, Cluttered als Fabric-Port). Nicht gewünscht ist, dass das Questbuch Fortschritt vor dem Freischalten zählt; das bleibt, wie es ist.
   Einzelheiten und Prüfstand stehen oben in `dokumentation/08_offen_und_zu_testen.md`. Vor einer Zusage an Spieler immer erst nachsehen, ob es einen Mod für Fabric 26.3 gibt.
+
+## 02.01.2027: Wochen-Update, Dreamcraft V1.10.0 mit Kaleidoscope Cookery und Cluttered
+
+- **Auftrag:** vier gemeldete Fehler prüfen und beheben, nach weiteren Meldungen suchen, dann alle sechs Projekte hochladen. Ohne Helfer gearbeitet, wie gewünscht.
+- **Dateien:** Quest Icons 1.3.19 = 10839575, Beach Craft 3.4.18 = 10839576 (Server-Fassung 10839579), Tamacraft 1.3.9 = 10839577, Challenge Craft 1.1.10 = 10839578, Dreamcraft V1.10.0 = 10840107 (Server-Pack 10840109),
+  Challenge Craft Modpack v4.8 = 10840119 (Server-Pack 10840121). Basislinie: `research/dreamcraft-releases/V1.10.0`.
+- **Inhalt und Prüfungen:** `dokumentation/01_dreamcraft.md` (V1.10.0), `02_quest_icons.md` (Abschnitt 24), `03` (20), `04` (8), `05`, offene Punkte in `08`.
+- **Community-Server:** Der Community-Server läuft noch mit V1.9.2. Das Update kommt nach der Regel vom 18.12.2026: Erst markiert der Nutzer das Server-Pack, dann folgt das Update bei leerem Server oder mit 30 Minuten Ansage im Chat.
+- **Gelernt:**
+  - Meldungen nicht nach der Vermutung des Spielers untersuchen. „Liegt an der Tierart“ war der Grundstücksschutz, „keine Ember Pups“ war Pech plus zwei echte Fehler.
+  - Seit 26.3 entscheidet das Block-Tag `blocks_motion_no_leaves`, ob Regen an einem Block hängen bleibt. Jeder eigene Mod mit festen Blöcken braucht den Eintrag.
+  - Der Test-Client mischt die Startreihenfolge der Mods, ein Spieler-Client und ein Server nicht. `-Dfabric.debug.loadLate=<mod>` stellt eine schlechte Reihenfolge auch auf einem Server nach.
+  - Unmittelbar vor dem letzten Bau nachsehen, ob neue Mods des Updates schon eine neuere Datei haben. Hier waren es beide; eine davon bringt einen Blockzustand mehr und hätte später alte und neue
+    Spieler durcheinandergebracht.
+  - Überschneidungen von Rezepten: Die Liste von Polymorph nennt auch Rezepte, deren Muster auf dem Kopf steht. Ob sie sich wirklich stören, zeigt erst der Vergleich der Muster.
+  - Große Klangdateien gehören nicht ins Server-Pack. Eine Server-Fassung des eigenen Jars schafft Platz.
